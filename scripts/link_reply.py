@@ -19,6 +19,12 @@ else:
     text = (f"✅ لینک‌ها آماده‌ست ({len(links)} تیکه).\n"
             "همه تیکه‌ها رو دانلود کن و تیکه اول (.7z.001) رو با 7-Zip یا ZArchiver باز کن." + footer)
     kb = [[{"text": f"⬇️ تیکه {i}", "url": l}] for i, l in enumerate(links, 1)]
+s3 = [l.strip() for l in open("links_s3.txt") if l.strip()] if os.path.exists("links_s3.txt") else []
+if len(s3) == len(links):
+    if len(links) == 1:
+        kb.append([{"text": "⬇️ سرور ۳ (کندتر)", "url": s3[0]}])
+    else:
+        kb += [[{"text": f"⬇️ سرور ۳ - تیکه {i}", "url": l}] for i, l in enumerate(s3, 1)]
 data = urllib.parse.urlencode({"chat_id": chat, "reply_to_message_id": msg, "text": text,
     "reply_markup": json.dumps({"inline_keyboard": kb}), "disable_web_page_preview": "true"}).encode()
 urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TG_BOT_TOKEN']}/sendMessage", data=data, timeout=30)
