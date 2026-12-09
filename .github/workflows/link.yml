@@ -32,7 +32,7 @@ jobs:
           mkdir -p in out
           python scripts/tg.py download "$CHAT" "$MSG" in/
           ls -lh in
-      - name: Upload to filebin
+      - name: Upload to servers
         run: |
           f=$(ls in/* | head -1); name=$(basename "$f")
           if [ "$(stat -c %s "$f")" -gt 2000000000 ]; then
@@ -43,6 +43,10 @@ jobs:
           rm -rf in
           python scripts/filebin_upload.py out/* > links.txt
           cat links.txt
+          n=$(ls out | wc -l); f1=$(ls out/* | head -1)
+          if [ "$n" = 1 ] && [ "$(stat -c %s "$f1")" -le 256000000 ]; then
+            python scripts/quax_upload.py "$f1" > links_s1.txt || rm -f links_s1.txt
+          fi
       - name: Send link
         run: python scripts/link_reply.py "$CHAT" "$MSG" links.txt
       - name: Record for 12h cleanup
