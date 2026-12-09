@@ -1,0 +1,58 @@
+name: Temp download link
+
+on:
+  workflow_dispatch:
+    inputs:
+      chat:
+        required: true
+      msg:
+        required: true
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TG_BOT_TOKEN: ${{ secrets.LINK_BOT_TOKEN }}
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      CHAT: ${{ inputs.chat }}
+      MSG: ${{ inputs.msg }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q kurigram tgcrypto
+      - name: Download from Telegram
+        run: |
+          mkdir -p in out
+          python scripts/tg.py download "$CHAT" "$MSG" in/
+          ls -lh in
+      - name: Upload to tmp0
+        run: |
+          f=$(ls in/* | head -1); name=$(basename "$f")
+          if [ "$(stat -c %s "$f")" -gt 2000000000 ]; then
+            7z a -v1900m -mx0 "out/$name.7z" "$f" >/dev/null
+          else
+            mv "$f" "out/$name"
+          fi
+          rm -rf in
+          python scripts/tmp0_upload.py out/* > links.txt
+          cat links.txt
+      - name: Send link
+        run: |
+          n=$(wc -l < links.txt)
+          if [ "$n" -gt 1 ]; then
+            TXT="✅ لینک‌ها آماده‌ست ($n تیکه، ۱۲ ساعت اعتبار):
+          $(cat links.txt)
+
+          همه تیکه‌ها رو دانلود کن و تیکه اول (.7z.001) رو با 7-Zip یا ZArchiver باز کن."
+          else
+            TXT="✅ لینک دانلود آماده‌ست (۱۲ ساعت اعتبار):
+          $(cat links.txt)"
+          fi
+          python scripts/tg.py send "$CHAT" "$MSG" "$TXT"
+      - name: Report failure
+        if: failure()
+        run: python scripts/tg.py send "$CHAT" "$MSG" "❌ ساخت لینک انجام نشد. دوباره بفرست."
