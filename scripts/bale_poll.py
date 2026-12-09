@@ -49,13 +49,44 @@ def handle(m):
     url = re.search(r"https?://\S+", text)
     base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": str(mid)}
     if media:
-        dispatch({**base, "video_url": "", "file_id": media["file_id"]})
+        job = {**base, "video_url": "", "file_id": media["file_id"]}
     elif url:
-        dispatch({**base, "video_url": url.group(0), "tg_is_link": "1"})
+        job = {**base, "video_url": url.group(0), "tg_is_link": "1"}
     else:
         bale("sendMessage", chat_id=chat, reply_to_message_id=mid, text="فیلم رو بفرست یا لینک مستقیمش رو."); return
-    bale("sendMessage", chat_id=chat, reply_to_message_id=mid,
-         text="🎬 دریافت شد. کار شروع شد؛ وقتی تموم شد فیلم با زیرنویس فارسی همین‌جا میاد.")
+    PENDING[str(mid)] = job
+    bale("sendMessage", chat_id=chat, reply_to_message_id=mid, text="🎬 دریافت شد. آخر کار چی برات بفرستم؟", reply_markup=json.dumps({"inline_keyboard": [[{"text": "🎞 فیلم با زیرنویس چسبیده", "callback_data": f"D:file:{mid}"}], [{"text": "⬇️ لینک دانلود مستقیم", "callback_data": f"D:link:{mid}"}]]}))
+
+PENDING = {}
+
+def handle_cb(q):
+    data, uid = q.get("data", ""), str(q["from"]["id"])
+    if uid != OWNER:
+        bale("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
+    if not data.startswith("D:"): return
+    _, mode, src = data.split(":", 2)
+    msg = q["message"]; chat = msg["chat"]["id"]
+    job = PENDING.pop(src, None)
+    if not job:
+        o = msg.get("reply_to_message") or {}
+        med = o.get("video") or o.get("document")
+        u = re.search(r"https?://\S+", o.get("text", "") or o.get("caption", "") or "")
+        base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": src}
+        if med: job = {**base, "video_url": "", "file_id": med["file_id"]}
+        elif u: job = {**base, "video_url": u.group(0), "tg_is_link": "1"}
+    if not job:
+        try: bale("answerCallbackQuery", callback_query_id=q["id"], text="این پیام قدیمی شده، فیلم رو دوباره بفرست.")
+        except Exception: pass
+        return
+    dispatch({**job, "deliver": mode})
+    try: bale("answerCallbackQuery", callback_query_id=q["id"], text="شروع شد ⏳")
+    except Exception: pass
+    what = "لینک دانلود مستقیم" if mode == "link" else "فیلم با زیرنویس فارسی"
+    try:
+        bale("editMessageText", chat_id=chat, message_id=msg["message_id"],
+             text="🎬 کار شروع شد؛ وقتی تموم شد {} همین‌جا میاد.".format(what), reply_markup=json.dumps({"inline_keyboard": []}))
+    except Exception:
+        bale("sendMessage", chat_id=chat, reply_to_message_id=int(src), text="🎬 کار شروع شد؛ وقتی تموم شد {} همین‌جا میاد.".format(what))
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None
@@ -69,6 +100,10 @@ while time.time() < deadline:
         print("getUpdates error", e, flush=True); time.sleep(10); continue
     for u in updates:
         offset = u["update_id"] + 1
+        if u.get("callback_query"):
+            try: handle_cb(u["callback_query"])
+            except Exception as e: print("cb error", repr(e), flush=True)
+            continue
         m = u.get("message")
         if not m: continue
         print("msg", m.get("message_id"), (m.get("text") or "")[:40], bool(m.get("video") or m.get("document")), flush=True)
