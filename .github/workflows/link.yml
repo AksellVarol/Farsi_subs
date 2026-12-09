@@ -8,6 +8,9 @@ on:
       msg:
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   link:
     runs-on: ubuntu-latest
@@ -29,7 +32,7 @@ jobs:
           mkdir -p in out
           python scripts/tg.py download "$CHAT" "$MSG" in/
           ls -lh in
-      - name: Upload to tmp0
+      - name: Upload to filebin
         run: |
           f=$(ls in/* | head -1); name=$(basename "$f")
           if [ "$(stat -c %s "$f")" -gt 2000000000 ]; then
@@ -38,10 +41,16 @@ jobs:
             mv "$f" "out/$name"
           fi
           rm -rf in
-          python scripts/tmp0_upload.py out/* > links.txt
+          python scripts/filebin_upload.py out/* > links.txt
           cat links.txt
       - name: Send link
         run: python scripts/link_reply.py "$CHAT" "$MSG" links.txt
+      - name: Record for 12h cleanup
+        run: |
+          git pull -q --rebase || true
+          echo "$(date +%s) $(head -1 links.txt | cut -d/ -f4)" >> bins.txt
+          git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
+          git add bins.txt; git commit -qm "track bin" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Report failure
         if: failure()
         run: python scripts/tg.py send "$CHAT" "$MSG" "❌ ساخت لینک انجام نشد. دوباره بفرست."
