@@ -8,6 +8,7 @@ case "$srv" in
 esac
 export AWS_ACCESS_KEY_ID="${KEY%%:*}" AWS_SECRET_ACCESS_KEY="${KEY#*:}"
 if [ "$srv" = 5 ]; then B=directly-link-$(echo -n "$AWS_ACCESS_KEY_ID" | sha1sum | cut -c1-8)
+  aws s3api head-bucket --bucket "$B" --endpoint-url $E >/dev/null 2>&1 || aws s3api create-bucket --bucket "$B" --endpoint-url $E >/dev/null
 else B=$(aws s3api list-buckets --endpoint-url $E --query 'Buckets[0].Name' --output text); fi
 [ -n "$B" ] && [ "$B" != None ] || { echo "no bucket" >&2; exit 1; }
 # remove files older than 12h so free storage never fills
