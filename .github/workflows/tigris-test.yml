@@ -4,8 +4,8 @@ jobs:
   t:
     runs-on: ubuntu-latest
     env:
-      TIGRIS_KEY: ${{ secrets.LINK_BOT_TOKEN1 }}
-      YEAP_KEY: ${{ secrets.LINK_BOT_TOKEN2 }}
+      TIGRIS_KEY: ${{ secrets.SUB_TIGRIS_KEY }}
+      YEAP_KEY: ${{ secrets.SUB_YEAP_KEY }}
     steps:
       - uses: actions/checkout@v4
       - run: |
