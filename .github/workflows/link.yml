@@ -25,6 +25,8 @@ jobs:
       CHAT: ${{ inputs.chat }}
       MSG: ${{ inputs.msg }}
       SERVER: ${{ inputs.server }}
+      TIGRIS_KEY: ${{ secrets.LINK_BOT_TOKEN1 }}
+      YEAP_KEY: ${{ secrets.LINK_BOT_TOKEN2 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,6 +52,7 @@ jobs:
             1) [ "$n" = 1 ] && [ "$sz" -le 256000000 ] && python scripts/quax_upload.py "$f1" > links.txt ;;
             2) [ "$n" = 1 ] && [ "$sz" -le 1000000000 ] && python scripts/easysend_upload.py "$f1" > links.txt ;;
             4) python scripts/fichier_upload.py out/* > links.txt ;;
+            5|6) bash scripts/s3_upload.sh "$SERVER" out/* > links.txt ;;
             *) python scripts/filebin_upload.py out/* > links.txt ;;
           esac
           cat links.txt
