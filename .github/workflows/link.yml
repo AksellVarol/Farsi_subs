@@ -41,18 +41,7 @@ jobs:
           python scripts/tmp0_upload.py out/* > links.txt
           cat links.txt
       - name: Send link
-        run: |
-          n=$(wc -l < links.txt)
-          if [ "$n" -gt 1 ]; then
-            TXT="✅ لینک‌ها آماده‌ست ($n تیکه، ۱۲ ساعت اعتبار):
-          $(cat links.txt)
-
-          همه تیکه‌ها رو دانلود کن و تیکه اول (.7z.001) رو با 7-Zip یا ZArchiver باز کن."
-          else
-            TXT="✅ لینک دانلود آماده‌ست (۱۲ ساعت اعتبار):
-          $(cat links.txt)"
-          fi
-          python scripts/tg.py send "$CHAT" "$MSG" "$TXT"
+        run: python scripts/link_reply.py "$CHAT" "$MSG" links.txt
       - name: Report failure
         if: failure()
         run: python scripts/tg.py send "$CHAT" "$MSG" "❌ ساخت لینک انجام نشد. دوباره بفرست."
