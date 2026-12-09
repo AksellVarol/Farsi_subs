@@ -88,7 +88,7 @@ def handle_cb(q):
     body = (msg.get("text") or "").replace("\n\n👇 سرور رو انتخاب کن:", "")
     tg("editMessageText", chat_id=chat, message_id=msg["message_id"],
        text=body + f"\n\n⏳ در حال ساخت لینک روی {NAMES.get(server, 'سرور ' + server.translate(fa))}... چند دقیقه صبر کن.",
-       reply_markup=json.dumps(msg.get("reply_markup") or {"inline_keyboard": []}))
+       reply_markup=json.dumps({"inline_keyboard": []}))
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None
