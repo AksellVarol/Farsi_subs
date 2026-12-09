@@ -44,6 +44,8 @@ def parse_srt(text):
             segs.append((sec(a), sec(b), body))
     return segs
 
+SRC_LANG = "en"
+
 def transcribe():
     from faster_whisper import WhisperModel
     m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
@@ -54,6 +56,8 @@ def transcribe():
         audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
     it, info = m.transcribe(audio, vad_filter=True, beam_size=1)
     print("language:", info.language, "duration:", info.duration, flush=True)
+    global SRC_LANG
+    SRC_LANG = info.language or "en"
     segs = []
     for s in it:
         segs.append((s.start, s.end, s.text.strip()))
@@ -84,10 +88,17 @@ def argos(text):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "argostranslate"], check=True)
         import argostranslate.package as pk, argostranslate.translate as at
         pk.update_package_index()
-        pkg = next(x for x in pk.get_available_packages() if x.from_code == "en" and x.to_code == "fa")
-        pk.install_from_path(pkg.download())
+        avail = pk.get_available_packages()
+        pairs = [("en", "fa")] + ([(SRC_LANG, "en")] if SRC_LANG != "en" else [])
+        for a, b in pairs:
+            pkg = next((x for x in avail if x.from_code == a and x.to_code == b), None)
+            if pkg: pk.install_from_path(pkg.download())
         _argos = at
-    return "\n".join(_argos.translate(t, "en", "fa") for t in text.split("\n"))
+    def one(t):
+        if SRC_LANG != "en":
+            t = _argos.translate(t, SRC_LANG, "en")  # pivot through English
+        return _argos.translate(t, "en", "fa")
+    return "\n".join(one(t) for t in text.split("\n"))
 
 use_google = os.environ.get("TRANSLATOR", "google") == "google"
 def translate(text):
