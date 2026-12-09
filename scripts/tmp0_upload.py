@@ -6,7 +6,7 @@ for f in sys.argv[1:]:
                             "https://tmp0.cc/api/v1/upload"], capture_output=True, text=True)
         try:
             d = json.loads(r.stdout)
-            if d.get("success"): print(d["fullUrl"]); break
+            if d.get("success"): print(d.get("directDownloadUrl") or d["fullUrl"]); break
         except Exception: pass
         print("upload failed:", r.stdout[:300], file=sys.stderr)
     else:
