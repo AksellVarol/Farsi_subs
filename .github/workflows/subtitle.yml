@@ -50,6 +50,8 @@ jobs:
       TG_CHAT: ${{ inputs.tg_chat }}
       TG_MSG: ${{ inputs.tg_msg }}
       BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
+      TIGRIS_KEY: ${{ secrets.LINK_BOT_TOKEN1 }}
+      YEAP_KEY: ${{ secrets.LINK_BOT_TOKEN2 }}
       PLATFORM: ${{ inputs.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -107,6 +109,18 @@ jobs:
           TAG="film-${{ github.run_number }}"
           cd out
           BIG=$(find . -name '*.mp4' -size +1990M | head -1)
+          if [ "$PLATFORM" = "bale" ]; then S=../scripts/bale.py; else S=../scripts/tg.py; fi
+          if [ -n "$TG_CHAT" ]; then
+            SZ=$(du -m film-fa.mp4 | cut -f1)
+            for srv in 6 5; do
+              if L=$(bash ../scripts/s3_upload.sh $srv film-fa.mp4 | tail -1) && [ -n "$L" ]; then
+                MSG=$(printf '✅ تموم شد. فیلم با زیرنویس فارسی (%s مگ).\n\n⬇️ لینک دانلود مستقیم:\n%s\n\n⏳ اعتبار لینک: ۱۲ ساعت' "$SZ" "$L")
+                python $S send "$TG_CHAT" "$TG_MSG" "$MSG"
+                exit 0
+              fi
+              echo "server $srv failed"
+            done
+          fi
           if [ "$PLATFORM" = "bale" ]; then
             if python ../scripts/bale.py upload "$TG_CHAT" "$TG_MSG" film-fa.mp4 "✅ تموم شد. فیلم با زیرنویس فارسی."; then exit 0; fi
             for f in *.mp4; do
