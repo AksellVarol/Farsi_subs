@@ -14,6 +14,19 @@ def call(method, **p):
     with urllib.request.urlopen(f"{API}/{method}", data=data, timeout=120) as r:
         return json.loads(r.read())
 
+def tg_mirror(text):
+    """Copy a Bale result to the owner's Telegram chat (best effort)."""
+    tok = os.environ.get("TG_BOT_TOKEN", "")
+    chat = os.environ.get("TG_MIRROR_CHAT", "").strip()
+    if not chat and os.path.exists("owner_id.txt"): chat = open("owner_id.txt").read().strip()
+    if not chat and os.path.exists("../owner_id.txt"): chat = open("../owner_id.txt").read().strip()
+    if not tok or not chat: return
+    try:
+        urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage",
+            data=urllib.parse.urlencode({"chat_id": chat, "text": "📨 از بله:\n" + text}).encode(), timeout=30).read()
+    except Exception as e:
+        print("tg mirror failed", e, flush=True)
+
 cmd = sys.argv[1]
 if cmd == "download":
     info = call("getFile", file_id=sys.argv[2])
@@ -38,6 +51,7 @@ elif cmd == "send":
     p = {"chat_id": sys.argv[2], "text": sys.argv[4]}
     if sys.argv[3] not in ("", "0"): p["reply_to_message_id"] = sys.argv[3]
     print(call("sendMessage", **p))
+    tg_mirror(sys.argv[4])
 elif cmd == "upload":
     chat, reply, f, cap = sys.argv[2:6]
     for kind in ("video", "document"):
@@ -47,6 +61,7 @@ elif cmd == "upload":
         out = subprocess.run(args, capture_output=True, text=True).stdout
         print(kind, out[:300], flush=True)
         try:
-            if json.loads(out).get("ok"): sys.exit(0)
+            if json.loads(out).get("ok"):
+                tg_mirror(cap + "\n(فیلم توی بله فرستاده شد)"); sys.exit(0)
         except ValueError: pass
     sys.exit(3)
