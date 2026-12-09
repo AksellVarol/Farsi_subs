@@ -5,6 +5,8 @@ TOKEN = os.environ["TG_BOT_TOKEN"]
 REPO = os.environ["GITHUB_REPOSITORY"]
 GH = os.environ["GH_TOKEN"]
 OWNER = os.environ.get("TG_OWNER_ID", "").strip()
+if not OWNER and os.path.exists("owner_id.txt"):
+    OWNER = open("owner_id.txt").read().strip()
 
 def tg(method, **params):
     data = urllib.parse.urlencode(params).encode()
