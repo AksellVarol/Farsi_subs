@@ -13,7 +13,7 @@ elif (exp.date() - now.date()).days == 1: day = "فردا"
 else: day = exp.strftime("%Y-%m-%d").translate(fa)
 valid = {"2": "۳ روز", "4": "۱۵ روز"}.get(server, "۱۲ ساعت")
 footer = f"\n\n⏳ اعتبار: {valid}\n🕒 انقضا: {day} ساعت {exp.strftime('%H:%M').translate(fa)} (به وقت ایران)"
-tag = f"سرور {server.translate(fa)}"
+tag = {"5": "اولویت آخر اول", "6": "اولویت آخر دوم"}.get(server, f"سرور {server.translate(fa)}")
 if server == "4": footer = "\n\nℹ️ این سرور حدود ۱ دقیقه صبر می‌خواد و سرعتش کمتره." + footer
 if len(links) == 1:
     text = f"✅ لینک دانلود آماده‌ست ({tag}).\n\n" + links[0] + footer
