@@ -1,0 +1,22 @@
+name: Link bot poll
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poll
+        env:
+          LINK_BOT_TOKEN: ${{ secrets.LINK_BOT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u scripts/link_poll.py
