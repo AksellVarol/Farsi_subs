@@ -95,7 +95,6 @@ jobs:
           BIG=$(find . -name '*.mp4' -size +1990M | head -1)
           if [ -n "$TG_CHAT" ] && [ -z "$BIG" ]; then
             python ../scripts/tg.py upload "$TG_CHAT" "$TG_MSG" film-fa.mp4 "✅ تموم شد. فیلم با زیرنویس فارسی."
-            python ../scripts/tg.py upload "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "فایل زیرنویس جدا (srt)"
             exit 0
           fi
           for f in *.mp4; do
