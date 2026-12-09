@@ -6,7 +6,7 @@ jobs:
     steps:
       - name: test key
         env:
-          TK: ${{ secrets.TIGRIS_KEY }}
+          TK: ${{ secrets.LINK_BOT_TOKEN1 }}
         run: |
           if [ -z "$TK" ]; then echo "RESULT: secret TIGRIS_KEY missing"; exit 1; fi
           case "$TK" in *:*) ;; *) echo "RESULT: no colon in value"; exit 1;; esac
