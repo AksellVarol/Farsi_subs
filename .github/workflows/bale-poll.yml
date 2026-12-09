@@ -20,4 +20,5 @@ jobs:
           BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
           BALE_OWNER_ID: ${{ vars.BALE_OWNER_ID }}
           GH_TOKEN: ${{ github.token }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
         run: python3 -u scripts/bale_poll.py
