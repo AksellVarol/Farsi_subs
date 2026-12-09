@@ -47,6 +47,9 @@ jobs:
           if [ "$n" = 1 ] && [ "$(stat -c %s "$f1")" -le 256000000 ]; then
             python scripts/quax_upload.py "$f1" > links_s1.txt || rm -f links_s1.txt
           fi
+          if [ "$n" = 1 ] && [ "$(stat -c %s "$f1")" -le 1000000000 ]; then
+            python scripts/easysend_upload.py "$f1" > links_es.txt || rm -f links_es.txt
+          fi
           python scripts/fichier_upload.py out/* > links_s3.txt || rm -f links_s3.txt
       - name: Send link
         run: python scripts/link_reply.py "$CHAT" "$MSG" links.txt
