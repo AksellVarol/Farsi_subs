@@ -1,0 +1,16 @@
+name: tigris-test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test key
+        env:
+          TK: ${{ secrets.TIGRIS_KEY }}
+        run: |
+          if [ -z "$TK" ]; then echo "RESULT: secret TIGRIS_KEY missing"; exit 1; fi
+          case "$TK" in *:*) ;; *) echo "RESULT: no colon in value"; exit 1;; esac
+          export AWS_ACCESS_KEY_ID="${TK%%:*}" AWS_SECRET_ACCESS_KEY="${TK#*:}" AWS_DEFAULT_REGION=auto
+          echo "id prefix: ${AWS_ACCESS_KEY_ID:0:4} len ${#AWS_ACCESS_KEY_ID}/${#AWS_SECRET_ACCESS_KEY}"
+          E=https://t3.storage.dev
+          aws s3api list-buckets --endpoint-url $E --query 'Buckets[].Name' && echo "RESULT: key valid"
