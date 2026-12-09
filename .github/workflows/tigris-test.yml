@@ -10,5 +10,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           head -c 1500000 /dev/urandom > "تست فیلم.mp4"
-          echo "T5: $(bash scripts/s3_upload.sh 5 'تست فیلم.mp4')"
+          echo "T5: $(bash scripts/s3_upload.sh 5 'تست فیلم.mp4' 2>&1 | tail -1)"
           echo "T6: $(bash scripts/s3_upload.sh 6 'تست فیلم.mp4' 2>&1 | tail -1)"
