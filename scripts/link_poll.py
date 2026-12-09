@@ -27,45 +27,69 @@ try:
 except Exception as e:
     print("run check failed", e)
 
+def allowed(uid):
+    return PUBLIC or not OWNER or str(uid) == OWNER
+
+def fmt_dur(sec):
+    sec = int(sec or 0); h, r = divmod(sec, 3600); m, s_ = divmod(r, 60)
+    return f"{h}:{m:02d}:{s_:02d}" if h else f"{m}:{s_:02d}"
+
 def handle(m):
-    chat, uid, mid = m["chat"]["id"], str(m["from"]["id"]), m["message_id"]
-    if not PUBLIC and OWNER and uid != OWNER:
+    chat, uid, mid = m["chat"]["id"], m["from"]["id"], m["message_id"]
+    if not allowed(uid):
         tg("sendMessage", chat_id=chat, text="⛔️ این ربات خصوصیه."); return
     text = (m.get("text") or m.get("caption") or "").strip()
     media = m.get("video") or m.get("document") or m.get("audio") or m.get("animation")
     if text.startswith("/start") and not media:
         tg("sendMessage", chat_id=chat, text=(
             "سلام! 👋\n\n📥 فایل یا فیلم رو بفرست (یا فوروارد کن).\n"
-            "🔗 یه لینک دانلود مستقیم برات می‌فرستم که بدون فیلترشکن باز می‌شه.\n"
+            "🔗 با زدن دکمه «دریافت لینک»، لینک دانلود مستقیم می‌گیری که بدون فیلترشکن باز می‌شه.\n"
             "⏳ لینک ۱۲ ساعت اعتبار داره و بعد خودش پاک می‌شه.\n"
             "📦 فایل بزرگ‌تر از ۲ گیگ به چند تیکه تقسیم می‌شه."))
         return
     if not media:
         tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text="فایل یا فیلم رو بفرست تا لینکش رو بدم."); return
+    name = media.get("file_name") or ("video.mp4" if m.get("video") else "file")
+    size = (media.get("file_size") or 0) / 1e6
+    lines = [f"🎬 نام: {name}", f"💾 حجم: {size:.0f} مگابایت"]
+    if media.get("duration"): lines.append(f"⏱ مدت: {fmt_dur(media['duration'])}")
+    if size > 2000: lines.append(f"📦 بیشتر از ۲ گیگه، به چند تیکه تقسیم می‌شه.")
+    kb = {"inline_keyboard": [[{"text": "📥 دریافت لینک دانلود", "callback_data": f"L:{mid}"}]]}
+    tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text="\n".join(lines), reply_markup=json.dumps(kb))
+
+def handle_cb(q):
+    data, uid = q.get("data", ""), q["from"]["id"]
+    if not allowed(uid):
+        tg("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
+    if not data.startswith("L:"):
+        tg("answerCallbackQuery", callback_query_id=q["id"]); return
+    msg = q["message"]; chat = msg["chat"]["id"]; src = data[2:]
     gh("actions/workflows/link.yml/dispatches", "POST",
-       {"ref": "main", "inputs": {"chat": str(chat), "msg": str(mid)}})
-    size = media.get("file_size") or 0
-    tg("sendMessage", chat_id=chat, reply_to_message_id=mid,
-       text=f"⏳ دریافت شد ({size/1e6:.0f} مگ). چند دقیقه دیگه لینک دانلود میاد.")
+       {"ref": "main", "inputs": {"chat": str(chat), "msg": src}})
+    tg("answerCallbackQuery", callback_query_id=q["id"], text="شروع شد ⏳")
+    tg("editMessageText", chat_id=chat, message_id=msg["message_id"],
+       text=(msg.get("text") or "") + "\n\n⏳ در حال ساخت لینک... چند دقیقه صبر کن.")
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None
 while time.time() < deadline:
     try:
-        p = {"timeout": 50, "allowed_updates": '["message"]'}
+        p = {"timeout": 50, "allowed_updates": '["message","callback_query"]'}
         if offset: p["offset"] = offset
         updates = tg("getUpdates", **p).get("result", [])
     except Exception as e:
         print("getUpdates error", e); time.sleep(10); continue
     for u in updates:
         offset = u["update_id"] + 1
-        m = u.get("message")
-        if not m: continue
-        print("msg", m.get("message_id"), flush=True)
-        try: handle(m)
+        m, q = u.get("message"), u.get("callback_query")
+        try:
+            if q: handle_cb(q)
+            elif m: handle(m)
         except Exception as e:
             print("handle error", repr(e), flush=True)
-            try: tg("sendMessage", chat_id=m["chat"]["id"], text="⚠️ خطا، دوباره بفرست.")
+            try:
+                c = (m or (q or {}).get("message") or {}).get("chat", {}).get("id")
+                if c: tg("sendMessage", chat_id=c, text="⚠️ خطا، دوباره امتحان کن.")
             except Exception: pass
 if offset:
     try: tg("getUpdates", offset=offset, timeout=0)
