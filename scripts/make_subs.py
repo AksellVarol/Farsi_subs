@@ -47,7 +47,12 @@ def parse_srt(text):
 def transcribe():
     from faster_whisper import WhisperModel
     m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
-    it, info = m.transcribe(src, vad_filter=True, beam_size=1)
+    wav = "out/_audio.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:a:0", "-ac", "1", "-ar", "16000", wav], check=True)
+    import numpy as np, wave
+    with wave.open(wav) as w:
+        audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
+    it, info = m.transcribe(audio, vad_filter=True, beam_size=1)
     print("language:", info.language, "duration:", info.duration, flush=True)
     segs = []
     for s in it:
