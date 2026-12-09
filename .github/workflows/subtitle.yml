@@ -5,7 +5,8 @@ on:
     inputs:
       video_url:
         description: "Direct download link (or a page link yt-dlp understands)"
-        required: true
+        required: false
+        default: ""
       model:
         description: "Whisper model: small (fast) / medium (better) / large-v3-turbo"
         required: false
@@ -14,6 +15,18 @@ on:
         description: "Video quality (lower = better, bigger). 20-26"
         required: false
         default: "23"
+      tg_chat:
+        description: "Telegram chat id (set by the bot)"
+        required: false
+        default: ""
+      tg_msg:
+        description: "Telegram message id (set by the bot)"
+        required: false
+        default: ""
+      tg_is_link:
+        description: "1 when the Telegram message was a link"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -22,6 +35,12 @@ jobs:
   hardsub:
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    env:
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_CHAT: ${{ inputs.tg_chat }}
+      TG_MSG: ${{ inputs.tg_msg }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,13 +60,17 @@ jobs:
           if ! fc-list | grep -qi vazirmatn; then
             curl -sL -o fonts/Vazirmatn-Bold.ttf https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Bold.ttf
           fi
-          pip install -q faster-whisper yt-dlp
+          pip install -q faster-whisper yt-dlp kurigram tgcrypto
 
       - name: Download video
         env:
           URL: ${{ inputs.video_url }}
         run: |
           mkdir -p in
+          if [ -n "$TG_CHAT" ] && [ -z "$URL" ]; then
+            python scripts/tg.py download "$TG_CHAT" "$TG_MSG" in/src
+            ls -lh in; exit 0
+          fi
           if aria2c -x 8 -s 8 --summary-interval=60 -d in -o src "$URL" && [ -s in/src ]; then
             echo "downloaded with aria2c"
           else
@@ -69,12 +92,21 @@ jobs:
         run: |
           TAG="film-${{ github.run_number }}"
           cd out
-          FILES=""
+          BIG=$(find . -name '*.mp4' -size +1990M | head -1)
+          if [ -n "$TG_CHAT" ] && [ -z "$BIG" ]; then
+            python ../scripts/tg.py upload "$TG_CHAT" "$TG_MSG" film-fa.mp4 "✅ تموم شد. فیلم با زیرنویس فارسی."
+            python ../scripts/tg.py upload "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "فایل زیرنویس جدا (srt)"
+            exit 0
+          fi
           for f in *.mp4; do
-            SZ=$(stat -c %s "$f")
-            if [ "$SZ" -gt 2000000000 ]; then
-              split -b 1900M -d "$f" "$f.part"
-              rm "$f"
-            fi
+            if [ "$(stat -c %s "$f")" -gt 2000000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
           done
-          gh release create "$TAG" --title "$TAG" --notes "Source: ${{ inputs.video_url }}" ./*
+          gh release create "$TAG" --title "$TAG" --notes "hardsub run ${{ github.run_number }}" ./*
+          if [ -n "$TG_CHAT" ]; then
+            python ../scripts/tg.py send "$TG_CHAT" "$TG_MSG" "✅ تموم شد. فیلم از ۲ گیگ بزرگ‌تر بود، از اینجا دانلود کن: https://github.com/${{ github.repository }}/releases/tag/$TAG"
+          fi
+
+      - name: Report failure
+        if: failure() && inputs.tg_chat != ''
+        run: |
+          python scripts/tg.py send "$TG_CHAT" "$TG_MSG" "❌ کار با خطا تموم شد. جزئیات: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
