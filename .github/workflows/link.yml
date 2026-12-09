@@ -7,6 +7,9 @@ on:
         required: true
       msg:
         required: true
+      server:
+        required: false
+        default: "3"
 
 permissions:
   contents: write
@@ -21,6 +24,7 @@ jobs:
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       CHAT: ${{ inputs.chat }}
       MSG: ${{ inputs.msg }}
+      SERVER: ${{ inputs.server }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,20 +45,19 @@ jobs:
             mv "$f" "out/$name"
           fi
           rm -rf in
-          python scripts/filebin_upload.py out/* > links.txt
+          n=$(ls out | wc -l); f1=$(ls out/* | head -1); sz=$(stat -c %s "$f1")
+          case "${SERVER:-3}" in
+            1) [ "$n" = 1 ] && [ "$sz" -le 256000000 ] && python scripts/quax_upload.py "$f1" > links.txt ;;
+            2) [ "$n" = 1 ] && [ "$sz" -le 1000000000 ] && python scripts/easysend_upload.py "$f1" > links.txt ;;
+            4) python scripts/fichier_upload.py out/* > links.txt ;;
+            *) python scripts/filebin_upload.py out/* > links.txt ;;
+          esac
           cat links.txt
-          n=$(ls out | wc -l); f1=$(ls out/* | head -1)
-          if [ "$n" = 1 ] && [ "$(stat -c %s "$f1")" -le 256000000 ]; then
-            python scripts/quax_upload.py "$f1" > links_s1.txt || rm -f links_s1.txt
-          fi
-          if [ "$n" = 1 ] && [ "$(stat -c %s "$f1")" -le 1000000000 ]; then
-            python scripts/easysend_upload.py "$f1" > links_es.txt || rm -f links_es.txt
-          fi
-          python scripts/fichier_upload.py out/* > links_s3.txt || rm -f links_s3.txt
-          head links_*.txt || true
+          test -s links.txt
       - name: Send link
         run: python scripts/link_reply.py "$CHAT" "$MSG" links.txt
       - name: Record for 12h cleanup
+        if: inputs.server == '3' || inputs.server == ''
         run: |
           git pull -q --rebase || true
           echo "$(date +%s) $(head -1 links.txt | cut -d/ -f4)" >> bins.txt
