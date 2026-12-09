@@ -5,9 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - env:
-          TK: ${{ secrets.LINK_BOT_KEY2 }}
+          TK: ${{ secrets.LINK_BOT_KEY2 || secrets.LINK_BOT_TOKEN2 || secrets.YEAP_KEY || secrets.LINK_BOT_KEY }}
+          N2: ${{ secrets.LINK_BOT_TOKEN2 != '' }}
         run: |
-          if [ -z "$TK" ]; then echo "RESULT: YEAP_KEY missing"; exit 1; fi
+          echo "TOKEN2 set: $N2"; if [ -z "$TK" ]; then echo "RESULT: YEAP_KEY missing"; exit 1; fi
           export AWS_ACCESS_KEY_ID="${TK%%:*}" AWS_SECRET_ACCESS_KEY="${TK#*:}" AWS_DEFAULT_REGION=slc1
           E=https://slc1.s3.yeapcloud.com
           aws s3api list-buckets --endpoint-url $E --query 'Buckets[].Name' --output text
