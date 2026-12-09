@@ -58,28 +58,60 @@ def handle(m):
         return
     url = re.search(r"https?://\S+", text)
     if media:
-        dispatch({"tg_chat": str(chat), "tg_msg": str(mid), "video_url": ""})
+        job = {"tg_chat": str(chat), "tg_msg": str(mid), "video_url": ""}
     elif url:
-        dispatch({"tg_chat": str(chat), "tg_msg": str(mid), "video_url": url.group(0), "tg_is_link": "1"})
+        job = {"tg_chat": str(chat), "tg_msg": str(mid), "video_url": url.group(0), "tg_is_link": "1"}
     else:
         tg("sendMessage", chat_id=chat, reply_to_message_id=mid,
            text="فیلم رو بفرست (فایل تا ۲ گیگ) یا لینک مستقیمش رو.")
         return
-    tg("sendMessage", chat_id=chat, reply_to_message_id=mid,
-       text="🎬 دریافت شد. کار شروع شد؛ وقتی تموم شد فیلم با زیرنویس فارسی همین‌جا میاد.")
+    PENDING[str(mid)] = job
+    tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text="🎬 دریافت شد. آخر کار چی برات بفرستم؟", reply_markup=json.dumps({"inline_keyboard": [[{"text": "🎞 فیلم با زیرنویس چسبیده", "callback_data": f"D:file:{mid}"}], [{"text": "⬇️ لینک دانلود مستقیم", "callback_data": f"D:link:{mid}"}]]}))
+
+PENDING = {}
+
+def handle_cb(q):
+    data, uid = q.get("data", ""), str(q["from"]["id"])
+    if OWNER and uid != OWNER:
+        tg("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
+    if not data.startswith("D:"):
+        tg("answerCallbackQuery", callback_query_id=q["id"]); return
+    _, mode, src = data.split(":", 2)
+    msg = q["message"]; chat = msg["chat"]["id"]
+    job = PENDING.pop(src, None)
+    if not job:
+        o = msg.get("reply_to_message") or {}
+        t = o.get("text", "") or o.get("caption", "")
+        u = re.search(r"https?://\S+", t)
+        if o.get("video") or o.get("document"):
+            job = {"tg_chat": str(chat), "tg_msg": src, "video_url": ""}
+        elif u:
+            job = {"tg_chat": str(chat), "tg_msg": src, "video_url": u.group(0), "tg_is_link": "1"}
+    if not job:
+        tg("answerCallbackQuery", callback_query_id=q["id"], show_alert="true", text="این پیام قدیمی شده، فیلم رو دوباره بفرست.")
+        tg("editMessageReplyMarkup", chat_id=chat, message_id=msg["message_id"], reply_markup=json.dumps({"inline_keyboard": []}))
+        return
+    dispatch({**job, "deliver": mode})
+    tg("answerCallbackQuery", callback_query_id=q["id"], text="شروع شد ⏳")
+    what = "لینک دانلود مستقیم" if mode == "link" else "فیلم با زیرنویس فارسی"
+    tg("editMessageText", chat_id=chat, message_id=msg["message_id"],
+       text="🎬 کار شروع شد؛ وقتی تموم شد {} همین‌جا میاد.".format(what), reply_markup=json.dumps({"inline_keyboard": []}))
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None
 while time.time() < deadline:
     try:
-        params = {"timeout": 50, "allowed_updates": '["message"]'}
+        params = {"timeout": 50, "allowed_updates": '["message","callback_query"]'}
         if offset: params["offset"] = offset
         updates = tg("getUpdates", **params).get("result", [])
     except Exception as e:
         print("getUpdates error", e); time.sleep(10); continue
     for u in updates:
         offset = u["update_id"] + 1
-        if u.get("message"):
+        if u.get("callback_query"):
+            try: handle_cb(u["callback_query"])
+            except Exception as e: print("cb error", repr(e), flush=True)
+        elif u.get("message"):
             m = u["message"]
             print("msg", m.get("message_id"), (m.get("text") or "")[:40], bool(m.get("video") or m.get("document")), flush=True)
             try: handle(m)
