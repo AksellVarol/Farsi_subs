@@ -51,6 +51,7 @@ jobs:
             python scripts/easysend_upload.py "$f1" > links_es.txt || rm -f links_es.txt
           fi
           python scripts/fichier_upload.py out/* > links_s3.txt || rm -f links_s3.txt
+          head links_*.txt || true
       - name: Send link
         run: python scripts/link_reply.py "$CHAT" "$MSG" links.txt
       - name: Record for 12h cleanup
