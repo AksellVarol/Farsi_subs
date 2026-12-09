@@ -13,6 +13,19 @@ def bale(method, **p):
                                 data=urllib.parse.urlencode(p).encode(), timeout=70) as r:
         return json.loads(r.read())
 
+def tg_mirror(text):
+    """Copy a Bale result to the owner's Telegram chat (best effort)."""
+    tok = os.environ.get("TG_BOT_TOKEN", "")
+    chat = os.environ.get("TG_MIRROR_CHAT", "").strip()
+    if not chat and os.path.exists("owner_id.txt"): chat = open("owner_id.txt").read().strip()
+    if not chat and os.path.exists("../owner_id.txt"): chat = open("../owner_id.txt").read().strip()
+    if not tok or not chat: return
+    try:
+        urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage",
+            data=urllib.parse.urlencode({"chat_id": chat, "text": "📨 از بله:\n" + text}).encode(), timeout=30).read()
+    except Exception as e:
+        print("tg mirror failed", e, flush=True)
+
 def gh(path, method="GET", body=None):
     req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{path}", method=method,
         data=json.dumps(body).encode() if body is not None else None,
@@ -87,6 +100,7 @@ def handle_cb(q):
              text="🎬 کار شروع شد؛ وقتی تموم شد {} همین‌جا میاد.".format(what), reply_markup=json.dumps({"inline_keyboard": []}))
     except Exception:
         bale("sendMessage", chat_id=chat, reply_to_message_id=int(src), text="🎬 کار شروع شد؛ وقتی تموم شد {} همین‌جا میاد.".format(what))
+    tg_mirror("🎬 یه فایل از بله رسید و کار شروع شد؛ نتیجه اینجا هم میاد.")
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None
