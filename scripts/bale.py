@@ -4,7 +4,7 @@ usage:
   bale.py upload   <chat_id> <reply_to> <file> <caption>   (exit 3 if Bale refuses the file)
   bale.py send     <chat_id> <reply_to> <text>
 """
-import os, sys, json, subprocess, urllib.request, urllib.parse
+import os, sys, json, time, subprocess, urllib.request, urllib.parse
 
 TOKEN = os.environ["BALE_BOT_TOKEN"]
 API = f"https://tapi.bale.ai/bot{TOKEN}"
@@ -20,8 +20,20 @@ if cmd == "download":
     print("getFile", json.dumps(info)[:300], flush=True)
     path = info["result"]["file_path"]
     url = f"https://tapi.bale.ai/file/bot{TOKEN}/{path}"
-    subprocess.run(["aria2c", "-x", "8", "-s", "8", "--summary-interval=60", "-d",
-                    os.path.dirname(os.path.abspath(sys.argv[3])), "-o", os.path.basename(sys.argv[3]), url], check=True)
+    out = os.path.abspath(sys.argv[3])
+    # Bale's file server rejects parallel/ranged connections (HTTP 500), so use one connection.
+    attempts = [
+        ["curl", "-fL", "--retry", "5", "--retry-delay", "5", "--retry-all-errors", "-m", "7200", "-o", out, url],
+        ["aria2c", "-x", "1", "-s", "1", "--max-tries=5", "--retry-wait=5", "--summary-interval=60",
+         "-d", os.path.dirname(out), "-o", os.path.basename(out), "--allow-overwrite=true", url],
+    ]
+    for a in attempts:
+        if subprocess.run(a).returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 0:
+            break
+        print("download attempt failed:", a[0], flush=True)
+        time.sleep(5)
+    else:
+        sys.exit("Bale download failed")
 elif cmd == "send":
     p = {"chat_id": sys.argv[2], "text": sys.argv[4]}
     if sys.argv[3] not in ("", "0"): p["reply_to_message_id"] = sys.argv[3]
