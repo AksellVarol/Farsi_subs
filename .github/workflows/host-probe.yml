@@ -1,0 +1,16 @@
+name: Host probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          head -c 5000000 /dev/urandom > t.mp4
+          echo "== catbox"; curl -s -m 120 -F reqtype=fileupload -F "fileToUpload=@t.mp4" https://catbox.moe/user/api.php; echo
+          echo "== quax"; curl -s -m 120 -F "files[]=@t.mp4" -F expiry=1 https://qu.ax/upload.php | head -c 300; echo
+          echo "== pixeldrain"; curl -s -m 120 -T t.mp4 https://pixeldrain.com/api/file/t.mp4 | head -c 300; echo
+          echo "== oshi"; curl -s -m 120 -T t.mp4 "https://oshi.at/t.mp4?expire=720" | head -c 300; echo
+          echo "== buzz"; curl -s -m 120 -T t.mp4 https://w.buzzheavier.com/t.mp4 | head -c 300; echo
+          echo "== litterbox"; curl -s -m 120 -F reqtype=fileupload -F time=12h -F "fileToUpload=@t.mp4" https://litterbox.catbox.moe/resources/internals/api.php | head -c 200; echo
+          echo "== uploadee"; curl -s -m 60 -o /dev/null -w "%{http_code}\n" https://www.upload.ee/
+          echo "== filebin 700MB"; head -c 700000000 /dev/zero > big.mp4; B=probe$RANDOM$RANDOM; curl -s -m 900 -o /dev/null -w "%{http_code} %{time_total}s\n" --data-binary @big.mp4 https://filebin.net/$B/big.mp4; curl -s -o /dev/null -w "del %{http_code}\n" -X DELETE https://filebin.net/$B
