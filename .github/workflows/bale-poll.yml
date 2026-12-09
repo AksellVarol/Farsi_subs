@@ -1,0 +1,23 @@
+name: Bale bot poll
+
+on:
+  schedule:
+    - cron: "15,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poll
+        env:
+          BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
+          BALE_OWNER_ID: ${{ vars.BALE_OWNER_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u scripts/bale_poll.py
