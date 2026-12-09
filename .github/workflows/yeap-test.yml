@@ -1,0 +1,18 @@
+name: yeap-test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TK: ${{ secrets.YEAP_KEY }}
+        run: |
+          if [ -z "$TK" ]; then echo "RESULT: YEAP_KEY missing"; exit 1; fi
+          export AWS_ACCESS_KEY_ID="${TK%%:*}" AWS_SECRET_ACCESS_KEY="${TK#*:}" AWS_DEFAULT_REGION=slc1
+          E=https://slc1.s3.yeapcloud.com
+          aws s3api list-buckets --endpoint-url $E --query 'Buckets[].Name' --output text
+          B=$(aws s3api list-buckets --endpoint-url $E --query 'Buckets[0].Name' --output text)
+          echo "BUCKET: $B"
+          head -c 2000000 /dev/urandom > test-2mb.bin
+          aws s3 cp test-2mb.bin s3://$B/test/test-2mb.bin --endpoint-url $E --content-disposition 'attachment; filename="test-2mb.bin"'
+          echo "LINK: $(aws s3 presign s3://$B/test/test-2mb.bin --endpoint-url $E --expires-in 43200)"
