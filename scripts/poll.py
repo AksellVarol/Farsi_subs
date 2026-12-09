@@ -80,8 +80,13 @@ while time.time() < deadline:
     for u in updates:
         offset = u["update_id"] + 1
         if u.get("message"):
-            try: handle(u["message"])
-            except Exception as e: print("handle error", e)
+            m = u["message"]
+            print("msg", m.get("message_id"), (m.get("text") or "")[:40], bool(m.get("video") or m.get("document")), flush=True)
+            try: handle(m)
+            except Exception as e:
+                print("handle error", repr(e), flush=True)
+                try: tg("sendMessage", chat_id=m["chat"]["id"], text=f"⚠️ خطا: {e}")
+                except Exception: pass
 if offset:
     try: tg("getUpdates", offset=offset, timeout=0)
     except Exception: pass
