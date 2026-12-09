@@ -1,0 +1,77 @@
+name: Persian hardsub
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "Direct download link (or a page link yt-dlp understands)"
+        required: true
+      model:
+        description: "Whisper model: small (fast) / medium (better) / large-v3-turbo"
+        required: false
+        default: "medium"
+      crf:
+        description: "Video quality (lower = better, bigger). 20-26"
+        required: false
+        default: "23"
+
+permissions:
+  contents: write
+
+jobs:
+  hardsub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg aria2 fonts-vazirmatn || sudo apt-get install -y -qq ffmpeg aria2
+          mkdir -p fonts
+          if ! fc-list | grep -qi vazirmatn; then
+            curl -sL -o fonts/Vazirmatn-Bold.ttf https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Bold.ttf
+          fi
+          pip install -q faster-whisper yt-dlp
+
+      - name: Download video
+        env:
+          URL: ${{ inputs.video_url }}
+        run: |
+          mkdir -p in
+          if aria2c -x 8 -s 8 --summary-interval=60 -d in -o src "$URL" && [ -s in/src ]; then
+            echo "downloaded with aria2c"
+          else
+            rm -f in/src*
+            yt-dlp -o "in/src.%(ext)s" "$URL"
+            mv in/src.* in/src
+          fi
+          ls -lh in
+
+      - name: Transcribe and translate
+        run: python scripts/make_subs.py in/src "${{ inputs.model }}"
+
+      - name: Burn subtitles
+        run: bash scripts/burn.sh in/src "${{ inputs.crf }}"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="film-${{ github.run_number }}"
+          cd out
+          FILES=""
+          for f in *.mp4; do
+            SZ=$(stat -c %s "$f")
+            if [ "$SZ" -gt 2000000000 ]; then
+              split -b 1900M -d "$f" "$f.part"
+              rm "$f"
+            fi
+          done
+          gh release create "$TAG" --title "$TAG" --notes "Source: ${{ inputs.video_url }}" ./*
