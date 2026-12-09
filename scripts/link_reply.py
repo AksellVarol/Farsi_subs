@@ -2,12 +2,18 @@
 import json, os, sys, urllib.request, urllib.parse
 chat, msg, path = sys.argv[1:4]
 links = [l.strip() for l in open(path) if l.strip()]
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+now = datetime.now(ZoneInfo("Asia/Tehran")); exp = now + timedelta(hours=12)
+fa = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+day = "امروز" if exp.date() == now.date() else "فردا"
+footer = f"\n\n⏳ اعتبار: ۱۲ ساعت\n🕒 انقضا: {day} ساعت {exp.strftime('%H:%M').translate(fa)} (به وقت ایران)"
 if len(links) == 1:
-    text = "✅ لینک دانلود آماده‌ست.\n⏳ تا ۱۲ ساعت اعتبار داره.\n\n" + links[0]
+    text = "✅ لینک دانلود آماده‌ست.\n\n" + links[0] + footer
     kb = [[{"text": "⬇️ دانلود", "url": links[0]}]]
 else:
-    text = (f"✅ لینک‌ها آماده‌ست ({len(links)} تیکه، ۱۲ ساعت اعتبار).\n"
-            "همه تیکه‌ها رو دانلود کن و تیکه اول (.7z.001) رو با 7-Zip یا ZArchiver باز کن.")
+    text = (f"✅ لینک‌ها آماده‌ست ({len(links)} تیکه).\n"
+            "همه تیکه‌ها رو دانلود کن و تیکه اول (.7z.001) رو با 7-Zip یا ZArchiver باز کن." + footer)
     kb = [[{"text": f"⬇️ تیکه {i}", "url": l}] for i, l in enumerate(links, 1)]
 data = urllib.parse.urlencode({"chat_id": chat, "reply_to_message_id": msg, "text": text,
     "reply_markup": json.dumps({"inline_keyboard": kb}), "disable_web_page_preview": "true"}).encode()
