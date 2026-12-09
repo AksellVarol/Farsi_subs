@@ -1,0 +1,32 @@
+"""Telegram helper for the hardsub workflow (MTProto via Pyrogram, so files up to 2 GB work).
+usage:
+  tg.py download <chat_id> <message_id> <out_path>
+  tg.py upload   <chat_id> <reply_to> <file> <caption>
+  tg.py send     <chat_id> <reply_to> <text>
+"""
+import os, sys, asyncio, time
+from pyrogram import Client
+
+def client():
+    return Client("bot", api_id=int(os.environ["TG_API_ID"]), api_hash=os.environ["TG_API_HASH"],
+                  bot_token=os.environ["TG_BOT_TOKEN"], in_memory=True)
+
+last = [0]
+def progress(cur, tot):
+    if time.time() - last[0] > 30:
+        last[0] = time.time(); print(f"  {cur/1e6:.0f}/{tot/1e6:.0f} MB", flush=True)
+
+async def main():
+    cmd, chat = sys.argv[1], int(sys.argv[2])
+    async with client() as app:
+        if cmd == "download":
+            msg = await app.get_messages(chat, int(sys.argv[3]))
+            path = await app.download_media(msg, file_name=os.path.abspath(sys.argv[4]), progress=progress)
+            print("saved", path)
+        elif cmd == "upload":
+            await app.send_document(chat, sys.argv[4], caption=sys.argv[5],
+                                    reply_to_message_id=int(sys.argv[3]) or None, progress=progress)
+        elif cmd == "send":
+            await app.send_message(chat, sys.argv[4], reply_to_message_id=int(sys.argv[3]) or None)
+
+asyncio.run(main())
