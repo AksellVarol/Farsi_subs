@@ -1,7 +1,7 @@
 """Make Persian ASS subtitles for a video.
 1) If the file already has an English text subtitle track, use it.
 2) Otherwise transcribe with faster-whisper on CPU.
-3) Translate to Persian with Google Translate (free, via deep-translator).
+3) Translate to Persian: free Google endpoint, offline Argos fallback.
 """
 import json, os, re, subprocess, sys, time
 
@@ -61,30 +61,55 @@ print("using embedded subtitle" if segs else "transcribing with whisper", flush=
 if not segs:
     segs = transcribe()
 
-# --- translate in batches (joined by newlines to keep calls few) ---
-from deep_translator import GoogleTranslator
-tr = GoogleTranslator(source="auto", target="fa")
+# --- translate: Google (free web endpoint) first, offline Argos as fallback ---
+import urllib.request, urllib.parse
+
+def google(text):
+    data = urllib.parse.urlencode({"q": text}).encode()
+    url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=fa&dt=t"
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        js = json.loads(r.read().decode())
+    return "".join(x[0] for x in js[0] if x and x[0])
+
+_argos = None
+def argos(text):
+    global _argos
+    if _argos is None:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "argostranslate"], check=True)
+        import argostranslate.package as pk, argostranslate.translate as at
+        pk.update_package_index()
+        pkg = next(x for x in pk.get_available_packages() if x.from_code == "en" and x.to_code == "fa")
+        pk.install_from_path(pkg.download())
+        _argos = at
+    return "\n".join(_argos.translate(t, "en", "fa") for t in text.split("\n"))
+
+use_google = os.environ.get("TRANSLATOR", "google") == "google"
+def translate(text):
+    global use_google
+    if use_google:
+        for attempt in range(4):
+            try:
+                return google(text)
+            except Exception as e:
+                print("google retry", attempt, e, flush=True); time.sleep(10 * (attempt + 1))
+        print("Google unavailable, switching to offline Argos", flush=True)
+        use_google = False
+    return argos(text)
+
 texts = [t.replace("\n", " ") for _, _, t in segs]
-fa = []
-i = 0
+fa, i = [], 0
 while i < len(texts):
     batch, size = [], 0
-    while i + len(batch) < len(texts) and size + len(texts[i + len(batch)]) < 4000:
+    while i + len(batch) < len(texts) and size + len(texts[i + len(batch)]) < 3500:
         size += len(texts[i + len(batch)]) + 1
         batch.append(texts[i + len(batch)])
-    for attempt in range(5):
-        try:
-            res = tr.translate("\n".join(batch)) or ""
-            parts = res.split("\n")
-            if len(parts) != len(batch):
-                parts = [tr.translate(t) or t for t in batch]
-            break
-        except Exception as e:
-            print("retry", e, flush=True); time.sleep(5 * (attempt + 1))
-    else:
-        parts = batch
+    parts = translate("\n".join(batch)).split("\n")
+    if len(parts) != len(batch):
+        parts = [translate(t).replace("\n", " ") for t in batch]
     fa.extend(parts)
     i += len(batch)
+    time.sleep(1)
     print(f"translated {i}/{len(texts)}", flush=True)
 
 # --- write SRT (to keep) and ASS (to burn) ---
