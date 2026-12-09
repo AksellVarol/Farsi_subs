@@ -61,9 +61,13 @@ def handle(m):
                 [{"text": "🔒 سرور ۲ (تا ۱ گیگ) - غیرفعال", "callback_data": "X:1000"}])
     rows.append([{"text": "⬇️ سرور ۳ (بدون محدودیت)", "callback_data": f"L:3:{mid}"}])
     rows.append([{"text": "⬇️ سرور ۴ (بدون محدودیت، کندتر)", "callback_data": f"L:4:{mid}"}])
+    rows.append([{"text": "⬇️ اولویت آخر اول", "callback_data": f"L:5:{mid}"}])
+    rows.append([{"text": "⬇️ اولویت آخر دوم", "callback_data": f"L:6:{mid}"}])
     lines.append("\n👇 سرور رو انتخاب کن:")
     kb = {"inline_keyboard": rows}
     tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text="\n".join(lines), reply_markup=json.dumps(kb))
+
+NAMES = {"5": "اولویت آخر اول", "6": "اولویت آخر دوم"}
 
 def handle_cb(q):
     data, uid = q.get("data", ""), q["from"]["id"]
@@ -83,7 +87,7 @@ def handle_cb(q):
     fa = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
     body = (msg.get("text") or "").replace("\n\n👇 سرور رو انتخاب کن:", "")
     tg("editMessageText", chat_id=chat, message_id=msg["message_id"],
-       text=body + f"\n\n⏳ در حال ساخت لینک روی سرور {server.translate(fa)}... چند دقیقه صبر کن.",
+       text=body + f"\n\n⏳ در حال ساخت لینک روی {NAMES.get(server, 'سرور ' + server.translate(fa))}... چند دقیقه صبر کن.",
        reply_markup=json.dumps(msg.get("reply_markup") or {"inline_keyboard": []}))
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
