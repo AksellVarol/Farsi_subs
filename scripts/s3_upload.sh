@@ -13,7 +13,7 @@ else B=$(aws s3api list-buckets --endpoint-url $E --query 'Buckets[0].Name' --ou
 # remove files older than 12h so free storage never fills
 cut=$(date -u -d '-12 hours' +%Y-%m-%dT%H:%M:%S)
 aws s3api list-objects-v2 --bucket "$B" --endpoint-url $E --query "Contents[?LastModified<'$cut'].Key" --output text 2>/dev/null \
-  | tr '\t' '\n' | grep -v '^None$' | while read -r k; do [ -n "$k" ] && aws s3 rm "s3://$B/$k" --endpoint-url $E >/dev/null || true; done
+  | tr '\t' '\n' | grep -v '^None$' | while read -r k; do [ -n "$k" ] && aws s3 rm "s3://$B/$k" --endpoint-url $E >/dev/null || true; done || true
 d=$(date +%s)$RANDOM
 for f in "$@"; do
   n=$(basename "$f")
