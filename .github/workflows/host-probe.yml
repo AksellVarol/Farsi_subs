@@ -1,0 +1,9 @@
+name: Host probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          head -c 5000000 /dev/urandom > t.mp4
+          echo "== easysend"; curl -s -m 300 -F "files[]=@t.mp4" https://easysend.co/api/v1/upload | head -c 600; echo
