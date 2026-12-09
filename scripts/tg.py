@@ -25,7 +25,7 @@ async def main():
     async with client() as app:
         if cmd == "download":
             msg = await app.get_messages(chat, int(sys.argv[3]))
-            path = await app.download_media(msg, file_name=os.path.abspath(sys.argv[4]), progress=progress)
+            path = await app.download_media(msg, file_name=os.path.abspath(sys.argv[4]) + ("/" if sys.argv[4].endswith("/") else ""), progress=progress)
             print("saved", path)
         elif cmd == "upload":
             await app.send_document(chat, sys.argv[4], caption=sys.argv[5],
