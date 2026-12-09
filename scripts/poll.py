@@ -49,6 +49,13 @@ def handle(m):
         return
     media = m.get("video") or m.get("document")
     text = m.get("text", "") or m.get("caption", "")
+    if text.strip().startswith("/start"):
+        tg("sendMessage", chat_id=chat, text=(
+            "سلام! 👋 به ربات زیرنویس فارسی خوش اومدی.\n\n"
+            "🎬 فیلم رو بفرست (فایل تا ۲ گیگ) یا لینک مستقیمش رو.\n"
+            "⏳ کار شروع که شد خبرت می‌کنم؛ بسته به طول فیلم ۱ تا ۴ ساعت طول می‌کشه.\n"
+            "✅ آخرش فیلم با زیرنویس فارسی چسبیده همین‌جا برات میاد."))
+        return
     url = re.search(r"https?://\S+", text)
     if media:
         dispatch({"tg_chat": str(chat), "tg_msg": str(mid), "video_url": ""})
