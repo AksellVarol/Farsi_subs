@@ -7,8 +7,12 @@ usage:
 import os, sys, asyncio, time
 from pyrogram import Client
 
+# Without your own api_id/api_hash, fall back to Telegram Desktop's public app credentials.
+API_ID = os.environ.get("TG_API_ID") or "2040"
+API_HASH = os.environ.get("TG_API_HASH") or "b18441a1ff607e10a989891a5462e627"
+
 def client():
-    return Client("bot", api_id=int(os.environ["TG_API_ID"]), api_hash=os.environ["TG_API_HASH"],
+    return Client("bot", api_id=int(API_ID), api_hash=API_HASH,
                   bot_token=os.environ["TG_BOT_TOKEN"], in_memory=True)
 
 last = [0]
