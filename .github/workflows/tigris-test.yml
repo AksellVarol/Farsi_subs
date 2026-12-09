@@ -3,16 +3,12 @@ on: workflow_dispatch
 jobs:
   t:
     runs-on: ubuntu-latest
+    env:
+      TIGRIS_KEY: ${{ secrets.LINK_BOT_TOKEN1 }}
+      YEAP_KEY: ${{ secrets.LINK_BOT_TOKEN2 }}
     steps:
-      - name: test key
-        env:
-          TK: ${{ secrets.LINK_BOT_TOKEN1 }}
-        run: |
-          export AWS_ACCESS_KEY_ID="${TK%%:*}" AWS_SECRET_ACCESS_KEY="${TK#*:}" AWS_DEFAULT_REGION=auto
-          E=https://t3.storage.dev
-          B=directly-link-$(echo -n "$AWS_ACCESS_KEY_ID" | sha1sum | cut -c1-8)
-          aws s3api head-bucket --bucket $B --endpoint-url $E 2>/dev/null || aws s3api create-bucket --bucket $B --endpoint-url $E
-          head -c 2000000 /dev/urandom > test-2mb.bin
-          aws s3 cp test-2mb.bin s3://$B/test/test-2mb.bin --endpoint-url $E --content-disposition 'attachment; filename="test-2mb.bin"'
-          echo "BUCKET: $B"
-          echo "LINK: $(aws s3 presign s3://$B/test/test-2mb.bin --endpoint-url $E --expires-in 43200)"
+      - uses: actions/checkout@v4
+      - run: |
+          head -c 1500000 /dev/urandom > "تست فیلم.mp4"
+          echo "T5: $(bash scripts/s3_upload.sh 5 'تست فیلم.mp4')"
+          echo "T6: $(bash scripts/s3_upload.sh 6 'تست فیلم.mp4' 2>&1 | tail -1)"
