@@ -1,0 +1,16 @@
+name: Host probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          head -c 5000000 /dev/urandom > t.mp4
+          echo "== gofile"; S=$(curl -s https://api.gofile.io/servers | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['servers'][0]['name'])"); curl -s -m 120 -F "file=@t.mp4" https://$S.gofile.io/contents/uploadfile | head -c 400; echo
+          echo "== 1fichier"; U=$(curl -s -m 30 https://api.1fichier.com/v1/upload/get_upload_server.cgi -H "Content-Type: application/json" -d '{}'); echo "$U"; H=$(echo "$U" | python3 -c "import sys,json;print(json.load(sys.stdin)['url'])"); I=$(echo "$U" | python3 -c "import sys,json;print(json.load(sys.stdin)['id'])"); curl -s -m 120 -o /dev/null -w "%{http_code}\n" -F "file[]=@t.mp4" "https://$H/upload.cgi?id=$I"; curl -s -m 30 "https://$H/end.pl?xid=$I" -H "JSON: 1" | head -c 400; echo
+          echo "== kraken"; KS=$(curl -s -m 30 https://krakenfiles.com/api/server/available); echo "$KS" | head -c 300; echo
+          echo "== tempsend"; curl -s -m 120 -o /dev/null -w "%{http_code} %{redirect_url}\n" -F "file=@t.mp4" -F expire=86400 https://tempsend.com/send
+          echo "== uploadee"; curl -s -m 60 -o /dev/null -w "%{http_code}\n" https://www.upload.ee/ubr_link_upload.php
+          echo "== sendcm"; curl -s -m 60 -o /dev/null -w "%{http_code}\n" https://send.cm/
+          echo "== tmpsh"; curl -s -m 120 -F "file=@t.mp4" https://temp.sh/upload; echo
+          echo "== dropmb"; curl -s -m 60 -o /dev/null -w "%{http_code}\n" https://dropmb.com/
