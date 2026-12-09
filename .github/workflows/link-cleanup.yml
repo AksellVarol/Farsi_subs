@@ -1,0 +1,22 @@
+name: Delete links older than 12h
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [ -f bins.txt ] || exit 0
+          now=$(date +%s); : > keep.txt
+          while read t b; do
+            if [ $((now - t)) -ge 43200 ]; then curl -s -o /dev/null -w "$b %{http_code}\n" -X DELETE "https://filebin.net/$b"
+            else echo "$t $b" >> keep.txt; fi
+          done < bins.txt
+          mv keep.txt bins.txt
+          git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
+          git add bins.txt; git commit -qm "clean bins" && git push -q || true
