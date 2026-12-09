@@ -27,6 +27,14 @@ on:
         description: "1 when the Telegram message was a link"
         required: false
         default: ""
+      platform:
+        description: "tg or bale (set by the bot)"
+        required: false
+        default: "tg"
+      file_id:
+        description: "Bale file id (set by the Bale bot)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -41,6 +49,8 @@ jobs:
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       TG_CHAT: ${{ inputs.tg_chat }}
       TG_MSG: ${{ inputs.tg_msg }}
+      BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
+      PLATFORM: ${{ inputs.platform }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -67,6 +77,10 @@ jobs:
           URL: ${{ inputs.video_url }}
         run: |
           mkdir -p in
+          if [ "$PLATFORM" = "bale" ] && [ -n "${{ inputs.file_id }}" ]; then
+            python scripts/bale.py download "${{ inputs.file_id }}" in/src
+            ls -lh in; exit 0
+          fi
           if [ -n "$TG_CHAT" ] && [ -z "$URL" ]; then
             python scripts/tg.py download "$TG_CHAT" "$TG_MSG" in/src
             ls -lh in; exit 0
@@ -93,6 +107,15 @@ jobs:
           TAG="film-${{ github.run_number }}"
           cd out
           BIG=$(find . -name '*.mp4' -size +1990M | head -1)
+          if [ "$PLATFORM" = "bale" ]; then
+            if python ../scripts/bale.py upload "$TG_CHAT" "$TG_MSG" film-fa.mp4 "✅ تموم شد. فیلم با زیرنویس فارسی."; then exit 0; fi
+            for f in *.mp4; do
+              if [ "$(stat -c %s "$f")" -gt 2000000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
+            done
+            gh release create "$TAG" --title "$TAG" --notes "hardsub run ${{ github.run_number }}" ./*
+            python ../scripts/bale.py send "$TG_CHAT" "$TG_MSG" "✅ تموم شد، ولی بله فایل به این بزرگی رو قبول نکرد. لینک دانلود: https://github.com/${{ github.repository }}/releases/tag/$TAG"
+            exit 0
+          fi
           if [ -n "$TG_CHAT" ] && [ -z "$BIG" ]; then
             python ../scripts/tg.py upload "$TG_CHAT" "$TG_MSG" film-fa.mp4 "✅ تموم شد. فیلم با زیرنویس فارسی."
             exit 0
@@ -108,4 +131,5 @@ jobs:
       - name: Report failure
         if: failure() && inputs.tg_chat != ''
         run: |
-          python scripts/tg.py send "$TG_CHAT" "$TG_MSG" "❌ کار با خطا تموم شد. جزئیات: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "$PLATFORM" = "bale" ]; then S=scripts/bale.py; else S=scripts/tg.py; fi
+          python $S send "$TG_CHAT" "$TG_MSG" "❌ کار با خطا تموم شد. جزئیات: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
