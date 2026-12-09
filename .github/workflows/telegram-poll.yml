@@ -20,4 +20,4 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_OWNER_ID: ${{ vars.TG_OWNER_ID }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/poll.py
+        run: python3 -u scripts/poll.py
