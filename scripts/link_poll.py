@@ -43,7 +43,7 @@ def handle(m):
     if text.startswith("/start") and not media:
         tg("sendMessage", chat_id=chat, text=(
             "سلام! 👋\n\n📥 فایل یا فیلم رو بفرست (یا فوروارد کن).\n"
-            "🔗 با زدن دکمه «دریافت لینک»، لینک دانلود مستقیم می‌گیری که بدون فیلترشکن باز می‌شه.\n"
+            "🔗 بعد یکی از سرورها رو انتخاب کن تا لینک دانلود مستقیمش رو بگیری.\n"
             "⏳ لینک ۱۲ ساعت اعتبار داره و بعد خودش پاک می‌شه.\n"
             "📦 فایل بزرگ‌تر از ۲ گیگ به چند تیکه تقسیم می‌شه."))
         return
@@ -54,7 +54,13 @@ def handle(m):
     lines = [f"🎬 نام: {name}", f"💾 حجم: {size:.0f} مگابایت"]
     if media.get("duration"): lines.append(f"⏱ مدت: {fmt_dur(media['duration'])}")
     if size > 2000: lines.append(f"📦 بیشتر از ۲ گیگه، به چند تیکه تقسیم می‌شه.")
-    kb = {"inline_keyboard": [[{"text": "📥 دریافت لینک دانلود", "callback_data": f"L:{mid}"}]]}
+    rows = []
+    if size <= 256: rows.append([{"text": "⬇️ سرور ۱ (تا ۲۵۶ مگ)", "callback_data": f"L:1:{mid}"}])
+    if size <= 1000: rows.append([{"text": "⬇️ سرور ۲ (تا ۱ گیگ)", "callback_data": f"L:2:{mid}"}])
+    rows.append([{"text": "⬇️ سرور ۳ (بدون محدودیت)", "callback_data": f"L:3:{mid}"}])
+    rows.append([{"text": "⬇️ سرور ۴ (بدون محدودیت، کندتر)", "callback_data": f"L:4:{mid}"}])
+    lines.append("\n👇 سرور رو انتخاب کن:")
+    kb = {"inline_keyboard": rows}
     tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text="\n".join(lines), reply_markup=json.dumps(kb))
 
 def handle_cb(q):
@@ -63,12 +69,16 @@ def handle_cb(q):
         tg("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
     if not data.startswith("L:"):
         tg("answerCallbackQuery", callback_query_id=q["id"]); return
-    msg = q["message"]; chat = msg["chat"]["id"]; src = data[2:]
+    msg = q["message"]; chat = msg["chat"]["id"]; parts = data.split(":")
+    server, src = (parts[1], parts[2]) if len(parts) == 3 else ("3", parts[1])
     gh("actions/workflows/link.yml/dispatches", "POST",
-       {"ref": "main", "inputs": {"chat": str(chat), "msg": src}})
+       {"ref": "main", "inputs": {"chat": str(chat), "msg": src, "server": server}})
     tg("answerCallbackQuery", callback_query_id=q["id"], text="شروع شد ⏳")
+    fa = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+    body = (msg.get("text") or "").replace("\n\n👇 سرور رو انتخاب کن:", "")
     tg("editMessageText", chat_id=chat, message_id=msg["message_id"],
-       text=(msg.get("text") or "") + "\n\n⏳ در حال ساخت لینک... چند دقیقه صبر کن.")
+       text=body + f"\n\n⏳ در حال ساخت لینک روی سرور {server.translate(fa)}... چند دقیقه صبر کن.",
+       reply_markup=json.dumps(msg.get("reply_markup") or {"inline_keyboard": []}))
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None
