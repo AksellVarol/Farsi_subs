@@ -27,6 +27,10 @@ on:
         description: "1 when the Telegram message was a link"
         required: false
         default: ""
+      deliver:
+        description: "file or link (set by the bot)"
+        required: false
+        default: "file"
       platform:
         description: "tg or bale (set by the bot)"
         required: false
@@ -109,7 +113,7 @@ jobs:
           cd out
           BIG=$(find . -name '*.mp4' -size +1990M | head -1)
           if [ "$PLATFORM" = "bale" ]; then S=../scripts/bale.py; else S=../scripts/tg.py; fi
-          if [ -n "$TG_CHAT" ] && [ -n "$YEAP_KEY" ]; then
+          if [ -n "$TG_CHAT" ] && [ "${{ inputs.deliver }}" = "link" ] && [ -n "$YEAP_KEY" ]; then
             SZ=$(du -m film-fa.mp4 | cut -f1)
             for srv in 6; do
               if L=$(bash ../scripts/s3_upload.sh $srv film-fa.mp4 | tail -1) && [ -n "$L" ]; then
