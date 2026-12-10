@@ -10,22 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Delete files.ir entries older than 12h
-        env:
-          FILESIR_KEY: ${{ secrets.FILESIR_KEY }}
+      - name: Delete Picofile entries older than 12h
         run: |
-          [ -f filesir_entries.txt ] && [ -n "$FILESIR_KEY" ] || exit 0
+          [ -f pico_entries.txt ] || exit 0
           now=$(date +%s); : > keep2.txt
-          while read t id; do
+          while read t slug tok; do
             if [ $((now - t)) -ge 43200 ]; then
-              curl -s -o /dev/null -w "$id %{http_code}\n" -X POST https://my.files.ir/api/v1/file-entries/delete \
-                -H "Authorization: Bearer $FILESIR_KEY" -H "Accept: application/json" -H "Content-Type: application/json" \
-                -d "{\"entryIds\":[\"$id\"],\"deleteForever\":true}"
-            else echo "$t $id" >> keep2.txt; fi
-          done < filesir_entries.txt
-          mv keep2.txt filesir_entries.txt
+              curl -s -o /dev/null -w "$slug %{http_code}\n" -X POST -H "Content-Length: 0" "https://www.picofile.com/api/f/$slug/delete?token=$tok"
+            else echo "$t $slug $tok" >> keep2.txt; fi
+          done < pico_entries.txt
+          mv keep2.txt pico_entries.txt
           git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
-          git add filesir_entries.txt; git commit -qm "clean files.ir" && git push -q || true
+          git add pico_entries.txt; git commit -qm "clean picofile" && git push -q || true
       - run: |
           git pull -q --rebase || true
           [ -f bins.txt ] || exit 0

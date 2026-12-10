@@ -1,0 +1,15 @@
+name: pico-test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          ffmpeg -loglevel error -f lavfi -i "nullsrc=s=1280x720,geq=random(1)*255:128:128" -t 20 -r 25 -c:v libx264 -preset ultrafast -qp 0 t.mp4
+          ls -l t.mp4
+          start=$(date +%s); L=$(python scripts/pico_upload.py t.mp4); echo "upload $(( $(date +%s)-start ))s"
+          curl -s -o d.mp4 "$L" && cmp t.mp4 d.mp4 && echo DOWNLOAD_SAME
+          read t s k < pico.txt; curl -s -X POST -H "Content-Length: 0" "https://www.picofile.com/api/f/$s/delete?token=$k"
