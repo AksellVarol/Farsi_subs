@@ -55,6 +55,8 @@ def handle(m):
     if media.get("duration"): lines.append(f"⏱ مدت: {fmt_dur(media['duration'])}")
     if size > 2000: lines.append(f"📦 بیشتر از ۲ گیگه، به چند تیکه تقسیم می‌شه.")
     rows = []
+    rows.append([{"text": "🇮🇷 سرور داخلی (تا ۵۰ مگ)", "callback_data": f"L:7:{mid}"}] if size <= 50 else
+                [{"text": "🔒 سرور داخلی (تا ۵۰ مگ) - غیرفعال", "callback_data": "X:50"}])
     rows.append([{"text": "⬇️ سرور ۱ (تا ۲۵۶ مگ)", "callback_data": f"L:1:{mid}"}] if size <= 256 else
                 [{"text": "🔒 سرور ۱ (تا ۲۵۶ مگ) - غیرفعال", "callback_data": "X:256"}])
     rows.append([{"text": "⬇️ سرور ۲ (تا ۱ گیگ)", "callback_data": f"L:2:{mid}"}] if size <= 1000 else
@@ -67,14 +69,14 @@ def handle(m):
     kb = {"inline_keyboard": rows}
     tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text="\n".join(lines), reply_markup=json.dumps(kb))
 
-NAMES = {"5": "اولویت آخر اول", "6": "اولویت آخر دوم"}
+NAMES = {"5": "اولویت آخر اول", "6": "اولویت آخر دوم", "7": "سرور داخلی"}
 
 def handle_cb(q):
     data, uid = q.get("data", ""), q["from"]["id"]
     if not allowed(uid):
         tg("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
     if data.startswith("X:"):
-        cap = "۲۵۶ مگ" if data == "X:256" else "۱ گیگ"
+        cap = {"X:256": "۲۵۶ مگ", "X:50": "۵۰ مگ"}.get(data, "۱ گیگ")
         tg("answerCallbackQuery", callback_query_id=q["id"], show_alert="true",
            text=f"🔒 حجم این فایل بیشتر از {cap}ه، این سرور براش فعال نیست. یه سرور دیگه انتخاب کن."); return
     if not data.startswith("L:"):
