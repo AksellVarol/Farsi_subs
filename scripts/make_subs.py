@@ -120,8 +120,41 @@ GEMINI_KEY = (os.environ.get("GEMINI_KEY") or "").strip()
 GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"] if m]
 use_gemini = bool(GEMINI_KEY)
 
+def load_glossary(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "glossary.tsv")):
+    g = []
+    try:
+        for line in open(path, encoding="utf-8"):
+            line = line.rstrip("\n")
+            if not line.strip() or line.lstrip().startswith("#") or "\t" not in line:
+                continue
+            src, dst = line.split("\t", 1)
+            if src.strip() and dst.strip():
+                g.append((src.strip(), dst.strip()))
+    except FileNotFoundError:
+        pass
+    return g
+GLOSSARY = load_glossary()
+print("glossary entries:", len(GLOSSARY), flush=True)
+
+def glossary_for(lines):
+    import re as _re
+    low = " ".join(lines).lower().replace("’", "'")
+    out = []
+    for a, b in GLOSSARY:
+        key = a.lower().strip("¿?¡! ")
+        if _re.search(r"(?<!\w)" + _re.escape(key) + r"(?!\w)", low):
+            out.append((a, b))
+    return out
+
 def gemini(batch, before, after):
-    prompt = (
+    hits = glossary_for(batch)
+    gl = ""
+    if hits:
+        gl = ("Glossary (mandatory): when one of these phrases is used with its idiomatic meaning, "
+              "translate it with exactly this Persian equivalent, adjusting only grammar around it. "
+              "If the line plays on the literal meaning (a joke), keep the joke and use the equivalent where it is explained.\n"
+              + "\n".join(f"- {a} = {b}" for a, b in hits) + "\n\n")
+    prompt = gl + (
         "You translate film/TV subtitles into natural, fluent spoken Persian (Farsi) as used in Iranian dubbing.\n"
         "Translate meaning, idioms, jokes and tone, not word by word. Keep names as names. Keep lines short.\n"
         f"Return ONLY a JSON array of exactly {len(batch)} strings: one Persian line per input line, same order. "
