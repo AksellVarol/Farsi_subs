@@ -3,7 +3,7 @@ Also appends "<epoch> <id>" to pd.txt so link-cleanup can delete it after 12 h.
 usage: pixeldrain_upload.py <file>"""
 import json, os, subprocess, sys, time, urllib.parse
 f = sys.argv[1]
-key = os.environ["PIXELDRAIN_KEY"]
+key = os.environ["PIXELDRAIN_KEY"].strip()
 name = urllib.parse.quote(os.path.basename(f))
 for attempt in range(3):
     r = subprocess.run(["curl", "-s", "-m", "7200", "-u", f":{key}", "-T", f,
