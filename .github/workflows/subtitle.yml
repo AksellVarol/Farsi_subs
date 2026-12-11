@@ -102,6 +102,8 @@ jobs:
           ls -lh in
 
       - name: Transcribe and translate
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
         run: python scripts/make_subs.py in/src "${{ inputs.model }}"
 
       - name: Burn subtitles
