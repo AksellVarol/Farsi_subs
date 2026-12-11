@@ -2,6 +2,7 @@
 usage:
   bale.py download <file_id> <out_path>
   bale.py upload   <chat_id> <reply_to> <file> <caption>   (exit 3 if Bale refuses the file)
+  bale.py upload_doc <chat_id> <reply_to> <file> <caption>  (plain document, no mirror)
   bale.py send     <chat_id> <reply_to> <text>
 """
 import os, sys, json, time, subprocess, urllib.request, urllib.parse
@@ -52,6 +53,17 @@ elif cmd == "send":
     if sys.argv[3] not in ("", "0"): p["reply_to_message_id"] = sys.argv[3]
     print(call("sendMessage", **p))
     tg_mirror(sys.argv[4])
+elif cmd == "upload_doc":
+    chat, reply, f, cap = sys.argv[2:6]
+    args = ["curl", "-sS", "-m", "600", "-X", "POST", f"{API}/sendDocument",
+            "-F", f"chat_id={chat}", "-F", f"caption={cap}", "-F", f"document=@{f}"]
+    if reply not in ("", "0"): args += ["-F", f"reply_to_message_id={reply}"]
+    out = subprocess.run(args, capture_output=True, text=True).stdout
+    print("document", out[:300], flush=True)
+    try:
+        sys.exit(0 if json.loads(out).get("ok") else 3)
+    except ValueError:
+        sys.exit(3)
 elif cmd == "upload":
     chat, reply, f, cap = sys.argv[2:6]
     for kind in ("video", "document"):

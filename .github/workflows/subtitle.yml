@@ -39,6 +39,10 @@ on:
         description: "Bale file id (set by the Bale bot)"
         required: false
         default: ""
+      srt:
+        description: "Re-burn mode: corrected SRT (Telegram message id or Bale file id, set by the bot)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -101,10 +105,26 @@ jobs:
           fi
           ls -lh in
 
+      - name: Get corrected SRT
+        if: inputs.srt != ''
+        run: |
+          if [ "$PLATFORM" = "bale" ]; then
+            python scripts/bale.py download "${{ inputs.srt }}" in/fa.srt
+          else
+            python scripts/tg.py download "$TG_CHAT" "${{ inputs.srt }}" in/fa.srt
+          fi
+          ls -l in/fa.srt
+
       - name: Transcribe and translate
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-        run: python scripts/make_subs.py in/src "${{ inputs.model }}"
+        run: |
+          if [ -s in/fa.srt ]; then
+            python scripts/make_subs.py in/src "${{ inputs.model }}" --srt in/fa.srt
+          else
+            python scripts/make_subs.py in/src "${{ inputs.model }}"
+          fi
+          cp out/subtitles.fa.srt subtitles.fa.srt
 
       - name: Burn subtitles
         run: bash scripts/burn.sh in/src "${{ inputs.crf }}"
@@ -151,6 +171,21 @@ jobs:
           gh release create "$TAG" --title "$TAG" --notes "hardsub run ${{ github.run_number }}" ./*
           if [ -n "$TG_CHAT" ]; then
             python ../scripts/tg.py send "$TG_CHAT" "$TG_MSG" "✅ تموم شد. فیلم از ۲ گیگ بزرگ‌تر بود، از اینجا دانلود کن: https://github.com/${{ github.repository }}/releases/tag/$TAG"
+          fi
+
+      - name: Send SRT for fixing
+        if: success() && inputs.tg_chat != '' && inputs.srt == ''
+        env:
+          URL: ${{ inputs.video_url }}
+        run: |
+          if [ -n "$URL" ]; then REF="u$URL"
+          elif [ "$PLATFORM" = "bale" ]; then REF="f${{ inputs.file_id }}"
+          else REF="m$TG_MSG"; fi
+          CAP=$(printf '📝 زیرنویس فارسی همین فیلم.\nاگه جایی‌ش رو خواستی درست کنی: فایل رو ویرایش کن (پسوند .srt بمونه) و در جواب همین پیام بفرست تا دوباره روی فیلم بسوزونم.\n\nref:%s' "$REF")
+          if [ "$PLATFORM" = "bale" ]; then
+            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP" || echo "srt send failed"
+          else
+            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP" || echo "srt send failed"
           fi
 
       - name: Report failure

@@ -44,6 +44,55 @@ def parse_srt(text):
             segs.append((sec(a), sec(b), body))
     return segs
 
+def write_out(segs, fa):
+    """Write out/subtitles.fa.srt (to keep and fix) and out/_fa.ass (to burn)."""
+    RLE, PDF = "\u202b", "\u202c"
+    with open("out/subtitles.fa.srt", "w", encoding="utf-8") as f:
+        for n, ((a, b, _), t) in enumerate(zip(segs, fa), 1):
+            f.write(f"{n}\n{srt_time(a)} --> {srt_time(b)}\n{t.strip()}\n\n")
+
+    header = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Vazirmatn,84,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4.5,2,2,80,80,55,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    with open("out/_fa.ass", "w", encoding="utf-8") as f:
+        f.write(header)
+        for (a, b, _), t in zip(segs, fa):
+            t = t.strip().replace("\n", " ")
+            if t:
+                f.write(f"Dialogue: 0,{ts(a)},{ts(b)},Default,,0,0,0,,{RLE}{t}{PDF}\n")
+    print("subtitles written:", len(segs))
+
+
+def read_text(path):
+    raw = open(path, "rb").read()
+    for enc in ("utf-8-sig", "utf-16", "cp1256"):
+        try:
+            t = raw.decode(enc)
+            if enc != "utf-16" or raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+                return t.replace("\r\n", "\n").replace("\r", "\n")
+        except UnicodeDecodeError:
+            pass
+    return raw.decode("utf-8", errors="ignore")
+
+# Re-burn mode: a corrected Persian SRT is given, so skip transcription and translation.
+if len(sys.argv) > 3 and sys.argv[3] == "--srt":
+    segs = parse_srt(read_text(sys.argv[4]))
+    if not segs:
+        sys.exit("the SRT file has no readable lines")
+    print("re-burn mode: using corrected SRT with", len(segs), "lines", flush=True)
+    write_out(segs, [t for _, _, t in segs])
+    sys.exit(0)
+
 SRC_LANG = "en"
 
 def transcribe():
@@ -150,9 +199,10 @@ def gemini(batch, before, after):
     hits = glossary_for(batch)
     gl = ""
     if hits:
-        gl = ("Glossary (mandatory): when one of these phrases is used with its idiomatic meaning, "
-              "translate it with exactly this Persian equivalent, adjusting only grammar around it. "
-              "If the line plays on the literal meaning (a joke), keep the joke and use the equivalent where it is explained.\n"
+        gl = ("Glossary (preferred equivalents, not mandatory): when one of these phrases is used with its normal idiomatic meaning, "
+              "prefer this Persian equivalent so the series stays consistent. But if the context is a joke, wordplay, "
+              "or uses the literal meaning (e.g. someone misunderstands the idiom), ignore the glossary and translate "
+              "so the context and the joke survive.\n"
               + "\n".join(f"- {a} = {b}" for a, b in hits) + "\n\n")
     prompt = gl + (
         "You translate film/TV subtitles into natural, fluent spoken Persian (Farsi) as used in Iranian dubbing.\n"
@@ -238,29 +288,4 @@ while i < len(todo):
     time.sleep(1)
     print(f"translated {i}/{len(todo)}", flush=True)
 
-# --- write SRT (to keep) and ASS (to burn) ---
-RLE, PDF = "\u202b", "\u202c"
-with open("out/subtitles.fa.srt", "w", encoding="utf-8") as f:
-    for n, ((a, b, _), t) in enumerate(zip(segs, fa), 1):
-        f.write(f"{n}\n{srt_time(a)} --> {srt_time(b)}\n{t.strip()}\n\n")
-
-header = """[Script Info]
-ScriptType: v4.00+
-PlayResX: 1920
-PlayResY: 1080
-WrapStyle: 0
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Vazirmatn,84,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4.5,2,2,80,80,55,178
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-with open("out/_fa.ass", "w", encoding="utf-8") as f:
-    f.write(header)
-    for (a, b, _), t in zip(segs, fa):
-        t = t.strip().replace("\n", " ")
-        if t:
-            f.write(f"Dialogue: 0,{ts(a)},{ts(b)},Default,,0,0,0,,{RLE}{t}{PDF}\n")
-print("subtitles written:", len(segs))
+write_out(segs, fa)

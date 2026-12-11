@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-vazirmatn
           pip install -q faster-whisper
-          mkdir -p in out
+          mkdir -p in out fonts
           curl -sL -A "Mozilla/5.0 Farsi_subs-test" -o full.ogv "https://upload.wikimedia.org/wikipedia/commons/a/ae/Address_Before_a_Joint_Session_of_Congress_%28February_24%2C_2009%29-Barack_Obama.ogv"
           ffmpeg -loglevel error -y -ss 600 -t 90 -i full.ogv -c:v libx264 -preset veryfast -c:a aac in/src.mp4
           mv in/src.mp4 in/src
@@ -18,4 +18,20 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
         run: |
           python scripts/make_subs.py in/src small 2>&1 | grep -v "^translated\|^gemini translated" | tail -20
-          echo "===== SRT"; cat out/subtitles.fa.srt
+          echo "===== SRT"; head -12 out/subtitles.fa.srt
+      - name: re-burn test
+        run: |
+          python3 - <<'PY'
+          s = open("out/subtitles.fa.srt", encoding="utf-8").read().split("\n")
+          s[2] = "تست اصلاح دستی"
+          open("in/fa.srt", "w", encoding="cp1256", errors="replace").write("\r\n".join(s))
+          PY
+          rm -rf out && mkdir out
+          python scripts/make_subs.py in/src small --srt in/fa.srt
+          head -6 out/subtitles.fa.srt
+          grep -c Dialogue out/_fa.ass
+          bash scripts/burn.sh in/src 26
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/film-fa.mp4
+          ffmpeg -v error -ss 1 -i out/film-fa.mp4 -frames:v 1 -y frame.png && ls -l frame.png
+      - uses: actions/upload-artifact@v4
+        with: { name: frame, path: frame.png }

@@ -47,7 +47,8 @@ except Exception as e:
 HELLO = ("سلام! 👋 به ربات زیرنویس فارسی خوش اومدی.\n\n"
          "🎬 فیلم رو بفرست یا لینک مستقیمش رو.\n"
          "⏳ بسته به طول فیلم ۱ تا ۴ ساعت طول می‌کشه.\n"
-         "✅ آخرش فیلم با زیرنویس فارسی چسبیده همین‌جا برات میاد.")
+         "✅ آخرش فیلم با زیرنویس فارسی چسبیده همین‌جا برات میاد.\n"
+         "📝 فایل زیرنویس (.srt) هم جدا میاد؛ اگه ویرایشش کنی و در جواب همون پیام بفرستی، دوباره روی فیلم می‌سوزونمش.")
 
 def handle(m):
     chat, uid, mid = m["chat"]["id"], str(m["from"]["id"]), m["message_id"]
@@ -55,6 +56,9 @@ def handle(m):
         bale("sendMessage", chat_id=chat, text=f"شناسهٔ شما: {uid}"); return
     if uid != OWNER:
         bale("sendMessage", chat_id=chat, text="⛔️ این ربات خصوصیه."); return
+    doc = m.get("document") or {}
+    if (doc.get("file_name") or "").lower().endswith(".srt"):
+        reburn(m, chat, mid, doc); return
     media = m.get("video") or m.get("document")
     text = m.get("text", "") or m.get("caption", "")
     if text.strip().startswith("/start"):
@@ -72,6 +76,35 @@ def handle(m):
 
 PENDING = {}
 
+def is_srt(o):
+    return ((o.get("document") or {}).get("file_name") or "").lower().endswith(".srt")
+
+def reburn(m, chat, mid, doc):
+    """A corrected .srt sent as a reply: burn it onto the original film, skipping transcription."""
+    o = m.get("reply_to_message") or {}
+    cap = o.get("caption", "") or o.get("text", "") or ""
+    r = re.search(r"ref:(f\S+|u\S+)", cap)
+    base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": str(mid), "srt": doc["file_id"]}
+    job = None
+    if r:
+        v = r.group(1)
+        if v[0] == "f": job = {**base, "video_url": "", "file_id": v[1:]}
+        else: job = {**base, "video_url": v[1:], "tg_is_link": "1"}
+    elif (o.get("video") or o.get("document")) and not is_srt(o):
+        job = {**base, "video_url": "", "file_id": (o.get("video") or o.get("document"))["file_id"]}
+    else:
+        u = re.search(r"https?://\S+", cap)
+        if u: job = {**base, "video_url": u.group(0), "tg_is_link": "1"}
+    if not job:
+        bale("sendMessage", chat_id=chat, reply_to_message_id=mid, text=(
+            "📝 فایل زیرنویس رسید، ولی نمی‌دونم مال کدوم فیلمه.\n"
+            "در جواب پیام زیرنویسی که ربات فرستاده (یا پیام خود فیلم) بفرستش."))
+        return
+    PENDING[str(mid)] = job
+    bale("sendMessage", chat_id=chat, reply_to_message_id=mid,
+         text="📝 زیرنویس اصلاح‌شده رسید؛ همین رو بدون ترجمهٔ دوباره روی فیلم می‌سوزونم. آخر کار چی برات بفرستم؟",
+         reply_markup=json.dumps({"inline_keyboard": [[{"text": "🎞 فیلم با زیرنویس چسبیده", "callback_data": f"D:file:{mid}"}], [{"text": "⬇️ لینک دانلود مستقیم", "callback_data": f"D:link:{mid}"}]]}))
+
 def handle_cb(q):
     data, uid = q.get("data", ""), str(q["from"]["id"])
     if uid != OWNER:
@@ -85,7 +118,8 @@ def handle_cb(q):
         med = o.get("video") or o.get("document")
         u = re.search(r"https?://\S+", o.get("text", "") or o.get("caption", "") or "")
         base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": src}
-        if med: job = {**base, "video_url": "", "file_id": med["file_id"]}
+        if is_srt(o): job = None
+        elif med: job = {**base, "video_url": "", "file_id": med["file_id"]}
         elif u: job = {**base, "video_url": u.group(0), "tg_is_link": "1"}
     if not job:
         try: bale("answerCallbackQuery", callback_query_id=q["id"], text="این پیام قدیمی شده، فیلم رو دوباره بفرست.")

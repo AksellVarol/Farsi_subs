@@ -47,6 +47,9 @@ def handle(m):
     if not OWNER:
         tg("sendMessage", chat_id=chat, text=f"شناسهٔ شما: {uid}")
         return
+    doc = m.get("document") or {}
+    if (doc.get("file_name") or "").lower().endswith(".srt"):
+        reburn(m, chat, mid); return
     media = m.get("video") or m.get("document")
     text = m.get("text", "") or m.get("caption", "")
     if text.strip().startswith("/start"):
@@ -54,7 +57,8 @@ def handle(m):
             "سلام! 👋 به ربات زیرنویس فارسی خوش اومدی.\n\n"
             "🎬 فیلم رو بفرست (فایل تا ۲ گیگ) یا لینک مستقیمش رو.\n"
             "⏳ کار شروع که شد خبرت می‌کنم؛ بسته به طول فیلم ۱ تا ۴ ساعت طول می‌کشه.\n"
-            "✅ آخرش فیلم با زیرنویس فارسی چسبیده همین‌جا برات میاد."))
+            "✅ آخرش فیلم با زیرنویس فارسی چسبیده همین‌جا برات میاد.\n"
+            "📝 فایل زیرنویس (.srt) هم جدا میاد؛ اگه ویرایشش کنی و در جواب همون پیام بفرستی، دوباره روی فیلم می‌سوزونمش."))
         return
     url = re.search(r"https?://\S+", text)
     if media:
@@ -70,6 +74,34 @@ def handle(m):
 
 PENDING = {}
 
+def is_srt(o):
+    return ((o.get("document") or {}).get("file_name") or "").lower().endswith(".srt")
+
+def reburn(m, chat, mid):
+    """A corrected .srt sent as a reply: burn it onto the original film, skipping transcription."""
+    o = m.get("reply_to_message") or {}
+    cap = o.get("caption", "") or o.get("text", "") or ""
+    r = re.search(r"ref:(m\d+|u\S+)", cap)
+    job = None
+    if r:
+        v = r.group(1)
+        if v[0] == "m": job = {"tg_chat": str(chat), "tg_msg": v[1:], "video_url": ""}
+        else: job = {"tg_chat": str(chat), "tg_msg": str(mid), "video_url": v[1:], "tg_is_link": "1"}
+    elif (o.get("video") or o.get("document")) and not is_srt(o):
+        job = {"tg_chat": str(chat), "tg_msg": str(o["message_id"]), "video_url": ""}
+    else:
+        u = re.search(r"https?://\S+", cap)
+        if u: job = {"tg_chat": str(chat), "tg_msg": str(mid), "video_url": u.group(0), "tg_is_link": "1"}
+    if not job:
+        tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text=(
+            "📝 فایل زیرنویس رسید، ولی نمی‌دونم مال کدوم فیلمه.\n"
+            "در جواب پیام زیرنویسی که ربات فرستاده (یا پیام خود فیلم) بفرستش."))
+        return
+    PENDING[str(mid)] = {**job, "srt": str(mid)}
+    tg("sendMessage", chat_id=chat, reply_to_message_id=mid,
+       text="📝 زیرنویس اصلاح‌شده رسید؛ همین رو بدون ترجمهٔ دوباره روی فیلم می‌سوزونم. آخر کار چی برات بفرستم؟",
+       reply_markup=json.dumps({"inline_keyboard": [[{"text": "🎞 فیلم با زیرنویس چسبیده", "callback_data": f"D:file:{mid}"}], [{"text": "⬇️ لینک دانلود مستقیم", "callback_data": f"D:link:{mid}"}]]}))
+
 def handle_cb(q):
     data, uid = q.get("data", ""), str(q["from"]["id"])
     if OWNER and uid != OWNER:
@@ -83,7 +115,9 @@ def handle_cb(q):
         o = msg.get("reply_to_message") or {}
         t = o.get("text", "") or o.get("caption", "")
         u = re.search(r"https?://\S+", t)
-        if o.get("video") or o.get("document"):
+        if is_srt(o):
+            job = None
+        elif o.get("video") or o.get("document"):
             job = {"tg_chat": str(chat), "tg_msg": src, "video_url": ""}
         elif u:
             job = {"tg_chat": str(chat), "tg_msg": src, "video_url": u.group(0), "tg_is_link": "1"}
