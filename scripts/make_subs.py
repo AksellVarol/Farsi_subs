@@ -117,7 +117,7 @@ texts = [t.replace("\n", " ") for _, _, t in segs]
 
 # --- Gemini: context-aware translation, 20 lines per call, same line count kept ---
 GEMINI_KEY = (os.environ.get("GEMINI_KEY") or "").strip()
-GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"] if m]
+GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"] if m]
 use_gemini = bool(GEMINI_KEY)
 
 def gemini(batch, before, after):
