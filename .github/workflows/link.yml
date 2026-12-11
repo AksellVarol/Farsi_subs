@@ -27,6 +27,7 @@ jobs:
       SERVER: ${{ inputs.server }}
       TIGRIS_KEY: ${{ secrets.LINK_BOT_TOKEN1 }}
       YEAP_KEY: ${{ secrets.LINK_BOT_TOKEN2 }}
+      PIXELDRAIN_KEY: ${{ secrets.PIXELDRAIN_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,7 +42,7 @@ jobs:
       - name: Upload to servers
         run: |
           f=$(ls in/* | head -1); name=$(basename "$f")
-          if [ "$(stat -c %s "$f")" -gt 2000000000 ]; then
+          if [ "$SERVER" != 8 ] && [ "$(stat -c %s "$f")" -gt 2000000000 ]; then
             7z a -v1900m -mx0 "out/$name.7z" "$f" >/dev/null
           else
             mv "$f" "out/$name"
@@ -53,6 +54,7 @@ jobs:
             2) [ "$n" = 1 ] && [ "$sz" -le 1000000000 ] && python scripts/easysend_upload.py "$f1" > links.txt ;;
             4) python scripts/fichier_upload.py out/* > links.txt ;;
             7) [ "$n" = 1 ] && python scripts/pico_upload.py "$f1" > links.txt ;;
+            8) for x in out/*; do python scripts/pixeldrain_upload.py "$x" >> links.txt || exit 1; done ;;
             5|6) bash scripts/s3_upload.sh "$SERVER" out/* > links.txt ;;
             *) python scripts/filebin_upload.py out/* > links.txt ;;
           esac
@@ -74,6 +76,13 @@ jobs:
           cat pico.txt >> pico_entries.txt
           git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
           git add pico_entries.txt; git commit -qm "track picofile entry" && (git push -q || (git pull -q --rebase && git push -q)) || true
+      - name: Record Pixeldrain files for 12h cleanup
+        if: inputs.server == '8'
+        run: |
+          git pull -q --rebase || true
+          cat pd.txt >> pd_entries.txt
+          git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
+          git add pd_entries.txt; git commit -qm "track pixeldrain" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Report failure
         if: failure()
         run: python scripts/tg.py send "$CHAT" "$MSG" "❌ ساخت لینک انجام نشد. دوباره بفرست."
