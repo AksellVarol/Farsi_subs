@@ -56,6 +56,7 @@ jobs:
       BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
       YEAP_KEY: ${{ secrets.SUB_YEAP_KEY }}
       TIGRIS_KEY: ${{ secrets.SUB_TIGRIS_KEY }}
+      PIXELDRAIN_KEY: ${{ secrets.SUB_PIXELDRAIN_KEY }}
       PLATFORM: ${{ inputs.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -114,12 +115,14 @@ jobs:
           cd out
           BIG=$(find . -name '*.mp4' -size +1990M | head -1)
           if [ "$PLATFORM" = "bale" ]; then S=../scripts/bale.py; else S=../scripts/tg.py; fi
-          if [ -n "$TG_CHAT" ] && [ "${{ inputs.deliver }}" = "link" ] && [ -n "$YEAP_KEY$TIGRIS_KEY" ]; then
+          if [ -n "$TG_CHAT" ] && [ "${{ inputs.deliver }}" = "link" ] && [ -n "$PIXELDRAIN_KEY$YEAP_KEY$TIGRIS_KEY" ]; then
             SZ=$(du -m film-fa.mp4 | cut -f1)
-            for srv in 6 5; do
+            for srv in pd 6 5; do
+              if [ $srv = pd ] && [ -z "$PIXELDRAIN_KEY" ]; then continue; fi
               if [ $srv = 6 ] && [ -z "$YEAP_KEY" ]; then continue; fi
               if [ $srv = 5 ] && [ -z "$TIGRIS_KEY" ]; then continue; fi
-              if L=$(bash ../scripts/s3_upload.sh $srv film-fa.mp4 | tail -1) && [ -n "$L" ]; then
+              if [ $srv = pd ]; then L=$(python ../scripts/pixeldrain_upload.py film-fa.mp4 | tail -1); else L=$(bash ../scripts/s3_upload.sh $srv film-fa.mp4 | tail -1); fi
+              if [ -n "$L" ]; then
                 MSG=$(printf '✅ تموم شد. فیلم با زیرنویس فارسی (%s مگ).\n\n⬇️ لینک دانلود مستقیم:\n%s\n\n⏳ اعتبار لینک: ۱۲ ساعت' "$SZ" "$L")
                 python $S send "$TG_CHAT" "$TG_MSG" "$MSG"
                 exit 0
