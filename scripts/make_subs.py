@@ -1,7 +1,7 @@
 """Make Persian ASS subtitles for a video.
 1) If the file already has an English text subtitle track, use it.
 2) Otherwise transcribe with faster-whisper on CPU.
-3) Translate to Persian: free Google endpoint, offline Argos fallback.
+3) Translate to Persian: Gemini with context (if GEMINI_KEY), else free Google endpoint, offline Argos fallback.
 """
 import json, os, re, subprocess, sys, time
 
@@ -114,19 +114,96 @@ def translate(text):
     return argos(text)
 
 texts = [t.replace("\n", " ") for _, _, t in segs]
-fa, i = [], 0
-while i < len(texts):
-    batch, size = [], 0
-    while i + len(batch) < len(texts) and size + len(texts[i + len(batch)]) < 3500:
-        size += len(texts[i + len(batch)]) + 1
-        batch.append(texts[i + len(batch)])
+
+# --- Gemini: context-aware translation, 20 lines per call, same line count kept ---
+GEMINI_KEY = (os.environ.get("GEMINI_KEY") or "").strip()
+GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"] if m]
+use_gemini = bool(GEMINI_KEY)
+
+def gemini(batch, before, after):
+    prompt = (
+        "You translate film/TV subtitles into natural, fluent spoken Persian (Farsi) as used in Iranian dubbing.\n"
+        "Translate meaning, idioms, jokes and tone, not word by word. Keep names as names. Keep lines short.\n"
+        f"Return ONLY a JSON array of exactly {len(batch)} strings: one Persian line per input line, same order. "
+        "Never merge, split, drop or add lines.\n\n"
+        "Earlier lines (context only, do not translate):\n" + json.dumps(before, ensure_ascii=False) +
+        "\n\nLines to translate:\n" + json.dumps(batch, ensure_ascii=False) +
+        "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False)
+    )
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"},
+    }).encode()
+    last = None
+    for model in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                js = json.loads(r.read().decode())
+            out = json.loads(js["candidates"][0]["content"]["parts"][0]["text"])
+            if isinstance(out, list) and len(out) == len(batch):
+                return [str(x).replace("\n", " ").strip() for x in out]
+            last = f"{model}: wrong line count"
+        except urllib.error.HTTPError as e:
+            last = f"{model}: HTTP {e.code}"
+            if e.code == 404:
+                continue          # model name not available, try next
+            if e.code in (429, 403, 401):
+                raise RuntimeError(last)
+        except Exception as e:
+            last = f"{model}: {e}"
+    raise RuntimeError(last)
+
+fa = [None] * len(texts)
+if use_gemini:
+    import urllib.error
+    STEP, fails = 20, 0
+    for i in range(0, len(texts), STEP):
+        batch = texts[i:i + STEP]
+        before, after = texts[max(0, i - 4):i], texts[i + STEP:i + STEP + 4]
+        out, fatal = None, False
+        for attempt in range(3):
+            try:
+                out = gemini(batch, before, after); break
+            except Exception as e:
+                msg = str(e)
+                print("gemini retry", attempt, msg, flush=True)
+                if "HTTP 401" in msg or "HTTP 403" in msg:
+                    fatal = True; break          # bad key: stop using Gemini
+                time.sleep(30 * (attempt + 1) if "HTTP 429" in msg else 5)
+        if fatal:
+            print("Gemini key rejected, falling back to Google", flush=True)
+            break
+        if out is None:
+            fails += 1
+            if fails >= 3:
+                print("Gemini unavailable, falling back to Google for the rest", flush=True)
+                break
+            continue
+        fa[i:i + len(batch)] = out
+        print(f"gemini translated {min(i + STEP, len(texts))}/{len(texts)}", flush=True)
+        time.sleep(4)
+    print("translator: gemini for", sum(x is not None for x in fa), "of", len(texts), "lines", flush=True)
+
+# --- whatever Gemini did not cover: Google, then Argos ---
+todo = [k for k, x in enumerate(fa) if x is None]
+i = 0
+while i < len(todo):
+    idx = []
+    size = 0
+    while i + len(idx) < len(todo) and size + len(texts[todo[i + len(idx)]]) < 3500:
+        size += len(texts[todo[i + len(idx)]]) + 1
+        idx.append(todo[i + len(idx)])
+    batch = [texts[k] for k in idx]
     parts = translate("\n".join(batch)).split("\n")
     if len(parts) != len(batch):
         parts = [translate(t).replace("\n", " ") for t in batch]
-    fa.extend(parts)
-    i += len(batch)
+    for k, t in zip(idx, parts):
+        fa[k] = t
+    i += len(idx)
     time.sleep(1)
-    print(f"translated {i}/{len(texts)}", flush=True)
+    print(f"translated {i}/{len(todo)}", flush=True)
 
 # --- write SRT (to keep) and ASS (to burn) ---
 RLE, PDF = "\u202b", "\u202c"
