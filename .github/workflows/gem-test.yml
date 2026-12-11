@@ -1,0 +1,21 @@
+name: gemini-test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper
+          mkdir -p in out
+          curl -sL -A "Mozilla/5.0 Farsi_subs-test" -o full.ogv "https://upload.wikimedia.org/wikipedia/commons/a/ae/Address_Before_a_Joint_Session_of_Congress_%28February_24%2C_2009%29-Barack_Obama.ogv"
+          ffmpeg -loglevel error -y -ss 600 -t 90 -i full.ogv -c:v libx264 -preset veryfast -c:a aac in/src.mp4
+          mv in/src.mp4 in/src
+      - env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          python scripts/make_subs.py in/src small 2>&1 | grep -v "^translated\|^gemini translated" | tail -20
+          echo "===== SRT"; cat out/subtitles.fa.srt
