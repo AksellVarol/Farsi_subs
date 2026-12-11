@@ -24,6 +24,22 @@ jobs:
           mv keep3.txt pd_entries.txt
           git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
           git add pd_entries.txt; git commit -qm "clean pixeldrain" && git push -q || true
+      - name: Delete subtitle-bot Pixeldrain files older than 12h
+        env:
+          K: ${{ secrets.SUB_PIXELDRAIN_KEY }}
+        run: |
+          [ -n "$K" ] || exit 0
+          python3 - <<'PY'
+          import json, os, subprocess, datetime
+          k = os.environ["K"]
+          out = subprocess.run(["curl", "-s", "-u", ":" + k, "https://pixeldrain.com/api/user/files"], capture_output=True, text=True).stdout
+          now = datetime.datetime.now(datetime.timezone.utc)
+          for f in json.loads(out).get("files", []):
+              t = datetime.datetime.fromisoformat(f["date_upload"].replace("Z", "+00:00"))
+              if (now - t).total_seconds() >= 43200:
+                  subprocess.run(["curl", "-s", "-u", ":" + k, "-X", "DELETE", "https://pixeldrain.com/api/file/" + f["id"]])
+                  print("deleted", f["id"])
+          PY
       - name: Delete Picofile entries older than 12h
         run: |
           [ -f pico_entries.txt ] || exit 0
