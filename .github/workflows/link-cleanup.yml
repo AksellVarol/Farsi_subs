@@ -18,7 +18,7 @@ jobs:
           now=$(date +%s); : > keep3.txt
           while read t id; do
             if [ $((now - t)) -ge 43200 ]; then
-              curl -s -o /dev/null -w "$id %{http_code}\n" -u ":$PIXELDRAIN_KEY" -X DELETE "https://pixeldrain.com/api/file/$id"
+              curl -s -o /dev/null -w "$id %{http_code}\n" -u ":$(echo $PIXELDRAIN_KEY | tr -d "[:space:]")" -X DELETE "https://pixeldrain.com/api/file/$id"
             else echo "$t $id" >> keep3.txt; fi
           done < pd_entries.txt
           mv keep3.txt pd_entries.txt
@@ -31,7 +31,7 @@ jobs:
           [ -n "$K" ] || exit 0
           python3 - <<'PY'
           import json, os, subprocess, datetime
-          k = os.environ["K"]
+          k = os.environ["K"].strip()
           out = subprocess.run(["curl", "-s", "-u", ":" + k, "https://pixeldrain.com/api/user/files"], capture_output=True, text=True).stdout
           now = datetime.datetime.now(datetime.timezone.utc)
           for f in json.loads(out).get("files", []):
