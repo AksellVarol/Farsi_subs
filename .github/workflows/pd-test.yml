@@ -1,0 +1,14 @@
+name: Pixeldrain key test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          PIXELDRAIN_KEY: ${{ secrets.SUB_PIXELDRAIN_KEY }}
+        run: |
+          [ -n "$PIXELDRAIN_KEY" ] || { echo "SUB_PIXELDRAIN_KEY missing"; exit 1; }
+          head -c 5000000 /dev/urandom > pd-test.mp4
+          L=$(python scripts/pixeldrain_upload.py pd-test.mp4); echo "LINK $L"
+          curl -s -o /dev/null -w "download %{http_code} %{size_download}\n" "$L"
