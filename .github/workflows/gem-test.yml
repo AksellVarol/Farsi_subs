@@ -15,9 +15,10 @@ jobs:
           ffmpeg -loglevel error -y -ss 600 -t 90 -i full.ogv -c:v libx264 -preset veryfast -c:a aac in/src.mp4
           mv in/src.mp4 in/src
       - env:
-          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          GEMINI_KEY: ""
+          FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
         run: |
-          python scripts/make_subs.py in/src small 2>&1 | grep -v "^translated\|^gemini translated" | tail -20
+          python scripts/make_subs.py in/src small 2>&1 | grep -v "^translated" | tail -20
           echo "===== SRT"; head -12 out/subtitles.fa.srt
       - name: re-burn test
         run: |
