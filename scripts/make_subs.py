@@ -220,6 +220,8 @@ def glossary_for(lines):
 
 FREEMODEL_KEY = (os.environ.get("FREEMODEL_KEY") or "").strip()
 FREEMODEL_MODELS = ["deepseek-v4.1-flash-1017", "claude-haiku-5.5", "glm-5.3-flash"]
+ZAI_KEY = (os.environ.get("ZAI_KEY") or "").strip()
+ZAI_MODELS = ["glm-4.7-flash", "glm-4.5-flash"]      # free on z.ai
 DEAD = set()          # models out of quota / unavailable for this run
 HITS = {}             # 429 count per model
 
@@ -272,6 +274,11 @@ def _call(provider, model, prompt):
         body = {"contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}}
         hdr = {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY}
+    elif provider == "zai":
+        url = "https://api.z.ai/api/paas/v4/chat/completions"
+        body = {"model": model, "temperature": 0.3, "thinking": {"type": "disabled"},
+                "messages": [{"role": "user", "content": prompt}]}
+        hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + ZAI_KEY}
     else:
         url = "https://freemodel.in/v1/chat/completions"
         body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
@@ -288,6 +295,7 @@ def providers():
     out = []
     if GEMINI_KEY: out += [("gemini", m) for m in GEMINI_MODELS]
     if FREEMODEL_KEY: out += [("freemodel", m) for m in FREEMODEL_MODELS]
+    if ZAI_KEY: out += [("zai", m) for m in ZAI_MODELS]
     return [x for x in out if x not in DEAD]
 
 def gemini(batch, before, after):
@@ -320,7 +328,7 @@ def gemini(batch, before, after):
     raise RuntimeError(("COUNT " if count_err else "") + last)
 
 fa = [None] * len(texts)
-use_gemini = bool(GEMINI_KEY or FREEMODEL_KEY)
+use_gemini = bool(GEMINI_KEY or FREEMODEL_KEY or ZAI_KEY)
 
 def do_block(i, n):
     """Translate texts[i:i+n]; split in half if models keep merging/dropping lines."""

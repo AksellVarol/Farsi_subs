@@ -119,6 +119,7 @@ jobs:
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
+          ZAI_KEY: ${{ secrets.ZAI_KEY }}
         run: |
           if [ -s in/fa.srt ]; then
             python scripts/make_subs.py in/src "${{ inputs.model }}" --srt in/fa.srt
