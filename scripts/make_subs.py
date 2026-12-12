@@ -191,7 +191,6 @@ texts = [t.replace("\n", " ") for _, _, t in segs]
 # --- Gemini: context-aware translation, 20 lines per call, same line count kept ---
 GEMINI_KEY = (os.environ.get("GEMINI_KEY") or "").strip()
 GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"] if m]
-use_gemini = bool(GEMINI_KEY)
 
 def load_glossary(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "glossary.tsv")):
     g = []
@@ -219,7 +218,12 @@ def glossary_for(lines):
             out.append((a, b))
     return out
 
-def gemini(batch, before, after):
+FREEMODEL_KEY = (os.environ.get("FREEMODEL_KEY") or "").strip()
+FREEMODEL_MODELS = ["deepseek-v4.1-flash-1017", "claude-haiku-5.5", "glm-5.3-flash"]
+DEAD = set()          # models out of quota / unavailable for this run
+HITS = {}             # 429 count per model
+
+def build_prompt(batch, before, after):
     hits = glossary_for(batch)
     gl = ""
     if hits:
@@ -249,61 +253,109 @@ def gemini(batch, before, after):
         "\n\nLines to translate:\n" + json.dumps(batch, ensure_ascii=False) +
         "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False)
     )
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"},
-    }).encode()
-    last = None
-    for model in GEMINI_MODELS:
+    return prompt
+
+def _parse(txt, n):
+    txt = txt.strip()
+    if txt.startswith("```"):
+        txt = txt.strip("`")
+        txt = txt[txt.find("["):]
+    txt = txt[txt.find("["):txt.rfind("]") + 1]
+    out = json.loads(txt)
+    if isinstance(out, list) and len(out) == n:
+        return [str(x).replace("\n", " ").strip() for x in out]
+    raise ValueError("wrong line count")
+
+def _call(provider, model, prompt):
+    if provider == "gemini":
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}}
+        hdr = {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY}
+    else:
+        url = "https://freemodel.in/v1/chat/completions"
+        body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
+        hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + FREEMODEL_KEY,
+               "User-Agent": "farsi-subs/1.0"}
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=hdr)
+    with urllib.request.urlopen(req, timeout=180) as r:
+        js = json.loads(r.read().decode())
+    if provider == "gemini":
+        return js["candidates"][0]["content"]["parts"][0]["text"]
+    return js["choices"][0]["message"]["content"]
+
+def providers():
+    out = []
+    if GEMINI_KEY: out += [("gemini", m) for m in GEMINI_MODELS]
+    if FREEMODEL_KEY: out += [("freemodel", m) for m in FREEMODEL_MODELS]
+    return [x for x in out if x not in DEAD]
+
+def gemini(batch, before, after):
+    """Try every live model in order; on quota error move to the next model at once."""
+    import urllib.error
+    prompt = build_prompt(batch, before, after)
+    last, count_err = "no model left", False
+    for prov, model in providers():
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                js = json.loads(r.read().decode())
-            out = json.loads(js["candidates"][0]["content"]["parts"][0]["text"])
-            if isinstance(out, list) and len(out) == len(batch):
-                return [str(x).replace("\n", " ").strip() for x in out]
-            last = f"{model}: wrong line count"
+            out = _parse(_call(prov, model, prompt), len(batch))
+            print(f"  block ok via {prov}:{model}", flush=True)
+            return out
         except urllib.error.HTTPError as e:
             last = f"{model}: HTTP {e.code}"
-            if e.code == 404:
-                continue          # model name not available, try next
-            if e.code in (429, 403, 401):
-                raise RuntimeError(last)
+            if e.code in (401, 403):
+                for x in providers():
+                    if x[0] == prov: DEAD.add(x)      # bad key: drop this provider
+            elif e.code == 404:
+                DEAD.add((prov, model))
+            elif e.code == 429:
+                HITS[model] = HITS.get(model, 0) + 1
+                if HITS[model] >= 2: DEAD.add((prov, model))   # daily quota gone
+            print("  ", prov, last, flush=True)
+        except ValueError as e:
+            last, count_err = f"{model}: {e}", True
+            print("  ", prov, last, flush=True)
         except Exception as e:
             last = f"{model}: {e}"
-    raise RuntimeError(last)
+            print("  ", prov, last, flush=True)
+    raise RuntimeError(("COUNT " if count_err else "") + last)
 
 fa = [None] * len(texts)
+use_gemini = bool(GEMINI_KEY or FREEMODEL_KEY)
+
+def do_block(i, n):
+    """Translate texts[i:i+n]; split in half if models keep merging/dropping lines."""
+    batch = texts[i:i + n]
+    before, after = texts[max(0, i - 4):i], texts[i + n:i + n + 4]
+    for attempt in range(2):
+        if not providers():
+            return False
+        try:
+            fa[i:i + n] = gemini(batch, before, after)
+            return True
+        except Exception as e:
+            msg = str(e)
+            print("block retry", attempt, msg, flush=True)
+            if msg.startswith("COUNT") and n > 6:
+                h = n // 2
+                return do_block(i, h) & do_block(i + h, n - h)
+            time.sleep(20)
+    return False
+
 if use_gemini:
     import urllib.error
-    STEP, fails = 20, 0
+    STEP, fails = 40, 0
     for i in range(0, len(texts), STEP):
-        batch = texts[i:i + STEP]
-        before, after = texts[max(0, i - 4):i], texts[i + STEP:i + STEP + 4]
-        out, fatal = None, False
-        for attempt in range(3):
-            try:
-                out = gemini(batch, before, after); break
-            except Exception as e:
-                msg = str(e)
-                print("gemini retry", attempt, msg, flush=True)
-                if "HTTP 401" in msg or "HTTP 403" in msg:
-                    fatal = True; break          # bad key: stop using Gemini
-                time.sleep(30 * (attempt + 1) if "HTTP 429" in msg else 5)
-        if fatal:
-            print("Gemini key rejected, falling back to Google", flush=True)
+        if not providers():
+            print("all AI models used up, falling back to Google for the rest", flush=True)
             break
-        if out is None:
+        if not do_block(i, min(STEP, len(texts) - i)):
             fails += 1
             if fails >= 3:
-                print("Gemini unavailable, falling back to Google for the rest", flush=True)
+                print("AI translation unavailable, falling back to Google for the rest", flush=True)
                 break
-            continue
-        fa[i:i + len(batch)] = out
-        print(f"gemini translated {min(i + STEP, len(texts))}/{len(texts)}", flush=True)
+        print(f"ai translated {min(i + STEP, len(texts))}/{len(texts)}", flush=True)
         time.sleep(4)
-    print("translator: gemini for", sum(x is not None for x in fa), "of", len(texts), "lines", flush=True)
+    print("translator: AI for", sum(x is not None for x in fa), "of", len(texts), "lines", flush=True)
 
 # --- whatever Gemini did not cover: Google, then Argos ---
 todo = [k for k, x in enumerate(fa) if x is None]
