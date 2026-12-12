@@ -221,7 +221,7 @@ def glossary_for(lines):
 FREEMODEL_KEY = (os.environ.get("FREEMODEL_KEY") or "").strip()
 FREEMODEL_MODELS = ["deepseek-v4.1-flash-1017", "claude-haiku-5.5", "glm-5.3-flash"]
 ZAI_KEY = (os.environ.get("ZAI_KEY") or "").strip()
-ZAI_MODELS = ["glm-4.7-flash", "glm-4.5-flash"]      # free on z.ai
+ZAI_MODELS = ["glm-4.5-flash"]      # oldest free GLM on z.ai (Ali, 2026-12-12)
 DEAD = set()          # models out of quota / unavailable for this run
 HITS = {}             # 429 count per model
 
