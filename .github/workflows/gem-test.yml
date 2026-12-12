@@ -17,7 +17,8 @@ jobs:
       - env:
           GEMINI_KEY: ""
           FREEMODEL_KEY: ""
-          ZAI_KEY: ${{ secrets.ZAI_KEY }}
+          ZAI_KEY: ""
+          ORCA_KEY: ${{ secrets.ORCA_KEY2 }}
         run: |
           python scripts/make_subs.py in/src small 2>&1 | grep -v "^translated" | tail -20
           echo "===== SRT"; head -12 out/subtitles.fa.srt
