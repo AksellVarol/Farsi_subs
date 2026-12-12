@@ -121,6 +121,7 @@ jobs:
           FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
           ZAI_KEY: ${{ secrets.ZAI_KEY }}
           ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
         run: |
           if [ -s in/fa.srt ]; then
             python scripts/make_subs.py in/src "${{ inputs.model }}" --srt in/fa.srt

@@ -224,6 +224,8 @@ ZAI_KEY = (os.environ.get("ZAI_KEY") or "").strip()
 ZAI_MODELS = ["glm-4.5-flash"]      # oldest free GLM on z.ai (Ali, 2026-12-12)
 ORCA_KEY = (os.environ.get("ORCA_KEY") or "").strip()
 ORCA_MODELS = ["deepseek/deepseek-v4.1-flash-free", "z-ai/glm-5.3-flash-free"]   # 50 free req/day
+OR_KEY = (os.environ.get("OPENROUTER_KEY") or "").strip()
+OR_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-lightning:free"]   # 50 free req/day
 DEAD = set()          # models out of quota / unavailable for this run
 HITS = {}             # 429 count per model
 
@@ -285,6 +287,11 @@ def _call(provider, model, prompt):
         url = "https://api.orcarouter.ai/v1/chat/completions"
         body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
         hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + ORCA_KEY}
+    elif provider == "openrouter":
+        url = "https://openrouter.ai/api/v1/chat/completions"
+        body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
+        hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + OR_KEY,
+               "X-Title": "farsi-subs"}
     else:
         url = "https://freemodel.in/v1/chat/completions"
         body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
@@ -302,6 +309,7 @@ def providers():
     if GEMINI_KEY: out += [("gemini", m) for m in GEMINI_MODELS]
     if FREEMODEL_KEY: out += [("freemodel", m) for m in FREEMODEL_MODELS]
     if ORCA_KEY: out += [("orca", m) for m in ORCA_MODELS]
+    if OR_KEY: out += [("openrouter", m) for m in OR_MODELS]
     if ZAI_KEY: out += [("zai", m) for m in ZAI_MODELS]
     return [x for x in out if x not in DEAD]
 
@@ -335,7 +343,7 @@ def gemini(batch, before, after):
     raise RuntimeError(("COUNT " if count_err else "") + last)
 
 fa = [None] * len(texts)
-use_gemini = bool(GEMINI_KEY or FREEMODEL_KEY or ORCA_KEY or ZAI_KEY)
+use_gemini = bool(GEMINI_KEY or FREEMODEL_KEY or ORCA_KEY or OR_KEY or ZAI_KEY)
 
 def do_block(i, n):
     """Translate texts[i:i+n]; split in half if models keep merging/dropping lines."""
