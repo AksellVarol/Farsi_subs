@@ -103,15 +103,39 @@ def transcribe():
     import numpy as np, wave
     with wave.open(wav) as w:
         audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
-    it, info = m.transcribe(audio, vad_filter=True, beam_size=1)
+    it, info = m.transcribe(audio, vad_filter=True, beam_size=1, word_timestamps=True)
     print("language:", info.language, "duration:", info.duration, flush=True)
     global SRC_LANG
     SRC_LANG = info.language or "en"
     segs = []
+    # Build cues from word timings (more accurate than segment timings) and keep each cue short:
+    # cut at sentence ends, or when a cue passes ~6 s / ~80 characters, or at a pause of 0.8 s+.
     for s in it:
-        segs.append((s.start, s.end, s.text.strip()))
+        words = [w for w in (s.words or []) if w.word.strip()]
+        if not words:
+            segs.append((s.start, s.end, s.text.strip()))
+            continue
+        cur = []
+        for w in words:
+            if cur:
+                txt = "".join(x.word for x in cur).strip()
+                gap = w.start - cur[-1].end
+                if (gap >= 0.8 or w.start - cur[0].start > 6 or len(txt) > 80
+                        or (txt[-1:] in ".?!" and w.start - cur[0].start > 1.2)):
+                    segs.append((cur[0].start, cur[-1].end, txt)); cur = []
+            cur.append(w)
+        if cur:
+            segs.append((cur[0].start, cur[-1].end, "".join(x.word for x in cur).strip()))
         if len(segs) % 100 == 0:
             print(f"  {ts(s.end)} / {ts(info.duration)}", flush=True)
+    # keep each cue on screen long enough to read, without running into the next one
+    fixed = []
+    for k, (a, b, t) in enumerate(segs):
+        nxt = segs[k + 1][0] if k + 1 < len(segs) else b + 2
+        b = min(max(b, a + 1.0), max(b, nxt - 0.05))
+        fixed.append((a, b, t))
+    print("cues:", len(fixed), flush=True)
+    segs = fixed
     return segs
 
 segs = existing_english()
@@ -207,6 +231,10 @@ def gemini(batch, before, after):
     prompt = gl + (
         "You translate film/TV subtitles into natural, fluent spoken Persian (Farsi) as used in Iranian dubbing.\n"
         "Translate meaning, idioms, jokes and tone, not word by word. Keep names as names. Keep lines short.\n"
+        "Rules: translate every part of each line (never drop half of a title or sentence); do not add interjections "
+        "or words that are not in the source (no extra آها، اینم، خب); use 'چطوری' only for 'how are you', "
+        "for 'how did/does ...' use 'چطور'; sound natural, not like a dictionary "
+        "(e.g. 'feeling a little sick' = 'یه کم مریض بودن'); 'OK' = 'باشه'.\n"
         f"Return ONLY a JSON array of exactly {len(batch)} strings: one Persian line per input line, same order. "
         "Never merge, split, drop or add lines.\n\n"
         "Earlier lines (context only, do not translate):\n" + json.dumps(before, ensure_ascii=False) +
@@ -288,4 +316,11 @@ while i < len(todo):
     time.sleep(1)
     print(f"translated {i}/{len(todo)}", flush=True)
 
+# same English line -> same Persian line everywhere (e.g. a sentence repeated at the start and the end)
+first = {}
+for k, t in enumerate(texts):
+    key = re.sub(r"[^\w']+", " ", t.lower()).strip()
+    if key and len(key) > 12:
+        if key in first: fa[k] = fa[first[key]]
+        else: first[key] = k
 write_out(segs, fa)
