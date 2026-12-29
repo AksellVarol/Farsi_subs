@@ -91,6 +91,14 @@ def tiny_transcribe(f32, lang, context=""):
     return pieces if n else None
 
 # ---------------------------------------------------------------- whisper
+def seg_piece(s, off=0.0):
+    """Word tuples with an effective probability: a segment whisper itself doubts (avg_logprob < -1 or
+    no_speech_prob > 0.6) caps its words at 0.3, so the cue is flagged as low confidence."""
+    doubt = (s.avg_logprob is not None and s.avg_logprob < -1.0) or (s.no_speech_prob or 0) > 0.6
+    ws = [(w.start + off, w.end + off, w.word, min(w.probability, 0.3) if doubt else w.probability)
+          for w in (s.words or []) if w.word.strip()]
+    return ws if ws else (s.start + off, s.end + off, s.text.strip(), 0.3 if doubt else None)
+
 def whisper_chunk_cli(argv):
     """Child process for one chunk: asr.py --chunk <f32> <s0> <s1> <lang|-> <beam> <model> <threads> <out.json>"""
     f32, s0, s1, lang, beam, model, threads, out = argv
