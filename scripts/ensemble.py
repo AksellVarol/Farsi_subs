@@ -128,6 +128,9 @@ def plan(primary_pieces, secondary_pieces, agree=AGREE, low=L.LOW_CONF):
         ok = sim >= 0.999 or (sim >= agree and not plow and not slow)
         items.append({"a": a, "b": b, "p": " ".join(t.split()), "s": st, "sim": round(sim, 3), "pconf": pconf[k],
                       "sconf": sc, "plow": plow, "path": "agree" if ok else "ai"})
+    # whisper repetition loops (same line 3+ times within 30 s): every repeat goes to the AI as doubtful
+    for k in L.repeat_loops([x["p"] for x in items], [x["a"] for x in items]):
+        items[k].update(path="ai", plow=True, loop=True)
     for r in gap_runs(pc, free):
         prev_end, nxt = _bounds(pc, r[0][0], r[-1][1])
         gc, gconf = L.words_to_cues([r], with_conf=True)
@@ -152,6 +155,7 @@ def build_prompt(items, ids, lang, eng_a, eng_b, context="", names=()):
         rows.append({"id": str(i), "A": x["p"], "B": x["s"],
                      **({"A_unsure": True} if x["plow"] else {}),
                      **({"B_unsure": True} if x["sconf"] is not None and x["sconf"] < L.LOW_CONF else {}),
+                     **({"A_repeat": True} if x.get("loop") else {}),
                      "before": [best_text(items[j]) for j in range(max(0, i - CTX), i)],
                      "after": [best_text(items[j]) for j in range(i + 1, min(len(items), i + 1 + CTX))]})
     nm = ""
@@ -168,6 +172,8 @@ def build_prompt(items, ids, lang, eng_a, eng_b, context="", names=()):
             "not invent words that neither engine heard and do not merge in the neighbouring lines. "
             f"If neither version is real speech (silence, music, noise, a subtitle credit such as 'Altyazı M.K.', "
             f"'Thank you for watching', 'Subtitles by ...', a meaningless repetition), answer \"{NOTHING}\". "
+            "A_repeat marks a line engine A repeated several times in a row (a known speech recognition loop): keep A "
+            f"only if B shows it was really said again, otherwise give B's line or \"{NOTHING}\". "
             "Each answer is one subtitle line without line breaks.\n"
             "Return ONLY a JSON object mapping every id to its line, for exactly these ids: "
             + json.dumps([r["id"] for r in rows]) + "\n\nItems:\n" + json.dumps(rows, ensure_ascii=False))
@@ -222,6 +228,8 @@ def apply(items, answers, low=L.LOW_CONF):
                 st["ai_removed"] += 1; continue
             cues.append((x["a"], x["b"], x["p"])); paths.append("unresolved"); st["unresolved"] += 1
             flag = True
+        elif x.get("loop") and similarity(ans, x["p"]) >= 0.9 and similarity(ans, x["s"]) < 0.5:
+            st["ai_removed"] += 1; continue      # the repeat is only in engine A: a loop, not speech
         else:
             cues.append((x["a"], x["b"], ans)); paths.append("ai"); st["ai_resolved"] += 1
             flag = similarity(ans, x["p"]) < 0.5 and similarity(ans, x["s"]) < 0.5

@@ -350,35 +350,100 @@ def words_to_cues(pieces, with_conf=False):
         return [s[:3] for s in segs], [None if s[3] is None else round(s[3], 3) for s in segs]
     return [s[:3] for s in segs]
 
+LATIN_RUN = re.compile(r"[A-Za-zÀ-ɏÇĞİÖŞÜçğıöşü]{3,}")
+LATIN_OK = {"ok", "okay", "tv", "dna", "fbi", "cia", "usb", "gps", "sms", "vip", "ceo", "pdf", "www", "com", "html",
+            "wifi", "bmw", "nba", "nasa", "mit", "atm"}
+
+def latin_left(t):
+    """Source-language letters left in a Persian line: any Latin/Turkish word of 3+ letters (OK, TV, ... allowed)."""
+    return [w for w in LATIN_RUN.findall(t or "") if w.lower() not in LATIN_OK]
+
+def _name_key(w):
+    """'Aliye'nin' -> 'aliye' (Turkish apostrophe suffix dropped), lowercase, no diacritics."""
+    import unicodedata
+    w = re.split(r"['’`]", w)[0]
+    w = unicodedata.normalize("NFKD", w.replace("ı", "i").replace("İ", "I"))
+    return "".join(c for c in w if not unicodedata.combining(c)).casefold()
+
+def name_hits(line, names, cutoff=0.8):
+    """(src, fa) pairs whose source name occurs in the line: exact, with a suffix ('Mirza'ya'), or as a close ASR
+    spelling variant ('Aliya' / 'Alya' for 'Aliye', ratio >= 0.8, same first letter, 4+ letters)."""
+    import difflib
+    toks = [_name_key(w) for w in re.findall(r"[^\W\d_][\w'’`]*", line or "")]
+    out = []
+    for a, b in names:
+        keys = [_name_key(x) for x in a.split()]
+        if not keys or not keys[0]:
+            continue
+        hit = False
+        for k in range(len(toks) - len(keys) + 1):
+            ok = True
+            for j, key in enumerate(keys):
+                t = toks[k + j]
+                if t == key or (len(key) >= 4 and t.startswith(key) and len(t) - len(key) <= 4):
+                    continue
+                if len(key) >= 4 and len(t) >= 4 and t[0] == key[0]:
+                    r = difflib.SequenceMatcher(None, t, key).ratio()
+                    if r >= cutoff or (r >= 0.66 and t[:2] == key[:2] and max(len(t), len(key)) <= 6):
+                        continue
+                ok = False; break
+            if ok:
+                hit = True; break
+        if hit:
+            out.append((a, b))
+    return out
+
 def weak_lines(texts, fa, names=(), src_lang="en"):
-    """Lines worth one more AI pass: empty, untranslated, Latin left over, odd length, or a name not spelled as decided."""
+    """Lines worth one more AI pass: empty, identical to the source, source-language words left over, odd length,
+    or a name (or an ASR spelling variant of it) not written with its decided Persian spelling."""
     out = []
     for i, (s, t) in enumerate(zip(texts, fa)):
         s1, t1 = " ".join(s.split()), " ".join((t or "").split())
         if not t1:
             out.append(i); continue
-        if src_lang != "fa" and re.search(r"[A-Za-z]", s1):
-            if t1.lower() == s1.lower():
+        if src_lang != "fa":
+            if t1.casefold() == s1.casefold() and re.search(r"[^\W\d_]", s1):
                 out.append(i); continue
-            if not re.search(r"[\u0600-\u06FF]", t1):
+            if latin_left(t1):
                 out.append(i); continue
         if len(s1) >= 15 and (len(t1) > 3 * len(s1) or len(t1) < 0.25 * len(s1)):
             out.append(i); continue
-        for a, b in names:
-            if re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", s1, re.I) and b not in t1:
-                out.append(i); break
+        if any(b not in t1 for a, b in name_hits(s1, names)):
+            out.append(i)
     return out
 
-def untranslated(texts, fa):
-    """Indices whose Persian line is blank or still the source line (letters left untranslated)."""
+def fix_latin_names(t, names):
+    """Last resort: a source name still in Latin letters is replaced by its Persian spelling."""
+    for w in latin_left(t):
+        for a, b in names:
+            if _name_key(w) == _name_key(a.split()[0]) or name_hits(w, [(a, b)]):
+                t = re.sub(r"(?<!\w)" + re.escape(w) + r"(?:['’`][\w]*)?", b, t); break
+    return t
+
+def repeat_loops(texts, starts, window=30.0, min_run=3):
+    """Whisper repetition loops: the same line (normalized) on 3+ consecutive cues within ~30 s.
+    Returns the indices of the repeats (every cue of such a run except the first)."""
+    key = lambda t: " ".join(re.sub(r"[^\w\s]|_", " ", (t or "").replace("I", "ı").replace("İ", "i").casefold()).split())
+    out, i, n = [], 0, len(texts)
+    while i < n:
+        k = key(texts[i]); j = i + 1
+        while j < n and k and key(texts[j]) == k and starts[j] - starts[i] <= window:
+            j += 1
+        if k and j - i >= min_run:
+            out.extend(range(i + 1, j))
+        i = j if j > i + 1 else i + 1
+    return out
+
+def untranslated(texts, fa, src_lang="en"):
+    """Indices whose Persian line is blank, still the source line, or keeps source-language words."""
     out = []
     for i, (s, t) in enumerate(zip(texts, fa)):
         s1, t1 = " ".join((s or "").split()), " ".join((t or "").split())
         if not t1:
             out.append(i)
-        elif re.search(r"[^\W\d_]", s1) and t1.casefold() == s1.casefold():
+        elif src_lang != "fa" and re.search(r"[^\W\d_]", s1) and t1.casefold() == s1.casefold():
             out.append(i)
-        elif re.search(r"[A-Za-zÀ-ɏ]", s1) and not re.search(r"[\u0600-\u06FF]", t1) and re.search(r"[A-Za-zÀ-ɏ]{3}", t1):
+        elif src_lang != "fa" and latin_left(t1):
             out.append(i)
     return out
 
@@ -429,6 +494,10 @@ class Translator:
             key = a.lower().strip("¿?¡! ")
             if key and re.search(r"(?<!\w)" + re.escape(key) + r"(?!\w)", low):
                 out.append((a, b))
+        names = getattr(self, "names", []) or []
+        for a, b in name_hits(" ".join(lines), names):     # ASR spelling variants of a name ('Aliya' for 'Aliye')
+            if (a, b) not in out:
+                out.append((a, b))
         return out
 
     def build_prompt(self, batch, before, after):
@@ -474,7 +543,9 @@ class Translator:
         if self.ORCA_KEY: out += [("orca", m) for m in self.ORCA_MODELS]
         if self.OR_KEY: out += [("openrouter", m) for m in self.OR_MODELS]
         if self.ZAI_KEY: out += [("zai", m) for m in self.ZAI_MODELS]
-        return [x for x in out if x not in self.DEAD]
+        out = [x for x in out if x not in self.DEAD]
+        r = getattr(self, "ROT", 0) % len(out) if out else 0
+        return out[r:] + out[:r]      # ROT > 0: a retry starts on another provider
 
     @staticmethod
     def _parse(txt, n):
@@ -549,7 +620,15 @@ class Translator:
         raise RuntimeError(("COUNT " if count_err else "") + last)
 
     def ai(self, batch, before, after):
-        return self.ask(self.build_prompt(batch, before, after), lambda t: self._parse(t, len(batch)))
+        def parse(t):
+            out = self._parse(t, len(batch))
+            if self.src_lang != "fa":     # a model that echoes the source instead of translating -> next provider
+                bad = sum(1 for s, x in zip(batch, out) if not x.strip() or x.strip().casefold() == s.strip().casefold()
+                          or len(latin_left(x)) >= 2)
+                if bad > max(2, len(batch) * 0.3):
+                    raise RuntimeError(f"{bad}/{len(batch)} lines not translated")   # not a line-count error
+            return out
+        return self.ask(self.build_prompt(batch, before, after), parse)
 
     # -- free fallbacks
     def google(self, text):
@@ -590,7 +669,7 @@ class Translator:
         return self.argos(text)
 
     # -- first pass over the whole file: story summary + one Persian spelling per name
-    def analyze(self, texts, max_chars=60000):
+    def analyze(self, texts, max_chars=120000):
         """One AI call over the full transcript. Returns (summary, [(name, persian)]). Merged into the context and the
         glossary; the user's own context and 'A = B' pairs always win."""
         if not self.providers() or not texts:
@@ -601,8 +680,11 @@ class Translator:
         prompt = ("Read this whole film/video transcript before it is translated to Persian.\n"
                   "Return ONLY JSON: {\"summary\": \"<at most 500 characters, English: genre, setting, who is who, "
                   "relationships, tone/register (formal/casual), anything a translator must keep consistent>\", "
-                  "\"names\": [{\"src\": \"<proper noun exactly as written in the transcript>\", \"fa\": \"<one "
-                  "standard Persian spelling>\", \"kind\": \"person|place|brand|other\"}]}.\n"
+                  "\"names\": [{\"src\": \"<proper noun as most often written in the transcript>\", \"variants\": [\"<other "
+                  "spellings of the SAME name in the transcript, e.g. speech recognition variants Aliye/Aliya/Alya>\"], "
+                  "\"fa\": \"<one standard Persian spelling>\", \"kind\": \"person|place|brand|other\"}]}.\n"
+                  "Each person gets exactly one entry and one Persian spelling (never two spellings such as آلیا and "
+                  "عالیه for one character).\n"
                   "List only real proper nouns (characters, places, brands, titles), at most 40, most frequent first. "
                   "Do not list common words that are capitalized.\n"
                   + ("User's own notes (they win over your guesses):\n" + self.context + "\n" if self.context else "")
@@ -613,8 +695,13 @@ class Translator:
                 txt = txt[txt.find("{"):txt.rfind("}") + 1]
                 js = json.loads(txt)
                 summ = str(js.get("summary", "")).strip()[:600]
-                names = [(str(n["src"]).strip(), str(n["fa"]).strip()) for n in js.get("names", [])
-                         if isinstance(n, dict) and n.get("src") and n.get("fa")][:40]
+                names = []
+                for n in js.get("names", [])[:40]:
+                    if isinstance(n, dict) and n.get("src") and n.get("fa"):
+                        fa_ = str(n["fa"]).strip()
+                        for v in [n["src"]] + [x for x in (n.get("variants") or []) if isinstance(x, str)][:5]:
+                            if str(v).strip() and all(str(v).strip().lower() != a.lower() for a, _ in names):
+                                names.append((str(v).strip(), fa_))
                 mine = {a.lower() for a, _ in context_glossary(self.context)}
                 names = [(a, b) for a, b in names if a.lower() not in mine and len(a) < 60 and len(b) < 60]
                 self.log(f"analysis via {prov}:{model}: {len(summ)} chars summary, {len(names)} names")
@@ -628,7 +715,7 @@ class Translator:
             self.context = (self.context + ("\n" if self.context else "") + "Auto summary: " + summary)[:CONTEXT_MAX + 600]
         mine = context_glossary(self.context)
         self.glossary = mine + [n for n in names if n[0].lower() not in {a.lower() for a, _ in mine}] + load_glossary()
-        self.names = names
+        self.names = mine + [n for n in names if n[0].lower() not in {a.lower() for a, _ in mine}]
 
     # -- main entry
     def translate(self, texts, indices=None):

@@ -129,6 +129,14 @@ else:
                     log("ensemble: no AI key -> single engine")
             except Exception as e:
                 log("ensemble failed, single engine kept:", repr(e)[:300])
+if mode == "asr" and segs:
+    # whisper repetition loops left over (single engine, or the AI kept them): same line 3+ times within 30 s
+    loops = set(L.repeat_loops([t for _, _, t in segs], [a for a, _, _ in segs]))
+    if loops:
+        log(f"repetition loops: {len(loops)} repeated lines removed")
+        segs = [c for k, c in enumerate(segs) if k not in loops]
+        if conf: conf = [c for k, c in enumerate(conf) if k not in loops]
+        if ens_stats is not None: ens_stats["loops_removed"] = len(loops)
 segs = L.fix_overlaps(segs)
 if flag == "--transcribe-only":
     write_orig(L.cleanup(segs, mode))
@@ -149,30 +157,38 @@ else:
     # 2) translate in blocks of 20 with 4 lines before/after
     res = tr.translate(texts)
     fa = [res.get(i, texts[i]) for i in range(len(texts))]
-    # 3) one more AI pass on weak lines (empty, untranslated, odd length, a name not spelled as decided)
+    names = getattr(tr, "names", names) or names     # the user's «A = B» pairs + the analysis names (with variants)
+    # 3) one more AI pass on weak lines (empty, untranslated, source words left, odd length, a name not spelled as
+    #    decided) - started on another provider than the first pass
     weak = L.weak_lines(texts, fa, names, lang)
     if weak and tr.providers():
         log(f"re-translating {len(weak)} weak lines")
+        tr.ROT = 1
         again = tr.translate(texts, weak)
         for i, t in again.items():
-            if t and t.strip(): fa[i] = t
+            if t and t.strip() and (not (fa[i] or "").strip() or len(L.latin_left(t)) <= len(L.latin_left(fa[i]))): fa[i] = t
         log(f"weak lines left: {len(L.weak_lines(texts, fa, names, lang))}")
-    # 4) no line may stay blank or untranslated: one more try, then Google/Argos line by line, then the source text
-    left = L.untranslated(texts, fa)
+    # 4) no line may stay blank, untranslated or with source words: another provider, then Google/Argos line by
+    #    line, then known names put into Persian letters
+    left = L.untranslated(texts, fa, lang)
     if left:
         log(f"untranslated lines: {len(left)} -> one more try")
         if tr.providers():
+            tr.ROT = 2
             for i, t in tr.translate(texts, left).items():
-                if t and t.strip(): fa[i] = t
-        for i in L.untranslated(texts, fa):
+                if t and t.strip() and (not (fa[i] or "").strip() or len(L.latin_left(t)) <= len(L.latin_left(fa[i]))): fa[i] = t
+        for i in L.untranslated(texts, fa, lang):
             try:
                 t = tr.plain(texts[i]).replace("\n", " ").strip()
-                if t: fa[i] = t
+                if t and (not fa[i] or len(L.latin_left(t)) <= len(L.latin_left(fa[i]))): fa[i] = t
             except Exception as e:
                 log("fallback failed:", e)
+        fa = [L.fix_latin_names(t, names) if t else t for t in fa]
         for i, t in enumerate(fa):
-            if not (t or "").strip(): fa[i] = texts[i]
-        log(f"untranslated lines left: {len(L.untranslated(texts, fa))}")
+            if not (t or "").strip(): fa[i] = texts[i]     # only if every translator failed
+        rest = L.untranslated(texts, fa, lang)
+        log(f"untranslated lines left: {len(rest)}" + (f" {rest[:20]}" if rest else ""))
+    tr.ROT = 0
     fa = L.same_line_same_translation(texts, fa)
     json.dump({"summary": summary, "names": names, "weak": weak}, open("out/analysis.json", "w"), ensure_ascii=False)
 # reading speed is measured on the Persian text: ASR cues get their ends extended into silence, files keep their times

@@ -154,6 +154,63 @@ rep = L.report([(0, 2, "سلام")], [], [], st)
 check("report shows ensemble counts", "دو موتور" in rep and "توافق" in rep)
 check("untranslated detects blank/identical/latin", L.untranslated(["Merhaba", "Nasılsın", "Evet", "1990"],
       ["", "Nasılsın", "سلام", "1990"]) == [0, 1])
+
+# --- (a) source-language words left in Persian lines (real cases from a Turkish film)
+check("fully Turkish line flagged", L.latin_left("Hayırdır Serin?") == ["Hayırdır", "Serin"])
+check("mixed line flagged", L.latin_left("بیایید anlaşالیم") == ["anlaş"])
+check("Turkish letters count", L.latin_left("گفت ğüş") == ["ğüş"])
+check("OK, TV, numbers and short tokens allowed", L.latin_left("باشه OK، TV روشنه، ساعت 10:30 و A") == [])
+check("name left in Latin flagged", L.latin_left("Mirza کجاست؟") == ["Mirza"])
+src = ["Hayırdır Serin?", "Anlaşalım.", "Günaydın.", "Mirza nerede?", "Tamam.", "1990"]
+fa_ = ["Hayırdır Serin?", "بیایید anlaşالیم", "صبح بخیر.", "Mirza کجاست؟", "OK", "1990"]
+check("weak_lines catches identical / mixed / Latin name", L.weak_lines(src, fa_, [], "tr") == [0, 1, 3])
+check("untranslated catches the same lines", L.untranslated(src, fa_, "tr") == [0, 1, 3])
+check("Persian source never flagged for Latin", L.untranslated(["سلام OK"], ["سلام OK test"], "fa") == [])
+check("leftover Latin name -> Persian spelling", L.fix_latin_names("Mirza'ya بگو", [("Mirza", "میرزا")]) == "میرزا بگو")
+
+class EchoTr(L.Translator):
+    """first provider echoes the source (the 1:19-1:56 failure), the second translates"""
+    def __init__(self):
+        super().__init__("", "tr", lambda *a: None); self.GEMINI_KEY = "x"; self.GEMINI_MODELS = ["echo", "good"]
+        self.used = []
+    def _call(self, provider, model, prompt):
+        self.used.append(model)
+        batch = json.loads(prompt[prompt.index("Lines to translate:\n") + 20:prompt.index("\n\nLater lines")])
+        return json.dumps(batch if model == "echo" else ["ترجمه " + str(k) for k in range(len(batch))])
+et = EchoTr()
+r = et.translate(["Hayırdır Serin?", "Anlaşalım.", "Günaydın.", "Gel buraya."])
+check("echoing provider rejected, next provider used", et.used[:2] == ["echo", "good"] and all("ترجمه" in v for v in r.values()))
+et.ROT = 1
+check("ROT=1 starts the retry on another provider", et.providers()[0][1] == "good")
+
+# --- (c) whisper repetition loops
+txt = ["Günaydın."] * 6 + ["Nasılsın?", "İyiyim.", "İyiyim.", "Günaydın."]
+st_ = [0, 4, 8, 12, 16, 20, 30, 34, 38, 42]
+check("6 repeats in 24 s -> 5 extras", L.repeat_loops(txt, st_) == [1, 2, 3, 4, 5])
+check("two in a row is not a loop", L.repeat_loops(["a b", "a b", "c"], [0, 1, 2]) == [])
+check("repeats spread over > 30 s are kept", L.repeat_loops(["Evet."] * 3, [0, 20, 40]) == [])
+check("punctuation/case ignored", L.repeat_loops(["Günaydın.", "günaydın", "GÜNAYDIN!"], [0, 3, 6]) == [1, 2])
+loopP = [words(100 + 4 * k, "Günaydın") for k in range(6)]
+loopS = [words(100, "Günaydın", prob=None), words(108, "Ne oldu sana", step=0.1, prob=None)]
+li, _, _ = E.plan(loopP, loopS)
+check("loop repeats sent to AI as doubtful", [x.get("loop", False) for x in li] == [False] + [True] * 5
+      and all(x["path"] == "ai" for x in li[1:]))
+prl = E.build_prompt(li, [1, 2], "tr", "whisper", "tinyasr")
+check("prompt marks repeats", '"A_repeat": true' in prl)
+cl, _, _, sl = E.apply(li, {1: "Günaydın", 2: "Ne oldu sana", 3: "[nothing]", 4: "Günaydın", 5: "Günaydın"})
+check("loop resolved: repeats only in A removed, B's real line kept",
+      [c[2] for c in cl] == ["Günaydın", "Ne oldu sana"] and sl["ai_removed"] == 4)
+
+# --- (d) names: ASR spelling variants map to one Persian spelling
+nm = [("Aliye", "عالیه"), ("Mirza", "میرزا")]
+check("variant 'Aliya' hits Aliye", L.name_hits("Aliya nerede?", nm) == [("Aliye", "عالیه")])
+check("suffix 'Aliye'nin' hits", L.name_hits("Aliye'nin evi", nm) == [("Aliye", "عالیه")])
+check("unrelated word does not hit", L.name_hits("Ali geldi, mirasyedi", nm) == [])
+check("line with a variant but other Persian spelling is weak",
+      L.weak_lines(["Aliya nerede?"], ["آلیا کجاست؟"], nm, "tr") == [0]
+      and L.weak_lines(["Aliya nerede?"], ["عالیه کجاست؟"], nm, "tr") == [])
+gt = L.Translator("", "tr", lambda *a: None); gt.add_analysis("", nm)
+check("glossary for a variant line includes the name", ("Aliye", "عالیه") in gt.glossary_for(["Alya, gel!"]))
 print("FAILED:" if fails else "ALL PASSED", fails)
 if __name__ == "__main__":
     sys.exit(1 if fails else 0)
