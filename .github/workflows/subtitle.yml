@@ -43,6 +43,14 @@ on:
         description: "Re-burn mode: corrected SRT (Telegram message id or Bale file id, set by the bot)"
         required: false
         default: ""
+      srt_only:
+        description: "1 = translate the SRT only (no film), send back the Persian SRT"
+        required: false
+        default: ""
+      srt_name:
+        description: "Original SRT file name (translate-only mode)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -84,6 +92,7 @@ jobs:
           pip install -q faster-whisper yt-dlp kurigram tgcrypto
 
       - name: Download video
+        if: inputs.srt_only != '1'
         env:
           URL: ${{ inputs.video_url }}
         run: |
@@ -108,12 +117,14 @@ jobs:
       - name: Get corrected SRT
         if: inputs.srt != ''
         run: |
+          mkdir -p in
+          if [ "${{ inputs.srt_only }}" = "1" ]; then OUT=in/en.srt; else OUT=in/fa.srt; fi
           if [ "$PLATFORM" = "bale" ]; then
-            python scripts/bale.py download "${{ inputs.srt }}" in/fa.srt
+            python scripts/bale.py download "${{ inputs.srt }}" $OUT
           else
-            python scripts/tg.py download "$TG_CHAT" "${{ inputs.srt }}" in/fa.srt
+            python scripts/tg.py download "$TG_CHAT" "${{ inputs.srt }}" $OUT
           fi
-          ls -l in/fa.srt
+          ls -l $OUT
 
       - name: Transcribe and translate
         env:
@@ -123,17 +134,31 @@ jobs:
           ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
         run: |
-          if [ -s in/fa.srt ]; then
+          if [ "${{ inputs.srt_only }}" = "1" ]; then
+            python scripts/make_subs.py none none --translate in/en.srt
+          elif [ -s in/fa.srt ]; then
             python scripts/make_subs.py in/src "${{ inputs.model }}" --srt in/fa.srt
           else
             python scripts/make_subs.py in/src "${{ inputs.model }}"
           fi
           cp out/subtitles.fa.srt subtitles.fa.srt
 
+      - name: Send translated SRT
+        if: inputs.srt_only == '1'
+        env:
+          NAME: ${{ inputs.srt_name }}
+        run: |
+          N="${NAME%.*}"; N="${N%.en}"; N="${N%.eng}"; [ -z "$N" ] && N=subtitles
+          cp out/subtitles.fa.srt "$N.fa.srt"
+          if [ "$PLATFORM" = "bale" ]; then S=scripts/bale.py; A=upload_doc; else S=scripts/tg.py; A=upload; fi
+          python $S $A "$TG_CHAT" "$TG_MSG" "$N.fa.srt" "✅ زیرنویس فارسی آماده‌ست (زمان‌بندی همون فایل اصلی)."
+
       - name: Burn subtitles
+        if: inputs.srt_only != '1'
         run: bash scripts/burn.sh in/src "${{ inputs.crf }}"
 
       - name: Publish
+        if: inputs.srt_only != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -178,7 +203,7 @@ jobs:
           fi
 
       - name: Send SRT for fixing
-        if: success() && inputs.tg_chat != '' && inputs.srt == ''
+        if: success() && inputs.tg_chat != '' && inputs.srt == '' && inputs.srt_only != '1'
         env:
           URL: ${{ inputs.video_url }}
         run: |

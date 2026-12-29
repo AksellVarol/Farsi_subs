@@ -59,8 +59,8 @@ def handle(m):
                 [{"text": "🔒 سرور داخلی (تا ۲ گیگ) - غیرفعال", "callback_data": "X:2000"}])
     rows.append([{"text": "⬇️ سرور ۱ (تا ۲۵۶ مگ)", "callback_data": f"L:1:{mid}"}] if size <= 256 else
                 [{"text": "🔒 سرور ۱ (تا ۲۵۶ مگ) - غیرفعال", "callback_data": "X:256"}])
-    rows.append([{"text": "⬇️ سرور ۲ (تا ۱ گیگ)", "callback_data": f"L:2:{mid}"}] if size <= 1000 else
-                [{"text": "🔒 سرور ۲ (تا ۱ گیگ) - غیرفعال", "callback_data": "X:1000"}])
+    rows.append([{"text": "⬇️ سرور ۲ (تا ۱۰۰ مگ)", "callback_data": f"L:2:{mid}"}] if size <= 95 else
+                [{"text": "🔒 سرور ۲ (تا ۱۰۰ مگ) - غیرفعال", "callback_data": "X:100"}])
     rows.append([{"text": "⬇️ سرور ۳ (بدون محدودیت)", "callback_data": f"L:3:{mid}"}])
     rows.append([{"text": "⬇️ سرور ۴ (بدون محدودیت، کندتر)", "callback_data": f"L:4:{mid}"}])
     rows.append([{"text": "⬇️ سرور ۵ (تا ۱۰ گیگ)", "callback_data": f"L:8:{mid}"}])
@@ -77,7 +77,7 @@ def handle_cb(q):
     if not allowed(uid):
         tg("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
     if data.startswith("X:"):
-        cap = {"X:256": "۲۵۶ مگ", "X:2000": "۲ گیگ"}.get(data, "۱ گیگ")
+        cap = {"X:256": "۲۵۶ مگ", "X:2000": "۲ گیگ", "X:100": "۱۰۰ مگ"}.get(data, "۱ گیگ")
         tg("answerCallbackQuery", callback_query_id=q["id"], show_alert="true",
            text=f"🔒 حجم این فایل بیشتر از {cap}ه، این سرور براش فعال نیست. یه سرور دیگه انتخاب کن."); return
     if not data.startswith("L:"):

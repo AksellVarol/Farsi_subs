@@ -138,8 +138,16 @@ def transcribe():
     segs = fixed
     return segs
 
-segs = existing_english()
-print("using embedded subtitle" if segs else "transcribing with whisper", flush=True)
+# Translate-only mode: an English SRT is given without a film; translate it, keep its timecodes.
+TR_SRT = sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == "--translate" else None
+if TR_SRT:
+    segs = parse_srt(read_text(TR_SRT))
+    if not segs:
+        sys.exit("the SRT file has no readable lines")
+    print("translate-only mode:", len(segs), "lines", flush=True)
+else:
+    segs = existing_english()
+    print("using embedded subtitle" if segs else "transcribing with whisper", flush=True)
 if not segs:
     segs = transcribe()
 

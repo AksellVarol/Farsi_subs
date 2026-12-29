@@ -51,7 +51,7 @@ jobs:
           n=$(ls out | wc -l); f1=$(ls out/* | head -1); sz=$(stat -c %s "$f1")
           case "${SERVER:-3}" in
             1) [ "$n" = 1 ] && [ "$sz" -le 256000000 ] && python scripts/quax_upload.py "$f1" > links.txt ;;
-            2) [ "$n" = 1 ] && [ "$sz" -le 1000000000 ] && python scripts/easysend_upload.py "$f1" > links.txt ;;
+            2) [ "$n" = 1 ] && [ "$sz" -le 100000000 ] && python scripts/easysend_upload.py "$f1" > links.txt ;;
             4) python scripts/fichier_upload.py out/* > links.txt ;;
             7) [ "$n" = 1 ] && python scripts/pico_upload.py "$f1" > links.txt ;;
             8) for x in out/*; do python scripts/pixeldrain_upload.py "$x" >> links.txt || exit 1; done ;;

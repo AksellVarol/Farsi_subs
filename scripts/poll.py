@@ -60,6 +60,9 @@ def handle(m):
             "✅ آخرش فیلم با زیرنویس فارسی چسبیده همین‌جا برات میاد.\n"
             "📝 فایل زیرنویس (.srt) هم جدا میاد؛ اگه ویرایشش کنی و در جواب همون پیام بفرستی، دوباره روی فیلم می‌سوزونمش."))
         return
+    rep = m.get("reply_to_message") or {}
+    if not media and is_srt(rep):
+        offer_translate(chat, rep["message_id"], rep); return
     url = re.search(r"https?://\S+", text)
     if media:
         job = {"tg_chat": str(chat), "tg_msg": str(mid), "video_url": ""}
@@ -93,19 +96,37 @@ def reburn(m, chat, mid):
         u = re.search(r"https?://\S+", cap)
         if u: job = {"tg_chat": str(chat), "tg_msg": str(mid), "video_url": u.group(0), "tg_is_link": "1"}
     if not job:
-        tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text=(
-            "📝 فایل زیرنویس رسید، ولی نمی‌دونم مال کدوم فیلمه.\n"
-            "در جواب پیام زیرنویسی که ربات فرستاده (یا پیام خود فیلم) بفرستش."))
+        offer_translate(chat, mid, m)
         return
     PENDING[str(mid)] = {**job, "srt": str(mid)}
     tg("sendMessage", chat_id=chat, reply_to_message_id=mid,
        text="📝 زیرنویس اصلاح‌شده رسید؛ همین رو بدون ترجمهٔ دوباره روی فیلم می‌سوزونم. آخر کار چی برات بفرستم؟",
        reply_markup=json.dumps({"inline_keyboard": [[{"text": "🎞 فیلم با زیرنویس چسبیده", "callback_data": f"D:file:{mid}"}], [{"text": "⬇️ لینک دانلود مستقیم", "callback_data": f"D:link:{mid}"}]]}))
 
+SRT_NAMES = {}
+
+def offer_translate(chat, mid, m):
+    """An SRT with no film: offer to just translate it to Persian."""
+    SRT_NAMES[str(mid)] = (m.get("document") or {}).get("file_name") or "subtitles.srt"
+    tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text=(
+        "📝 فایل زیرنویس رسید.\n"
+        "اگه فقط ترجمه‌ش رو می‌خوای دکمهٔ زیر رو بزن.\n"
+        "اگه می‌خوای روی فیلم بسوزونمش، در جواب پیام فیلم بفرستش."),
+       reply_markup=json.dumps({"inline_keyboard": [[{"text": "🌐 فقط ترجمه به فارسی (بدون فیلم)", "callback_data": f"S:{mid}"}]]}))
+
 def handle_cb(q):
     data, uid = q.get("data", ""), str(q["from"]["id"])
     if OWNER and uid != OWNER:
         tg("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
+    if data.startswith("S:"):
+        src = data[2:]; msg = q["message"]; chat = msg["chat"]["id"]
+        o = msg.get("reply_to_message") or {}
+        name = SRT_NAMES.pop(src, None) or ((o.get("document") or {}).get("file_name")) or "subtitles.srt"
+        dispatch({"tg_chat": str(chat), "tg_msg": src, "video_url": "", "srt": src, "srt_only": "1", "srt_name": name})
+        tg("answerCallbackQuery", callback_query_id=q["id"], text="شروع شد ⏳")
+        tg("editMessageText", chat_id=chat, message_id=msg["message_id"],
+           text="🌐 ترجمه شروع شد؛ چند دقیقه دیگه زیرنویس فارسی همین‌جا میاد.", reply_markup=json.dumps({"inline_keyboard": []}))
+        return
     if not data.startswith("D:"):
         tg("answerCallbackQuery", callback_query_id=q["id"]); return
     _, mode, src = data.split(":", 2)

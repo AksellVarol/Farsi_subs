@@ -1,4 +1,4 @@
-"""Upload one file (<=1 GB) to EasySend (3-day expiry) and print its direct download link.
+"""Upload one file (<=~95 MB: EasySend sits behind Cloudflare, which rejects bigger single uploads with 413) to EasySend (3-day expiry) and print its direct download link.
 usage: easysend_upload.py <file>"""
 import json, subprocess, sys
 f = sys.argv[1]
