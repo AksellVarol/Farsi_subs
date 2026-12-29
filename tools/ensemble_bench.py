@@ -90,9 +90,11 @@ else:
     full = " ".join(c[2] for c in L.words_to_cues(P) if gs <= c[0] < ge)
     res2 = E.run(cut(P), S, tr, "tr", "whisper (20 s removed)", "tinyasr", print)
     if res2:
-        filled = " ".join(c[2] for c, p in zip(res2[0], [x["path"] for x in res2[2]["cues"]]) if p == "gap")
+        inwin = [(c, x["path"]) for c, x in zip(res2[0], res2[2]["cues"]) if gs - 1 <= c[0] < ge + 1]
+        filled = " ".join(c[2] for c, p in inwin)
+        md(f"- synthetic gap window: {sum(1 for _, p in inwin if p == 'gap')} of {len(inwin)} cues there came from gap filling")
         md(f"- synthetic gap {gs:.0f}-{ge:.0f}s: gap_filled {res2[2]['stats']['gap_filled']} cues; "
-           f"WER of the filled text vs whisper's original there: {wer(full, filled):.3f}")
+           f"WER of the window vs whisper's original there: {wer(full, filled):.3f}")
     else:
         md("- synthetic gap: ensemble returned None")
 md(f"- ASR + ensemble wall time: {time.time() - t0:.0f}s")
