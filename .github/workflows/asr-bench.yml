@@ -19,6 +19,10 @@ on:
         description: "1 = also run make_subs end to end (with translation) on 3 minutes of English"
         required: false
         default: "1"
+      turkish:
+        description: "1 = two-engine ensemble test on Turkish FLEURS speech (+ make_subs end to end)"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -33,7 +37,10 @@ jobs:
         with:
           python-version: "3.12"
       - uses: ./.github/actions/asr-setup
+      - name: Ensemble unit tests
+        run: python tools/test_ensemble.py
       - name: Speech-to-text benchmark
+        if: inputs.english == '1' || inputs.persian == '1'
         env:
           BENCH_SECONDS: ${{ inputs.seconds }}
           BENCH_EN: ${{ inputs.english }}
@@ -58,3 +65,12 @@ jobs:
           head -40 out/subtitles.fa.srt
           python -c "import sys;sys.path.insert(0,'scripts');import subs_lib as L,json;s=json.load(open('out/state.json'));print(L.report([(c[0],c[1],c[3]) for c in s['cues']],[],s.get('low',[])))"
           { echo '### make_subs'; echo '```'; cat out/asr.json; echo; head -20 out/subtitles.fa.srt; echo '```'; } >> $GITHUB_STEP_SUMMARY
+      - name: Two-engine ensemble on Turkish speech
+        if: inputs.turkish == '1'
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
+          ZAI_KEY: ${{ secrets.ZAI_KEY }}
+          ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+        run: python tools/ensemble_bench.py

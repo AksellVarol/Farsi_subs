@@ -177,9 +177,14 @@ def whisper_detect(m, audio):
         log("whisper detect_language unavailable:", e); return None
 
 # ---------------------------------------------------------------- entry
-def transcribe(src, lang=None, model=None, context="", workdir="out"):
-    """Returns (cues, lang, engine, conf). cues have the raw word-based timing (cleanup is done by the caller)."""
+LAST = {}   # after transcribe(dual=True): primary/secondary pieces and engines, for scripts/ensemble.py
+
+def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False):
+    """Returns (cues, lang, engine, conf). cues have the raw word-based timing (cleanup is done by the caller).
+    dual: also run the other engine (TinyASR when whisper was primary and TinyASR has a pack for the language, or
+    whisper when TinyASR was primary) and keep both word streams in LAST. A failing second pass is ignored."""
     os.makedirs(workdir, exist_ok=True)
+    LAST.clear()
     model = model or os.environ.get("WHISPER_MODEL") or "large-v3-turbo"
     beam = int(os.environ.get("WHISPER_BEAM", "5"))
     workers = int(os.environ.get("WHISPER_WORKERS", "1"))
@@ -201,15 +206,39 @@ def transcribe(src, lang=None, model=None, context="", workdir="out"):
             engine = "tinyasr"
         else:
             log("TinyASR did not produce text; falling back to whisper")
+    whisper_ok = lambda lg: not lg or lg not in ("ku", "or", "ky")     # languages whisper does not know
     if not pieces:
-        wl = lang if lang and lang not in ("ku", "or", "ky") else None   # languages whisper does not know
-        pieces, det = whisper_transcribe(wav, wl, model, beam, workers)
+        pieces, det = whisper_transcribe(wav, lang if whisper_ok(lang) else None, model, beam, workers)
         lang = lang or det
         engine = f"whisper:{model}"
+    t1 = time.time()
+    info = {}
+    if dual and force == "auto" and pieces:
+        sec, sec_engine = None, ""
+        try:
+            secs = os.path.getsize(wav) / 32000            # 16 kHz mono s16
+            budget = float(os.environ.get("ENSEMBLE_WHISPER_BUDGET", "9000"))   # whisper ~0.6x realtime on the runner
+            if engine == "tinyasr" and whisper_ok(lang) and secs * 0.65 > budget:
+                log(f"second engine skipped: whisper on {secs / 60:.0f} min would exceed {budget:.0f}s")
+            elif engine == "tinyasr" and whisper_ok(lang):
+                sec, _ = whisper_transcribe(wav, lang, model, beam, workers); sec_engine = f"whisper:{model}"
+            elif engine != "tinyasr" and lang in L.TINY_PACK and tiny_bin():
+                if not f32:
+                    f32 = os.path.join(workdir, "_audio.f32"); wav_to_f32(wav, f32)
+                sec = tiny_transcribe(f32, lang, context); sec_engine = "tinyasr"
+            else:
+                log(f"second engine: none available for {lang}")
+        except Exception as e:
+            log("second engine failed (ignored):", repr(e)[:300]); sec = None
+        if sec:
+            LAST.update(primary=pieces, secondary=sec, primary_engine=engine, secondary_engine=sec_engine)
+            info = {"secondary": sec_engine, "secondary_seconds": round(time.time() - t1)}
+            log(f"second engine {sec_engine}: done in {time.time() - t1:.0f}s")
     cues, conf = L.words_to_cues(pieces, with_conf=True)
     log(f"ASR done: engine={engine} lang={lang} cues={len(cues)} in {time.time() - t0:.0f}s")
     with open(os.path.join(workdir, "asr.json"), "w") as f:
-        json.dump({"engine": engine, "lang": lang, "seconds": round(time.time() - t0), "cues": len(cues)}, f)
+        json.dump({"engine": engine, "lang": lang, "seconds": round(time.time() - t0),
+                   "primary_seconds": round(t1 - t0), "cues": len(cues), **info}, f)
     for p in (f32, wav + ".f32"):
         if p and os.path.exists(p): os.remove(p)
     return cues, (lang or "en"), engine, conf

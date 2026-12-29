@@ -136,8 +136,8 @@ def cleanup(cues, mode):
         cues = extend_for_reading(cues)
     return [(a, b, wrap_text(t)) for a, b, t in cues]
 
-def report(cues, locked=(), low=()):
-    """Reading-speed and timing report (Persian, short)."""
+def report(cues, locked=(), low=(), asr_stats=None):
+    """Reading-speed and timing report (Persian, short). asr_stats: the two-engine ensemble counts (make_subs)."""
     fa_num = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
     f = lambda x: str(x).translate(fa_num)
     over, tight, short, longl, ovl, gaps = [], [], [], [], [], []
@@ -153,6 +153,8 @@ def report(cues, locked=(), low=()):
             elif g > 5: gaps.append((i, g))
     lines = [f"📊 گزارش ({f(len(cues))} بلاک، {f(len(locked))} قفل)",
              f"سقف خواندن: {f(CPS_TIGHT)} (هشدار) / {f(CPS_OVER)} (حداکثر) نویسه در ثانیه"]
+    if asr_stats:
+        lines.append(ensemble_line(asr_stats, f))
     def lst(title, items, fmt, cap=25):
         if not items: return
         s = "، ".join(fmt(x) for x in items[:cap]) + (" …" if len(items) > cap else "")
@@ -164,9 +166,18 @@ def report(cues, locked=(), low=()):
     lst("⛔️ همپوشانی", ovl, lambda x: f"{f(x[0])}↔{f(x[0] + 1)} ({f(round(x[1], 2))} ث)")
     lst("🔇 سکوت بیش از ۵ ثانیه", gaps, lambda x: f"بعد از {f(x[0])} ({f(round(x[1], 1))} ث)")
     lst("🤔 تشخیص گفتار کم‌اطمینان (بهتره گوش بدی)", sorted(i + 1 for i in low if i < len(cues)), f)
-    if len(lines) == 2:
+    if len(lines) == (3 if asr_stats else 2):
         lines.append("✅ همه‌ی بلاک‌ها مناسبن.")
     return "\n".join(lines)
+
+def ensemble_line(st, f=lambda x: str(x)):
+    """One Persian line for the two-engine speech recognition counts."""
+    g = lambda k: f(int(st.get(k, 0) or 0))
+    s = (f"🎙 دو موتور ({st.get('primary', '')} + {st.get('secondary', '')}): {g('agreed')} توافق، "
+         f"{g('ai_resolved')} داوری هوش مصنوعی، {g('gap_filled')} جای خالی پر شد")
+    if st.get("ai_removed"): s += f"، {g('ai_removed')} حذف (غیرگفتار)"
+    if st.get("unresolved"): s += f"، {g('unresolved')} بی‌جواب"
+    return s
 
 # ---------------------------------------------------------------- caption keys (context / language / rules)
 CONTEXT_MAX = 1500
@@ -358,6 +369,19 @@ def weak_lines(texts, fa, names=(), src_lang="en"):
                 out.append(i); break
     return out
 
+def untranslated(texts, fa):
+    """Indices whose Persian line is blank or still the source line (letters left untranslated)."""
+    out = []
+    for i, (s, t) in enumerate(zip(texts, fa)):
+        s1, t1 = " ".join((s or "").split()), " ".join((t or "").split())
+        if not t1:
+            out.append(i)
+        elif re.search(r"[^\W\d_]", s1) and t1.casefold() == s1.casefold():
+            out.append(i)
+        elif re.search(r"[A-Za-zÀ-ɏ]", s1) and not re.search(r"[\u0600-\u06FF]", t1) and re.search(r"[A-Za-zÀ-ɏ]{3}", t1):
+            out.append(i)
+    return out
+
 # ---------------------------------------------------------------- AI translation chain
 def load_glossary(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "glossary.tsv")):
     g = []
@@ -494,14 +518,15 @@ class Translator:
             return js["candidates"][0]["content"]["parts"][0]["text"]
         return js["choices"][0]["message"]["content"]
 
-    def ai(self, batch, before, after):
+    def ask(self, prompt, parse, what="block"):
+        """One prompt through the provider chain; parse(text) must return the result or raise ValueError.
+        Dead keys / missing models / repeated 429s are dropped for the rest of the run."""
         import urllib.error
-        prompt = self.build_prompt(batch, before, after)
         last, count_err = "no model left", False
         for prov, model in self.providers():
             try:
-                out = self._parse(self._call(prov, model, prompt), len(batch))
-                self.log(f"  block ok via {prov}:{model}")
+                out = parse(self._call(prov, model, prompt))
+                self.log(f"  {what} ok via {prov}:{model}")
                 return out
             except urllib.error.HTTPError as e:
                 last = f"{model}: HTTP {e.code}"
@@ -522,6 +547,9 @@ class Translator:
                 last = f"{model}: {e}"
                 self.log(f"   {prov} {last}")
         raise RuntimeError(("COUNT " if count_err else "") + last)
+
+    def ai(self, batch, before, after):
+        return self.ask(self.build_prompt(batch, before, after), lambda t: self._parse(t, len(batch)))
 
     # -- free fallbacks
     def google(self, text):

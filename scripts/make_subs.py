@@ -7,7 +7,8 @@ usage:
   make_subs.py <media> <model> --srt fa.srt          re-burn mode: corrected Persian SRT/VTT, no translation
   make_subs.py none none --translate en.srt          translate-only (SRT or VTT), timecodes kept
   make_subs.py <media> <model> --transcribe-only     original-language subtitles only (out/subtitles.orig.*)
-env: SUB_CONTEXT (story context), SUB_RULES ("1 3"), SUB_LANG (forced spoken language code)
+env: SUB_CONTEXT (story context), SUB_RULES ("1 3"), SUB_LANG (forced spoken language code),
+     ASR_ENSEMBLE (1 = both speech engines + AI judge, scripts/ensemble.py; 0 = single engine)
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,12 +51,12 @@ def write_ass(cues, path="out/_fa.ass"):
                 f.write(f"Dialogue: 0,{L.ass_time(a)},{L.ass_time(b)},Default,,0,0,0,,"
                         + "\\N".join(RLE + l + PDF for l in lines) + "\n")
 
-def write_all(fa_cues, src_cues=None, lang="", mode="asr", engine="", low=()):
+def write_all(fa_cues, src_cues=None, lang="", mode="asr", engine="", low=(), asr_stats=None):
     open("out/subtitles.fa.srt", "w", encoding="utf-8").write(L.to_srt(fa_cues))
     open("out/subtitles.fa.txt", "w", encoding="utf-8").write(L.to_txt(fa_cues))
     write_ass(fa_cues)
     state = {"v": 1, "lang": lang, "mode": mode, "engine": engine, "context": CONTEXT_RAW, "rules": RULES,
-             "locked": [], "hist": [], "low": list(low),
+             "locked": [], "hist": [], "low": list(low), **({"asr_stats": asr_stats} if asr_stats else {}),
              "cues": [[round(a, 3), round(b, 3), (src_cues[i][2] if src_cues else ""), t]
                       for i, (a, b, t) in enumerate(fa_cues)]}
     json.dump(state, open("out/state.json", "w", encoding="utf-8"), ensure_ascii=False)
@@ -86,6 +87,7 @@ if flag == "--srt":
 
 # ---- source cues
 engine, mode, conf = "", "asr", None
+tr, summary, names, analyzed, ens_stats = None, "", [], False, None
 if flag == "--translate":
     segs = L.parse_subs(L.read_text(arg))
     if not segs:
@@ -98,9 +100,35 @@ else:
         log("using embedded subtitle"); lang, mode, engine = "en", "keep", "embedded"
     else:
         import asr
-        segs, lang, engine, conf = asr.transcribe(src, FORCED, model, CONTEXT)
+        dual = os.environ.get("ASR_ENSEMBLE", "1") == "1" and flag != "--transcribe-only"
+        segs, lang, engine, conf = asr.transcribe(src, FORCED, model, CONTEXT, dual=dual)
         if not segs:
             sys.exit("no speech found")
+        if asr.LAST.get("secondary"):
+            # both engines ran: agreeing lines stay, the AI decides the rest and fills what the primary missed
+            try:
+                import ensemble
+                tr = L.Translator(CONTEXT, lang, log)
+                if tr.providers():
+                    if os.environ.get("SUB_ANALYZE", "1") == "1":
+                        summary, names = tr.analyze([" ".join(t.split()) for _, _, t in segs])
+                        tr.add_analysis(summary, names); analyzed = True
+                    res = ensemble.run(asr.LAST["primary"], asr.LAST["secondary"], tr, lang,
+                                       asr.LAST["primary_engine"], asr.LAST["secondary_engine"], log)
+                    if res:
+                        segs, conf, detail = res
+                        ens_stats = detail["stats"]
+                        json.dump(detail, open("out/ensemble.json", "w", encoding="utf-8"), ensure_ascii=False)
+                        try:
+                            a = json.load(open("out/asr.json")); a["ensemble"] = ens_stats
+                            json.dump(a, open("out/asr.json", "w"))
+                        except Exception:
+                            pass
+                        log(L.ensemble_line(ens_stats))
+                else:
+                    log("ensemble: no AI key -> single engine")
+            except Exception as e:
+                log("ensemble failed, single engine kept:", repr(e)[:300])
 segs = L.fix_overlaps(segs)
 if flag == "--transcribe-only":
     write_orig(L.cleanup(segs, mode))
@@ -113,10 +141,11 @@ if lang == "fa":
     log("spoken language is Persian: no translation needed")
     fa = texts[:]
 else:
-    tr = L.Translator(CONTEXT, lang, log)
+    tr = tr or L.Translator(CONTEXT, lang, log)
     # 1) read the whole file first: story summary + one Persian spelling per name (merged with the user's context)
-    summary, names = tr.analyze(texts) if os.environ.get("SUB_ANALYZE", "1") == "1" else ("", [])
-    tr.add_analysis(summary, names)
+    if not analyzed:
+        summary, names = tr.analyze(texts) if os.environ.get("SUB_ANALYZE", "1") == "1" else ("", [])
+        tr.add_analysis(summary, names)
     # 2) translate in blocks of 20 with 4 lines before/after
     res = tr.translate(texts)
     fa = [res.get(i, texts[i]) for i in range(len(texts))]
@@ -128,6 +157,22 @@ else:
         for i, t in again.items():
             if t and t.strip(): fa[i] = t
         log(f"weak lines left: {len(L.weak_lines(texts, fa, names, lang))}")
+    # 4) no line may stay blank or untranslated: one more try, then Google/Argos line by line, then the source text
+    left = L.untranslated(texts, fa)
+    if left:
+        log(f"untranslated lines: {len(left)} -> one more try")
+        if tr.providers():
+            for i, t in tr.translate(texts, left).items():
+                if t and t.strip(): fa[i] = t
+        for i in L.untranslated(texts, fa):
+            try:
+                t = tr.plain(texts[i]).replace("\n", " ").strip()
+                if t: fa[i] = t
+            except Exception as e:
+                log("fallback failed:", e)
+        for i, t in enumerate(fa):
+            if not (t or "").strip(): fa[i] = texts[i]
+        log(f"untranslated lines left: {len(L.untranslated(texts, fa))}")
     fa = L.same_line_same_translation(texts, fa)
     json.dump({"summary": summary, "names": names, "weak": weak}, open("out/analysis.json", "w"), ensure_ascii=False)
 # reading speed is measured on the Persian text: ASR cues get their ends extended into silence, files keep their times
@@ -137,4 +182,4 @@ write_orig([(a, b, L.wrap_text(s)) for a, b, s in src_cues])
 json.dump({"lang": lang, "engine": engine}, open("out/orig.json", "w"))
 low = [i for i, c in enumerate(conf or []) if c is not None and c < L.LOW_CONF]
 if low: log(f"low-confidence speech lines: {len(low)}")
-write_all(fa_cues, src_cues, lang, mode, engine, low)
+write_all(fa_cues, src_cues, lang, mode, engine, low, ens_stats)
