@@ -36,7 +36,7 @@ def _gh(path, method="GET", body=None, accept="application/vnd.github+json"):
     repo = os.environ["GITHUB_REPOSITORY"]; tok = os.environ.get("GH_TOKEN") or os.environ["GITHUB_TOKEN"]
     req = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}", method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Authorization": f"Bearer {tok}", "Accept": accept})
+                                 headers={"Authorization": f"Bearer {tok}", "Accept": accept, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
@@ -59,11 +59,11 @@ def load(pid):
     except urllib.error.HTTPError as e:
         if e.code == 404: return None
         raise
-    return unseal(raw)
+    return unseal(base64.b64decode(raw.strip()))   # the file holds ASCII base64 (no raw binary on the wire)
 
 def save(pid, obj):
     path = f"contents/s/{_safe(pid)}.bin"
-    data = base64.b64encode(seal(obj)).decode()
+    data = base64.b64encode(base64.b64encode(seal(obj))).decode()
     for attempt in range(4):
         sha = None
         try:
