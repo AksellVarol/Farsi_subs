@@ -91,28 +91,18 @@ def tiny_transcribe(f32, lang, context=""):
     return pieces if n else None
 
 # ---------------------------------------------------------------- whisper
-_W = None
-def _whisper_worker_init(model, threads):
-    global _W
-    from faster_whisper import WhisperModel
-    _W = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=threads)
-
-def _whisper_chunk(args):
-    f32, s0, s1, lang, beam = args
+def whisper_chunk_cli(argv):
+    """Child process for one chunk: asr.py --chunk <f32> <s0> <s1> <lang|-> <beam> <model> <threads> <out.json>"""
+    f32, s0, s1, lang, beam, model, threads, out = argv
     import numpy as np
+    from faster_whisper import WhisperModel
+    m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=int(threads))
+    s0, s1 = int(s0), int(s1)
     audio = np.memmap(f32, dtype=np.float32, mode="r")[s0:s1].copy()
-    it, info = _W.transcribe(audio, language=lang, vad_filter=True, beam_size=beam, word_timestamps=True,
-                             condition_on_previous_text=True)
-    off = s0 / 16000
-    return [seg_piece(s, off) for s in it], info.language
-
-def seg_piece(s, off=0.0):
-    """Word tuples with an effective probability: a segment whisper itself doubts (avg_logprob < -1 or
-    no_speech_prob > 0.6) caps its words at 0.3, so the cue is flagged as low confidence."""
-    doubt = (s.avg_logprob is not None and s.avg_logprob < -1.0) or (s.no_speech_prob or 0) > 0.6
-    ws = [(w.start + off, w.end + off, w.word, min(w.probability, 0.3) if doubt else w.probability)
-          for w in (s.words or []) if w.word.strip()]
-    return ws if ws else (s.start + off, s.end + off, s.text.strip(), 0.3 if doubt else None)
+    it, info = m.transcribe(audio, language=None if lang == "-" else lang, vad_filter=True, beam_size=int(beam),
+                            word_timestamps=True)
+    pieces = [seg_piece(x, s0 / 16000) for x in it]
+    json.dump({"lang": info.language, "pieces": pieces}, open(out, "w"))
 
 def cut_points(audio, chunk_sec=600, window=120, min_gap=0.3):
     """Chunk borders in the middle of silences (never inside speech), about every chunk_sec seconds."""
@@ -157,9 +147,17 @@ def whisper_transcribe(wav, lang, model, beam, workers):
     jobs = [(f32, bounds[i], bounds[i + 1], lang, beam) for i in range(len(bounds) - 1)]
     threads = max(1, cores // workers)
     log(f"whisper parallel: {len(jobs)} chunks, {workers} workers x {threads} threads, cuts {[round(c) for c in cuts]}")
-    import multiprocessing as mp
-    with mp.get_context("spawn").Pool(workers, _whisper_worker_init, (model, threads)) as pool:
-        res = pool.map(_whisper_chunk, jobs, chunksize=1)
+    # each chunk in its own process (separate model, its own threads); results merged in time order
+    from concurrent.futures import ThreadPoolExecutor
+    def one(k):
+        f32_, s0, s1, lg, bm = jobs[k]; out = f"{wav}.chunk{k}.json"
+        subprocess.run([sys.executable, os.path.abspath(__file__), "--chunk", f32_, str(s0), str(s1), lg or "-", str(bm),
+                        model, str(threads), out], check=True)
+        d = json.load(open(out)); os.remove(out)
+        return [tuple(w) if isinstance(w, list) and w and not isinstance(w[0], list) else [tuple(x) for x in w]
+                for w in d["pieces"]], d["lang"]
+    with ThreadPoolExecutor(workers) as ex:
+        res = list(ex.map(one, range(len(jobs))))
     pieces = [p for r, _ in res for p in r]
     return pieces, lang
 
@@ -208,6 +206,8 @@ def transcribe(src, lang=None, model=None, context="", workdir="out"):
         if p and os.path.exists(p): os.remove(p)
     return cues, (lang or "en"), engine, conf
 
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--chunk":
+    whisper_chunk_cli(sys.argv[2:]); sys.exit(0)
 if __name__ == "__main__":
     # usage: asr.py <media> [lang]   -> prints SRT (debug/benchmark)
     c, l, e, _ = transcribe(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != "auto" else None)

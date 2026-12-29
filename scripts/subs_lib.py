@@ -488,7 +488,7 @@ class Translator:
             body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
             hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + self.FREEMODEL_KEY, "User-Agent": "farsi-subs/1.0"}
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=hdr)
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=120) as r:
             js = json.loads(r.read().decode())
         if provider == "gemini":
             return js["candidates"][0]["content"]["parts"][0]["text"]
