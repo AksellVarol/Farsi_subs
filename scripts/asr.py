@@ -1,0 +1,214 @@
+"""Speech to text for the bots: TinyASR (Telegram, GPL-3.0, https://github.com/dkaraush/tinyasr) or faster-whisper,
+picked per language from the FLEURS benchmark (subs_lib.TINY_BETTER), with automatic fallback to whisper.
+Language: forced by the user, else detected once on the first speech (tinylid, else whisper)."""
+import gzip, json, os, shutil, subprocess, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import subs_lib as L
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+HF = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/"
+
+def log(*a):
+    print(*a, flush=True)
+
+def tiny_bin():
+    p = os.environ.get("TINYASR_BIN") or os.path.join(ROOT, "tools", "bin", "tinyasr-cli")
+    return p if os.path.isfile(p) and os.access(p, os.X_OK) else None
+
+def tiny_dir():
+    d = os.environ.get("TINYASR_MODELS") or os.path.expanduser("~/.cache/tinyasr")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+def tiny_file(name):
+    """models/<name>.gz from Hugging Face, unpacked into the cache dir (kept by actions/cache)."""
+    out = os.path.join(tiny_dir(), name)
+    if os.path.exists(out) and os.path.getsize(out) > 0:
+        return out
+    try:
+        log("downloading TinyASR", name)
+        with urllib.request.urlopen(HF + name + ".gz", timeout=300) as r, open(out + ".part", "wb") as f:
+            with gzip.GzipFile(fileobj=r) as g:
+                shutil.copyfileobj(g, f)
+        os.replace(out + ".part", out)
+        return out
+    except Exception as e:
+        log("TinyASR download failed", name, e)
+        return None
+
+def extract_wav(src, wav):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:a:0", "-ac", "1", "-ar", "16000",
+                    "-c:a", "pcm_s16le", wav], check=True)
+
+def wav_to_f32(wav, f32):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-f", "f32le", "-ac", "1", "-ar", "16000", f32], check=True)
+
+def load_wav(wav):
+    import numpy as np, wave
+    with wave.open(wav) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
+
+# ---------------------------------------------------------------- TinyASR
+def tiny_lid(f32):
+    b = tiny_bin(); lid = tiny_file("tinylid.bin"); vad = tiny_file("silero_vad.onnx")
+    if not (b and lid and vad):
+        return None
+    try:
+        r = subprocess.run([b, "lid", lid, vad, f32], capture_output=True, text=True, timeout=600)
+        code, p = r.stdout.split()[:2]
+        log("tinylid:", code, p)
+        return None if code == "none" else code.split("-")[0].lower()
+    except Exception as e:
+        log("tinylid failed", e)
+        return None
+
+def tiny_transcribe(f32, lang, context=""):
+    b = tiny_bin(); pack = L.TINY_PACK.get(lang)
+    if not (b and pack):
+        return None
+    model = tiny_file(pack + ".tzf"); vad = tiny_file("silero_vad.onnx")
+    if not (model and vad):
+        return None
+    cmd = [b, "asr", model, vad, f32, lang]
+    if context.strip():
+        cp = f32 + ".ctx.txt"; open(cp, "w", encoding="utf-8").write(context); cmd.append(cp)
+    t0 = time.time()
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    pieces = []
+    for line in p.stdout:
+        line = line.strip()
+        if line.startswith("["):
+            ws = json.loads(line)
+            pieces.append([(w["start"], w["end"], ("" if w["join"] else " ") + w["text"]) for w in ws
+                           if w["text"].strip()])
+            if len(pieces) % 50 == 0:
+                log(f"  tinyasr {pieces[-1][-1][1] if pieces[-1] else 0:.0f}s" if pieces[-1] else "  tinyasr ...")
+    err = p.stderr.read(); p.wait()
+    if p.returncode != 0:
+        log("tinyasr failed:", err[-500:]); return None
+    n = sum(len(x) for x in pieces)
+    log(f"tinyasr: {n} words in {time.time() - t0:.0f}s ({pack}, {lang})")
+    return pieces if n else None
+
+# ---------------------------------------------------------------- whisper
+_W = None
+def _whisper_worker_init(model, threads):
+    global _W
+    from faster_whisper import WhisperModel
+    _W = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=threads)
+
+def _whisper_chunk(args):
+    f32, s0, s1, lang, beam = args
+    import numpy as np
+    audio = np.memmap(f32, dtype=np.float32, mode="r")[s0:s1].copy()
+    it, info = _W.transcribe(audio, language=lang, vad_filter=True, beam_size=beam, word_timestamps=True,
+                             condition_on_previous_text=True)
+    off = s0 / 16000
+    return [seg_piece(s, off) for s in it], info.language
+
+def seg_piece(s, off=0.0):
+    """Word tuples with an effective probability: a segment whisper itself doubts (avg_logprob < -1 or
+    no_speech_prob > 0.6) caps its words at 0.3, so the cue is flagged as low confidence."""
+    doubt = (s.avg_logprob is not None and s.avg_logprob < -1.0) or (s.no_speech_prob or 0) > 0.6
+    ws = [(w.start + off, w.end + off, w.word, min(w.probability, 0.3) if doubt else w.probability)
+          for w in (s.words or []) if w.word.strip()]
+    return ws if ws else (s.start + off, s.end + off, s.text.strip(), 0.3 if doubt else None)
+
+def cut_points(audio, chunk_sec=600, window=120, min_gap=0.3):
+    """Chunk borders in the middle of silences (never inside speech), about every chunk_sec seconds."""
+    from faster_whisper.vad import get_speech_timestamps, VadOptions
+    sp = get_speech_timestamps(audio, VadOptions())
+    gaps = [((sp[i]["end"] + sp[i + 1]["start"]) / 2 / 16000, (sp[i + 1]["start"] - sp[i]["end"]) / 16000)
+            for i in range(len(sp) - 1) if (sp[i + 1]["start"] - sp[i]["end"]) / 16000 >= min_gap]
+    total = len(audio) / 16000; cuts = []; t = chunk_sec
+    while t < total - chunk_sec / 3:
+        near = [g for g in gaps if abs(g[0] - t) <= window and (not cuts or g[0] > cuts[-1] + 60)]
+        if near:
+            best = max(near, key=lambda g: (min(g[1], 2.0), -abs(g[0] - t)))   # a real pause, close to the target
+            cuts.append(best[0]); t = best[0] + chunk_sec
+        else:
+            t += window
+    return cuts
+
+def whisper_transcribe(wav, lang, model, beam, workers):
+    import numpy as np
+    audio = load_wav(wav)
+    cores = os.cpu_count() or 4
+    if workers <= 1 or len(audio) < 16000 * 900:
+        from faster_whisper import WhisperModel
+        m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=cores)
+        if not lang:
+            lang = whisper_detect(m, audio)
+        it, info = m.transcribe(audio, language=lang, vad_filter=True, beam_size=beam, word_timestamps=True)
+        log("whisper language:", info.language, "duration:", round(info.duration))
+        pieces = []
+        for s in it:
+            pieces.append(seg_piece(s))
+            if len(pieces) % 100 == 0:
+                log(f"  {s.end:.0f}s / {info.duration:.0f}s")
+        return pieces, info.language
+    # parallel: chunks cut at silences, each worker its own model and threads
+    if not lang:
+        from faster_whisper import WhisperModel
+        lang = whisper_detect(WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=cores), audio)
+    f32 = wav + ".f32"; audio.tofile(f32)
+    cuts = cut_points(audio)
+    bounds = [0] + [int(c * 16000) for c in cuts] + [len(audio)]
+    jobs = [(f32, bounds[i], bounds[i + 1], lang, beam) for i in range(len(bounds) - 1)]
+    threads = max(1, cores // workers)
+    log(f"whisper parallel: {len(jobs)} chunks, {workers} workers x {threads} threads, cuts {[round(c) for c in cuts]}")
+    import multiprocessing as mp
+    with mp.get_context("spawn").Pool(workers, _whisper_worker_init, (model, threads)) as pool:
+        res = pool.map(_whisper_chunk, jobs, chunksize=1)
+    pieces = [p for r, _ in res for p in r]
+    return pieces, lang
+
+def whisper_detect(m, audio):
+    try:
+        lang, p, _ = m.detect_language(audio, vad_filter=True, language_detection_segments=2)
+        log("whisper detect:", lang, round(p, 2)); return lang
+    except Exception as e:
+        log("whisper detect_language unavailable:", e); return None
+
+# ---------------------------------------------------------------- entry
+def transcribe(src, lang=None, model=None, context="", workdir="out"):
+    """Returns (cues, lang, engine, conf). cues have the raw word-based timing (cleanup is done by the caller)."""
+    os.makedirs(workdir, exist_ok=True)
+    model = model or os.environ.get("WHISPER_MODEL") or "large-v3-turbo"
+    beam = int(os.environ.get("WHISPER_BEAM", "5"))
+    workers = int(os.environ.get("WHISPER_WORKERS", "1"))
+    force = (os.environ.get("ASR_ENGINE") or "auto").lower()
+    wav = os.path.join(workdir, "_audio.wav"); extract_wav(src, wav)
+    f32 = None
+    t0 = time.time()
+    if force != "whisper" and tiny_bin():
+        f32 = os.path.join(workdir, "_audio.f32"); wav_to_f32(wav, f32)
+        if not lang:
+            lang = tiny_lid(f32)
+    elif force != "whisper":
+        log("TinyASR binary not available; using whisper")
+    engine = "whisper"
+    pieces = None
+    if f32 and lang and (force == "tinyasr" or L.pick_engine(lang) == "tinyasr"):
+        pieces = tiny_transcribe(f32, lang, context)
+        if pieces:
+            engine = "tinyasr"
+        else:
+            log("TinyASR did not produce text; falling back to whisper")
+    if not pieces:
+        wl = lang if lang and lang not in ("ku", "or", "ky") else None   # languages whisper does not know
+        pieces, det = whisper_transcribe(wav, wl, model, beam, workers)
+        lang = lang or det
+        engine = f"whisper:{model}"
+    cues, conf = L.words_to_cues(pieces, with_conf=True)
+    log(f"ASR done: engine={engine} lang={lang} cues={len(cues)} in {time.time() - t0:.0f}s")
+    with open(os.path.join(workdir, "asr.json"), "w") as f:
+        json.dump({"engine": engine, "lang": lang, "seconds": round(time.time() - t0), "cues": len(cues)}, f)
+    for p in (f32, wav + ".f32"):
+        if p and os.path.exists(p): os.remove(p)
+    return cues, (lang or "en"), engine, conf
+
+if __name__ == "__main__":
+    # usage: asr.py <media> [lang]   -> prints SRT (debug/benchmark)
+    c, l, e, _ = transcribe(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != "auto" else None)
+    print(L.to_srt(c))

@@ -11,6 +11,10 @@ for attempt in range(3):
     try:
         fid = json.loads(r.stdout)["id"]
         print(f"https://pixeldrain.com/api/file/{fid}?download")
+        # same file without ?download streams in the browser (online play)
+        if os.path.splitext(f)[1].lower() in (".mp4", ".mkv", ".webm", ".mov", ".m4v", ".mp3", ".m4a", ".ogg", ".opus", ".wav", ".flac", ".aac"):
+            with open("play.txt", "a") as o:
+                o.write(f"https://pixeldrain.com/api/file/{fid}\n")
         with open("pd.txt", "a") as o:
             o.write(f"{int(time.time())} {fid}\n")
         sys.exit(0)

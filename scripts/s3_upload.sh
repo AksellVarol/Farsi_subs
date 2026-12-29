@@ -22,4 +22,9 @@ for f in "$@"; do
   k="$d/$(python3 -c "import sys,urllib.parse as u;print(u.quote(sys.argv[1]))" "$n")"
   aws s3 cp "$f" "s3://$B/$k" --endpoint-url $E --content-disposition "$cd_hdr" --only-show-errors >&2
   aws s3 presign "s3://$B/$k" --endpoint-url $E --expires-in 43200
+  # online-play link (inline presign) for one video/audio file; needs boto3, skipped quietly without it
+  if [ "$#" = 1 ]; then
+    python3 "$(dirname "$0")/s3_presign_inline.py" "$E" "$B" "$k" "$n" > play.txt 2>/dev/null || rm -f play.txt
+    [ -s play.txt ] || rm -f play.txt
+  fi
 done

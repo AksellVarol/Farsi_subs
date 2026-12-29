@@ -10,6 +10,18 @@ on:
       server:
         required: false
         default: "3"
+      mode:
+        description: "download (default) / audio (audio only, link) / transcript (speech to text)"
+        required: false
+        default: "download"
+      lang:
+        description: "spoken language for transcript; empty = detect"
+        required: false
+        default: ""
+      translate:
+        description: "1 = transcript also translated to Persian"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -28,18 +40,20 @@ jobs:
       TIGRIS_KEY: ${{ secrets.LINK_BOT_TOKEN1 }}
       YEAP_KEY: ${{ secrets.LINK_BOT_TOKEN2 }}
       PIXELDRAIN_KEY: ${{ secrets.PIXELDRAIN_KEY }}
+      MODE: ${{ inputs.mode || 'download' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q kurigram tgcrypto
+      - run: pip install -q kurigram tgcrypto boto3
       - name: Download from Telegram
         run: |
           mkdir -p in out
           python scripts/tg.py download "$CHAT" "$MSG" in/
           ls -lh in
       - name: Upload to servers
+        if: env.MODE == 'download'
         run: |
           f=$(ls in/* | head -1); name=$(basename "$f")
           if [ "$SERVER" != 8 ] && [ "$(stat -c %s "$f")" -gt 2000000000 ]; then
@@ -60,24 +74,73 @@ jobs:
           esac
           cat links.txt
           test -s links.txt
+      - name: Extract audio and upload (Picofile, then Tigris, then Yeap)
+        if: env.MODE == 'audio'
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          f=$(ls in/* | head -1); b=$(basename "$f"); b="${b%.*}"
+          c=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$f" | head -1)
+          echo "audio codec: $c"
+          case "$c" in
+            aac) ffmpeg -v error -y -i "$f" -map 0:a:0 -vn -c:a copy "out/$b.m4a" || rm -f "out/$b.m4a" ;;
+            mp3) ffmpeg -v error -y -i "$f" -map 0:a:0 -vn -c:a copy "out/$b.mp3" || rm -f "out/$b.mp3" ;;
+          esac
+          ls out/* >/dev/null 2>&1 || ffmpeg -v error -y -i "$f" -map 0:a:0 -vn -c:a aac -b:a 128k "out/$b.m4a"
+          rm -rf in; a=$(ls out/* | head -1); ls -lh out
+          for s in 7 5 6; do
+            rm -f links.txt play.txt
+            if [ $s = 7 ]; then python scripts/pico_upload.py "$a" > links.txt || true
+            elif [ $s = 5 ] && [ -n "$TIGRIS_KEY" ]; then bash scripts/s3_upload.sh 5 "$a" > links.txt || true
+            elif [ $s = 6 ] && [ -n "$YEAP_KEY" ]; then bash scripts/s3_upload.sh 6 "$a" > links.txt || true
+            fi
+            if [ -s links.txt ]; then echo "LINK_SRV=$s" >> $GITHUB_ENV; break; fi
+            echo "server $s failed"
+          done
+          cat links.txt; test -s links.txt
       - name: Send link
+        if: env.MODE != 'transcript'
         run: python scripts/link_reply.py "$CHAT" "$MSG" links.txt
+      - name: Speech-to-text engines (TinyASR + whisper, cached)
+        if: env.MODE == 'transcript'
+        uses: ./.github/actions/asr-setup
+      - name: Transcript (and Persian translation)
+        if: env.MODE == 'transcript'
+        env:
+          SUB_LANG: ${{ inputs.lang }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
+          ZAI_KEY: ${{ secrets.ZAI_KEY }}
+          ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+        run: |
+          f=$(ls in/* | head -1); b=$(basename "$f"); b="${b%.*}"
+          if [ "${{ inputs.translate }}" = "1" ]; then python scripts/make_subs.py "$f" large-v3-turbo
+          else python scripts/make_subs.py "$f" large-v3-turbo --transcribe-only; fi
+          ENG=$(python -c "import json;d=json.load(open('out/orig.json'));print(d['engine'].split(':')[0], d['lang'])" 2>/dev/null || echo "")
+          cp out/subtitles.orig.txt "$b.txt"; cp out/subtitles.orig.srt "$b.srt"
+          python scripts/tg.py upload "$CHAT" "$MSG" "$b.txt" "📝 متن گفتار (زبان اصلی) · 🎙 $ENG"
+          python scripts/tg.py upload "$CHAT" "$MSG" "$b.srt" "⏱ زیرنویس زمان‌دار (زبان اصلی)"
+          if [ "${{ inputs.translate }}" = "1" ]; then
+            cp out/subtitles.fa.txt "$b.fa.txt"; cp out/subtitles.fa.srt "$b.fa.srt"
+            python scripts/tg.py upload "$CHAT" "$MSG" "$b.fa.txt" "🌐 ترجمه فارسی (متن)"
+            python scripts/tg.py upload "$CHAT" "$MSG" "$b.fa.srt" "🌐 ترجمه فارسی (زیرنویس)"
+          fi
       - name: Record for 12h cleanup
-        if: inputs.server == '3' || inputs.server == ''
+        if: env.MODE == 'download' && (inputs.server == '3' || inputs.server == '')
         run: |
           git pull -q --rebase || true
           echo "$(date +%s) $(head -1 links.txt | cut -d/ -f4)" >> bins.txt
           git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
           git add bins.txt; git commit -qm "track bin" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Record Picofile entry for 12h cleanup
-        if: inputs.server == '7'
+        if: (env.MODE == 'download' && inputs.server == '7') || (env.MODE == 'audio' && env.LINK_SRV == '7')
         run: |
           git pull -q --rebase || true
           cat pico.txt >> pico_entries.txt
           git config user.name link-bot; git config user.email link-bot@users.noreply.github.com
           git add pico_entries.txt; git commit -qm "track picofile entry" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Record Pixeldrain files for 12h cleanup
-        if: inputs.server == '8'
+        if: env.MODE == 'download' && inputs.server == '8'
         run: |
           git pull -q --rebase || true
           cat pd.txt >> pd_entries.txt
@@ -85,4 +148,8 @@ jobs:
           git add pd_entries.txt; git commit -qm "track pixeldrain" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Report failure
         if: failure()
-        run: python scripts/tg.py send "$CHAT" "$MSG" "❌ ساخت لینک انجام نشد. دوباره بفرست."
+        run: |
+          if [ "$MODE" = transcript ]; then T="❌ متن گفتار ساخته نشد. دوباره امتحان کن."
+          elif [ "$MODE" = audio ]; then T="❌ جدا کردن صدا انجام نشد. دوباره امتحان کن."
+          else T="❌ ساخت لینک انجام نشد. دوباره بفرست."; fi
+          python scripts/tg.py send "$CHAT" "$MSG" "$T"

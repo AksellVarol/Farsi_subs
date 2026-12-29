@@ -1,0 +1,60 @@
+name: ASR benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "English test length in seconds"
+        required: false
+        default: "1200"
+      english:
+        description: "1 = run the English timing test"
+        required: false
+        default: "1"
+      persian:
+        description: "1 = run the Persian FLEURS accuracy test"
+        required: false
+        default: "1"
+      subs:
+        description: "1 = also run make_subs end to end (with translation) on 3 minutes of English"
+        required: false
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/asr-setup
+      - name: Speech-to-text benchmark
+        env:
+          BENCH_SECONDS: ${{ inputs.seconds }}
+          BENCH_EN: ${{ inputs.english }}
+          BENCH_FA: ${{ inputs.persian }}
+        run: python tools/asr_bench.py
+      - name: make_subs end to end (no Telegram)
+        if: inputs.subs == '1'
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
+          ZAI_KEY: ${{ secrets.ZAI_KEY }}
+          ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          SUB_CONTEXT: "Pride and Prejudice audiobook; Mr. Bennet = آقای بنت، Mrs. Bennet = خانم بنت"
+        run: |
+          [ -f en.mp3 ] || curl -sL https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_01-03_austen_64kb.mp3 -o en.mp3
+          ffmpeg -v error -y -i en.mp3 -t 180 -c copy clip.mp3
+          rm -rf out; start=$(date +%s)
+          python scripts/make_subs.py clip.mp3 large-v3-turbo
+          echo "make_subs took $(( $(date +%s) - start ))s"
+          cat out/asr.json; echo; cat out/analysis.json; echo
+          head -40 out/subtitles.fa.srt
+          python -c "import sys;sys.path.insert(0,'scripts');import subs_lib as L,json;s=json.load(open('out/state.json'));print(L.report([(c[0],c[1],c[3]) for c in s['cues']],[],s.get('low',[])))"
+          { echo '### make_subs'; echo '```'; cat out/asr.json; echo; head -20 out/subtitles.fa.srt; echo '```'; } >> $GITHUB_STEP_SUMMARY

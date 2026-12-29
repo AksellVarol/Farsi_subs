@@ -8,9 +8,9 @@ on:
         required: false
         default: ""
       model:
-        description: "Whisper model: small (fast) / medium (better) / large-v3-turbo"
+        description: "Whisper model: small (fast) / medium / large-v3-turbo (best)"
         required: false
-        default: "medium"
+        default: "large-v3-turbo"
       crf:
         description: "Video quality (lower = better, bigger). 20-26"
         required: false
@@ -51,6 +51,18 @@ on:
         description: "Original SRT file name (translate-only mode)"
         required: false
         default: ""
+      lang:
+        description: "Spoken language code (tr, en, fa, es, de ...); empty = detect"
+        required: false
+        default: ""
+      context:
+        description: "Story context for the translation (tone, names), max 1500 chars"
+        required: false
+        default: ""
+      input_kind:
+        description: "audio = audio file (subtitles + text, no burning); vtt = WebVTT input"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -70,6 +82,11 @@ jobs:
       TIGRIS_KEY: ${{ secrets.SUB_TIGRIS_KEY }}
       PIXELDRAIN_KEY: ${{ secrets.SUB_PIXELDRAIN_KEY }}
       PLATFORM: ${{ inputs.platform }}
+      SUB_LANG: ${{ inputs.lang }}
+      SUB_CONTEXT: ${{ inputs.context }}
+      WHISPER_MODEL: ${{ inputs.model }}
+      PID: r${{ github.run_id }}
+      HELP_CAP: "✏️ برای ویرایش، دستور رو در جواب همین فایل بفرست؛ فهرست دستورها: «راهنما».\n🔁 فایل اصلاح‌شده (.srt) رو هم می‌تونی در جواب همین پیام بفرستی تا روی فیلم بسوزونم."
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -89,7 +106,13 @@ jobs:
           if ! fc-list | grep -qi vazirmatn; then
             curl -sL -o fonts/Vazirmatn-Bold.ttf https://github.com/rastikerdar/vazirmatn/raw/master/fonts/ttf/Vazirmatn-Bold.ttf
           fi
-          pip install -q faster-whisper yt-dlp kurigram tgcrypto
+          pip install -q faster-whisper yt-dlp kurigram tgcrypto boto3
+
+      - name: Speech-to-text engines (TinyASR + whisper, cached)
+        if: inputs.srt == ''
+        uses: ./.github/actions/asr-setup
+        with:
+          model: ${{ inputs.model }}
 
       - name: Download video
         if: inputs.srt_only != '1'
@@ -142,6 +165,15 @@ jobs:
             python scripts/make_subs.py in/src "${{ inputs.model }}"
           fi
           cp out/subtitles.fa.srt subtitles.fa.srt
+          cp out/subtitles.fa.txt subtitles.fa.txt
+          cat out/asr.json 2>/dev/null || true
+
+      - name: Save edit state (for the bot's edit commands)
+        if: inputs.platform != 'bale'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sub_state.py save "$PID" out/state.json
 
       - name: Send translated SRT
         if: inputs.srt_only == '1'
@@ -149,16 +181,33 @@ jobs:
           NAME: ${{ inputs.srt_name }}
         run: |
           N="${NAME%.*}"; N="${N%.en}"; N="${N%.eng}"; [ -z "$N" ] && N=subtitles
-          cp out/subtitles.fa.srt "$N.fa.srt"
+          cp out/subtitles.fa.srt "$N.fa.srt"; cp out/subtitles.fa.txt "$N.fa.txt"
+          if [ "$PLATFORM" = "bale" ]; then
+            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" "$N.fa.srt" "✅ زیرنویس فارسی آماده‌ست (زمان‌بندی همون فایل اصلی)."
+            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" "$N.fa.txt" "📄 متن خالص فارسی" || true
+          else
+            CAP=$(printf '✅ زیرنویس فارسی آماده‌ست (زمان‌بندی همون فایل اصلی).\n\n%s\n\npid:%s' "$HELP_CAP" "$PID")
+            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" "$N.fa.srt" "$CAP"
+            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" "$N.fa.txt" "📄 متن خالص فارسی" || true
+          fi
+
+      - name: Send audio results (Persian SRT + TXT, original transcript)
+        if: inputs.input_kind == 'audio' && inputs.srt_only != '1'
+        run: |
+          ENG=$(python -c "import json;d=json.load(open('out/asr.json'));print(d['engine'].split(':')[0], d['lang'])" 2>/dev/null || echo "")
           if [ "$PLATFORM" = "bale" ]; then S=scripts/bale.py; A=upload_doc; else S=scripts/tg.py; A=upload; fi
-          python $S $A "$TG_CHAT" "$TG_MSG" "$N.fa.srt" "✅ زیرنویس فارسی آماده‌ست (زمان‌بندی همون فایل اصلی)."
+          CAP=$(printf '✅ زیرنویس فارسی آماده‌ست.\n🎙 %s\n\n%s\n\npid:%s' "$ENG" "$HELP_CAP" "$PID")
+          [ "$PLATFORM" = "bale" ] && CAP="✅ زیرنویس فارسی آماده‌ست."
+          python $S $A "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP"
+          python $S $A "$TG_CHAT" "$TG_MSG" subtitles.fa.txt "📄 متن خالص فارسی" || true
+          python $S $A "$TG_CHAT" "$TG_MSG" out/subtitles.orig.txt "📄 متن کامل گفتار (زبان اصلی)" || true
 
       - name: Burn subtitles
-        if: inputs.srt_only != '1'
+        if: inputs.srt_only != '1' && inputs.input_kind != 'audio'
         run: bash scripts/burn.sh in/src "${{ inputs.crf }}"
 
       - name: Publish
-        if: inputs.srt_only != '1'
+        if: inputs.srt_only != '1' && inputs.input_kind != 'audio'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -172,9 +221,11 @@ jobs:
               if [ $srv = pd ] && [ -z "$PIXELDRAIN_KEY" ]; then continue; fi
               if [ $srv = 6 ] && [ -z "$YEAP_KEY" ]; then continue; fi
               if [ $srv = 5 ] && [ -z "$TIGRIS_KEY" ]; then continue; fi
+              rm -f play.txt
               if [ $srv = pd ]; then L=$(python ../scripts/pixeldrain_upload.py film-fa.mp4 | tail -1); else L=$(bash ../scripts/s3_upload.sh $srv film-fa.mp4 | tail -1); fi
               if [ -n "$L" ]; then
-                MSG=$(printf '✅ تموم شد. فیلم با زیرنویس فارسی (%s مگ).\n\n⬇️ لینک دانلود مستقیم:\n%s\n\n⏳ اعتبار لینک: ۱۲ ساعت' "$SZ" "$L")
+                PLAY=""; [ -s play.txt ] && PLAY=$(printf '\n\n▶️ پخش آنلاین:\n%s' "$(head -1 play.txt)")
+                MSG=$(printf '✅ تموم شد. فیلم با زیرنویس فارسی (%s مگ).\n\n⬇️ لینک دانلود مستقیم:\n%s%s\n\n⏳ اعتبار لینک: ۱۲ ساعت' "$SZ" "$L" "$PLAY")
                 python $S send "$TG_CHAT" "$TG_MSG" "$MSG"
                 exit 0
               fi
@@ -203,18 +254,23 @@ jobs:
           fi
 
       - name: Send SRT for fixing
-        if: success() && inputs.tg_chat != '' && inputs.srt == '' && inputs.srt_only != '1'
+        if: success() && inputs.tg_chat != '' && inputs.srt == '' && inputs.srt_only != '1' && inputs.input_kind != 'audio'
         env:
           URL: ${{ inputs.video_url }}
         run: |
           if [ -n "$URL" ]; then REF="u$URL"
           elif [ "$PLATFORM" = "bale" ]; then REF="f${{ inputs.file_id }}"
           else REF="m$TG_MSG"; fi
-          CAP=$(printf '📝 زیرنویس فارسی همین فیلم.\nاگه جایی‌ش رو خواستی درست کنی: فایل رو ویرایش کن (پسوند .srt بمونه) و در جواب همین پیام بفرست تا دوباره روی فیلم بسوزونم.\n\nref:%s' "$REF")
           if [ "$PLATFORM" = "bale" ]; then
+            CAP=$(printf '📝 زیرنویس فارسی همین فیلم.\nاگه جایی‌ش رو خواستی درست کنی: فایل رو ویرایش کن (پسوند .srt بمونه) و در جواب همین پیام بفرست تا دوباره روی فیلم بسوزونم.\n\nref:%s' "$REF")
             python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP" || echo "srt send failed"
+            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" subtitles.fa.txt "📄 متن خالص فارسی" || true
           else
+            ENG=$(python -c "import json;d=json.load(open('out/asr.json'));print(d['engine'].split(':')[0], d['lang'])" 2>/dev/null || echo "")
+            [ -n "$ENG" ] && ENG="🎙 $ENG"$'\n'
+            CAP=$(printf '📝 زیرنویس فارسی همین فیلم.\n%s\n%s\n\nref:%s pid:%s' "$ENG" "$HELP_CAP" "$REF" "$PID")
             python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP" || echo "srt send failed"
+            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" subtitles.fa.txt "📄 متن خالص فارسی" || true
           fi
 
       - name: Report failure
