@@ -49,8 +49,9 @@ def targets(lang, n_words):
         if ("phrase", k) in done or (fa and src != "pivot-en"):
             continue
         T["phrase"].append({"src": w, "kind": kind, "hint": (gloss or "")[:100], "score": score})
-    cap = {"tr": 600, "en": 1500, "es": 1500}[lang]
-    T["phrase"] = T["phrase"][:cap]
+    cap = {"tr": 600, "en": 1500, "es": 1500}[lang]      # total for the whole lexicon (best-scored phrases first),
+    have = sum(1 for c, _ in done if c == "phrase")      # not per run: nonstop runs must still end
+    T["phrase"] = T["phrase"][:max(0, cap - have)]
     rank = lambda k: (lx.form(k) or (None,))[0]
     for w, k, sev, fa, gloss in lx.qa("SELECT w, key, severity, fa, gloss FROM slang ORDER BY severity DESC"):
         if ("slang", k) in done or fa:
