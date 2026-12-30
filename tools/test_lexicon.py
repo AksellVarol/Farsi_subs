@@ -45,6 +45,7 @@ check("Allah aşkına -> تو رو خدا", gl("Allah aşkına?!").get("allah a�
 g = gl("Siktir git lan!")
 check("siktir git is profanity severity 3", "severity 3" in g.get("siktir git", ("", ""))[1])
 check("'siktir' inside 'siktir git' is not listed twice", "siktir" not in g)
+check("a common word with a rare slang sense is not profanity ('baş')", "baş" not in gl("Başım ağrıyor, baş belası."))
 check("inflected idiom: 'Kafayı yedin mi' matches 'Kafayı yemek'", "kafayı yemek" in gl("Kafayı yedin mi sen?"))
 check("rare word gets a Persian hint: infaz", gl("Alboran için infaz.").get("infaz", ("",))[0] == "اعدام")
 check("persian() of an inflected form", (tr.persian("hamilesin") or ("",))[0] == "حامله")

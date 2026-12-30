@@ -9,8 +9,9 @@ Standard library only; pure classify() for the unit tests (tools/test_url_check.
 import calendar, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 import os
-# the runner disk after subtitle.yml's cleanup must hold the film, its audio, the burned copy and the models
-MAX_BYTES = int(float(os.environ.get("SUB_MAX_BYTES") or 20e9))
+# the runner disk after subtitle.yml's cleanup must hold the film, its audio, the burned copy and the models:
+# url-test.yml measured 112 GB free after the cleanup (145 GB root disk), so 45 GB films leave ~20 GB spare
+MAX_BYTES = int(float(os.environ.get("SUB_MAX_BYTES") or 45e9))
 # page links yt-dlp handles (a film page there is fine); any other HTML page is not a direct file link
 VIDEO_SITES = ("youtube.com", "youtu.be", "vimeo.com", "dailymotion.com", "aparat.com", "instagram.com", "twitter.com",
                "x.com", "tiktok.com", "facebook.com", "fb.watch", "ok.ru", "vk.com", "archive.org", "twitch.tv",

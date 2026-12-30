@@ -273,11 +273,15 @@ class Lexicon:
                 if k in seen:
                     continue
                 o = self.overlay["slang"].get(k)
+                r = self.q1("SELECT w, fa, severity, src FROM slang WHERE key=?", k)
+                if n == 1 and not (o and o["src"] == "curated") and not (r and "ldnoobw" in (r[3] or "")):
+                    f = self.form(k)
+                    if f and f[0] and f[0] <= 15000:
+                        continue    # a common word with a rare slang sense ('baş', 'alet'): not profanity by default
                 if o:
                     try: sev = int(o["extra"] or 1)
                     except ValueError: sev = 1
                     res.append((o["w"], o["fa"], sev)); seen.add(k); continue
-                r = self.q1("SELECT w, fa, severity FROM slang WHERE key=?", k)
                 if r and (n > 1 or r[2] >= 2 or r[1]):
                     res.append((r[0], r[1] or "", r[2])); seen.add(k)
         # a word inside a longer matched expression ('siktir' in 'siktir git') is not listed again
