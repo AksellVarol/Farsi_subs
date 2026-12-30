@@ -8,7 +8,8 @@ usage:
   make_subs.py none none --translate en.srt          translate-only (SRT or VTT), timecodes kept
   make_subs.py <media> <model> --transcribe-only     original-language subtitles only (out/subtitles.orig.*)
 env: SUB_CONTEXT (story context), SUB_RULES ("1 3"), SUB_LANG (forced spoken language code),
-     ASR_ENSEMBLE (1 = both speech engines + AI judge, scripts/ensemble.py; 0 = single engine)
+     ASR_ENSEMBLE (1 = both speech engines + AI judge, scripts/ensemble.py; 0 = single engine),
+     LEXICON (1 = tr/en/es lexicon: doubtful unknown words, names, idiom/slang glossary, scripts/lexicon.py; 0 = off)
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -51,12 +52,13 @@ def write_ass(cues, path="out/_fa.ass"):
                 f.write(f"Dialogue: 0,{L.ass_time(a)},{L.ass_time(b)},Default,,0,0,0,,"
                         + "\\N".join(RLE + l + PDF for l in lines) + "\n")
 
-def write_all(fa_cues, src_cues=None, lang="", mode="asr", engine="", low=(), asr_stats=None):
+def write_all(fa_cues, src_cues=None, lang="", mode="asr", engine="", low=(), asr_stats=None, lex_stats=None):
     open("out/subtitles.fa.srt", "w", encoding="utf-8").write(L.to_srt(fa_cues))
     open("out/subtitles.fa.txt", "w", encoding="utf-8").write(L.to_txt(fa_cues))
     write_ass(fa_cues)
     state = {"v": 1, "lang": lang, "mode": mode, "engine": engine, "context": CONTEXT_RAW, "rules": RULES,
              "locked": [], "hist": [], "low": list(low), **({"asr_stats": asr_stats} if asr_stats else {}),
+             **({"lex_stats": lex_stats} if lex_stats else {}),
              "cues": [[round(a, 3), round(b, 3), (src_cues[i][2] if src_cues else ""), t]
                       for i, (a, b, t) in enumerate(fa_cues)]}
     json.dump(state, open("out/state.json", "w", encoding="utf-8"), ensure_ascii=False)
@@ -85,8 +87,47 @@ if flag == "--srt":
     write_all(segs, None, mode="keep")
     sys.exit(0)
 
+def lexicon_for(lang):
+    """scripts/lexicon.py for tr/en/es (LEXICON=0 turns it off); None when missing or broken."""
+    try:
+        import lexicon, time as _t
+        t0 = _t.time(); lx = lexicon.get(lang)
+        if lx is not None:
+            lx.known("a" * 3)      # unpack + open now, so the load time is measured once
+            log(f"lexicon {lang}: ready in {_t.time() - t0:.1f}s")
+        return lx
+    except Exception as e:
+        log("lexicon unavailable:", repr(e)[:200]); return None
+
+def enforce_lex_names(tr, texts, lx, stats):
+    """Name spellings: the user's «A = B» pairs > lexicon spellings of known given names > the AI analysis.
+    Lexicon names found in the transcript join tr.names (the glossary and the weak-line name check use them)."""
+    if lx is None or tr is None:
+        return
+    try:
+        found = lx.names_in(texts)
+    except Exception as e:
+        log("lexicon names failed:", e); return
+    mine = {a.lower() for a, _ in L.context_glossary(CONTEXT)}
+    cur = list(getattr(tr, "names", []) or [])
+    out, changed = [], 0
+    for a, b in cur:
+        if a.lower() not in mine:
+            m = next((fb for fa_, fb in found if L._name_key(fa_) == L._name_key(a) or L.name_hits(a, [(fa_, fb)])), None)
+            if m and m != b:
+                b = m; changed += 1
+        out.append((a, b))
+    added = [(a, b) for a, b in found if a.lower() not in mine and not any(L._name_key(a) == L._name_key(x) for x, _ in out)]
+    out += added
+    tr.names = out
+    tr.glossary = out + L.load_glossary()
+    stats["names_enforced"] = changed + len(added)
+    if changed or added:
+        log(f"lexicon names: {changed} spellings changed, {len(added)} added: {(added + [])[:10]}")
+
 # ---- source cues
 engine, mode, conf = "", "asr", None
+lx, lex_stats = None, {}
 tr, summary, names, analyzed, ens_stats = None, "", [], False, None
 if flag == "--translate":
     segs = L.parse_subs(L.read_text(arg))
@@ -109,15 +150,19 @@ else:
             try:
                 import ensemble
                 tr = L.Translator(CONTEXT, lang, log)
+                lx = lexicon_for(lang); tr.lex = lx
                 if tr.providers():
                     if os.environ.get("SUB_ANALYZE", "1") == "1":
                         summary, names = tr.analyze([" ".join(t.split()) for _, _, t in segs])
                         tr.add_analysis(summary, names); analyzed = True
+                        enforce_lex_names(tr, [" ".join(t.split()) for _, _, t in segs], lx, lex_stats)
                     res = ensemble.run(asr.LAST["primary"], asr.LAST["secondary"], tr, lang,
                                        asr.LAST["primary_engine"], asr.LAST["secondary_engine"], log)
                     if res:
                         segs, conf, detail = res
                         ens_stats = detail["stats"]
+                        if "lex_doubtful" in ens_stats:
+                            lex_stats["doubtful_cues"] = ens_stats["lex_doubtful"]
                         json.dump(detail, open("out/ensemble.json", "w", encoding="utf-8"), ensure_ascii=False)
                         try:
                             a = json.load(open("out/asr.json")); a["ensemble"] = ens_stats
@@ -150,10 +195,15 @@ if lang == "fa":
     fa = texts[:]
 else:
     tr = tr or L.Translator(CONTEXT, lang, log)
+    if tr.lex is None and lx is None:
+        lx = lexicon_for(lang)
+    tr.lex = tr.lex or lx
+    lx = tr.lex
     # 1) read the whole file first: story summary + one Persian spelling per name (merged with the user's context)
     if not analyzed:
         summary, names = tr.analyze(texts) if os.environ.get("SUB_ANALYZE", "1") == "1" else ("", [])
         tr.add_analysis(summary, names)
+    enforce_lex_names(tr, texts, lx, lex_stats)     # again on the final lines (the AI judge may have fixed names)
     # 2) translate in blocks of 20 with 4 lines before/after
     res = tr.translate(texts)
     fa = [res.get(i, texts[i]) for i in range(len(texts))]
@@ -190,7 +240,12 @@ else:
         log(f"untranslated lines left: {len(rest)}" + (f" {rest[:20]}" if rest else ""))
     tr.ROT = 0
     fa = L.same_line_same_translation(texts, fa)
-    json.dump({"summary": summary, "names": names, "weak": weak}, open("out/analysis.json", "w"), ensure_ascii=False)
+    if lx is not None:
+        lex_stats.update({k: v for k, v in lx.report_stats().items() if k in ("phrases", "slang", "names", "words",
+                                                                             "glossary_batches", "unknown", "tokens")})
+        log("lexicon: " + json.dumps(lex_stats))
+    json.dump({"summary": summary, "names": names, "weak": weak, "lexicon": lex_stats}, open("out/analysis.json", "w"),
+              ensure_ascii=False)
 # reading speed is measured on the Persian text: ASR cues get their ends extended into silence, files keep their times
 fa_cues = L.cleanup([(a, b, t) for (a, b, _), t in zip(segs, fa)], mode)
 src_cues = [(a, b, s) for (a, b, _), s in zip(fa_cues, texts)]
@@ -198,4 +253,4 @@ write_orig([(a, b, L.wrap_text(s)) for a, b, s in src_cues])
 json.dump({"lang": lang, "engine": engine}, open("out/orig.json", "w"))
 low = [i for i, c in enumerate(conf or []) if c is not None and c < L.LOW_CONF]
 if low: log(f"low-confidence speech lines: {len(low)}")
-write_all(fa_cues, src_cues, lang, mode, engine, low, ens_stats)
+write_all(fa_cues, src_cues, lang, mode, engine, low, ens_stats, lex_stats or None)

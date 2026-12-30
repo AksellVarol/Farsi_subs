@@ -37,8 +37,10 @@ jobs:
         with:
           python-version: "3.12"
       - uses: ./.github/actions/asr-setup
-      - name: Ensemble unit tests
-        run: python tools/test_ensemble.py
+      - name: Ensemble and lexicon unit tests
+        run: |
+          python tools/test_ensemble.py
+          python tools/test_lexicon.py
       - name: Speech-to-text benchmark
         if: inputs.english == '1' || inputs.persian == '1'
         env:

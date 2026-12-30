@@ -1,0 +1,48 @@
+name: Lexicon fill (AI)
+
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages (tr,en,es)"
+        required: false
+        default: "tr,en,es"
+      words:
+        description: "Top N word forms per language to give Persian"
+        required: false
+        default: "25000"
+      seconds:
+        description: "Time budget in seconds (re-run to continue)"
+        required: false
+        default: "19000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lexicon-fill
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fill missing Persian with the AI chain (commits every ~10 min)
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
+          ZAI_KEY: ${{ secrets.ZAI_KEY }}
+          ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          LEXICON_COMMIT: "1"
+        run: |
+          git config user.name "lexicon-fill"; git config user.email "actions@users.noreply.github.com"
+          python tools/lexicon_fill.py --langs "${{ inputs.langs }}" --words "${{ inputs.words }}" --seconds "${{ inputs.seconds }}"
+          wc -l lexicon/llm/*.tsv || true
+      - name: Lexicon tests with the new rows
+        run: python tools/test_lexicon.py

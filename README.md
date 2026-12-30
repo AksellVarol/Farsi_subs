@@ -12,6 +12,9 @@ Two Telegram bots run as GitHub Actions long-poll workflows (free, CPU only).
 - Translation (`scripts/subs_lib.py`): one pass over the whole transcript (summary + one Persian spelling per name),
   then 20-line blocks with 4 lines before/after, story context and glossary; weak lines are re-translated once.
   Gemini → FreeModel → OrcaRouter → OpenRouter → Z.ai → Google → Argos.
+- Lexicon (`lexicon/`, `scripts/lexicon.py`, Turkish/English/Spanish → Persian, CC BY-SA): unknown words in agreeing
+  speech lines go to the AI judge, names from «زمینه» become whisper hotwords, each batch gets matching idioms / slang
+  (with severity) / names, known name spellings are enforced; 📚 line in «گزارش». AI fill: Actions → **Lexicon fill (AI)**.
 - Timing: reading speed as on isega.ro (cps, 17 / 21 limits), ends extended into silence for ASR cues only, two lines of ≤42 chars,
   overlaps fixed. Translate-only files keep their timecodes.
 - Output: film (burned) or a direct link, plus Persian `.srt` and `.txt`. Audio input: `.srt` + `.txt` + original transcript.

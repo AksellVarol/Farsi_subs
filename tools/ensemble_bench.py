@@ -65,17 +65,57 @@ else:
     t1 = time.time()
     summary, names = tr.analyze([c[2] for c in cues]); tr.add_analysis(summary, names)
     t_an = time.time() - t1
-    t1 = time.time()
-    res = E.run(P, S, tr, "tr", asr.LAST["primary_engine"], asr.LAST["secondary_engine"], print)
-    t_ens = time.time() - t1
-    if not res:
-        md("- **ensemble returned None (fell back to single engine)**")
-    else:
+    # lexicon off vs on on the same two transcripts (scripts/lexicon.py)
+    import lexicon as X
+    t1 = time.time(); lex = X.get("tr"); lex.known("abc"); t_load = time.time() - t1
+    md(f"- lexicon load (unpack + open): {t_load:.1f}s")
+    merged = {}
+    for mode in ("off", "on"):
+        tr.lex = lex if mode == "on" else None
+        t1 = time.time()
+        res = E.run(P, S, tr, "tr", asr.LAST["primary_engine"], asr.LAST["secondary_engine"], print)
+        t_ens = time.time() - t1
+        if not res:
+            md(f"- lexicon {mode}: **ensemble returned None (fell back to single engine)**"); continue
         mc, mconf, det = res; st = det["stats"]
-        md(f"- merged WER: {wer(ref, ' '.join(c[2] for c in mc)):.3f}")
-        md(f"- ensemble: {json.dumps(st)}; analysis {t_an:.0f}s, AI judge {t_ens:.0f}s")
-        for d in det["disputed"][:12]:
-            md(f"  - {d['path']} sim {d['sim']}: A=`{d['A']}` B=`{d['B']}` -> `{d['answer']}`")
+        merged[mode] = mc
+        md(f"- lexicon {mode}: merged WER {wer(ref, ' '.join(c[2] for c in mc)):.3f} (previous merged 0.064); "
+           f"AI items {st.get('ai_asked')}, AI judge {t_ens:.0f}s; lexicon check {st.get('lex_seconds', 0)}s, "
+           f"{st.get('lex_doubtful', 0)} agreeing cues sent to the AI for unknown words")
+        md(f"  - ensemble: {json.dumps(st)}")
+        for d in [d for d in det["disputed"] if mode == "off" or d.get("unknown")][:10]:
+            md(f"  - {d['path']} sim {d['sim']}: A=`{d['A']}` B=`{d['B']}` unknown={d.get('unknown')} -> `{d['answer']}`")
+    md(f"- analysis {t_an:.0f}s")
+    # synthetic mishearing as in the audit ('Hamile' heard as 'Amila' by both engines): a common word of 5+ letters
+    # is replaced by a non-word in BOTH transcripts, so the engines agree; only the lexicon can flag it
+    import collections
+    def toks(pieces):
+        return [w[2].strip(" .,!?").lower() for p in pieces if not isinstance(p, tuple) for w in p]
+    both = collections.Counter(toks(P)) & collections.Counter(toks(S))
+    pick = [w for w, c in both.most_common() if len(w) >= 6 and w.isalpha() and lex.known(w)][3:11]
+    def mangle(w):
+        return (w[1:] if w[0] in "hHkKgG" else w[:-2] + "x" + w[-1]).capitalize()
+    swap = {w: mangle(w) for w in pick}
+    def corrupt(pieces):
+        outp = []
+        for p in pieces:
+            if isinstance(p, tuple):
+                outp.append(p); continue
+            outp.append([(w[0], w[1], (" " if w[2].startswith(" ") else "") + swap.get(w[2].strip(" .,!?").lower(), w[2].strip()), *w[3:])
+                         if w[2].strip(" .,!?").lower() in swap else w for w in p])
+        return outp
+    Pc, Sc = corrupt(P), corrupt(S)
+    md(f"- synthetic agreeing mishearings: {json.dumps(swap, ensure_ascii=False)}")
+    for mode in ("off", "on"):
+        tr.lex = lex if mode == "on" else None
+        res3 = E.run(Pc, Sc, tr, "tr", "whisper (corrupted)", "tinyasr (corrupted)", print)
+        if res3:
+            txt = " ".join(c[2] for c in res3[0])
+            left = sum(txt.count(v) for v in swap.values())
+            n0 = sum(" ".join(c[2] for c in L.words_to_cues(Pc)).count(v) for v in swap.values())
+            md(f"- synthetic, lexicon {mode}: {left} of {n0} non-words left after the judge; "
+               f"WER {wer(ref, txt):.3f}; doubtful {res3[2]['stats'].get('lex_doubtful', 0)}")
+    tr.lex = lex
     # synthetic gap: whisper loses 20 s of speech, TinyASR still has it
     gs, ge = dur * 0.3, dur * 0.3 + 20
     def cut(pieces):
@@ -88,6 +128,7 @@ else:
                 if ws: outp.append(ws)
         return outp
     full = " ".join(c[2] for c in L.words_to_cues(P) if gs <= c[0] < ge)
+    tr.lex = None
     res2 = E.run(cut(P), S, tr, "tr", "whisper (20 s removed)", "tinyasr", print)
     if res2:
         inwin = [(c, x["path"]) for c, x in zip(res2[0], res2[2]["cues"]) if gs - 1 <= c[0] < ge + 1]
@@ -99,17 +140,21 @@ else:
         md("- synthetic gap: ensemble returned None")
 md(f"- ASR + ensemble wall time: {time.time() - t0:.0f}s")
 
-# make_subs end to end with the ensemble on (translation, untranslated guard, report line)
+# make_subs end to end with the ensemble on (translation, untranslated guard, report line), lexicon on
 t1 = time.time()
-env = dict(os.environ, SUB_LANG="tr", ASR_ENSEMBLE="1")
+env = dict(os.environ, SUB_LANG="tr", ASR_ENSEMBLE="1", LEXICON="1")
 p = subprocess.run([sys.executable, "scripts/make_subs.py", "tr.wav", "large-v3-turbo"], env=env,
                    capture_output=True, text=True)
-md(f"- make_subs end to end: exit {p.returncode}, {time.time() - t1:.0f}s")
+md(f"- make_subs end to end (lexicon on): exit {p.returncode}, {time.time() - t1:.0f}s")
+for line in p.stdout.splitlines():
+    if line.startswith(("lexicon", "ensemble: {", "whisper hotwords")):
+        md(f"  - `{line[:400]}`")
 if p.returncode == 0:
     st = json.load(open("out/state.json"))
     srcs = [c[2] for c in st["cues"]]; fas = [c[3] for c in st["cues"]]
     md(f"- {len(fas)} cues, untranslated left: {len(L.untranslated(srcs, fas))}, blank: {sum(1 for t in fas if not t.strip())}")
-    md("```\n" + L.report([(c[0], c[1], c[3]) for c in st["cues"]], [], st.get("low", []), st.get("asr_stats")) + "\n```")
+    md("```\n" + L.report([(c[0], c[1], c[3]) for c in st["cues"]], [], st.get("low", []), st.get("asr_stats"),
+                           st.get("lex_stats")) + "\n```")
     md("```\n" + open("out/subtitles.fa.srt", encoding="utf-8").read()[:1500] + "\n```")
 else:
     md("```\n" + (p.stdout[-3000:] + p.stderr[-3000:]) + "\n```")

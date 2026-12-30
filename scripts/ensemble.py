@@ -112,9 +112,11 @@ def gap_runs(cues, free, min_gap=GAP_MIN, pause=0.8):
             out.append(r)
     return out
 
-def plan(primary_pieces, secondary_pieces, agree=AGREE, low=L.LOW_CONF):
+def plan(primary_pieces, secondary_pieces, agree=AGREE, low=L.LOW_CONF, doubt=None):
     """-> (items, primary_cues, primary_conf). items: one dict per cue (primary cues + gap cues), sorted by start,
-    with p (primary text), s (secondary text), sim, pconf, sconf, path ('agree' | 'ai' | 'gap')."""
+    with p (primary text), s (secondary text), sim, pconf, sconf, path ('agree' | 'ai' | 'gap').
+    doubt(text) -> words not in the dictionary (scripts/lexicon.py); an agreeing cue with such a word (a common word
+    misheard as a name, 'hamile' -> 'Amila') goes to the AI as doubtful ('unk')."""
     pc, pconf = L.words_to_cues(primary_pieces, with_conf=True)
     sw = flatten(secondary_pieces)
     owned, free = assign(pc, sw)
@@ -128,6 +130,12 @@ def plan(primary_pieces, secondary_pieces, agree=AGREE, low=L.LOW_CONF):
         ok = sim >= 0.999 or (sim >= agree and not plow and not slow)
         items.append({"a": a, "b": b, "p": " ".join(t.split()), "s": st, "sim": round(sim, 3), "pconf": pconf[k],
                       "sconf": sc, "plow": plow, "path": "agree" if ok else "ai"})
+    if doubt:
+        for x in items:
+            x["unk"] = doubt(x["p"]) if x["p"] else []
+            x["sunk"] = doubt(x["s"]) if x["s"] else []
+            if x["path"] == "agree" and x["unk"]:
+                x.update(path="ai", lexdoubt=True)
     # whisper repetition loops (same line 3+ times within 30 s): every repeat goes to the AI as doubtful
     for k in L.repeat_loops([x["p"] for x in items], [x["a"] for x in items]):
         items[k].update(path="ai", plow=True, loop=True)
@@ -139,7 +147,8 @@ def plan(primary_pieces, secondary_pieces, agree=AGREE, low=L.LOW_CONF):
             if b - a < 0.2:
                 b = a + 0.2
             items.append({"a": a, "b": b, "p": "", "s": " ".join(t.split()), "sim": 0.0, "pconf": None,
-                          "sconf": c, "plow": False, "path": "gap"})
+                          "sconf": c, "plow": False, "path": "gap",
+                          **({"unk": [], "sunk": doubt(" ".join(t.split()))} if doubt else {})})
     items.sort(key=lambda x: (x["a"], x["b"]))
     return items, pc, pconf
 
@@ -156,6 +165,8 @@ def build_prompt(items, ids, lang, eng_a, eng_b, context="", names=()):
                      **({"A_unsure": True} if x["plow"] else {}),
                      **({"B_unsure": True} if x["sconf"] is not None and x["sconf"] < L.LOW_CONF else {}),
                      **({"A_repeat": True} if x.get("loop") else {}),
+                     **({"A_unknown": x["unk"]} if x.get("unk") else {}),
+                     **({"B_unknown": x["sunk"]} if x.get("sunk") else {}),
                      "before": [best_text(items[j]) for j in range(max(0, i - CTX), i)],
                      "after": [best_text(items[j]) for j in range(i + 1, min(len(items), i + 1 + CTX))]})
     nm = ""
@@ -172,6 +183,9 @@ def build_prompt(items, ids, lang, eng_a, eng_b, context="", names=()):
             "not invent words that neither engine heard and do not merge in the neighbouring lines. "
             f"If neither version is real speech (silence, music, noise, a subtitle credit such as 'Altyazı M.K.', "
             f"'Thank you for watching', 'Subtitles by ...', a meaningless repetition), answer \"{NOTHING}\". "
+            f"A_unknown / B_unknown list words of that version that are not in a {lname} dictionary and not known "
+            "names: often a misheard common word (e.g. a word heard as a made-up name); prefer the version or the real "
+            "word that fits the sentence, unless the word is a name from the story. "
             "A_repeat marks a line engine A repeated several times in a row (a known speech recognition loop): keep A "
             f"only if B shows it was really said again, otherwise give B's line or \"{NOTHING}\". "
             "Each answer is one subtitle line without line breaks.\n"
@@ -265,10 +279,19 @@ def run(primary_pieces, secondary_pieces, tr, lang, eng_a, eng_b, log=print, bud
     if not secondary_pieces or not tr or not tr.providers():
         log("ensemble: no second transcript or no AI provider -> single engine")
         return None
-    items, pc, pconf = plan(primary_pieces, secondary_pieces)
-    n_ai = sum(1 for x in items if x["path"] == "ai"); n_gap = sum(1 for x in items if x["path"] == "gap")
-    log(f"ensemble: {len(pc)} primary cues, {len(pc) - n_ai} agree, {n_ai} disagree/unsure, {n_gap} gap cues")
     names = list(getattr(tr, "names", []) or [])
+    lex = getattr(tr, "lex", None)
+    doubt = None
+    if lex is not None:
+        skip = [a for a, _ in names] + [a for a, _ in L.context_glossary(getattr(tr, "context", ""))]
+        doubt = lambda text: lex.unknown_words(text, skip)
+    t_lex = time.time()
+    items, pc, pconf = plan(primary_pieces, secondary_pieces, doubt=doubt)
+    t_lex = time.time() - t_lex
+    n_ai = sum(1 for x in items if x["path"] == "ai"); n_gap = sum(1 for x in items if x["path"] == "gap")
+    n_lex = sum(1 for x in items if x.get("lexdoubt"))
+    log(f"ensemble: {len(pc)} primary cues, {len(pc) - n_ai} agree, {n_ai} disagree/unsure "
+        f"({n_lex} only for unknown words), {n_gap} gap cues")
 
     def ask(prompt, ids):
         return tr.ask(prompt, lambda txt: parse_answer(txt, ids), what="ensemble")
@@ -282,9 +305,12 @@ def run(primary_pieces, secondary_pieces, tr, lang, eng_a, eng_b, log=print, bud
         return None
     st.update({"primary": eng_a, "secondary": eng_b, "primary_cues": len(pc), "cues": len(cues),
                "ai_asked": asked, "seconds": round(time.time() - t0)})
+    if doubt:
+        st.update({"lex_doubtful": n_lex, "lex_seconds": round(t_lex, 2)})
     log("ensemble: " + json.dumps(st))
     detail = [{"i": k, "a": round(c[0], 2), "b": round(c[1], 2), "path": p, "text": c[2]}
               for k, (c, p) in enumerate(zip(cues, paths))]
     disputed = [{"a": round(x["a"], 2), "A": x["p"], "B": x["s"], "sim": x["sim"], "path": x["path"],
+                 **({"unknown": x["unk"]} if x.get("unk") else {}),
                  "answer": answers.get(i)} for i, x in enumerate(items) if x["path"] != "agree"]
     return cues, conf, {"stats": st, "cues": detail, "disputed": disputed}

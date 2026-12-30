@@ -1,0 +1,586 @@
+# Hand-written Turkish -> spoken Persian (subtitle register). Wins over Wiktionary and AI entries. Edit freely on GitHub.
+# kind<TAB>Turkish<TAB>Persian<TAB>extra   kind: greeting | idiom | proverb | phrase | slang (extra = severity 1-3) | name (extra = m/f/u) | word
+greeting	Merhaba	سلام
+greeting	Selam	سلام
+greeting	Selamünaleyküm	سلام علیکم
+greeting	Aleykümselam	علیک سلام
+greeting	Günaydın	صبح بخیر
+greeting	İyi günler	روز بخیر
+greeting	Tünaydın	ظهر بخیر
+greeting	İyi akşamlar	عصر بخیر / شب بخیر	evening greeting on arrival; never صبح بخیر
+greeting	Hayırlı akşamlar	عصرتون بخیر
+greeting	Hayırlı sabahlar	صبحتون بخیر
+greeting	İyi geceler	شب بخیر
+greeting	Hoş geldin	خوش اومدی
+greeting	Hoş geldiniz	خوش اومدین
+greeting	Hoş bulduk	ممنون، خوش باشی	reply to hoş geldin
+greeting	Nasılsın	چطوری؟
+greeting	Nasılsınız	حالتون چطوره؟
+greeting	İyi misin	خوبی؟
+greeting	İyiyim	خوبم
+greeting	Ne haber	چه خبر؟
+greeting	N'aber	چه خبر؟
+greeting	Naber	چه خبر؟
+greeting	Ne var ne yok	چه خبرا؟
+greeting	Görüşürüz	می‌بینمت
+greeting	Görüşmek üzere	فعلاً، می‌بینمت
+greeting	Hoşça kal	خداحافظ
+greeting	Hoşçakal	خداحافظ
+greeting	Hoşça kalın	خداحافظ
+greeting	Güle güle	به سلامت
+greeting	Allah'a ısmarladık	خداحافظ
+greeting	Allaha ısmarladık	خداحافظ
+greeting	Kendine iyi bak	مواظب خودت باش
+greeting	Allah'a emanet ol	خدا به همراهت
+greeting	Allah'a emanet	به امان خدا
+greeting	Teşekkür ederim	ممنونم
+greeting	Teşekkürler	ممنون
+greeting	Çok teşekkür ederim	خیلی ممنونم
+greeting	Sağ ol	مرسی
+greeting	Sağol	مرسی
+greeting	Sağ olun	ممنون
+greeting	Eyvallah	دمت گرم
+greeting	Rica ederim	خواهش می‌کنم
+greeting	Bir şey değil	قابلی نداشت
+greeting	Lütfen	لطفاً
+greeting	Özür dilerim	معذرت می‌خوام
+greeting	Pardon	ببخشید
+greeting	Affedersin	ببخشید
+greeting	Affedersiniz	ببخشید
+greeting	Kusura bakma	ببخشید / به دل نگیر
+greeting	Kusura bakmayın	ببخشید
+greeting	Geçmiş olsun	بلا دور باشه
+greeting	Başın sağ olsun	تسلیت می‌گم
+greeting	Başınız sağ olsun	تسلیت می‌گم
+greeting	Allah rahmet eylesin	خدا رحمتش کنه
+greeting	Mekanı cennet olsun	روحش شاد
+greeting	Hayırlı olsun	مبارک باشه
+greeting	Hayırlı uğurlu olsun	مبارک باشه
+greeting	Tebrik ederim	تبریک می‌گم
+greeting	Tebrikler	تبریک می‌گم
+greeting	Gözün aydın	چشمت روشن
+greeting	Gözünüz aydın	چشمتون روشن
+greeting	Mutlu yıllar	تولدت مبارک / سال نو مبارک
+greeting	İyi ki doğdun	تولدت مبارک
+greeting	Doğum günün kutlu olsun	تولدت مبارک
+greeting	Yeni yılın kutlu olsun	سال نو مبارک
+greeting	Bayramın kutlu olsun	عیدت مبارک
+greeting	Bayramınız mübarek olsun	عیدتون مبارک
+greeting	Afiyet olsun	نوش جان
+greeting	Ellerine sağlık	دستت درد نکنه
+greeting	Eline sağlık	دستت درد نکنه
+greeting	Kolay gelsin	خسته نباشی
+greeting	Hayırlı işler	خسته نباشی
+greeting	İyi yolculuklar	سفر به خیر
+greeting	Hayırlı yolculuklar	سفر به خیر
+greeting	Yolun açık olsun	سفر بخیر
+greeting	Güle güle kullan	مبارکت باشه
+greeting	Çok yaşa	عافیت باشه	after a sneeze
+greeting	Sen de gör	تو هم ببینی
+greeting	Sıhhatler olsun	عافیت باشه
+greeting	Buyrun	بفرمایید
+greeting	Buyur	بفرما
+greeting	Hoş bulduk	ممنون
+phrase	Allah aşkına	تو رو خدا	as surprise: جدی؟ / واقعاً؟
+phrase	Allah'ını seversen	تو رو خدا
+phrase	Allah rızası için	محض رضای خدا
+phrase	Allah korusun	خدا نکنه
+phrase	Allah esirgesin	خدا نکنه
+phrase	Maşallah	ماشالله
+phrase	İnşallah	ان‌شاءالله
+phrase	Allah'a şükür	خدا رو شکر
+phrase	Çok şükür	خدا رو شکر
+phrase	Elhamdülillah	الحمدلله
+phrase	Allah kahretsin	لعنتی / خدا لعنتش کنه
+phrase	Allah belanı versin	خدا لعنتت کنه
+phrase	Hay Allah	ای بابا
+phrase	Aman Allahım	وای خدای من
+phrase	Aman Tanrım	وای خدای من
+phrase	Allah Allah	عجب! / ای بابا
+phrase	Allah bilir	خدا می‌دونه
+phrase	Allah razı olsun	خدا خیرت بده
+phrase	Allah sizden razı olsun	خدا خیرتون بده
+phrase	Allah yardımcın olsun	خدا کمکت کنه
+phrase	Allah sabır versin	خدا صبر بده
+phrase	Allah'tan kork	از خدا بترس
+phrase	Allah seni inandırsın	باور کن، خدا شاهده
+phrase	Allah'ın cezası	لعنتی
+phrase	Bismillah	بسم‌الله
+phrase	Estağfurullah	این چه حرفیه / اختیار دارین
+phrase	Tövbe tövbe	استغفرالله
+phrase	Tövbe estağfurullah	استغفرالله
+phrase	Vallahi	به خدا
+phrase	Valla	به خدا
+phrase	Vallahi billahi	به خدا قسم
+phrase	Yemin ederim	قسم می‌خورم
+phrase	Vay be	وای!
+phrase	Vay canına	ای ول! / وای!
+phrase	Hadi	بیا / زود باش
+phrase	Haydi	بیا بریم
+phrase	Hadi ya	نه بابا! / جدی؟
+phrase	Hadi canım	برو بابا / جدی؟
+phrase	Hadi gidelim	بیا بریم
+phrase	Haydi bakalım	یالا ببینم
+phrase	Gidelim	بریم
+phrase	Gel buraya	بیا اینجا
+phrase	Geliyorum	دارم میام
+phrase	Tamam	باشه
+phrase	Peki	باشه
+phrase	Olur	باشه
+phrase	Tabii ki	معلومه
+phrase	Elbette	حتماً
+phrase	Aynen	دقیقاً
+phrase	Kesinlikle	قطعاً
+phrase	Yok artık	نه بابا! / امکان نداره
+phrase	Ciddi misin	جدی می‌گی؟
+phrase	Şaka mı yapıyorsun	شوخی می‌کنی؟
+phrase	Dalga mı geçiyorsun	مسخره‌م می‌کنی؟
+phrase	Gerçekten mi	واقعاً؟
+phrase	Sahi mi	جدی؟
+phrase	Ne demek	یعنی چی؟ / خواهش می‌کنم	reply to thanks = خواهش می‌کنم
+phrase	Ne oldu	چی شد؟
+phrase	Ne oluyor	چه خبره؟
+phrase	Ne var	چیه؟
+phrase	Ne yapıyorsun	چی کار می‌کنی؟
+phrase	Ne işin var burada	اینجا چی کار می‌کنی؟
+phrase	Hayırdır	خیره؟ / چی شده؟
+phrase	Hayırdır inşallah	خیر باشه
+phrase	Boş ver	بی‌خیال
+phrase	Merak etme	نگران نباش
+phrase	Endişelenme	نگران نباش
+phrase	Sakin ol	آروم باش
+phrase	Bir dakika	یه لحظه
+phrase	Bana bak	ببین چی می‌گم
+phrase	Baksana	ببین
+phrase	Canım	عزیزم
+phrase	Hayatım	عزیزم
+phrase	Aşkım	عشقم
+phrase	Güzelim	خوشگلم
+phrase	Tatlım	عزیزم
+phrase	Kuzum	عزیزم
+phrase	Oğlum	پسرم
+phrase	Kızım	دخترم
+phrase	Abi	داداش
+phrase	Abla	آبجی
+phrase	Kardeşim	داداش
+phrase	Kanka	رفیق
+phrase	Dostum	رفیق
+phrase	Efendim	بله؟ / جانم
+phrase	Bir tanem	یکی‌یدونه‌م
+phrase	Gözümün nuru	نور چشمم
+phrase	Ciğerimin köşesi	پاره‌ی جگرم
+phrase	Kurban olayım	قربونت برم
+phrase	Kurbanın olayım	قربونت برم
+phrase	Gözünü seveyim	قربونت برم
+phrase	Ölürüm senin için	برات می‌میرم
+phrase	Seni seviyorum	دوستت دارم
+phrase	Ben de seni	منم همین‌طور
+phrase	Seni özledim	دلم برات تنگ شده
+phrase	Özledim	دلم تنگ شده
+phrase	Sağlık olsun	فدای سرت
+phrase	Canın sağ olsun	فدای سرت
+phrase	Olsun	عیب نداره
+phrase	Önemli değil	مهم نیست
+phrase	Fark etmez	فرقی نمی‌کنه
+phrase	Bilmiyorum	نمی‌دونم
+phrase	Bilmem	نمی‌دونم
+phrase	Anladım	فهمیدم
+phrase	Anlamadım	نفهمیدم
+phrase	Helal olsun	دمت گرم / ایول
+phrase	Aferin	آفرین
+phrase	Bravo	آفرین
+phrase	Yazık	حیف / گناه داره
+phrase	Çok yazık	خیلی حیفه
+phrase	Eyvah	ای وای
+phrase	Hay aksi	ای بابا
+phrase	Kahretsin	لعنتی
+phrase	Lanet olsun	لعنت بهش
+phrase	Kim bilir	کی می‌دونه
+phrase	Neyse	بگذریم / به هر حال
+phrase	Her neyse	به هر حال
+phrase	Bu arada	راستی
+phrase	Ne güzel	چه خوب
+phrase	Ne yazık ki	متأسفانه
+phrase	Maalesef	متأسفانه
+phrase	Nihayet	بالاخره
+phrase	Az kalsın	نزدیک بود
+phrase	Ağzına sağlık	دهنت گرم / خوب گفتی
+phrase	Ağzından yel alsın	زبونتو گاز بگیر / خدا نکنه
+phrase	Nazar değmesin	چشم نخوره
+phrase	Başım üstüne	به روی چشم
+phrase	Baş üstüne	به روی چشم
+phrase	Emredersiniz	امر امر شماست
+phrase	Emrin olur	چشم، امر کن
+phrase	Ne haddime	من کی باشم
+phrase	Sen bilirsin	خود دانی
+phrase	Bana ne	به من چه
+phrase	Sana ne	به تو چه
+phrase	Seni ilgilendirmez	به تو ربطی نداره
+phrase	Karışma	دخالت نکن
+phrase	Karışmayın	دخالت نکنین
+phrase	Hakkını helal et	حلالم کن
+phrase	Hakkım helal olsun	حلالت باشه
+phrase	Kısmetse	اگه قسمت باشه
+phrase	Ayıp	زشته
+phrase	Çok ayıp	خیلی زشته
+phrase	Rezil oldum	آبروم رفت
+phrase	Kendine gel	به خودت بیا
+phrase	Haddini bil	حد خودتو بدون
+phrase	Lafı dolandırma	حاشیه نرو
+phrase	Sadede gel	برو سر اصل مطلب
+phrase	Laf aramızda	بین خودمون بمونه
+phrase	Söz veriyorum	قول می‌دم
+phrase	Sözünü tut	سر قولت بمون
+phrase	Gözüm üstünde	حواسم بهت هست
+phrase	Kafana takma	به دل نگیر
+phrase	Kafayı mı yedin	زده به سرت؟
+phrase	Canım sıkılıyor	حوصله‌م سر رفته
+phrase	Sinirimi bozma	اعصابمو خورد نکن
+phrase	Hapı yuttuk	بیچاره شدیم
+phrase	Tebrik etmez miyim hiç	مگه می‌شه تبریک نگم؟
+phrase	Öpmez miyim hiç	مگه می‌شه نبوسمت؟
+phrase	Düğün olmasa da olur	عروسی هم نباشه اشکالی نداره
+idiom	Ağzı açık kalmak	هاج و واج موندن
+idiom	Kafayı yemek	زده به سرش / دیوونه شدن
+idiom	Canı sıkılmak	حوصله‌ش سر رفتن
+idiom	Canını sıkmak	ناراحت کردن
+idiom	Göz atmak	یه نگاه انداختن
+idiom	Gözü tutmak	به چشمش اومدن
+idiom	Gözden düşmek	از چشم افتادن
+idiom	Göze girmek	تو دل کسی جا باز کردن
+idiom	Kulak asmamak	محل نذاشتن
+idiom	Kulak vermek	گوش دادن
+idiom	Dil dökmek	زبون ریختن
+idiom	Ayak uydurmak	همرنگ شدن
+idiom	Burnu büyük	مغرور / دماغش بالاست
+idiom	Eli açık	دست‌ودل‌باز
+idiom	Eli sıkı	خسیس
+idiom	Elini çabuk tut	دست بجنبون
+idiom	El ele vermek	دست به دست هم دادن
+idiom	İçi rahat etmek	خیالش راحت شدن
+idiom	İçim rahat	خیالم راحته
+idiom	İçine sinmek	به دلش نشستن
+idiom	İçine kurt düşmek	شک به دلش افتادن
+idiom	Yüreği ağzına gelmek	زهره‌ترک شدن
+idiom	Kalbini kırmak	دلش رو شکستن
+idiom	Gönlünü almak	دلش رو به دست آوردن
+idiom	Aklı başına gelmek	سر عقل اومدن
+idiom	Aklını başına topla	عقلتو به کار بنداز
+idiom	Aklından geçmek	به فکرش رسیدن
+idiom	Etekleri zil çalmak	از خوشحالی رو پا بند نبودن
+idiom	Havalara uçmak	از خوشحالی پر درآوردن
+idiom	Dünyalar benim oldu	انگار دنیا رو بهم دادن
+idiom	Ağzının payını vermek	حقشو گذاشتن کف دستش
+idiom	Ağzını bozmak	فحش دادن
+idiom	Bıçak kemiğe dayandı	کارد به استخون رسید
+idiom	Çam devirmek	سوتی دادن
+idiom	Dalga geçmek	مسخره کردن
+idiom	Gözünü kan bürümek	خون جلوی چشمش رو گرفتن
+idiom	Hapı yutmak	بیچاره شدن
+idiom	Kılı kırk yarmak	مو رو از ماست کشیدن
+idiom	Kulağına küpe olsun	آویزه‌ی گوشت کن
+idiom	Pabucu dama atılmak	دورانش تموم شدن
+idiom	Pireyi deve yapmak	از کاه کوه ساختن
+idiom	Sabrı taşmak	کاسه‌ی صبرش لبریز شدن
+idiom	Sinirleri bozulmak	اعصابش خورد شدن
+idiom	Tepesi atmak	از کوره در رفتن
+idiom	Uykusu kaçmak	خواب از سرش پریدن
+idiom	Rezil olmak	آبروش رفتن
+idiom	Başına iş açmak	برای خودش دردسر درست کردن
+idiom	Başı belada	تو دردسره
+idiom	Belaya bulaşmak	تو دردسر افتادن
+idiom	Yerin dibine geçmek	آب شدن رفتن تو زمین
+idiom	Gözüne uyku girmemek	خواب به چشمش نیومدن
+idiom	Can kulağıyla dinlemek	با جون و دل گوش دادن
+idiom	Söz kesmek	قول و قرار ازدواج گذاشتن
+idiom	Kız istemek	خواستگاری رفتن
+idiom	Nikah kıymak	عقد کردن
+idiom	Nikâh masası	سفره‌ی عقد
+idiom	Nikah masasına oturmak	سر سفره‌ی عقد نشستن
+idiom	Düğün dernek	عروسی و جشن
+idiom	Başgöz etmek	سر و سامون دادن
+idiom	Evlenme meselesi	قضیه‌ی ازدواج
+idiom	Gelin olmak	عروس شدن
+idiom	Hamile kalmak	حامله شدن
+idiom	Bebek beklemek	بچه‌دار شدن
+idiom	Ocağına incir ağacı dikmek	خونه‌ش رو خراب کردن
+idiom	Ekmek parası	لقمه‌نون
+idiom	Kafa dengi	هم‌فکر / جور
+idiom	Ağzı var dili yok	زبون‌بسته
+idiom	Dili uzun	زبون‌دراز
+idiom	Ağzı bozuk	بددهن
+idiom	Ağzına geleni söylemek	هر چی از دهنش در اومد گفتن
+idiom	İki dirhem bir çekirdek	شیک و پیک
+idiom	Kılık kıyafet	سر و وضع
+idiom	Ne idüğü belirsiz	بی‌سروپا
+idiom	Kendini bil	حد خودتو بدون
+idiom	Gözümün önünden çekil	از جلوی چشمم گمشو
+idiom	Yüz vermek	رو دادن
+idiom	Ayağını denk al	حواستو جمع کن
+idiom	Atı alan Üsküdar'ı geçti	کار از کار گذشته
+idiom	Bin ölçüp bir biçmek	صد بار بسنج، یه بار ببُر
+idiom	Fransız kalmak	هیچی سر در نیاوردن
+idiom	Ağzını açmamak	لام تا کام حرف نزدن
+idiom	Ağzı kulaklarına varmak	نیشش تا بناگوش باز شدن
+idiom	Ağzında bakla ıslanmamak	دهنش چفت و بست نداشتن
+idiom	Bir çuval inciri berbat etmek	همه‌چی رو خراب کردن
+idiom	Boyunun ölçüsünü almak	حقش رو کف دستش گذاشتن
+idiom	Burnunun dibinde	زیر دماغش
+idiom	Ödü kopmak	زهره‌ترک شدن
+idiom	Ödü patlamak	زهره‌ترک شدن
+idiom	Ağzının tadını bilmek	خوش‌خوراک بودن
+idiom	Elinden geleni ardına koymamak	از هیچ کاری دریغ نکردن
+idiom	Gözü dönmek	چشمش رو خون گرفتن
+idiom	Kafasına koymak	تصمیمش رو گرفتن
+idiom	Kendi kendine gelin güvey olmak	خودش می‌بُره و خودش می‌دوزه
+idiom	Kulak misafiri olmak	ناخواسته شنیدن
+idiom	Ortalığı karıştırmak	آشوب به پا کردن
+idiom	Ucuz atlatmak	به خیر گذشتن
+idiom	Yüzüne gözüne bulaştırmak	گند زدن
+idiom	Zıvanadan çıkmak	از کوره در رفتن
+proverb	Damlaya damlaya göl olur	قطره قطره جمع گردد وانگهی دریا شود
+proverb	Sakla samanı gelir zamanı	هر چیزی یه روز به درد می‌خوره
+proverb	Ak akçe kara gün içindir	پول سفید برای روز سیاهه
+proverb	Ayağını yorganına göre uzat	پاتو به اندازه‌ی گلیمت دراز کن
+proverb	Acele işe şeytan karışır	عجله کار شیطونه
+proverb	Mum dibine ışık vermez	چراغ زیر پای خودش رو روشن نمی‌کنه
+proverb	Dost kara günde belli olur	دوست واقعی تو روز سختی معلوم می‌شه
+proverb	Gülü seven dikenine katlanır	هر که طاووس خواهد جور هندوستان کشد
+proverb	Her işte bir hayır vardır	هر اتفاقی یه حکمتی داره
+proverb	Her şerde bir hayır vardır	در هر شری خیری هست
+proverb	Sabrın sonu selamettir	صبر تلخ است ولیکن بر شیرین دارد
+proverb	Üzüm üzüme baka baka kararır	همنشین بر تو اثر می‌ذاره
+proverb	Armut dibine düşer	بچه به پدر و مادرش می‌ره
+proverb	Ateş olmayan yerden duman çıkmaz	تا نباشد چیزکی، مردم نگویند چیزها
+proverb	Söz gümüşse sükut altındır	سکوت طلاست
+proverb	Komşu komşunun külüne muhtaçtır	همسایه به همسایه محتاجه
+proverb	Ağaç yaşken eğilir	چوب را تا تر است می‌توان خم کرد
+proverb	Balık baştan kokar	ماهی از سر گنده گردد نی ز دم
+proverb	Bir elin nesi var iki elin sesi var	یه دست صدا نداره
+proverb	Yalancının mumu yatsıya kadar yanar	دروغگو زود دستش رو می‌شه
+proverb	Görünen köy kılavuz istemez	آفتاب آمد دلیل آفتاب
+proverb	Her yiğidin bir yoğurt yiyişi vardır	هر کسی یه روشی داره
+proverb	Keskin sirke küpüne zarar	آدم تندخو به خودش ضرر می‌زنه
+proverb	Ne ekersen onu biçersin	هر چی بکاری همونو درو می‌کنی
+proverb	Tatlı dil yılanı deliğinden çıkarır	زبون خوش مار رو از سوراخ بیرون میاره
+proverb	Su uyur düşman uyumaz	آب می‌خوابه، دشمن نمی‌خوابه
+proverb	İt ürür kervan yürür	سگ پارس می‌کنه، کاروان می‌گذره
+proverb	Kervan yolda düzülür	کارها کم‌کم درست می‌شه
+proverb	Bugünün işini yarına bırakma	کار امروز رو به فردا ننداز
+proverb	Sona kalan dona kalır	هر کی دیر بجنبه بی‌نصیب می‌مونه
+proverb	Gülme komşuna gelir başına	به همسایه‌ت نخند، سر خودت هم میاد
+proverb	Aç ayı oynamaz	شکم گرسنه کار نمی‌کنه
+proverb	Can çıkmayınca huy çıkmaz	ترک عادت موجب مرض است
+proverb	Öfkeyle kalkan zararla oturur	هر کی با خشم بلند شه با ضرر می‌شینه
+proverb	Sütten ağzı yanan yoğurdu üfleyerek yer	مارگزیده از ریسمون سیاه و سفید می‌ترسه
+proverb	Zararın neresinden dönülse kârdır	جلوی ضرر رو از هر جا بگیری منفعته
+proverb	Ummadığın taş baş yarar	از جایی که انتظار نداری ضربه می‌خوری
+proverb	Akıl akıldan üstündür	دست بالای دست بسیاره
+proverb	Eşek hoşaftan ne anlar	خر چه داند قیمت نقل و نبات
+proverb	Yuvayı dişi kuş yapar	خونه رو زن آباد می‌کنه
+proverb	Kol kırılır yen içinde	دعوای خونوادگی تو خونه می‌مونه
+proverb	Yüz verirsen astarını da ister	رو بدی آستر هم می‌خواد
+proverb	Hem suçlu hem güçlü	هم جرم کرده هم طلبکاره
+proverb	Ağlamayan çocuğa meme vermezler	تا بچه گریه نکنه بهش شیر نمی‌دن
+proverb	Bir musibet bin nasihatten iyidir	یه مصیبت از هزار نصیحت بهتره
+proverb	Kedi uzanamadığı ciğere mundar der	گربه دستش به گوشت نمی‌رسه می‌گه بو می‌ده
+proverb	Tencere yuvarlanmış kapağını bulmuş	در و تخته با هم جورن
+proverb	Her kuşun eti yenmez	هر گردی گردو نیست
+proverb	Parayı veren düdüğü çalar	هر کی پول بده حرف حرف اونه
+proverb	Taşıma su ile değirmen dönmez	با آب قرضی آسیاب نمی‌چرخه
+proverb	İşleyen demir ışıldar	کار آدم رو سرحال نگه می‌داره
+proverb	Allah'ın dediği olur	هر چی خدا بخواد همون می‌شه
+proverb	Ana gibi yar olmaz	هیچ‌کس مثل مادر نمی‌شه
+proverb	Dereyi görmeden paçaları sıvama	تا آب رو ندیدی کفشاتو درنیار
+proverb	Nerede çokluk orada bokluk	هر جا شلوغه، دردسره
+slang	siktir	گمشو / گور بابات	3
+slang	siktir git	گمشو برو	3
+slang	hassiktir	ای لعنتی / گندش بزنن	3
+slang	amına koyayım	لعنت بهش / گور باباش	3
+slang	amına koyim	لعنت بهش / گور باباش	3
+slang	amk	لعنتی / گور باباش	3
+slang	aq	لعنتی / گور باباش	3
+slang	orospu	جنده	3
+slang	orospu çocuğu	حرومزاده / مادرجنده	3
+slang	piç	حرومزاده	3
+slang	göt	کون	3
+slang	götveren	کونی	3
+slang	ibne	کونی	3
+slang	puşt	بی‌همه‌چیز / کونی	3
+slang	pezevenk	جاکش	3
+slang	kahpe	هرزه	3
+slang	kaltak	هرزه	3
+slang	sürtük	هرزه	3
+slang	şıllık	هرزه	3
+slang	sik	کیر	3
+slang	yarak	کیر	3
+slang	taşak	تخم	3
+slang	am	کس	3
+slang	amcık	کس	3
+slang	sikerim	می‌گام	3
+slang	sikeyim	به تخمم	3
+slang	ananı sikeyim	ننه‌تو گاییدم	3
+slang	ananı	ننه‌تو	3
+slang	ebeni	ننه‌تو	3
+slang	bok	گه	3
+slang	boktan	گه / مزخرف	2
+slang	bok gibi	گند / مزخرف	2
+slang	yavşak	عوضی	2
+slang	şerefsiz	بی‌شرف	2
+slang	haysiyetsiz	بی‌شرف	2
+slang	namussuz	بی‌ناموس	2
+slang	gerizekalı	عقب‌مونده / خنگ	2
+slang	geri zekalı	عقب‌مونده / خنگ	2
+slang	dangalak	الاغ	2
+slang	öküz	گاو	2
+slang	eşek	الاغ	2
+slang	eşşoğlueşek	خر بی‌شعور	2
+slang	hayvan	حیوون	2
+slang	it	سگ / پست‌فطرت	2
+slang	köpek	سگ	2
+slang	kes lan	خفه شو بابا	2
+slang	kapa çeneni	خفه شو	2
+slang	kes sesini	خفه شو	2
+slang	defol	گمشو	2
+slang	defol git	گمشو برو	2
+slang	anasını satayım	ای بابا / گور باباش	2
+slang	sapık	منحرف	2
+slang	salak	احمق	1
+slang	aptal	احمق	1
+slang	mal	خنگ	1
+slang	lan	بابا / مرتیکه	1
+slang	ulan	هوی / مرتیکه	1
+slang	saçmalama	چرت نگو	1
+slang	zırvalama	چرت‌وپرت نگو	1
+slang	manyak	دیوونه	1
+slang	kafayı yemiş	خل شده	1
+slang	lanet	لعنتی	1
+slang	kanka	رفیق	1
+slang	moruk	پیرمرد / بابا	1
+slang	baba	محشر / ردیف	1
+slang	efsane	محشر	1
+slang	harbi	جدی / واقعاً	1
+slang	çakmak	فهمیدن / زدن	1
+slang	kıl	رو اعصاب	1
+slang	gıcık	رو اعصاب	1
+slang	kazık	کلاهبرداری	1
+slang	keko	لات	1
+slang	maganda	لات بی‌فرهنگ	2
+slang	hıyar	خیار / بی‌شعور	2
+slang	enayi	هالو	1
+slang	ezik	بدبخت / بازنده	1
+slang	dürzü	بی‌شرف	2
+name	Cihan	جیهان	m
+name	Aliye	عالیه	f
+name	Enver	انور	m
+name	Pakize	پاکیزه	f
+name	Mehmet	محمد	m
+name	Ahmet	احمد	m
+name	Mustafa	مصطفی	m
+name	Ali	علی	m
+name	Hasan	حسن	m
+name	Hüseyin	حسین	m
+name	Ömer	عمر	m
+name	Osman	عثمان	m
+name	Yusuf	یوسف	m
+name	İbrahim	ابراهیم	m
+name	İsmail	اسماعیل	m
+name	Süleyman	سلیمان	m
+name	Abdullah	عبدالله	m
+name	Mahmut	محمود	m
+name	Halil	خلیل	m
+name	Kemal	کمال	m
+name	Selim	سلیم	m
+name	Kerem	کرم	m
+name	Burak	بوراک	m
+name	Emre	امره	m
+name	Oğuz	اوغوز	m
+name	Serkan	سرکان	m
+name	Tolga	تولگا	m
+name	Hakan	هاکان	m
+name	Mert	مرت	m
+name	Can	جان	m
+name	Cem	جم	m
+name	Deniz	دنیز	u
+name	Murat	مراد	m
+name	Rıza	رضا	m
+name	Nihat	نهاد	m
+name	Ferhat	فرهاد	m
+name	Behzat	بهزاد	m
+name	Halit	خالد	m
+name	Kadir	قادر	m
+name	Ramazan	رمضان	m
+name	Recep	رجب	m
+name	Bayram	بایرام	m
+name	Tarık	طارق	m
+name	Kenan	کنعان	m
+name	Yavuz	یاووز	m
+name	Sinan	سنان	m
+name	Bülent	بولنت	m
+name	Erkan	ارکان	m
+name	Orhan	اورهان	m
+name	Levent	لونت	m
+name	Volkan	ولکان	m
+name	Cemil	جمیل	m
+name	Celal	جلال	m
+name	Kamil	کامل	m
+name	Faruk	فاروق	m
+name	Hamza	حمزه	m
+name	Haydar	حیدر	m
+name	Cafer	جعفر	m
+name	Sadık	صادق	m
+name	Rüstem	رستم	m
+name	Fikret	فکرت	m
+name	Şükrü	شکری	m
+name	Rahmi	رحمی	m
+name	Ayşe	عایشه	f
+name	Fatma	فاطمه	f
+name	Zeynep	زینب	f
+name	Emine	امینه	f
+name	Hatice	خدیجه	f
+name	Elif	الیف	f
+name	Ece	اجه	f
+name	Ebru	ابرو	f
+name	Gül	گل	f
+name	Leyla	لیلا	f
+name	Melek	ملک	f
+name	Nur	نور	f
+name	Sevgi	سوگی	f
+name	Esra	اسرا	f
+name	Merve	مروه	f
+name	Büşra	بشری	f
+name	Kübra	کبری	f
+name	Selin	سلین	f
+name	Defne	دفنه	f
+name	Aslı	اصلی	f
+name	Hande	هانده	f
+name	Feride	فریده	f
+name	Şirin	شیرین	f
+name	Zehra	زهرا	f
+name	Hacer	هاجر	f
+name	Meryem	مریم	f
+name	Sultan	سلطان	f
+name	Hülya	هولیا	f
+name	Yasemin	یاسمن	f
+name	Nermin	نرمین	f
+name	Neslihan	نسلیهان	f
+name	Gülsüm	گلثوم	f
+name	Hilal	هلال	f
+name	Selma	سلما	f
+name	Nazlı	نازلی	f
+name	Pınar	پینار	f
+name	Zerrin	زرین	f
+name	Şebnem	شبنم	f
+name	Nesrin	نسرین	f
+name	Bahar	بهار	f
+name	Nilüfer	نیلوفر	f
+name	Sevda	سودا	f
+name	Gülizar	گلیزار	f
+word	hamile	حامله
+word	infaz	اعدام
+word	kaymakam	فرماندار
+word	plaket	لوح تقدیر
+word	nikah	عقد
+word	düğün	عروسی
+word	müjde	مژده
+word	konak	عمارت

@@ -1,0 +1,220 @@
+# Hand-written Spanish -> spoken Persian (subtitle register). Wins over Wiktionary and AI entries. Edit freely on GitHub.
+# kind<TAB>Spanish<TAB>Persian<TAB>extra   kind: greeting | idiom | proverb | phrase | slang (extra = severity 1-3) | name (extra = m/f/u) | word
+greeting	Hola	سلام
+greeting	Buenos días	صبح بخیر
+greeting	Buenas tardes	عصر بخیر
+greeting	Buenas noches	شب بخیر / عصر بخیر	on arrival in the evening = عصر بخیر
+greeting	Buenas	سلام
+greeting	¿Qué tal?	چطوری؟
+greeting	¿Cómo estás?	چطوری؟
+greeting	¿Cómo está?	حالتون چطوره؟
+greeting	¿Qué onda?	چه خبر؟
+greeting	¿Qué hay?	چه خبر؟
+greeting	Adiós	خداحافظ
+greeting	Hasta luego	فعلاً
+greeting	Hasta mañana	تا فردا
+greeting	Hasta pronto	به‌زودی می‌بینمت
+greeting	Nos vemos	می‌بینمت
+greeting	Chao	خداحافظ
+greeting	Cuídate	مواظب خودت باش
+greeting	Encantado	خوشبختم
+greeting	Encantada	خوشبختم
+greeting	Mucho gusto	خوشبختم
+greeting	Bienvenido	خوش اومدی
+greeting	Bienvenida	خوش اومدی
+greeting	Gracias	ممنون
+greeting	Muchas gracias	خیلی ممنون
+greeting	De nada	خواهش می‌کنم
+greeting	No hay de qué	قابلی نداشت
+greeting	Por favor	لطفاً
+greeting	Perdón	ببخشید
+greeting	Disculpa	ببخشید
+greeting	Disculpe	ببخشید
+greeting	Lo siento	متأسفم
+greeting	Lo siento mucho	خیلی متأسفم
+greeting	Felicidades	تبریک می‌گم
+greeting	Enhorabuena	تبریک می‌گم
+greeting	Feliz cumpleaños	تولدت مبارک
+greeting	Feliz año nuevo	سال نو مبارک
+greeting	Feliz Navidad	کریسمس مبارک
+greeting	Salud	به سلامتی / عافیت باشه
+greeting	Buen provecho	نوش جان
+greeting	Buena suerte	موفق باشی
+greeting	Buen viaje	سفر بخیر
+greeting	Que te mejores	زود خوب شی
+greeting	Mi más sentido pésame	تسلیت می‌گم
+greeting	Que descanse en paz	روحش شاد
+phrase	Dios mío	وای خدای من
+phrase	Por Dios	تو رو خدا
+phrase	Gracias a Dios	خدا رو شکر
+phrase	Ojalá	ای کاش / ان‌شاءالله
+phrase	Vale	باشه
+phrase	Venga	یالا
+phrase	Vamos	بریم / یالا
+phrase	Vámonos	بریم
+phrase	Claro	معلومه
+phrase	Por supuesto	البته
+phrase	Exacto	دقیقاً
+phrase	¿En serio?	جدی؟
+phrase	¿De verdad?	واقعاً؟
+phrase	No me digas	نه بابا!
+phrase	Ni hablar	حرفشم نزن
+phrase	Ni de coña	عمراً
+phrase	Qué va	نه بابا
+phrase	Qué más da	چه فرقی می‌کنه
+phrase	Me da igual	برام فرقی نمی‌کنه
+phrase	No pasa nada	اشکالی نداره
+phrase	No te preocupes	نگران نباش
+phrase	Tranquilo	آروم باش
+phrase	Tranquila	آروم باش
+phrase	Cálmate	آروم باش
+phrase	Espera	صبر کن
+phrase	Un momento	یه لحظه
+phrase	Oye	هی / گوش کن
+phrase	Mira	ببین
+phrase	¿Qué te pasa?	چته؟
+phrase	¿Qué pasa?	چی شده؟
+phrase	¿Qué haces?	چی کار می‌کنی؟
+phrase	Te quiero	دوستت دارم
+phrase	Te amo	عاشقتم
+phrase	Te echo de menos	دلم برات تنگ شده
+phrase	Te extraño	دلم برات تنگ شده
+phrase	Cariño	عزیزم
+phrase	Mi amor	عشقم
+phrase	Mi vida	عزیزم
+phrase	Tío	داداش
+phrase	Tía	رفیق
+phrase	Hombre	بابا!
+phrase	Anda ya	برو بابا
+phrase	Qué fuerte	باورم نمیشه
+phrase	Qué guay	چه باحال
+phrase	Qué bien	چه خوب
+phrase	Qué pena	چه حیف
+phrase	Qué lástima	حیف شد
+phrase	Qué asco	چندش
+phrase	Qué vergüenza	چه خجالت‌آور
+phrase	Menos mal	خدا رو شکر
+phrase	Ya está	تموم شد
+phrase	Ya voy	دارم میام
+phrase	Date prisa	عجله کن
+phrase	Déjame en paz	ولم کن
+phrase	Ni idea	هیچ نظری ندارم
+phrase	No sé	نمی‌دونم
+phrase	Estoy flipando	هنگ کردم
+phrase	Me estás tomando el pelo	داری سر به سرم می‌ذاری؟
+phrase	Estoy hasta las narices	کارد به استخونم رسیده
+phrase	Estoy hecho polvo	داغونم
+phrase	Es pan comido	مثل آب خوردنه
+phrase	Ve al grano	برو سر اصل مطلب
+idiom	Estar en las nubes	حواسش پرت بودن
+idiom	Tomar el pelo	سر به سر گذاشتن
+idiom	No tener pelos en la lengua	رک بودن
+idiom	Costar un ojo de la cara	خیلی گرون تموم شدن
+idiom	Echar una mano	کمک کردن
+idiom	Meter la pata	سوتی دادن / گند زدن
+idiom	Ponerse las pilas	دست به کار شدن
+idiom	Estar hasta las narices	کارد به استخون رسیدن
+idiom	Ser pan comido	مثل آب خوردن بودن
+idiom	Dar en el clavo	درست زدن به هدف
+idiom	Estar como una cabra	خل بودن
+idiom	Poner los cuernos	خیانت کردن
+idiom	Estar de mala leche	بدخلق بودن
+idiom	Tener mala leche	بدجنس بودن
+idiom	Ir al grano	رفتن سر اصل مطلب
+idiom	Hacer la vista gorda	خودشو به ندیدن زدن
+idiom	Tirar la toalla	تسلیم شدن
+idiom	Quedarse de piedra	خشکش زدن
+idiom	Dar la lata	رو اعصاب بودن
+idiom	Echar de menos	دلتنگ شدن
+idiom	Pasarlo bomba	خیلی خوش گذروندن
+idiom	Ser uña y carne	جیک‌توجیک بودن
+idiom	Estar en la luna	تو هپروت بودن
+idiom	Hablar por los codos	یه‌ریز حرف زدن
+idiom	Estar hecho polvo	داغون بودن
+idiom	Buscar tres pies al gato	دنبال بهونه گشتن
+idiom	Llover a cántaros	شرشر باریدن
+idiom	Dormir como un tronco	مثل خرس خوابیدن
+idiom	Hacerse el tonto	خودشو به اون راه زدن
+idiom	No tener ni idea	هیچی ندونستن
+idiom	Dar a luz	به دنیا آوردن
+idiom	Estar embarazada	حامله بودن
+proverb	Más vale tarde que nunca	دیر رسیدن بهتر از هرگز نرسیدنه
+proverb	No hay mal que por bien no venga	در هر شری خیری هست
+proverb	A quien madruga Dios le ayuda	سحرخیز باش تا کامروا باشی
+proverb	En boca cerrada no entran moscas	سکوت طلاست
+proverb	Dime con quién andas y te diré quién eres	بگو با کی می‌گردی تا بگم کی هستی
+proverb	Ojos que no ven corazón que no siente	از دل برود هر آنچه از دیده برفت
+proverb	Más vale pájaro en mano que ciento volando	سیلی نقد به از حلوای نسیه
+proverb	Del dicho al hecho hay mucho trecho	از حرف تا عمل خیلی فاصله‌ست
+proverb	Camarón que se duerme se lo lleva la corriente	هر کی بخوابه عقب می‌مونه
+proverb	Perro que ladra no muerde	سگی که پارس می‌کنه گاز نمی‌گیره
+proverb	Al mal tiempo buena cara	با سختی‌ها خوش‌رو باش
+proverb	De tal palo tal astilla	پسر کو ندارد نشان از پدر
+proverb	El que no arriesga no gana	نابرده رنج گنج میسر نمی‌شود
+slang	joder	لعنتی / گندش بزنن	3
+slang	jodido	لعنتی / داغون	3
+slang	mierda	گه / لعنتی	3
+slang	vete a la mierda	برو به درک / گمشو	3
+slang	coño	لعنتی	3
+slang	cabrón	حرومزاده / عوضی	3
+slang	hijo de puta	حرومزاده / مادرجنده	3
+slang	hijoputa	حرومزاده	3
+slang	puta	جنده	3
+slang	puto	لعنتی	3
+slang	gilipollas	احمق	3
+slang	pendejo	احمق / عوضی	3
+slang	maricón	کونی	3
+slang	zorra	هرزه	3
+slang	polla	کیر	3
+slang	verga	کیر	3
+slang	chingar	گاییدن	3
+slang	chinga tu madre	ننه‌تو گاییدم	3
+slang	me cago en	گور بابای	3
+slang	cojones	تخم / جرئت	3
+slang	capullo	عوضی	2
+slang	mamón	عوضی	2
+slang	pinche	لعنتی / کوفتی	2
+slang	me cago en la leche	ای لعنت به این شانس	2
+slang	hostia	لعنتی / ای وای	2
+slang	carajo	لعنتی	2
+slang	huevón	احمق	2
+slang	lárgate	گمشو	2
+slang	cállate	ساکت شو / خفه شو	2
+slang	imbécil	احمق	1
+slang	idiota	احمق	1
+slang	estúpido	احمق	1
+slang	tonto	خنگ	1
+slang	güey	داداش / رفیق	1
+slang	mola	باحاله	1
+slang	guay	باحال	1
+slang	chaval	پسر	1
+slang	pasta	پول	1
+slang	curro	کار	1
+slang	flipar	هنگ کردن	1
+slang	cutre	داغون	1
+slang	pringado	بدبخت	1
+slang	chulo	باحال / پررو	1
+name	José	خوزه	m
+name	Juan	خوان	m
+name	María	ماریا	f
+name	Carmen	کارمن	f
+name	Javier	خاویر	m
+name	Jorge	خورخه	m
+name	Alejandro	آلخاندرو	m
+name	Pablo	پابلو	m
+name	Miguel	میگل	m
+name	Lucía	لوسیا	f
+name	Sofía	سوفیا	f
+name	Diego	دیه‌گو	m
+name	Antonio	آنتونیو	m
+name	Manuel	مانوئل	m
+name	Francisco	فرانسیسکو	m
+name	Carlos	کارلوس	m
+name	Raquel	راکل	f
+name	Andrés	آندرس	m
+name	Sergio	سرخیو	m
+name	Marta	مارتا	f
+name	Ángel	آنخل	m
+name	Jesús	خسوس	m
+name	Guillermo	گیرمو	m
+name	Rocío	روسیو	f

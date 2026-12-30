@@ -1,0 +1,257 @@
+# Hand-written English -> spoken Persian (subtitle register). Wins over Wiktionary and AI entries. Edit freely on GitHub.
+# kind<TAB>English<TAB>Persian<TAB>extra   kind: greeting | idiom | proverb | phrase | slang (extra = severity 1-3) | name (extra = m/f/u) | word
+greeting	Hello	سلام
+greeting	Hi	سلام
+greeting	Hey	سلام / هی
+greeting	Good morning	صبح بخیر
+greeting	Good afternoon	عصر بخیر
+greeting	Good evening	عصر بخیر	greeting on arrival; not شب بخیر
+greeting	Good night	شب بخیر
+greeting	Goodbye	خداحافظ
+greeting	Bye	خداحافظ
+greeting	See you	می‌بینمت
+greeting	See you later	بعداً می‌بینمت
+greeting	See you soon	به‌زودی می‌بینمت
+greeting	See you tomorrow	فردا می‌بینمت
+greeting	Take care	مواظب خودت باش
+greeting	How are you	چطوری؟
+greeting	How's it going	اوضاع چطوره؟
+greeting	How are you doing	چطوری؟
+greeting	What's up	چه خبر؟
+greeting	Nice to meet you	از آشنایی‌ت خوشحالم
+greeting	Welcome	خوش اومدی
+greeting	Welcome back	خوش برگشتی
+greeting	Thank you	ممنونم
+greeting	Thanks	مرسی
+greeting	Thanks a lot	خیلی ممنون
+greeting	Thank you so much	خیلی ممنونم
+greeting	You're welcome	خواهش می‌کنم
+greeting	No problem	مشکلی نیست
+greeting	Excuse me	ببخشید
+greeting	I'm sorry	متأسفم
+greeting	Sorry	ببخشید
+greeting	Congratulations	تبریک می‌گم
+greeting	Happy birthday	تولدت مبارک
+greeting	Happy New Year	سال نو مبارک
+greeting	Merry Christmas	کریسمس مبارک
+greeting	Bless you	عافیت باشه
+greeting	Cheers	به سلامتی
+greeting	Good luck	موفق باشی
+greeting	Have a nice day	روز خوبی داشته باشی
+greeting	Sweet dreams	خوب بخوابی
+greeting	My condolences	تسلیت می‌گم
+greeting	I'm sorry for your loss	غم آخرت باشه
+greeting	Get well soon	زود خوب شی
+greeting	Safe travels	سفر بخیر
+greeting	Enjoy your meal	نوش جان
+phrase	Oh my God	وای خدای من
+phrase	Oh my gosh	وای خدا
+phrase	Jesus Christ	یا خدا
+phrase	For God's sake	تو رو خدا
+phrase	Thank God	خدا رو شکر
+phrase	God knows	خدا می‌دونه
+phrase	God bless you	خدا خیرت بده
+phrase	Are you kidding me	شوخیت گرفته؟
+phrase	You're kidding	شوخی می‌کنی؟
+phrase	Seriously	جدی؟
+phrase	No way	امکان نداره / نه بابا
+phrase	Get out	برو بیرون
+phrase	Get out of here	برو بیرون
+phrase	Hurry up	عجله کن
+phrase	Calm down	آروم باش
+phrase	Take it easy	آروم باش / سخت نگیر
+phrase	Never mind	بی‌خیال
+phrase	Forget it	ولش کن
+phrase	Don't worry	نگران نباش
+phrase	It's okay	اشکالی نداره
+phrase	It's fine	اشکالی نداره
+phrase	I don't know	نمی‌دونم
+phrase	I don't care	برام مهم نیست
+phrase	Whatever	هر چی
+phrase	Of course	معلومه
+phrase	Sure	حتماً
+phrase	Exactly	دقیقاً
+phrase	Fair enough	منطقیه
+phrase	Good job	آفرین
+phrase	Well done	آفرین
+phrase	Way to go	ایول
+phrase	Oh no	وای نه
+phrase	Let's go	بریم
+phrase	Come here	بیا اینجا
+phrase	Come on	بیا / زود باش
+phrase	Wait a minute	یه لحظه صبر کن
+phrase	Hold on	صبر کن
+phrase	Listen	گوش کن
+phrase	I mean	یعنی
+phrase	You know	می‌دونی
+phrase	I love you	دوستت دارم
+phrase	I miss you	دلم برات تنگ شده
+phrase	Mind your own business	سرت به کار خودت باشه
+phrase	None of your business	به تو ربطی نداره
+phrase	Up to you	هر جور خودت می‌خوای
+phrase	I'm in	من پایه‌ام
+phrase	Count me in	منم هستم
+phrase	Count me out	من نیستم
+phrase	It's a deal	قبوله
+phrase	Deal	قبوله
+phrase	Knock it off	بسه دیگه
+phrase	Cut it out	بسه دیگه
+phrase	Give me a break	بی‌خیال بابا
+phrase	You can say that again	کاملاً موافقم
+phrase	Sit tight	سر جات بمون
+phrase	Hang in there	طاقت بیار
+phrase	My bad	تقصیر من بود
+phrase	What's wrong	چی شده؟
+phrase	What happened	چی شد؟
+phrase	Shut up	ساکت شو
+idiom	Break a leg	موفق باشی
+idiom	Piece of cake	مثل آب خوردن
+idiom	Spill the beans	لو دادن
+idiom	Pull someone's leg	سر به سر کسی گذاشتن
+idiom	Pulling my leg	سر به سرم می‌ذاری
+idiom	Cost an arm and a leg	خیلی گرون تموم شدن
+idiom	Hit the sack	رفتن بخوابی
+idiom	Call it a day	برای امروز بسه
+idiom	Under the weather	یه کم ناخوش
+idiom	Once in a blue moon	خیلی به‌ندرت
+idiom	Let the cat out of the bag	راز رو لو دادن
+idiom	Bite the bullet	دندون رو جگر گذاشتن
+idiom	The ball is in your court	حالا نوبت توئه
+idiom	Beat around the bush	حاشیه رفتن
+idiom	Get cold feet	جا زدن
+idiom	It's not rocket science	کار سختی نیست
+idiom	Kill two birds with one stone	با یه تیر دو نشون زدن
+idiom	Speak of the devil	حلال‌زاده‌ست
+idiom	The last straw	کاسه‌ی صبرم لبریز شد
+idiom	Out of the blue	یهو / بی‌مقدمه
+idiom	Cut to the chase	برو سر اصل مطلب
+idiom	Over the moon	از خوشحالی رو ابرها
+idiom	When pigs fly	عمراً
+idiom	Easier said than done	گفتنش آسونه
+idiom	Time flies	زمان زود می‌گذره
+idiom	Bite off more than you can chew	لقمه‌ی بزرگ‌تر از دهن برداشتن
+idiom	Keep an eye on	حواس‌ت بهش باشه
+idiom	Blow off steam	خودشو خالی کردن
+idiom	Get the hang of	دستت اومدن
+idiom	Go the extra mile	سنگ تموم گذاشتن
+idiom	Lose your temper	از کوره در رفتن
+idiom	Make ends meet	به زور زندگی رو گذروندن
+idiom	On thin ice	رو لبه‌ی تیغ
+idiom	Behind someone's back	پشت سرش
+idiom	In the same boat	وضعمون یکیه
+idiom	Throw in the towel	تسلیم شدن
+idiom	Head over heels	دیوونه‌وار عاشق
+idiom	Let sleeping dogs lie	بذار بخوابه / پاپیچش نشو
+idiom	Barking up the wrong tree	اشتباه گرفتی
+idiom	Cry over spilt milk	غصه‌ی گذشته رو خوردن
+idiom	Hit the road	راه افتادن
+idiom	Break the ice	یخ رو شکستن
+idiom	Get on my nerves	رو اعصابم رفتن
+idiom	Out of my mind	دیوونه شدم
+idiom	In a nutshell	خلاصه‌ش
+idiom	Hit the nail on the head	دقیقاً زدی به هدف
+idiom	A piece of work	آدم عجیب و غریب / عوضی
+idiom	Pain in the neck	مایه‌ی دردسر
+idiom	Sleep on it	روش فکر کن
+idiom	Up in the air	هنوز معلوم نیست
+idiom	Steal the show	همه رو تحت تأثیر قرار دادن
+proverb	Better late than never	دیر رسیدن بهتر از هرگز نرسیدنه
+proverb	Actions speak louder than words	به عمل کار برآید به سخندانی نیست
+proverb	Don't judge a book by its cover	از ظاهر قضاوت نکن
+proverb	Every cloud has a silver lining	در ناامیدی بسی امید است
+proverb	No pain no gain	نابرده رنج گنج میسر نمی‌شود
+proverb	Practice makes perfect	کار نیکو کردن از پر کردن است
+proverb	Where there's smoke there's fire	تا نباشد چیزکی مردم نگویند چیزها
+proverb	Birds of a feather flock together	کبوتر با کبوتر، باز با باز
+proverb	Like father like son	پسر کو ندارد نشان از پدر
+proverb	Curiosity killed the cat	فضولی موقوف
+proverb	The early bird catches the worm	سحرخیز باش تا کامروا باشی
+proverb	Out of sight out of mind	از دل برود هر آنچه از دیده برفت
+proverb	A bird in the hand is worth two in the bush	سیلی نقد به از حلوای نسیه
+proverb	Two heads are better than one	دو تا عقل بهتر از یکیه
+proverb	You reap what you sow	هر چی بکاری همونو درو می‌کنی
+proverb	Silence is golden	سکوت طلاست
+proverb	Money doesn't grow on trees	پول علف خرس نیست
+proverb	Rome wasn't built in a day	گر صبر کنی ز غوره حلوا سازی
+slang	fuck	لعنتی	3
+slang	fuck you	گمشو عوضی	3
+slang	fuck off	گمشو	3
+slang	fucking	لعنتی / کوفتی	3
+slang	motherfucker	مادرجنده / حرومزاده	3
+slang	shit	گه / لعنتی	3
+slang	holy shit	یا خدا / ای لعنتی	3
+slang	bullshit	چرت و پرت / مزخرف	2
+slang	bitch	هرزه / عوضی	3
+slang	son of a bitch	پدرسوخته / حرومزاده	3
+slang	bastard	حرومزاده	3
+slang	asshole	عوضی / کثافت	3
+slang	ass	کون	2
+slang	dick	کیر / عوضی	3
+slang	dickhead	عوضی	3
+slang	prick	عوضی	2
+slang	cunt	کس / جنده	3
+slang	pussy	کس / بزدل	3
+slang	whore	جنده	3
+slang	slut	هرزه	3
+slang	wanker	جلقی / عوضی	3
+slang	twat	احمق	3
+slang	damn	لعنتی	1
+slang	damn it	لعنتی	1
+slang	goddamn	لعنتی	2
+slang	goddammit	لعنت بر شیطون	2
+slang	hell	جهنم	1
+slang	what the hell	چه خبره؟ / این دیگه چه کوفتیه	2
+slang	what the fuck	این دیگه چه کوفتیه	3
+slang	crap	مزخرف / گند	1
+slang	screw you	برو به درک	2
+slang	screw it	به درک	2
+slang	get lost	گمشو	2
+slang	piss off	گمشو	2
+slang	pissed	کفری	1
+slang	jerk	عوضی	1
+slang	idiot	احمق	1
+slang	moron	کودن	1
+slang	stupid	احمق	1
+slang	dumbass	خنگ	2
+slang	douchebag	عوضی	2
+slang	scumbag	آشغال	2
+slang	loser	بازنده / بدبخت	1
+slang	freak	روانی	1
+slang	sucks	مزخرفه	1
+slang	bloody	لعنتی	1
+slang	bollocks	چرت و پرت	2
+slang	dude	رفیق / داداش	1
+slang	bro	داداش	1
+slang	buddy	رفیق	1
+slang	cool	باحال	1
+slang	awesome	محشر	1
+slang	nuts	خل	1
+slang	cops	پلیسا	1
+slang	bucks	دلار	1
+slang	booze	مشروب	1
+slang	shut the fuck up	خفه شو	3
+name	John	جان	m
+name	Michael	مایکل	m
+name	David	دیوید	m
+name	James	جیمز	m
+name	Robert	رابرت	m
+name	William	ویلیام	m
+name	Charles	چارلز	m
+name	Thomas	توماس	m
+name	Daniel	دنیل	m
+name	Peter	پیتر	m
+name	Paul	پل	m
+name	George	جورج	m
+name	Jack	جک	m
+name	Harry	هری	m
+name	Henry	هنری	m
+name	Mary	مری	f
+name	Sarah	سارا	f
+name	Jennifer	جنیفر	f
+name	Elizabeth	الیزابت	f
+name	Emily	امیلی	f
+name	Emma	اما	f
+name	Anna	آنا	f
+name	Jane	جین	f
+name	Rachel	ریچل	f
+name	Claire	کلر	f

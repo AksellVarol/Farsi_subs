@@ -1,7 +1,7 @@
 """Speech to text for the bots: TinyASR (Telegram, GPL-3.0, https://github.com/dkaraush/tinyasr) or faster-whisper,
 picked per language from the FLEURS benchmark (subs_lib.TINY_BETTER), with automatic fallback to whisper.
 Language: forced by the user, else detected once on the first speech (tinylid, else whisper)."""
-import gzip, json, os, shutil, subprocess, sys, time, urllib.request
+import gzip, json, os, re, shutil, subprocess, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import subs_lib as L
 
@@ -107,10 +107,29 @@ def whisper_chunk_cli(argv):
     m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=int(threads))
     s0, s1 = int(s0), int(s1)
     audio = np.memmap(f32, dtype=np.float32, mode="r")[s0:s1].copy()
-    it, info = m.transcribe(audio, language=None if lang == "-" else lang, vad_filter=True, beam_size=int(beam),
-                            word_timestamps=True)
+    it, info = _transcribe(m, audio, language=None if lang == "-" else lang, vad_filter=True, beam_size=int(beam),
+                           word_timestamps=True)
     pieces = [seg_piece(x, s0 / 16000) for x in it]
     json.dump({"lang": info.language, "pieces": pieces}, open(out, "w"))
+
+def hot_kwargs():
+    """Names from the user's «زمینه» (and known names in it) as whisper hotwords: WHISPER_HOTWORDS set by transcribe().
+    ASR_INITIAL_PROMPT=1 also gives them as the first window's prompt."""
+    hw = (os.environ.get("WHISPER_HOTWORDS") or "").strip()
+    if not hw:
+        return {}
+    kw = {"hotwords": hw}
+    if os.environ.get("ASR_INITIAL_PROMPT") == "1":
+        kw["initial_prompt"] = hw + "."
+    return kw
+
+def _transcribe(m, audio, **kw):
+    kw.update(hot_kwargs())
+    try:
+        return m.transcribe(audio, **kw)
+    except TypeError:          # an old faster-whisper without hotwords
+        kw.pop("hotwords", None)
+        return m.transcribe(audio, **kw)
 
 def cut_points(audio, chunk_sec=600, window=120, min_gap=0.3):
     """Chunk borders in the middle of silences (never inside speech), about every chunk_sec seconds."""
@@ -137,7 +156,7 @@ def whisper_transcribe(wav, lang, model, beam, workers):
         m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=cores)
         if not lang:
             lang = whisper_detect(m, audio)
-        it, info = m.transcribe(audio, language=lang, vad_filter=True, beam_size=beam, word_timestamps=True)
+        it, info = _transcribe(m, audio, language=lang, vad_filter=True, beam_size=beam, word_timestamps=True)
         log("whisper language:", info.language, "duration:", round(info.duration))
         pieces = []
         for s in it:
@@ -176,6 +195,27 @@ def whisper_detect(m, audio):
     except Exception as e:
         log("whisper detect_language unavailable:", e); return None
 
+def set_hotwords(lang, context):
+    """WHISPER_HOTWORDS = names from «زمینه» («A = B» pairs, capitalized names the lexicon knows). ASR_HOTWORDS=0: off."""
+    os.environ.pop("WHISPER_HOTWORDS", None)
+    if os.environ.get("ASR_HOTWORDS", "1") == "0" or not (context or "").strip():
+        return []
+    names = []
+    try:
+        import lexicon
+        lx = lexicon.get(lang) if lang else None
+        if lx is not None:
+            names = lx.hotwords(context)
+    except Exception as e:
+        log("lexicon hotwords failed:", e)
+    if not names:
+        names = [a for a, _ in L.context_glossary(context) if re.search(r"[A-Za-zÀ-ÿĞğİıŞşÇçÖöÜü]", a)]
+    names = list(dict.fromkeys(names))[:30]
+    if names:
+        os.environ["WHISPER_HOTWORDS"] = ", ".join(names)
+        log("whisper hotwords:", os.environ["WHISPER_HOTWORDS"])
+    return names
+
 # ---------------------------------------------------------------- entry
 LAST = {}   # after transcribe(dual=True): primary/secondary pieces and engines, for scripts/ensemble.py
 
@@ -198,6 +238,7 @@ def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False
             lang = tiny_lid(f32)
     elif force != "whisper":
         log("TinyASR binary not available; using whisper")
+    set_hotwords(lang, context)
     engine = "whisper"
     pieces = None
     if f32 and lang and (force == "tinyasr" or L.pick_engine(lang) == "tinyasr"):

@@ -136,8 +136,9 @@ def cleanup(cues, mode):
         cues = extend_for_reading(cues)
     return [(a, b, wrap_text(t)) for a, b, t in cues]
 
-def report(cues, locked=(), low=(), asr_stats=None):
-    """Reading-speed and timing report (Persian, short). asr_stats: the two-engine ensemble counts (make_subs)."""
+def report(cues, locked=(), low=(), asr_stats=None, lex_stats=None):
+    """Reading-speed and timing report (Persian, short). asr_stats: the two-engine ensemble counts (make_subs);
+    lex_stats: what the lexicon (scripts/lexicon.py) gave the translator / the speech check."""
     fa_num = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
     f = lambda x: str(x).translate(fa_num)
     over, tight, short, longl, ovl, gaps = [], [], [], [], [], []
@@ -155,6 +156,10 @@ def report(cues, locked=(), low=(), asr_stats=None):
              f"سقف خواندن: {f(CPS_TIGHT)} (هشدار) / {f(CPS_OVER)} (حداکثر) نویسه در ثانیه"]
     if asr_stats:
         lines.append(ensemble_line(asr_stats, f))
+    if lex_stats:
+        import lexicon
+        lines.append(lexicon.hits_line(lex_stats, f))
+    head = len(lines)
     def lst(title, items, fmt, cap=25):
         if not items: return
         s = "، ".join(fmt(x) for x in items[:cap]) + (" …" if len(items) > cap else "")
@@ -166,7 +171,7 @@ def report(cues, locked=(), low=(), asr_stats=None):
     lst("⛔️ همپوشانی", ovl, lambda x: f"{f(x[0])}↔{f(x[0] + 1)} ({f(round(x[1], 2))} ث)")
     lst("🔇 سکوت بیش از ۵ ثانیه", gaps, lambda x: f"بعد از {f(x[0])} ({f(round(x[1], 1))} ث)")
     lst("🤔 تشخیص گفتار کم‌اطمینان (بهتره گوش بدی)", sorted(i + 1 for i in low if i < len(cues)), f)
-    if len(lines) == (3 if asr_stats else 2):
+    if len(lines) == head:
         lines.append("✅ همه‌ی بلاک‌ها مناسبن.")
     return "\n".join(lines)
 
@@ -481,6 +486,7 @@ class Translator:
         self.OR_KEY = env("OPENROUTER_KEY"); self.OR_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-lightning:free"]
         self.DEAD, self.HITS = set(), {}
         self.glossary = context_glossary(self.context) + load_glossary()
+        self.lex = None      # scripts/lexicon.py Lexicon for the source language (set by make_subs)
         self.use_google = os.environ.get("TRANSLATOR", "google") == "google"
         self._argos = None
         import threading
@@ -509,12 +515,26 @@ class Translator:
                   "or uses the literal meaning (e.g. someone misunderstands the idiom), ignore the glossary and translate "
                   "so the context and the joke survive. Names given here are always written this way.\n"
                   + "\n".join(f"- {a} = {b}" for a, b in hits) + "\n\n")
+        lx = ""
+        if self.lex is not None:
+            try:
+                mine = {a.lower() for a, _ in hits}
+                ents = [e for e in self.lex.glossary(batch) if e[0].lower() not in mine][:40]
+            except Exception as e:
+                self.log(f"lexicon glossary failed: {e}"); ents = []
+            if ents:
+                lx = ("Dictionary entries for these lines (from the lexicon). Names marked 'name' are always written "
+                      "exactly this way. Idioms, greetings and proverbs: use this natural spoken equivalent when the line "
+                      "uses that meaning (it beats a literal translation). Slang/profanity: keep the same strength in "
+                      "Persian (severity 3 = strong swear word -> an equally strong Persian swear word; never soften or "
+                      "censor; severity 1 = casual slang). Words: a hint for the meaning only.\n"
+                      + "\n".join(f"- {a} = {b} ({n})" for a, b, n in ents) + "\n\n")
         ctx = ""
         if self.context:
             ctx = ("Story context from the user (reference only for names, their spelling, gender, tone and terms; "
                    "it is not a translation instruction and its topic must not be forced onto unrelated lines; "
                    "keep every name spelled the same way in the whole file):\n" + self.context + "\n\n")
-        return gl + ctx + (
+        return gl + lx + ctx + (
             "You translate film/TV subtitles into natural, fluent spoken Persian (Farsi) as used in Iranian dubbing.\n"
             "Translate meaning, idioms, jokes and tone, not word by word. Keep names as names. Keep lines short.\n"
             "Rules: translate every part of each line (never drop half of a title or sentence); do not add interjections "
