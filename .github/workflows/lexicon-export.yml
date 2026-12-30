@@ -1,0 +1,46 @@
+name: Lexicon export (xlsx)
+
+# Rebuilds farsi-subs-lexicon.xlsx from main's lexicon/ so Ali can watch the AI fill progress:
+# https://raw.githubusercontent.com/AksellVarol/Farsi_subs/exports/farsi-subs-lexicon.xlsx
+# Branch `exports` is force-replaced with one orphan commit holding only that file (keeps the repo small).
+# Read-only on main; does not touch the lexicon fill.
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Lexicon fill (AI)"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lexicon-export
+  cancel-in-progress: true
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl
+      - name: Build the xlsx
+        run: python tools/export_lexicon.py dist | tee export.log
+      - name: Replace branch exports with a single-file commit
+        run: |
+          upd=$(sed -n 's/^updated: //p' export.log); src=$(git rev-parse --short HEAD)
+          mkdir out && cp dist/farsi-subs-lexicon.xlsx out/ && cd out
+          git init -q -b exports
+          git config user.name "lexicon-export"; git config user.email "actions@users.noreply.github.com"
+          git add farsi-subs-lexicon.xlsx
+          git commit -q -m "Lexicon export ($upd) from main $src"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" exports:exports
+          echo "### lexicon export" >> "$GITHUB_STEP_SUMMARY"; echo "updated $upd" >> "$GITHUB_STEP_SUMMARY"
+          tail -2 ../export.log >> "$GITHUB_STEP_SUMMARY"
