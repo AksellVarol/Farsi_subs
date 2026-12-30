@@ -1,10 +1,11 @@
 name: Lexicon fill (AI)
 
 on:
-  # nightly top-up while anything is left (02:30 Tehran): resumes where the last run stopped, exits at once when done.
-  # Kept to night hours so the free AI quotas are not used up while films are being translated.
+  # Nonstop until everything is filled (Ali, 2026-12-30: no films now, sharing the AI keys is fine).
+  # Each run re-dispatches the next one when rows remain; the 6-hourly cron is only a safety net if a run dies.
+  # When nothing is left the gate job sees 0 and the run ends at once (no AI calls, no re-dispatch).
   schedule:
-    - cron: "0 23 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       langs:
@@ -16,27 +17,62 @@ on:
         required: false
         default: "25000"
       seconds:
-        description: "Time budget in seconds (re-run to continue)"
+        description: "Time budget in seconds (the next run continues)"
         required: false
-        default: "19000"
+        default: "20400"
 
 permissions:
   contents: write
+  actions: write
 
+# one fill at a time; a cron run that fires during a fill waits for it
 concurrency:
-  group: lexicon-fill-${{ inputs.langs || 'tr,en,es' }}
+  group: lexicon-fill
   cancel-in-progress: false
 
+env:
+  LANGS: ${{ inputs.langs || 'tr,en,es' }}
+  WORDS: ${{ inputs.words || '25000' }}
+
 jobs:
-  fill:
+  gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 340
+    outputs:
+      left: ${{ steps.left.outputs.left }}
+    steps:
+      - name: Wait for any other fill run still going (older runs used other concurrency groups)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 330); do
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/lexicon-fill.yml/runs?status=in_progress&per_page=20" \
+                 --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+            [ "$n" = "0" ] && exit 0
+            echo "waiting for $n other fill run(s)"; sleep 60
+          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rows left
+        id: left
+        run: |
+          python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" --dry | tee dry.txt
+          left=$(python -c "import json,re;s=open('dry.txt').read().split('summary: ')[-1];print(sum(sum(v.values()) for v in json.loads(s).values()))")
+          echo "left=$left" >> "$GITHUB_OUTPUT"; echo "rows left: $left"
+
+  fill:
+    needs: gate
+    if: needs.gate.outputs.left != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fill missing Persian with the AI chain (commits every ~10 min)
+      - name: Fill missing Persian with the AI chain (commits every ~10 min; waits out rate limits)
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
@@ -46,7 +82,26 @@ jobs:
           LEXICON_COMMIT: "1"
         run: |
           git config user.name "lexicon-fill"; git config user.email "actions@users.noreply.github.com"
-          python tools/lexicon_fill.py --langs "${{ inputs.langs || 'tr,en,es' }}" --words "${{ inputs.words || '25000' }}" --seconds "${{ inputs.seconds || '14000' }}"
+          python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" --seconds "${{ inputs.seconds || '20400' }}"
           wc -l lexicon/llm/*.tsv || true
       - name: Lexicon tests with the new rows
         run: python tools/test_lexicon.py
+      - name: Start the next run when rows remain
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main && git checkout -q origin/main -- lexicon/llm || true
+          left=$(python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" --dry | sed -n 's/^summary: //p' \
+                 | python -c "import json,sys;print(sum(sum(v.values()) for v in json.load(sys.stdin).values()))")
+          before="${{ needs.gate.outputs.left }}"
+          echo "rows left: $left (were $before at the start)"
+          if [ "$left" != "0" ] && [ "$left" -ge "$before" ]; then
+            echo "no progress in this run (only rows the AI keeps failing on are left): not re-dispatching; the 6-hourly cron retries"
+          elif [ "$left" != "0" ]; then
+            gh workflow run lexicon-fill.yml --repo "${{ github.repository }}" --ref main \
+              -f langs="$LANGS" -f words="$WORDS" -f seconds="${{ inputs.seconds || '20400' }}"
+            echo "next run dispatched"
+          else
+            echo "lexicon complete: no more runs"
+          fi
