@@ -1,0 +1,2008 @@
+# AI-filled Persian (lexicon-fill.yml, source = llm). kind<TAB>source<TAB>Persian<TAB>extra
+name	Aarón	آرون	m
+name	Ababa	آبابا	f
+name	Abdiel	ابدیل	m
+name	Abdías	ابدیاس	m
+name	Abdón	ابدون	m
+name	Abel	آبل	m
+name	Abelardo	آبلاردو	m
+name	Abelito	آبلیتو	m
+name	Abigaíl	ابیگائل	f
+name	Abimael	ابیمائل	m
+name	Abimelech	ابیملک	m
+name	Abner	ابنر	m
+name	Abraham	آبراهام	m
+name	Abrahán	آبراهان	m
+name	Absalón	آبسالون	m
+name	Abundio	آبوندیو	m
+name	Ada	آدا	f
+name	Adalberto	آدالبرتو	m
+name	Adame	آدام	m
+name	Adela	آدلا	f
+name	Adelaida	آدالایدا	f
+name	Adelardo	آدلاردو	m
+name	Adelia	آدلیا	f
+name	Adelina	آدلینا	f
+name	Adelio	آدلیو	m
+name	Adelita	آدلیتا	f
+name	Adiel	آدیل	m
+name	Adisoda	آدیسودا	f
+name	Adolfito	آدولفیتو	m
+name	Adolfo	آدولفو	m
+name	Adolpho	آدولفو	m
+name	Adonai	آدونای	m
+name	Adri	آدری	m
+name	Adriana	آدریانا	f
+name	Adriano	آدریانو	m
+name	Adrián	آدریان	m
+name	Adán	آدان	m
+name	Afrodita	آفرودیتا	f
+name	Agapito	آگاپیتو	m
+name	Aguinaldo	آگوینالدو	m
+name	Agustina	آگوستینا	f
+name	Agustín	آگوستین	m
+name	Aimar	آیمار	m
+name	Ainara	آینارا	f
+name	Ainhoa	آینوآ	f
+name	Ainoa	آینوآ	f
+name	Aitana	آیتانا	f
+name	Aitor	آیتور	m
+name	Alba	آلبا	f
+name	Albano	آلبانو	m
+name	Alberto	آلبرتو	m
+name	Albina	آلبینا	f
+name	Alcira	آلسیرا	f
+name	Aldo	آلدو	m
+name	Aldonza	آلدونزا	f
+name	Ale	آله	f
+name	Aleja	آلخا	f
+name	Alejandra	آلخاندرا	f
+name	Alejandrina	آلخاندرینا	f
+name	Alejandrino	آلخاندرینو	m
+name	Alejo	آلخو	m
+name	Alessandro	آلساندرو	m
+name	Alexander	الکساندر	m
+name	Alexandro	الکساندرو	m
+name	Alexis	الکسیس	m
+name	Alfonsina	آلفونسینا	f
+name	Alfonso	آلفونسو	m
+name	Alfredo	آلفردو	m
+name	Alicia	آلیسیا	f
+name	Alina	آلینا	f
+name	Alipio	آلیپیو	m
+name	Alirio	آلیریو	m
+name	Alita	آلیتا	f
+name	Alma	آلما	f
+name	Almendra	آلمندرا	f
+name	Almu	آلمو	f
+name	Almudena	آلمودنا	f
+name	Alodia	آلودیا	f
+name	Alondra	آلوندرا	f
+name	Alonso	آلونسو	m
+name	Altagracia	آلتاگراسیا	f
+name	Alán	آلان	m
+name	Alí	علی	m
+name	Amadeo	آمادئو	m
+name	Amalia	آمالیا	f
+name	Amancio	آمانسیو	m
+name	Amanda	آماندا	f
+name	Amapola	آماپولا	f
+name	Amatista	آماتیستا	f
+name	Amaya	آمایا	f
+name	Amelia	آملیا	f
+name	Amparo	آمپارو	f
+name	Américo	آمریکو	m
+name	Amílcar	آمیلکار	m
+name	Ana	آنا	f
+name	Anabel	آنابل	f
+name	Anacleto	آناکلتو	m
+name	Anahí	آنائی	f
+name	Analía	آنالیا	f
+name	Anastasia	آناستازیا	f
+name	Anastasio	آناستازیو	m
+name	Anderson	اندرسون	m
+name	Andrea	آندرئا	f
+name	André	آندره	m
+name	Andrómaca	آندروماکا	f
+name	Angelina	آنخلینا	f
+name	Angélica	آنخلیکا	f
+name	Angélina	آنخلینا	f
+name	Aniceto	آنیستو	m
+name	Anita	آنیتا	f
+name	Ansaldo	آنسالدو	m
+name	Anselmo	آنسلمو	m
+name	Antauro	آنتائورو	m
+name	Antero	آنترو	m
+name	Antonela	آنتونلا	f
+name	Antonia	آنتونیا	f
+name	Antonieta	آنتونیتا	f
+name	Antón	آنتون	m
+name	Aníbal	آنیبال	m
+name	Aparicio	آپاریسیو	m
+name	Apolinar	آپولینار	m
+name	Apolinario	آپولیناریو	m
+name	Apolonia	آپولونیا	f
+name	Apolonio	آپولونیو	m
+name	Aquilino	آکیلینو	m
+name	Araceli	آراسلی	f
+name	Aracely	آراسلی	f
+name	Arancha	آرانچا	f
+name	Arantxa	آرانچا	f
+name	Aranza	آرانسا	f
+name	Ariana	آریانا	f
+name	Ariel	آریل	m
+name	Aristóteles	آریستوتلس	m
+name	Armando	آرماندو	m
+name	Arnoldo	آرنولدو	m
+name	Arnulfo	آرنولفو	m
+name	Artemio	آرتمیو	m
+name	Arturo	آرتورو	m
+name	Aránzazu	آرانساسو	f
+name	Ascensión	آسنسیون	f
+name	Asdrúbal	آسدروبال	m
+name	Aselita	آسلیتا	f
+name	Asun	آسون	f
+name	Asunción	آسونسیون	f
+name	Athanasia	آتاناسیا	f
+name	Audelia	آئودلیا	f
+name	Augusto	آگوستو	m
+name	Augustín	آگوستین	m
+name	Aurelia	اورلیا	f
+name	Aureliano	اورلیانو	m
+name	Aurelio	اورلیو	m
+name	Auri	آوری	f
+name	Auristela	اوریستلا	f
+name	Aurora	آرورا	f
+name	Avelina	آولینا	f
+name	Avelino	آولینو	m
+name	Azucena	آسوسنا	f
+name	Aída	آیدا	f
+name	Balbino	بالبینو	m
+name	Baldomero	بالدومرو	m
+name	Balduino	بالدوینو	m
+name	Baltazar	بالتازار	m
+name	Bartolina	بارتولینا	f
+name	Bartolo	بارتولو	m
+name	Bartolomé	بارتولومه	m
+name	Basilio	باسیلیو	m
+name	Baudilio	باودیلیو	m
+name	Bea	بیا	f
+name	Beatriz	بئاتریس	f
+name	Begoña	بگونیا	f
+name	Belarmino	بلارمینو	m
+name	Belisario	بلیساریو	m
+name	Beltrán	بلتران	m
+name	Belén	بلن	f
+name	Benedicto	بندیکتو	m
+name	Beneharo	بنهارو	m
+name	Benicio	بنیسیو	m
+name	Benigno	بنینو	m
+name	Benita	بنیتا	f
+name	Benito	بنیتو	m
+name	Benjamín	بنخامین	m
+name	Bermudo	برمودو	m
+name	Bernabé	برنابه	m
+name	Bernarda	برناردا	f
+name	Bernardino	برناردینو	m
+name	Bernardo	برناردو	m
+name	Bersabé	برسبه	f
+name	Berta	برتا	f
+name	Bertrán	برتران	m
+name	Bertulfo	برتولفو	m
+name	Betania	بتانیا	f
+name	Beti	بتی	f
+name	Beto	بتو	m
+name	Betsabé	بتسبه	f
+name	Betsy	بتسی	f
+name	Bianca	بیانکا	f
+name	Bibiana	بیبیانا	f
+name	Bico	بیکو	f
+name	Bienvenido	بینبنیدو	m
+name	Blanca	بلانکا	f
+name	Blas	بلاس	m
+name	Bob	باب	m
+name	Bonifacio	بونیفاسیو	m
+name	Bonita	بونیتا	f
+name	Borja	بورخا	m
+name	Braulio	براولیو	m
+name	Brayan	براین	m
+name	Brenda	برندا	f
+name	Brian	براین	m
+name	Brunilda	برونیلدا	f
+name	Bruno	برونو	m
+name	Brígido	بریخیدو	m
+name	Buenaventura	بوئناونتورا	m
+name	Bárbara	باربارا	f
+name	Caio	کایو	m
+name	Calixto	کالیستو	m
+name	Camila	کامیلا	f
+name	Camilo	کامیلو	m
+name	Camucha	کاموچا	f
+name	Candela	کاندلا	f
+name	Candelaria	کاندلاریا	f
+name	Candida	کاندیدا	f
+name	Canela	کانلا	f
+name	Canuto	کانوتو	m
+name	Caridad	کاریداد	f
+name	Carina	کارینا	f
+name	Carito	کاریتو	f
+name	Carla	کارلا	f
+name	Carles	کارلس	m
+name	Carlito	کارلیتو	m
+name	Carlitos	کارلیتوس	m
+name	Carlomagno	کارلومانیو	m
+name	Carlota	کارلوتا	f
+name	Carmela	کارملا	f
+name	Carmelo	کارملو	m
+name	Carmencho	کارمنچو	f
+name	Carmenchu	کارمنچو	f
+name	Carmencita	کارمنسیتا	f
+name	Carmenza	کارمنسا	f
+name	Carmina	کارمینا	f
+name	Carmiña	کارمینیا	f
+name	Carmucha	کارموچا	f
+name	Caro	کارو	f
+name	Carolina	کارولینا	f
+name	Casandra	کاساندرا	f
+name	Casimiro	کاسیمیرو	m
+name	Cataleya	کاتالیا	f
+name	Catalina	کاتالینا	f
+name	Catrina	کاترینا	f
+name	Cayetana	کایتانا	f
+name	Cayetano	کایتانو	m
+name	Cecilia	سسیلیا	f
+name	Cecilio	سسیلیو	m
+name	Ceferino	سفرینو	m
+name	Celedonio	سلدونیو	m
+name	Celestina	سلستینا	f
+name	Celia	سلیا	f
+name	Celina	سلینا	f
+name	Chabela	چابلا	f
+name	Chamba	چامبا	m
+name	Chana	چانا	f
+name	Chano	چانو	m
+name	Charo	چارو	f
+name	Chavena	چاونا	f
+name	Chaxiraxi	چاکسیرکسی	f
+name	Chayo	چایو	f
+name	Chebo	چبو	m
+name	Checo	چکو	m
+name	Chelo	چلو	f
+name	Chema	چما	m
+name	Chente	چنته	m
+name	Cheo	چهئو	m
+name	Chepa	چپا	f
+name	Chicha	چیچا	f
+name	Choco	چوکو	f
+name	Chucho	چوچو	m
+name	Chus	چوس	f
+name	Chuy	چوی	m
+name	Chío	چیو	f
+name	Cintia	سینتیا	f
+name	Cipriano	سیپریانو	m
+name	Ciriaco	سیریاکو	m
+name	Cirilo	سیریلو	m
+name	Ciro	سیرو	m
+name	Citlali	سیتلالی	f
+name	Clara	کلارا	f
+name	Clarisa	کلاریسا	f
+name	Claro	کلارو	m
+name	Claudia	کلاودیا	f
+name	Claudio	کلاودیو	m
+name	Clemencia	کلمنسیا	f
+name	Clemente	کلمنته	m
+name	Cleotilde	کلوتیلده	f
+name	Clotilda	کلوتیلدا	f
+name	Clotilde	کلوتیلده	f
+name	Cobura	کوبورا	f
+name	Coco	کوکو	f
+name	Concepción	کونسپسیون	f
+name	Concha	کونچا	f
+name	Conchi	کونچی	f
+name	Conchita	کونچیتا	f
+name	Coni	کونی	f
+name	Conrado	کونرادو	m
+name	Consolación	کونسولاسیون	f
+name	Constancio	کونستانسیو	m
+name	Constantino	کونستانتینو	m
+name	Consuelo	کونسوئلو	f
+name	Coque	کوکه	m
+name	Cordelia	کوردلیا	f
+name	Corina	کورینا	f
+name	Cornelio	کورنلیو	m
+name	Covadonga	کووادونگا	f
+name	Covi	کووی	f
+name	Crescencio	کرسنسیو	m
+name	Crisanta	کریسانتا	f
+name	Crisanto	کریسانتو	m
+name	Crispín	کریسپین	m
+name	Cristina	کریستینا	f
+name	Cristián	کریستین	m
+name	Cristopher	کریستوفر	m
+name	Cristóbal	کریستوبال	m
+name	Crisóstomo	کریسوستومو	m
+name	Cruz	کروز	m
+name	Críspulo	کریسپولو	m
+name	Cuauhtémoc	کواوتهموک	m
+name	Cuca	کوکا	f
+name	Cueto	کوئتو	m
+name	Curro	کوررو	m
+name	Custodio	کوستودیو	m
+name	Cándida	کاندیدا	f
+name	Cándido	کاندیدو	m
+name	César	سزار	m
+name	Daiana	دایانا	f
+name	Daisy	دیزی	f
+name	Dalia	دالیا	f
+name	Dalila	دالیلا	f
+name	Damián	دامیران	m
+name	Dani	دانی	f
+name	Daniel	دانیل	m
+name	Daniela	دانیلا	f
+name	Danilo	دانیلو	m
+name	Dante	دانته	m
+name	Daritza	داریتزا	f
+name	Darío	داریو	m
+name	David	دیوید	m
+name	Dayana	دایانا	f
+name	Delfi	دلفی	f
+name	Delia	دلیا	f
+name	Delmy	دلمی	f
+name	Demetrio	دیمتریو	m
+name	Deodato	دئوداتو	m
+name	Derque	درکه	m
+name	Desamparados	دسامپارادوس	f
+name	Diana	دیانا	f
+name	Digna	دیگنا	f
+name	Dimas	دیماس	m
+name	Dina	دینا	f
+name	Dinora	دینورا	f
+name	Dionisia	دیونیسیا	f
+name	Dionisio	دیونیسیو	m
+name	Heródoto	هرودوت	m
+name	Higinio	هیگینیو	m
+name	Hilaria	ایلاریا	f
+name	Hilario	ایلاریو	m
+name	Hilarión	ایلاریون	m
+name	Hilda	هیلدا	f
+name	Hildegarda	هیلدگاردا	f
+name	Hipólito	ایپولیتو	m
+name	Homero	هومر	m
+name	Honorio	هونوریو	m
+name	Horacio	هوراسیو	m
+name	Hortensia	هورتنسیا	f
+name	Hugo	هوگو	m
+name	Humberto	هومبرتو	m
+name	Héctor	هکتور	m
+name	Iago	یاگو	m
+name	Idalia	یدالیا	f
+name	Idania	یدانیا	f
+name	Ifigenia	ایفیگنیا	f
+name	Ignacio	ایگناسیو	m
+name	Ilda	ایلدا	f
+name	Ildefonso	ایلدِفونسو	m
+name	Imelda	ایملدا	f
+name	Inesita	اینسیتو	f
+name	Ingrid	اینگرید	f
+name	Inma	اینما	f
+name	Inmaculada	اینماکولادا	f
+name	Inocencio	اینوسنسیو	m
+name	Inés	اینس	f
+name	Ione	ایونه	f
+name	Irene	ایرنه	f
+name	Irenea	ایرنیا	f
+name	Ireneo	ایرنئو	m
+name	Ireño	ایرنیو	m
+name	Irina	ایرینا	f
+name	Iris	ایریس	f
+name	Irma	ایرما	f
+name	Isa	ایسا	f
+name	Isaac	ایساک	m
+name	Isabel	ایزابل	f
+name	Isabela	ایسابلا	f
+name	Isaí	یسای	m
+name	Isaías	یسایاس	m
+name	Isela	ایسلا	f
+name	Isidoro	ایسیدورو	m
+name	Isidro	ایسیدرو	m
+name	Isma	اسما	m
+name	Ismael	اسماعیل	m
+name	Isolda	ایزولدا	f
+name	Isra	اسرا	m
+name	Israel	اسرائیل	m
+name	Itahisa	ایتاهیسا	f
+name	Iván	ایوان	m
+name	Iñaki	ایناکی	m
+name	Jacinta	هاسینتا	f
+name	Jacinto	هاسینتو	m
+name	Jacky	جکی	f
+name	Jacobo	یاکوبو	m
+name	Jacqueline	ژاکلین	f
+name	Jafet	یافت	m
+name	Jaime	هایمه	m
+name	Jairo	هایرو	m
+name	Jandra	خاندرا	f
+name	Jandro	خاندرو	m
+name	Janeth	جانت	f
+name	Janina	یانینا	f
+name	Jaqueline	ژاکلین	f
+name	Javi	خاوی	m
+name	Javiera	خاویریا	f
+name	Jazmín	یاسمین	f
+name	Jefferson	جفرسون	m
+name	Jennifer	جنیفر	f
+name	Jeremías	جرمیاس	m
+name	Jerson	جرسون	m
+name	Jerónima	جرونیما	f
+name	Jerónimo	جرونیمو	m
+name	Jessica	جسیکا	f
+name	Jesusa	خسوسا	f
+name	Jhon	جان	m
+name	Jhovinson	جُووینسون	m
+name	Jimena	خیمنا	f
+name	Jimeno	خیمنو	m
+name	Joaquina	خواکینا	f
+name	Joaquín	خواکین	m
+name	Jocelyn	جوسلین	f
+name	Johnson	جانسون	m
+name	Jonathan	جاناتان	m
+name	Jonatán	خوناتان	m
+name	Jonay	جونای	m
+name	Jonás	جوناس	m
+name	Jordi	جوردی	m
+name	Jordy	جوردی	m
+name	Jorgelina	خورخلینا	f
+name	Josafat	خوسافات	m
+name	Josefa	خوسفا	f
+name	Josefina	خوسفینا	f
+name	Joselito	خوسلیتور	m
+name	Josemari	خوسماری	m
+name	Joshua	جاشوا	m
+name	Josselyn	جوسلین	f
+name	Josué	خوسوئه	m
+name	Jovanni	جووانی	m
+name	Juana	خوانا	f
+name	Juanca	خوانکا	m
+name	Juancho	خوانچو	m
+name	Juanfer	خوانفر	m
+name	Juanfran	خوانفران	m
+name	Juanita	خوانیتو	f
+name	Juanito	خوانیتو	m
+name	Juanjo	خوانخو	m
+name	Juanma	خوانما	m
+name	Juanmi	خوانمی	m
+name	Juano	خوائو	m
+name	Judit	جودیت	f
+name	Julia	جولیا	f
+name	Juliana	جولیانا	f
+name	Julieta	جولیاتا	f
+name	Julio	خولیو	m
+name	Julián	خولین	m
+name	Justiniano	ژوستینیانو	m
+name	Justo	هوستو	m
+name	Justín	خوستین	m
+name	Juvenal	خووبنال	m
+name	Kaori	کائوری	f
+name	Kari	کاری	f
+name	Karina	کارينا	f
+name	Kebehi	کبهی	m
+name	Keiko	کیکو	f
+name	Keith	کیت	f
+name	Kenji	کنجی	m
+name	Kevin	کوین	m
+name	Kike	کیکه	m
+name	Kiko	کیکو	m
+name	Kilmar	کیلمار	m
+name	Kriscia	کریسیا	f
+name	Kumiko	کومیکو	f
+name	Ladislao	لادیسلاو	m
+name	Lali	لالي	f
+name	Lalo	لالو	m
+name	Lamine	لامین	m
+name	Lanzarote	لانزاروته	m
+name	Larry	لری	m
+name	Lastenia	لاستنیا	f
+name	Laura	لورا	f
+name	Lea	لئا	f
+name	Leandro	لئاندرو	m
+name	Leila	لیلا	f
+name	Leire	لیره	f
+name	Lenne	لنه	f
+name	Leo	لئو	m
+name	Leocadia	لئوکادیا	f
+name	Leodigario	لئودیگاریو	m
+name	Leonardo	لئوناردو	m
+name	Leoncio	لئونسیو	m
+name	Leonel	لئونل	m
+name	Leonor	لئونور	f
+name	Leopoldo	لئوپولدو	m
+name	Leslie	لزلی	f
+name	Leti	لتی	f
+name	Leticia	لتیسیا	f
+name	Letu	لتو	f
+name	León	لئون	m
+name	Licha	لیچا	f
+name	Lidia	لیدیا	f
+name	Lilia	لیلیا	f
+name	Lilian	لیلیان	f
+name	Liliana	لیلیانا	f
+name	Liliosa	لیلیوسا	f
+name	Lisandro	لیساندروس	m
+name	Liselotte	لیزلوته	f
+name	Lito	لیتو	m
+name	Lizardo	لیزاردو	m
+name	Lola	لولا	f
+name	Loles	لოლس	f
+name	Loli	لولی	f
+name	Lolita	لولیتا	f
+name	Lope	لوپه	m
+name	Lorena	لورنا	f
+name	Lorenza	لورنزو	f
+name	Lorenzo	لورنزو	m
+name	Loreto	لورتو	f
+name	Lourdes	لوردس	f
+name	Luan	لوان	m
+name	Lucas	لوکاس	m
+name	Lucha	لوچا	f
+name	Lucho	لوچو	m
+name	Luciana	لوسیانا	f
+name	Luciano	لوچیانو	m
+name	Lucio	لوسیو	m
+name	Lucrecia	لوکرسیا	f
+name	Ludovico	لودویکو	m
+name	Luis	لوئیس	m
+name	Luisa	لوئیزا	f
+name	Luisito	لوئیسیتو	m
+name	Luismi	لوئیسمی	m
+name	Lula	لولا	f
+name	Luna	لونا	f
+name	Lupe	لوپه	m
+name	Lupita	لوپیتا	f
+name	Luz	لوز	f
+name	Luzmila	لوزمیلا	f
+name	Lázaro	لازارو	m
+name	Lía	لیا	f
+name	M.ª	ماریا	f
+name	Mabel	مابل	f
+name	Maca	ماکا	f
+name	Macarena	ماکارنا	f
+name	Macario	ماکاریو	m
+name	Macu	ماکو	f
+name	Mafalda	مافالدا	f
+name	Magdalena	ماگدالنا	f
+name	Maite	مایته	f
+name	Majo	ماخو	f
+name	Malena	مالنا	f
+name	Mamen	مامن	f
+name	Manfredo	مانفردو	m
+name	Manlio	مانلیو	m
+name	Manola	مانولا	f
+name	Manoli	مانولی	f
+name	Manolo	مانولو	m
+name	Manu	مانو	m
+name	Manuela	مانوئلا	f
+name	Manuelita	مانوئلیتا	f
+name	Manuelito	مانوئلیتو	m
+name	Marcela	مارسلا	f
+name	Marcelina	مارسلینا	f
+name	Marcelino	مارسلینو	m
+name	Marcelo	مارسلو	m
+name	Marcial	مارسیال	m
+name	Marciano	مارسیانو	m
+name	Marción	مارسیون	m
+name	Marco	مارکو	m
+name	Marcos	مارکوس	m
+name	Margarita	مارگاریتا	f
+name	Mari	ماری	f
+name	Mariana	ماریانا	f
+name	Mariano	ماریانو	m
+name	Maribel	ماریبل	f
+name	Maricarmen	ماریکارمن	f
+name	Maricela	ماریسلا	f
+name	Marichu	ماریچو	f
+name	Mariel	ماریل	f
+name	Mariela	ماریلا	f
+name	Marilú	ماریلو	f
+name	Marina	مرینا	f
+name	Mario	ماریو	m
+name	Marisol	ماریسول	f
+name	Maritza	ماریتزا	f
+name	Marité	ماریته	f
+name	Marlene	مارلن	f
+name	Marlon	مارلون	m
+name	Marquito	مارکیتو	m
+name	Martha	مارتا	f
+name	Martina	مارتینا	f
+name	Martita	مارتیتا	f
+name	Martín	مارتین	m
+name	Marvin	ماروین	m
+name	Marín	مارین	m
+name	Mateo	ماتئو	m
+name	Mati	ماتی	m
+name	Matilda	ماتیلدا	f
+name	Matilde	ماتیلده	f
+name	Matías	ماتیاس	m
+name	Maura	مائورا	f
+name	Mauricio	مائوریسیو	m
+name	Mauro	مائورو	m
+name	Maxi	مکسی	m
+name	Maximiliano	مکسیلیانو	m
+name	Maynor	مینور	m
+name	Mayra	مایرا	f
+name	Mayte	مایته	f
+name	Mañungo	مانگونگو	m
+name	Meagens	مگنز	f
+name	Medardo	مداردو	m
+name	Melani	ملانی	f
+name	Melania	ملانیا	f
+name	Melchor	ملچور	m
+name	Melva	ملوا	f
+name	Melvin	ملوین	m
+name	Memo	مم	m
+name	Menchi	منچی	f
+name	Menchu	منچو	f
+name	Mendo	منددو	m
+name	Merce	مرسه	f
+name	Mercedes	مرسدس	f
+name	Merche	مرچه	f
+name	Merlín	مرلین	m
+name	Mesías	مسیاس	m
+name	Meyling	میلینگ	f
+name	Micaela	میکائلا	f
+name	Migo	میگو	m
+name	Migue	میگه	m
+name	Miguela	میگوئلا	f
+name	Miguelito	میگوئلیتُو	m
+name	Mila	میلا	f
+name	Milagro	میلاگرو	f
+name	Milagros	میلاگروس	f
+name	Milton	میلتون	m
+name	Minerva	مینروا	f
+name	Mireia	میریا	f
+name	Mirian	میریام	f
+name	Mirna	میرنا	f
+name	Misael	میسائل	m
+name	Modesta	مودستا	f
+name	Modesto	مودستو	m
+name	Mohamed	محمد	m
+name	Moisés	موییسس	m
+name	Monchi	مونچی	m
+name	Monse	مونسه	f
+name	Monserrat	مونسترات	f
+name	Montserrat	مونتسرات	f
+name	Morena	مورنا	f
+name	Mustafá	مصطفی	m
+name	Mª	ماریا	f
+name	Mávila	ماویلا	f
+name	Máximo	ماکسیمو	m
+name	Míriam	میریام	f
+name	Mónica	مونیکا	f
+name	Nacho	ناچو	m
+name	Nahum	ناحوم	m
+name	Nando	ناندو	m
+name	Naomi	نائومی	f
+name	Napoleón	ناپلئون	m
+name	Narcisa	نارسیسا	f
+name	Narciso	نارسیسو	m
+name	Nasry	ناسری	m
+name	Nata	ناتا	f
+name	Natalia	ناتالیا	f
+name	Natalio	ناتالیو	m
+name	Nataly	ناتالی	f
+name	Natan	ناتان	m
+name	Natanael	ناتانائل	m
+name	Nati	نتی	f
+name	Natividad	ناتیویداد	f
+name	Natán	ناتان	m
+name	Nayeli	نایلی	f
+name	Nayib	نایب	m
+name	Nazario	نازاریو	m
+name	Neftalí	نفتالی	m
+name	Nehemías	نحمیا	m
+name	Nekane	نکانه	f
+name	Nelson	نلسون	m
+name	Nemesio	نمسیو	m
+name	Nerea	نره آ	f
+name	Neymar	نیمار	m
+name	Nibia	نیبیا	f
+name	Nicanor	نیکانور	m
+name	Nico	نیکو	m
+name	Nicolasa	نیکولاسا	f
+name	Nicolás	نیکولاس	m
+name	Nieves	نیوس	f
+name	Nilda	نیلدا	f
+name	Nito	نیتو	m
+name	Noe	نوئه	f
+name	Noelia	نوئلیا	f
+name	Noemi	نوئمی	f
+name	Noemí	نوئمی	f
+name	Nolasco	نولاسکو	m
+name	Nolvia	نولیا	f
+name	Nora	نورا	f
+name	Feliciana	فلیسیانا	f
+name	Feliciano	فلیسیانو	m
+name	Felicidad	فلیسیداد	f
+name	Felicita	فلیسیتا	f
+name	Felipa	فلیپا	f
+name	Felipe	فلیپه	m
+name	Felisa	فلیسا	f
+name	Fer	فر	m
+name	Fermina	فرمینا	f
+name	Fermín	فرمین	m
+name	Fernanda	فرناندا	f
+name	Fernando	فرناندو	m
+name	Fernán	فرنان	m
+name	Ferrando	فراندو	m
+name	Fidel	فیدل	m
+name	Filemón	فیلیمون	m
+name	Filomena	فیلمنا	f
+name	Fina	فینا	f
+name	Firjas	فیرخاس	m
+name	Fito	فیتو	m
+name	Flavia	فلاویا	f
+name	Flaviano	فلاویانو	m
+name	Flavio	فلاویو	m
+name	Flor	فلور	f
+name	Flora	فلورا	f
+name	Florencia	فلورنسیا	f
+name	Florencio	فلورنسیو	m
+name	Florentino	فلورنتینو	m
+name	Floria	فلوریا	f
+name	Florinda	فلورندا	f
+name	Florio	فلوریو	m
+name	Florita	فلوریتا	f
+name	Floro	فلورو	m
+name	Flumencio	فلومنسیو	m
+name	Fortunato	فورتوناتو	m
+name	Fran	فران	m
+name	Francisca	فرانسیسکا	f
+name	Francisquito	فرانسیسکیتو	m
+name	Franco	فرانکو	m
+name	Frasquita	فراسکیتا	f
+name	Frida	فریدای	f
+name	Froila	فروایل	m
+name	Froilana	فروایلانا	f
+name	Froilán	فرویلان	m
+name	Fulberta	فولبرتا	f
+name	Fulberto	فولبرتو	m
+name	Fulca	فولکا	f
+name	Fulco	فولکو	m
+name	Fulgencio	فولخنسیو	m
+name	Fátima	فاطمه	f
+name	Félix	فلیکس	m
+name	Gabi	گابی	m
+name	Gabo	گابو	m
+name	Gabriel	گابریل	m
+name	Gabriela	گابریلا	f
+name	Gael	گایل	m
+name	Galo	گالو	m
+name	Gamaliel	گمالیئل	m
+name	Gara	گارا	f
+name	García	گارسیا	m
+name	Gaspar	گاسپار	m
+name	Gastón	گاستون	m
+name	Gaudencio	گائودنسیو	m
+name	Gema	جما	f
+name	Genara	جنارا	f
+name	Genaro	جنارو	m
+name	Generoso	جنروسو	m
+name	Geo	خئو	f
+name	Gerardo	جراردو	m
+name	Germán	جرمن	m
+name	Gershu	گرشو	m
+name	Gerson	گرسون	m
+name	Gertrudis	جرترودیس	f
+name	Gianluca	یانلوكا	m
+name	Gilberto	خیلبرتو	m
+name	Ginebra	خینبرا	f
+name	Ginés	خینس	m
+name	Giovanny	جیوانی	m
+name	Gisela	جیزلا	f
+name	Giselle	جیزل	f
+name	Gladis	گلادیس	f
+name	Gladys	گلادیس	f
+name	Glenda	گلندا	f
+name	Gloria	گلوریا	f
+name	Gloribel	گلوریبل	f
+name	Godofredo	گودوفردو	m
+name	Gonzalo	گونزالو	m
+name	Goyo	گویو	m
+name	Gracia	گراتسیا	f
+name	Graciela	گراسیلا	f
+name	Grecia	گریسیا	f
+name	Gregorio	گرگوریو	m
+name	Gretel	گرتل	f
+name	Griselda	گریسلدا	f
+name	Griselio	گریسلیو	m
+name	Guadalupe	گوادالوپه	m
+name	Gualberto	گوالبرتو	m
+name	Gualtierre	گوالتیره	m
+name	Guido	گوییدو	m
+name	Guille	گوییه	m
+name	Guillerma	گوییرما	f
+name	Guillermina	گوییرمینا	f
+name	Gumersindo	گومرسینو	m
+name	Gustavo	گوستاوو	m
+name	Gutierre	گوتیرره	m
+name	Habacuc	هباکوک	m
+name	Hacomar	هکومار	m
+name	Haroldo	هارولدو	m
+name	Harvey	هاروی	m
+name	Haydée	هایده	f
+name	Hazel	هازل	f
+name	Hañagua	هنیاگوا	f
+name	Henrique	انریک	m
+name	Henry	هنری	m
+name	Heriberto	اریبرتو	m
+name	Hermelinda	هرملیندا	f
+name	Hermenegildo	هرمنخیلدو	m
+name	Hermógenes	هرموخنس	m
+name	Hernando	هرناندو	m
+name	Hernán	هرنان	m
+name	Rigoberto	ریگوبرتو	m
+name	Rina	رینا	f
+name	Rita	ریتا	f
+name	Rober	روبر	m
+name	Roberta	روبرتا	f
+name	Roberto	روبرتو	m
+name	Rodolfa	رودولفا	f
+name	Rodolfo	رودولفو	m
+name	Rodri	رودری	m
+name	Rodrigo	رودریگو	m
+name	Rogelio	روخلیو	m
+name	Rolando	رولاندو	m
+name	Romualdo	روموالدو	m
+name	Román	رومان	m
+name	Ronaldo	رونالدو	m
+name	Rosa	روزا	f
+name	Rosalina	روسالینا	f
+name	Rosalino	روسالینو	m
+name	Rosalva	روسالوا	f
+name	Rosalía	روسالیا	f
+name	Rosario	روزاریو	f
+name	Rosaura	روزاورا	f
+name	Rosauro	روزاورو	m
+name	Rosendo	روسندو	m
+name	Rosi	روسی	f
+name	Rosita	روزیدا	f
+name	Rosmery	رومری	f
+name	Rosy	روزی	f
+name	Roxana	روکسانا	f
+name	Rubenia	روبنیا	f
+name	Rubén	روبن	m
+name	Rufino	روفینو	m
+name	Rufo	روفو	m
+name	Rumaldo	رومالدو	m
+name	Ruperto	روپرتو	m
+name	Rusbel	روسبل	m
+name	Rut	روت	f
+name	Ruth	روث	f
+name	Ruy	روی	m
+name	Rómulo	رومولو	m
+name	Sabrina	سابرینا	f
+name	Sakura	ساکورا	f
+name	Salatiel	سالاتیل	m
+name	Salma	س尔ما	f
+name	Salomón	سالومون	m
+name	Salvador	سالوادور	m
+name	Samanta	سامانتا	f
+name	Samir	سمیر	m
+name	Samu	سامو	m
+name	Samuel	ساموئل	m
+name	Sancha	سانچا	f
+name	Sancho	سانچو	m
+name	Sandra	ساندرا	f
+name	Sansón	سانسون	m
+name	Santi	سانتی	m
+name	Santiago	ساعتیاگو	m
+name	Sara	سارا	f
+name	Sarita	ساریتا	f
+name	Saturnina	ساتورنینا	f
+name	Saturnino	ساتورنینو	m
+name	Saúl	سائول	m
+name	Seba	سبا	m
+name	Sebas	سباس	m
+name	Sebastián	سباستین	m
+name	Secundino	سەکوندینو	m
+name	Segismundo	سگیزموندو	m
+name	Segundo	سگوندو	m
+name	Selena	سلنا	f
+name	Seleuco	سلوکو	m
+name	Serafina	سرافینا	f
+name	Serapio	سراپیو	m
+name	Seve	سوه	m
+name	Sheila	شیلا	f
+name	Shirley	شرلی	f
+name	Shizuko	شیزوکو	f
+name	Sigfredo	سیگفردو	m
+name	Silvana	سیلوانا	f
+name	Silverio	سیلوریو	m
+name	Silvia	سیلویا	f
+name	Silvina	سیلوینا	f
+name	Silvio	سیلویو	m
+name	Simeón	سیمئون	m
+name	Simón	سیمون	m
+name	Sixto	سیکستو	m
+name	Sofi	سوفی	f
+name	Soledad	سولداد	f
+name	Sonia	سونیا	f
+name	Soraya	سورایا	f
+name	Sotero	سوترو	m
+name	Su	سو	f
+name	Subaru	سوبارو	m
+name	Susana	سوزانا	f
+name	Suso	سوسو	m
+name	Sébrina	سبرینا	f
+name	Sócrates	سوکرا	m
+name	Tadeo	تادئو	m
+name	Tamara	تامارا	f
+name	Tancho	تانچو	m
+name	Tania	تانیا	f
+name	Tatiana	تاتیانا	f
+name	Tato	تاتو	m
+name	Teobaldo	تئوبالد	m
+name	Teodomiro	تئودومیرو	m
+name	Teodora	تئودورا	f
+name	Teodorico	تئودوریکو	m
+name	Teodoro	تئودورو	m
+name	Teodosia	تئودوسیا	f
+name	Teodosio	تئودوسیو	m
+name	Tere	تره	f
+name	Terencio	ترنسیو	m
+name	Teresa	ترزا	f
+name	Teresita	ترسیتا	f
+name	Teófila	تئوفیلا	f
+name	Teófilo	تئوفیلو	m
+name	Thiare	تیاره	f
+name	Tiare	تیاره	f
+name	Timoteo	تیموتئو	m
+name	Timón	تیمون	m
+name	Tito	تیتو	m
+name	Tobías	توبیاس	m
+name	Norma	نورما	f
+name	Noé	نوئه	m
+name	Numeriana	نومریانا	f
+name	Nuria	نوریا	f
+name	Nuño	نونیو	m
+name	Néstor	نستور	m
+name	Octavio	اکتاویو	m
+name	Odilón	اودیلون	m
+name	Ofelia	اوفلیا	f
+name	Olga	اولگا	f
+name	Olimpio	اولیمپیو	m
+name	Oliverio	اولیوریو	m
+name	Omar	عمر	m
+name	Onofre	اونوفره	m
+name	Ordoño	اردونیو	m
+name	Oriol	اوریول	m
+name	Orlando	اورلاندو	m
+name	Osmar	اسمر	m
+name	Osvaldo	اوسوالدو	m
+name	Oswaldo	اوسوالدو	m
+name	Ovidio	اویدو	m
+name	Owen	اون	m
+name	Pablito	پابلیتو	m
+name	Paca	پاکا	f
+name	Pacho	پاچو	m
+name	Paco	پاکو	m
+name	Paloma	پالوما	f
+name	Pamela	پاملا	f
+name	Pancho	پانچو	m
+name	Pantaleón	پانته‌لئون	m
+name	Paola	پائولا	f
+name	Paqui	پاکی	f
+name	Paquita	پاکیتا	f
+name	Paquito	پاکیتو	m
+name	Pascual	پاسکوال	m
+name	Pascuala	پاسکوالا	f
+name	Pasión	پاسیون	m
+name	Pati	پاتی	f
+name	Pato	پاتو	m
+name	Patri	پاتری	f
+name	Patricia	پاتریسیا	f
+name	Patricio	پاتریسیو	m
+name	Paula	پائولا	f
+name	Paulette	پاولت	f
+name	Paulina	پائولینا	f
+name	Paulino	پائولینو	m
+name	Paulito	پائولیتو	m
+name	Paulo	پائولو	m
+name	Paz	پاز	f
+name	Pedro	پدرو	m
+name	Pelayo	پلايو	m
+name	Penélope	پنه‌له‌په	f
+name	Pepa	پپا	f
+name	Pepe	پپه	m
+name	Pepita	پپیتا	f
+name	Pepito	پپیتو	m
+name	Perfecto	پرفکتو	m
+name	Perla	پرلا	f
+name	Perpetua	پرپتوا	f
+name	Petrona	پترونا	f
+name	Petronila	پترونیل	f
+name	Piedad	پیداد	f
+name	Piero	پیرو	m
+name	Pilar	پیلار	f
+name	Pili	پیلی	f
+name	Piluca	پیلوکا	f
+name	Pina	پینا	f
+name	Pini	پینی	f
+name	Pinina	پینینا	f
+name	Pinino	پینینو	m
+name	Pipe	پیپه	m
+name	Plutarco	پلوتارکو	m
+name	Plácido	پلاسیدو	m
+name	Policarpo	پلیکارپو	m
+name	Pompeyo	پمپیو	m
+name	Poncho	پنچو	m
+name	Porfirio	پورفیریو	m
+name	Prospero	پرسپرو	m
+name	Prudencio	پرودنسیو	m
+name	Purificación	پوریفیکاسیون	f
+name	Purita	پوریتا	f
+name	Pánfilo	پانفیلو	m
+name	Pío	پیو	m
+name	Quica	کیکا	f
+name	Quico	کیکو	m
+name	Quintín	کینتین	m
+name	Quique	کیکه	m
+name	Quirino	کیرینو	m
+name	Quiteria	کیتریا	f
+name	Rafa	رافا	m
+name	Rafael	رافائل	m
+name	Rafaela	رافائلا	f
+name	Rafi	رافی	f
+name	Raimunda	ریموندا	f
+name	Raimundo	ریموندو	m
+name	Ramira	رامیرا	f
+name	Ramiro	رامیر	m
+name	Ramona	رامونا	f
+name	Ramón	رامون	m
+name	Raymundo	ریموندو	m
+name	Raúl	رائول	m
+name	Rebeca	رباتا	f
+name	Regino	رژینو	m
+name	Reina	رینا	f
+name	Reinaldo	رینالدو	m
+name	Remedios	رمدیوس	f
+name	Remigio	رمیخيو	m
+name	Remo	ریمو	m
+name	Renata	رناتا	f
+name	Renato	رناتو	m
+name	Renzo	رنتسو	m
+name	René	رنه	m
+name	Rey	ری	m
+name	Reyna	رینا	f
+name	Reynaldo	رینالدو	m
+name	Ricarda	ریکاردا	f
+name	Ricardo	ریکاردو	m
+name	Richard	ریچارد	m
+name	Rico	ریکو	m
+name	Rigoberta	ریگوبерта	f
+name	Tomasa	توماسا	f
+name	Tomasito	توماسیتو	m
+name	Tomás	توماس	m
+name	Toribio	توریبیو	m
+name	Toya	تویا	f
+name	Toñi	تونی	f
+name	Toño	تونو	m
+name	Toñín	تونین	m
+name	Triana	تریانا	f
+name	Trinidad	ترینیداد	f
+name	Tristán	تریستان	m
+name	Tránsito	ترانسیتو	m
+name	Uldarico	اولداریکو	m
+name	Ulises	اولیسس	m
+name	Ulrica	اولریکا	f
+name	Unai	اونای	m
+name	Upe	اوپه	f
+name	Urbano	اوربانو	m
+name	Urraca	اوراکا	f
+name	Valdemar	والدمار	m
+name	Valentina	والنتینا	f
+name	Valentín	والنتین	m
+name	Valeria	والریا	f
+name	Vane	وانه	f
+name	Vanesa	وانسا	f
+name	Vanessa	وانسا	f
+name	Vaneza	وانسا	f
+name	Venancio	ونانسیو	m
+name	Venceslao	ونسسلاو	m
+name	Vera	ورا	f
+name	Vero	ورو	f
+name	Verónica	ورونیکا	f
+name	Vicen	بیسن	m
+name	Vicenta	بیسنتا	f
+name	Vicente	بیسنته	m
+name	Vico	بیکو	f
+name	Victoria	ویکتوریا	f
+name	Vilma	ویلما	f
+name	Violeta	ویولتا	f
+name	Viqui	ویکی	f
+name	Virgilio	ویرخیلیو	m
+name	Virginia	ویرخینیا	f
+name	Viridiana	ویریدیانا	f
+name	Vitelio	بیتل‌یو	m
+name	Vito	بیتو	m
+name	Viviana	بیبیانا	f
+name	Vladimir	ولادیمیر	m
+name	Vladimiro	ولادیمیرو	m
+name	Volodímir	وولودیمیر	m
+name	Víctor	ویکتور	m
+name	Walter	والتر	m
+name	Wenceslao	ونسسلاو	m
+name	Wendy	وندی	f
+name	Wilber	ویلبر	m
+name	Wilfredo	ویلفردو	m
+name	William	ویلیام	m
+name	Willian	ویلیام	m
+name	Wilson	ویلسون	m
+name	Xavier	خاویر	m
+name	Xenia	خنیا	f
+name	Ximena	خیمنا	f
+name	Xiomara	خیومارا	f
+name	Xisca	خیسکا	f
+name	Xisco	خیسکو	m
+name	Xóchitl	خوچیتل	f
+name	Yago	یاگو	m
+name	Yajaira	یاخایرا	f
+name	Yamal	یامال	m
+name	Yamileth	یامیلت	f
+name	Yanira	یانیرا	f
+name	Yaretzi	یارتسی	f
+name	Yaritza	یاریتسا	f
+name	Yenia	ینیا	f
+name	Yesenia	یسنیا	f
+name	Yolanda	یولاندا	f
+name	Yoli	یولی	f
+name	Ysabel	ایزابل	f
+name	Yurixi	یوریخی	f
+name	Zacarías	ساکاریاس	m
+name	Zaida	سایدا	f
+name	Zaira	سایرا	f
+name	Zamir	زامیر	m
+name	Zemfira	زمفیرا	f
+name	Zenaida	سینایدا	f
+name	Zenia	سنیا	f
+name	Zenobio	سنوبیو	m
+name	Zoila	سویلا	f
+name	Zoilamérica	سویلامریکا	f
+name	Zoilo	سویلو	m
+name	Zoraida	سورایدا	f
+name	Zoraya	سورایا	f
+name	Zosimo	سوسیمو	m
+name	Zulema	سولما	f
+name	Zulma	سولما	f
+name	África	آفریکا	f
+name	Águeda	آگدا	f
+name	Álex	آلکس	m
+name	Álvara	آلوارا	f
+name	Álvaro	آلوارو	m
+name	Ángela	آنگلا	f
+name	Ángeles	آنگلس	f
+name	Ángelo	آنجلو	m
+name	Édgar	ادگار	m
+name	Éver	اور	m
+name	Íñigo	اینیگو	m
+name	Óscar	اسکار	m
+name	Úrsula	اورسولا	f
+idiom	por una vez	بر حسب اتفاق	llm
+phrase	qué sé yo	از کجا بدونم	llm
+phrase	todo bien	همه چی رو به راهه	llm
+idiom	de vez en cuando	هر از گاهی	llm
+phrase	por lo que más quieres	به امام اسحاق	llm
+phrase	verdad es que	راستش اینه که	llm
+phrase	y tú más	کی باو	llm
+idiom	ahora bien	حالا دیگه	llm
+phrase	ahora es cuando	الان وقتشه	llm
+phrase	algo es algo	کاچی به از هیچی	llm
+phrase	muy bien	خیلی خب	llm
+phrase	qué sé	چه می‌دونم	llm
+phrase	así que nada	دیگه همین	llm
+idiom	muy de vez en cuando	خیلی دیر به دیر	llm
+phrase	qué es de tu vida	چه خبرا، چیکار می‌کنی	llm
+idiom	a un tiempo	هم‌زمان	llm
+phrase	no, gracias	نه، ممنون	llm
+phrase	pero bueno	آخه ببینم	llm
+idiom	sí o sí	خواه‌ناخواه	llm
+phrase	a eso voy	حرف دلمو زدی	llm
+idiom	una de dos	یا این یا اون	llm
+phrase	qué tiene	اشکالی نداره	llm
+phrase	y gracias	طلبکارم هستی	llm
+idiom	estar que no está	حواس‌پرت بودن	llm
+phrase	qué se le va a hacer	کاریش نمی‌شه کرد	llm
+idiom	a lo mejor	شاید	llm
+phrase	a mí qué	به من چه	llm
+phrase	estás bien	حالت خوبه	llm
+phrase	que ya es decir	تازه این در حالیه که	llm
+phrase	ya, ya	باشه، باشه	llm
+idiom	así como así	دیم به دیم	llm
+phrase	bien es verdad	گرچه راسته که	llm
+phrase	qué fue	چه خبر	llm
+idiom	por no hablar de	تازه بماند که	llm
+idiom	puede que	شاید	llm
+phrase	es un decir	همین‌طوری گفتم	llm
+phrase	ya lo creo	حرف نداره	llm
+phrase	la vida es sólo una	زندگی دو روزه	llm
+phrase	así es la vida	دنیا همینه دیگه	llm
+idiom	como no hay dos	تک و تنها	llm
+idiom	de por vida	تا آخر عمر	llm
+idiom	qué tienes	چت شده	llm
+idiom	así así	بد نیست	llm
+idiom	de a poco	یه‌ذره‌یه‌ذره	llm
+idiom	de por ahí	معمولی	llm
+idiom	de una vez para siempre	یک‌بار برای همیشه	llm
+phrase	gracias por nada	دستت درد نکنه واقعاً	llm
+idiom	no va más	تک	llm
+phrase	he aquí	بفرمایید	llm
+phrase	ser como	شبیه بودن	llm
+phrase	de dónde es usted	اهل کجایید؟	llm
+phrase	mi casa es su casa	خونه‌ی خودتونه، راحت باشید.	llm
+phrase	sí soy	آره، خودمم!	llm
+phrase	a ver si	ببینم چی میشه	llm
+phrase	mi casa es tu casa	خونه‌ی خودته، راحت باش.	llm
+phrase	no puede ser	غیرممکنه! / محاله!	llm
+phrase	yo de ti	جای تو بودم	llm
+phrase	se puede	اجازه هست؟ / من بیام تو؟	llm
+phrase	cómo así	چطور مگه؟ / یعنی چی؟	llm
+phrase	en el trabajo	سر کار	llm
+phrase	eso es vida	زندگی یعنی همین!	llm
+phrase	por mi vida	به جان خودم	llm
+idiom	de la noche a la mañana	یک شبه	llm
+idiom	en su vida	تو عمرش / اصلاً و ابداً	llm
+phrase	en favor	به نفع	llm
+idiom	estar de más	اضافه بودن / دست‌وپاگیر بودن	llm
+idiom	ir a más	بیشتر شدن / رو به پیشرفت بودن	llm
+phrase	hay que ver	رو باش! / عجب!	llm
+idiom	por mucho	خیلی / به مقدار زیاد	llm
+phrase	que es para hoy	جنبش کن! / معطل نکن!	llm
+idiom	una que otra vez	گاهی اوقات / گه‌گاه	llm
+phrase	vamos a ver	ببینیم چی میشه	llm
+idiom	un día sí y otro no	یک روز در میان	llm
+idiom	una y otra vez	دوباره و دوباره / هی تکرار کردن	llm
+phrase	cómo te va	اوضاع چطوره؟ / چطور پیش میره؟	llm
+phrase	es decir	یعنی / به عبارت دیگر	llm
+proverb	un día es un día	یک روز که هزار روز نمیشه! / سخت نگیر!	llm
+phrase	dónde está	کجایی؟	llm
+idiom	en ese entonces	اون موقع‌ها / در آن زمان	llm
+phrase	nada que ver	اصلاً ربطی نداره / بی‌خودی شلوغش نکن	llm
+phrase	a ti	خواهش می‌کنم / قابل شما رو نداره	llm
+phrase	de dónde eres	اهل کجایی؟	llm
+idiom	de hombre a hombre	مردونه / رو در رو	llm
+idiom	de un tiempo a esta parte	مدت‌هاست که / اخیراً	llm
+idiom	fuera de sí	از خود بیخود شده / شگفت‌زده	llm
+idiom	por el momento	فعلاً / برای الان	llm
+phrase	qué hay de nuevo	چه خبر؟	llm
+idiom	siempre y cuando	به شرط اینکه / مشروط بر اینکه	llm
+phrase	a ver	ببینم! / بذار ببینم!	llm
+idiom	de una vez por todas	یک بار برای همیشه	llm
+phrase	para mí	به نظر من / من فکر می‌کنم	llm
+idiom	por lo claro	راحت و پوست‌کنده / صریح و روشن	llm
+phrase	por vida de Dios	تو رو خدا! / به خاطر خدا!	llm
+idiom	antes que nada	از همه مهم‌تر / قبل از هر چیزی	llm
+idiom	como un solo hombre	یک‌دل و یک‌صدا / یک‌بند	llm
+phrase	ahí es nada	دست کمی از معجزه نداره / کم چیزی نیست	llm
+idiom	de un día a otro	یک شبه / خیلی سریع	llm
+idiom	a la buena de Dios	دیمی / همین‌طوری به امان خدا	llm
+idiom	al tiempo	هم‌زمان / در عین حال	llm
+phrase	como hay Dios	به مرگ خودم قسم / خدا شاهده	llm
+phrase	a que no	شرطه نه	llm
+phrase	que lo que	چه خبرا؟	llm
+phrase	y que no	نه یعنی نه	llm
+phrase	es que	موضوع اینه که	llm
+phrase	lo de	موضوعِ	llm
+phrase	por que	به خاطر اینکه	llm
+phrase	a por	سراغ	llm
+phrase	a que sí	درست می‌گم؟	llm
+phrase	y qué	پس چی؟	llm
+phrase	sí y no	بله هم نه هم	llm
+phrase	qué lo qué	چه خبرا؟	llm
+phrase	que si	که آره	llm
+phrase	qué es la que hay	چه خبره؟	llm
+phrase	qué es eso	این چیه؟	llm
+phrase	es lo que hay	همینه، چاره‌ای نیست	llm
+phrase	eso es	همینه	llm
+phrase	lo bueno es que	خوبش اینه که	llm
+phrase	y eso	و اون‌ها	llm
+phrase	en eso	همون موقع	llm
+idiom	de aquí en más	از الان به بعد	llm
+phrase	por eso	به همین خاطره	llm
+phrase	por lo que sé	انقدری که من می‌دونم	llm
+phrase	de todo	هر جور چیزی	llm
+idiom	es o no es	درست می‌گم؟	llm
+idiom	de la nada	بی‌خبر	llm
+idiom	en todo y por todo	از اول تا آخر	llm
+idiom	ser de lo que no hay	یوکیه	llm
+phrase	no lo sé	نمی‌دونم	llm
+phrase	a son de qué	به چه دلیلی؟	llm
+phrase	está bien	باشه	llm
+phrase	no es nada	چیزی نیست	llm
+idiom	no sé qué	یه جورایی	llm
+idiom	y ya	و بس	llm
+idiom	a la vez	یک‌جا	llm
+idiom	más y más	بیشتر و بیشتر	llm
+phrase	así es	اینطوریه	llm
+idiom	ya que estoy	چون اینجام	llm
+idiom	todo lo más	حداکثر	llm
+idiom	con todo	با این حال	llm
+idiom	de cuando en cuando	گاهی	llm
+idiom	de una vez	یک بار برای همیشه	llm
+idiom	en son de	به عنوان	llm
+idiom	más solo que la una	تنهات مثل کاکتوس	llm
+phrase	yo que tú	من به جایت	llm
+idiom	así y todo	با وجود این	llm
+phrase	no hay que hacer	اسونه	llm
+phrase	no lo sabes bien	تو هیچی نمی‌دونی	llm
+phrase	si los hay	اگه وجود داشته باشه	llm
+phrase	a qué son	چرا؟	llm
+phrase	cómo no	چطور نه؟	llm
+name	Diosdado	دیوسدادو	m
+name	Dolores	دلورِس	f
+name	Dominga	دومینگا	f
+name	Domingo	دومینگو	m
+name	Donaldo	دونالدو	m
+name	Dora	دورا	f
+name	Doris	دوریس	f
+name	Dorotea	دوروتِا	f
+name	Doroteo	دوروتِو	m
+name	Douglas	داگلاس	m
+name	Dulce	دُلسه	f
+name	Dulcinea	دُلسینِا	f
+name	Dámaso	داماسو	m
+name	Débora	دِبورا	f
+name	Echedey	اتشده	m
+name	Edelmira	ادلمیرا	f
+name	Edenilson	ادنیلسون	m
+name	Eder	ایدر	m
+name	Edgardo	ادگاردو	m
+name	Edita	ادیتا	f
+name	Edith	ادیت	f
+name	Edmundo	ادموندو	m
+name	Edna	ادنا	f
+name	Eduardo	ادواردو	m
+name	Eduviges	ادویخس	f
+name	Edwin	ادوین	m
+name	Efraín	افراین	m
+name	Efrén	افرِن	m
+name	Egidio	اجیدیو	m
+name	Eidan	ایدان	m
+name	Eileen	آیلین	f
+name	Eiza	ایزا	f
+name	Eladio	الادیو	m
+name	Eleazar	الِعازار	m
+name	Elena	النا	f
+name	Eleuterio	الیوتریو	m
+name	Eligio	الیژیو	m
+name	Elisa	الِیزا	f
+name	Elisabet	الِیزابت	f
+name	Eliseo	الِیزِو	m
+name	Elizabeth	الِیزابت	f
+name	Elián	الیِان	m
+name	Elmer	المر	m
+name	Eloy	الوی	m
+name	Elpidio	الپیدیو	m
+name	Elsa	الса	f
+name	Elsy	السی	f
+name	Elvira	الویرا	f
+name	Elvis	الویس	m
+name	Elías	الیاس	m
+name	Emanuel	عمانوئل	m
+name	Emelda	املدا	f
+name	Emeterio	امتریو	m
+name	Emilia	امیلیا	f
+name	Emiliano	امیلیانو	m
+name	Emilio	امیلیو	m
+name	Emma	اما	f
+name	Emperatriz	امپراتریس	f
+name	Encarna	انکارنا	f
+name	Encarnación	انکارناسیون	f
+name	Encarni	انکارنی	f
+name	Enka	انکا	f
+name	Enoc	انوخ	m
+name	Enrique	انریک	m
+name	Enriqueta	انریکِتا	f
+name	Enzo	انزو	m
+name	Erasmo	اراسمو	m
+name	Erica	اریکا	f
+name	Eris	اریس	f
+name	Ernestina	ارنستینا	f
+name	Ernesto	ارنستو	m
+name	Escolástica	اسکولاستیکا	f
+name	Esdras	عزرا	m
+name	Esmeralda	اسمرالدا	f
+name	Esperanza	اسپِرانزا	f
+name	Espiridión	اسپیریدیون	m
+name	Estanislao	استانیسلاو	m
+name	Esteban	استَبان	m
+name	Estefany	استفانی	f
+name	Estefanía	استفانیا	f
+name	Estela	استلا	f
+name	Ester	استیر	f
+name	Esther	استیر	f
+name	Estrella	استریا	f
+name	Eudocia	اودُکیا	f
+name	Eufemia	اوفِمیا	f
+name	Eugenia	اُژِنیا	f
+name	Eugenio	اُژِنیو	m
+name	Eulalia	اُولالیا	f
+name	Eulogia	اُولوژیا	f
+name	Eulogio	اُولوژِو	m
+name	Eusebio	اُوسِبیو	m
+name	Eutimia	اُوتیمیّا	f
+name	Eutiquia	اُوتِیکیا	f
+name	Eva	حوا	f
+name	Evangelina	اُوانگِلینا	f
+name	Evaristo	اُوارِستو	m
+name	Evelin	اولین	f
+name	Eveling	اولینگ	f
+name	Evelio	اولِیو	m
+name	Everardo	اُوراردو	m
+name	Evita	اویتا	f
+name	Ezequiel	حزقیال	m
+name	Fabiana	فابیانا	f
+name	Fabio	فابیو	m
+name	Fabián	فابیان	m
+name	Fabricia	فابریسیا	f
+name	Fabricio	فابریسیو	m
+name	Facunda	فاکوندا	f
+name	Facundo	فاکوندو	m
+name	Fadrique	فادرِکه	m
+name	Fagundo	فَگوندو	m
+name	Fani	فانی	f
+name	Fariza	فاریزا	f
+name	Faustino	فاوستینو	m
+name	Fausto	فاوستو	m
+name	Febe	فِبه	f
+name	Fede	فده	m
+name	Federico	فدریکو	m
+name	Feli	فلی	m
+phrase	y una mierda	کور خوندی	llm
+idiom	no ser para tanto	عددی نبودن	llm
+idiom	si mal no me acuerdo	اگه درست یادم مونده باشه	llm
+phrase	bien hecho	دستت درد نکنه	llm
+phrase	esa es otra	این یه بحث دیگه‌ست	llm
+phrase	no me importa	برام مهم نیست	llm
+idiom	por mi parte	از طرف من	llm
+phrase	a lo que iba	داشتم همینو می‌گفتم	llm
+phrase	como lo oye	همون طور که می‌شنوی	llm
+phrase	fuera de su acuerdo	عقب‌مانده	llm
+idiom	mal que bien	بالاخره یه جوری	llm
+phrase	y tal	و اینجور چیزا	llm
+idiom	hacer las veces de	نقشِ... رو بازی کردن	llm
+idiom	por lo visto	ظاهراً	llm
+idiom	a día de hoy	امروزه	llm
+idiom	desde que el mundo es mundo	از روز ازل	llm
+phrase	hasta ahora	فعلاً خداحافظ	llm
+idiom	poco o nada	کم و بیش	llm
+idiom	de claro en claro	شب تا صبح بیدار موندن	llm
+phrase	el día de hoy	امروز	llm
+phrase	había una vez	یکی بود یکی نبود	llm
+proverb	un día más un día menos	هر روز یه روز تازه‌ست	llm
+phrase	aquí estamos	همینطور داریم سر می‌کنیم	llm
+idiom	mira por dónde	نگاه کن به کجا رسیدیم	llm
+idiom	como si fuera poco	از همه اینا گذشته	llm
+idiom	de padre y muy señor mío	حسابی	llm
+idiom	de toda la vida	از بچگی	llm
+idiom	eso mismo	دقیقاً همون	llm
+phrase	qué hora es	ساعت چنده‌؟	llm
+phrase	como sea	به هر حال	llm
+idiom	quiero decir	منظورم اینه که	llm
+idiom	de seguro	حتماً	llm
+idiom	en otro tiempo	قبلاً	llm
+idiom	a su hora	سر موقع	llm
+idiom	de nuevo	دوباره	llm
+idiom	día y noche	شبانه‌روز	llm
+idiom	en lo por venir	در آینده	llm
+idiom	por la cuenta	مثل اینکه	llm
+phrase	qué te iba a decir	داشتم چی می‌گفتم	llm
+idiom	claro está	کاملاً مشخصه	llm
+phrase	por ti mismo	توسط خودت	llm
+idiom	tener en mucho	ارزش زیادی قائل شدن	llm
+idiom	de hoy a mañana	هر لحظه ممکنه	llm
+phrase	me vale	پشیزی برام ارزش نداره	llm
+idiom	tal como	دقیقاً مثل	llm
+idiom	de aquí te espero	محشر	llm
+idiom	hablar con Dios	راز و نیاز کردن	llm
+phrase	así sea	همین که هست	llm
+phrase	Madre de Dios	وای خدا جون!	llm
+phrase	quién va	کیه اونجا؟	llm
+idiom	si Dios quiere	ان‌شاءالله	llm
+phrase	no hay problema	مشکلی نیست	llm
+phrase	nunca se sabe	هرگز نمیدونی	llm
+idiom	tener sus más y sus menos	خوب و بد داره	llm
+phrase	a un lado	جاشو باز کن	llm
+idiom	antes y después	قبل و بعدش فرق داره	llm
+idiom	hasta el momento	تا الان	llm
+phrase	la vida son dos días	زندگی دو روزه	llm
+phrase	no hay quien	نمیشه	llm
+idiom	como si tal cosa	انگار هیچی نبوده	llm
+idiom	por allí	اون طرف‌ها	llm
+idiom	un día de estos	یکی از این روزها	llm
+idiom	día sí, día también	روز به روز	llm
+proverb	en la guerra y en el amor todo vale	در جنگ و عشق هر کاری جایزه	llm
+phrase	qué te digo	چه بگم	llm
+phrase	algo del otro mundo	یه چیز از این دنیا	llm
+idiom	de aquí en adelante	از الان به بعد	llm
+idiom	hoy por ti, mañana por mí	امروز تو، فردا من	llm
+proverb	al que no habla, Dios no lo oye	گله‌مند از خدا بی‌خبره	llm
+idiom	como quien no quiere la cosa	به حال خودمون	llm
+idiom	seguro sobre la vida	بیمه عمر	llm
+phrase	tu madre	مادر تو	llm
+phrase	gracias por su ayuda	ممنون از کمک شما	llm
+phrase	mira lo que haces	مراقب باش	llm
+phrase	nada del otro mundo	هیچی نیست	llm
+idiom	otra vez	دوباره	llm
+idiom	de una mano a otra	در طرفة چشم	llm
+idiom	al seguro	حتماً	llm
+phrase	gracias por tu ayuda	ممنون از کمکت	llm
+idiom	hacer el amor	عاشق باشی	llm
+proverb	quien más tiene, más quiere	هرچه بیشتر داشته باشه، بیشتر می‌خواد	llm
+idiom	como si no hubiera un mañana	انگار فردا نیس	llm
+idiom	de mierda	زفت	llm
+idiom	estar en el caso	در جریان بودن	llm
+idiom	estar en sus días	اون روزه	llm
+phrase	otro de tal	داستان همینه	llm
+idiom	hacer de cuenta	انگار کردن	llm
+idiom	hacer las veces	جایگزینی کردن	llm
+idiom	hora de verdad	لحظه حقیقت	llm
+idiom	volver en sí	به خود اومدن	llm
+phrase	ya te digo	دروست میگی	llm
+idiom	fuera de lugar	به جا نیس	llm
+phrase	hasta nunca	به درد نخور	llm
+phrase	ahí va	ای وای	llm
+idiom	más claro que el agua	روشن‌تر از آب	llm
+idiom	hoy en día	امروزها	llm
+idiom	no saber de qué va la fiesta	بی‌خبره از چی می‌گذره	llm
+phrase	tanto que mejor	چه بهتر	llm
+phrase	no importa	مهم نیست	llm
+idiom	no tener madre	بی‌شرم	llm
+idiom	por de pronto	فعلا	llm
+idiom	una mierda	دَمِ کِسی	llm
+phrase	para luego es tarde	بعدش دیره	llm
+idiom	por su persona	خودش	llm
+idiom	visto y no visto	در یه چشم برهم زدن	llm
+idiom	en otro lugar	جای دیگه	llm
+phrase	no tiene caso	فایده نداره	llm
+idiom	por lo pronto	فعلا	llm
+phrase	ya era hora	بالاخره	llm
+idiom	a saber	یعنی	llm
+idiom	como dos y dos son cuatro	مثل دو و دو چهار	llm
+idiom	de tanto en tanto	از وقت به وقت	llm
+idiom	en otra parte	جای دیگه	llm
+phrase	hasta donde sé	تا جایی که میدونم	llm
+idiom	a veces	گاهی	llm
+idiom	tener a menos	تحقیر کردن	llm
+phrase	y tanto	آره بابا	llm
+idiom	cuando menos	حداقل	llm
+idiom	en tanto	در صورتی که	llm
+phrase	me vale madre	من کِه میخوام	llm
+idiom	porque hoy es hoy	بیخود	llm
+idiom	tener un buen tiempo	خوب بگذرونه	llm
+idiom	de tarde a tarde	از وقت به وقت	llm
+idiom	de cierto	حتماً	llm
+phrase	lo malo es que	قضیه اینه که	llm
+idiom	nada menos	نه کمتر	llm
+phrase	vamos al caso	بریم سر اصل مطلب	llm
+phrase	hasta donde se sabe	تا جایی که معلومه	llm
+phrase	hasta siempre	خداحافظ، موفق باشی	llm
+phrase	antes hoy que mañana	بهتره امروز باشه تا فردا	llm
+idiom	ir de la mano	دست در دست هم دادن	llm
+idiom	a la mano	در دسترس	llm
+idiom	con el corazón en la mano	از ته دل	llm
+idiom	con la mano en el corazón	دست رو قلب	llm
+idiom	de cara a	روبروی	llm
+idiom	hacer el muerto	مثل مرده در بیاد	llm
+idiom	por cierto	راستی	llm
+phrase	dicho y hecho	گفت و شد	llm
+idiom	tal día como hoy	یه روزی مثل امروز	llm
+phrase	vaya por Dios	تو رو خدا	llm
+idiom	como tres y dos son cinco	مثل سه و دو پنج	llm
+idiom	de cuenta	مهم	llm
+idiom	en familia	بین ما	llm
+idiom	hasta más no poder	تا آخره	llm
+idiom	por la cara	به نازک نی	llm
+idiom	a buen seguro	قطعاً	llm
+idiom	a cada momento	هر لحظه	llm
+idiom	a vida o muerte	زندگی و مرگ	llm
+idiom	cada dos por tres	هر دو ثانیه	llm
+idiom	no poder más	دیگه نمیشه	llm
+idiom	por lo bajo	زیر لب	llm
+phrase	vaya con Dios	خدا نگهدار	llm
+phrase	lo primero es lo primero	اول اول‌ها	llm
+idiom	ir cada uno por su lado	هر کدوم یه طرف بره	llm
+phrase	a la paz de Dios	به امان خدا	llm
+phrase	quién sabe	خدا میدونه	llm
+idiom	a lo grande	به یه شکل خفن	llm
+idiom	de cabeza	سر به پا	llm
+idiom	en gran parte	بیشترش	llm
+idiom	hoy por hoy	فعلا	llm
+phrase	me sabe mal	متاسفم	llm
+phrase	que se dice pronto	گفتن راحتته انجامش سخته	llm
+proverb	a buen fin no hay mal tiempo	آخر خیر خیره	llm
+idiom	visto bueno	ضوء سبز	llm
+idiom	yo qué culpa tengo	تقصیر من نیست	llm
+idiom	hablar con los ojos	با نگاه حرف زدن	llm
+idiom	pasar a mejor vida	درگذشت	llm
+phrase	cuál es su nombre	اسم شما چیه؟	llm
+idiom	en buena parte	بیشترش	llm
+idiom	a buenas	با هم حالا خوبه	llm
+phrase	ni mucho menos	هیچ جور	llm
+idiom	a caso hecho	به عمد	llm
+phrase	a poder ser	اگه میشه	llm
+phrase	cuál es tu nombre	اسمته چیه؟	llm
+phrase	hasta después	بعدا میبینمت	llm
+phrase	te veo	میبینمت	llm
+phrase	cómo se llama usted	اسم شما چیه؟	llm
+idiom	de todo punto	کاملاً	llm
+idiom	medio de la nada	وسط هیچی	llm
+phrase	no haya más	تمومه	llm
+idiom	de primera	اول کلاس	llm
+idiom	por todo lo alto	به شکوه و طمطراق	llm
+idiom	a lo loco	بی فکر	llm
+phrase	qué me dices	جدی؟	llm
+idiom	sobre seguro	به اطمینان	llm
+idiom	tener en cuenta	در نظر گرفتن	llm
+phrase	Dios sabe	خدا میدونه	llm
+phrase	sabe Dios	خدا میدونه	llm
+idiom	cada vez	هر بار	llm
+idiom	ni por esas	هیچ جور	llm
+phrase	y que lo digas	حق با توئه	llm
+phrase	nunca mejor dicho	بهتر از این نمیشه گفت	llm
+idiom	hacer el bajo	وساطت کردن	llm
+phrase	qué pasó	چه خبره؟	llm
+phrase	si tan siquiera	کاش	llm
+phrase	amor y paz y nada más	فقط عشق و صلح	llm
+idiom	justo a tiempo	به موقع	llm
+idiom	ser todo corazón	قلب طلا داره	llm
+phrase	digo yo	من میگم	llm
+phrase	pues qué	پس چی؟	llm
+phrase	cómo le va	چطوره؟ / چه خبر؟	llm
+idiom	de antes	قدیم‌ها / قبلاً	llm
+idiom	en un dos por tres	تو یه چشم به هم زدن / سریع	llm
+idiom	hacer la vida	زندگی‌شو گذروندن / همهٔ وقتشو جایی بودن	llm
+idiom	momento de la verdad	لحظهٔ حقیقت	llm
+idiom	por menos de nada	برای هیچ و پوچ / بی‌دلیل	llm
+phrase	con Dios	خدا به همرات / به سلامت	llm
+phrase	cómo va todo	چه خبر؟ / همه‌چی روبه‌راهه؟	llm
+idiom	ir por la vida	زندگی کردن / رفتار کردن	llm
+idiom	tener a bien	صلاح دونستن / مناسب دونستن	llm
+idiom	como mucho	نهایتش / حداکثر	llm
+idiom	de día	روز / روزها	llm
+idiom	de un día para otro	یک‌شبه / تو یه چشم به هم زدن	llm
+phrase	a poco	جدی؟ / واقعاً؟	llm
+phrase	al favor	لطفاً	llm
+idiom	ni a la de tres	عمراً / به هیچ وجه / روی نعش من	llm
+idiom	no sé qué y no sé cuánto	این‌و‌اون / چیز‌و‌چیزها	llm
+idiom	nada más y nada menos	کم‌تر از فلانی نه / دقیقاً همون	llm
+idiom	por ahí	اون‌طرفا / اون ور / همین حدودا	llm
+idiom	tiempo ha	خیلی وقت پیش / سال‌ها پیش	llm
+idiom	de un momento a otro	هر لحظه ممکنه / تو یه لحظه	llm
+phrase	si te he visto no me acuerdo	طوری که انگار نه دیدمش نه می‌شناسمش / حرفش یادش رفته	llm
+idiom	antes y con antes	هر چه زودتر / در اولین فرصت	llm
+phrase	de acuerdo	باشه / قبوله / موافقم	llm
+phrase	esto es a saber	یعنی / به عبارتی	llm
+idiom	tener algo que ver con	ربطی داشتن به / مربوط بودن به	llm
+phrase	yo también	منم همین‌طور	llm
+idiom	estar a la mira	چشم به راه بودن / حواسش جمع باشه	llm
+phrase	mejor que mejor	چه بهتر / بهتر از اون هم می‌شه	llm
+idiom	de gente a gente	سینه‌به‌سینه / نسل به نسل	llm
+phrase	por ti solo	تنهایی / به تنهایی	llm
+phrase	qué poco	کم کاری نیست / اصلاً کم نیست	llm
+phrase	no ha lugar	رد می‌شه / وارد نیست	llm
+idiom	no ver la hora de	دلش بی‌تابه برای / نمی‌تونه صبر کنه	llm
+phrase	a la mierda	گور باباش / به درک	llm
+idiom	más de la cuenta	بیش از حد / زیادی	llm
+idiom	sin más	همین‌طوری / بی‌مقدمه	llm
+idiom	aquí y allí	این‌جا و اون‌جا	llm
+phrase	dónde estás	کجایی؟	llm
+phrase	es para hoy	زود باش / عجله کن	llm
+phrase	por el amor de Dios	تو رو خدا / به خدا	llm
+phrase	qué se dice	چطوری؟ / چه خبر؟	llm
+phrase	sea lo que sea	هر چی می‌خواد بشه / به هر حال	llm
+phrase	ni que decir tiene	ناگفته پیداست / لازم به گفتن نیست	llm
+phrase	por mejor decir	بهتره بگم / یعنی	llm
+phrase	ya te vale	خوب کاری کردی / دستت درد نکنه (سرزنش)	llm
+idiom	cuando mucho	نهایتش / حداکثر	llm
+phrase	por lo poco que uno sabe	تا اون‌جایی که آدم می‌دونه	llm
+idiom	ni bien	همین که / به محض اینکه	llm
+idiom	sin más ni más	همین‌طوری / بی‌هیچ مقدمه‌ای	llm
+idiom	visto lo visto	به هر حال	llm
+idiom	de persona a persona	چشم در چشم	llm
+idiom	a toda hora	دایم	llm
+idiom	ir y venir	آمد و رفت	llm
+phrase	como quien dice	به قول معروف	llm
+idiom	dar de sí	کشیدن	llm
+phrase	no entiendo	نمی‌فهمم	llm
+idiom	pues bien	باشه	llm
+idiom	ir a la par	دست در دست هم دادن	llm
+greeting	muy buenas	سلام	llm
+idiom	no poder ver	نتونم ببینمش	llm
+idiom	entrar por un oído y salir por el otro	از یک گوش میره از گوش دیگه در میاد	llm
+idiom	por la puerta de atrás	کله‌پوس	llm
+idiom	cabeza de mierda	خرف	llm
+phrase	cómo se llama	اسمته چیه؟	llm
+phrase	ve a saber	خدا میدونه	llm
+idiom	no venir al caso	ربطی نداره	llm
+idiom	de pronto	یک‌باره	llm
+idiom	tener claro	به خوبی میدونم	llm
+idiom	hacer de cuerpo	مرخصی رفتن	llm
+idiom	hacer amigos	دوست پیدا کردن	llm
+idiom	vete a la mierda	برو به جهنم	llm
+idiom	dar tiempo al tiempo	وقت وقتشه	llm
+idiom	así pues	پس	llm
+phrase	da lo mismo	فرقی نداره	llm
+phrase	hasta los ojos	تا گوش	llm
+idiom	sin decir agua va	بدون یه کلمه	llm
+phrase	hombre al agua	آدم به آب افتاد!	llm
+proverb	mañana será otro día	فردا روز دیگه‌ست	llm
+phrase	tanto mejor	چه بهتر	llm
+idiom	a la par	برابر	llm
+phrase	o todos en el suelo, o todos en la cama	یا همه یک‌جور باشن یا هیچ‌کس	llm
+idiom	tener la cabeza en su sitio	عقلش رو جاش داره	llm
+idiom	tener lugar	اتفاق افتادن	llm
+greeting	buen día	صبح بخیر	llm
+idiom	a muerte	تا آخر عمر	llm
+idiom	al por mayor	به صورت عمده	llm
+phrase	cuánto es	چنده؟	llm
+idiom	no tener corazón	دل نداره	llm
+idiom	salir a cuenta	سودده	llm
+phrase	vamos hablando	خبر داریم از هم	llm
+idiom	de corazón	از ته دل	llm
+idiom	venir a menos	بدتر شدن	llm
+idiom	yo te conozco	تو رو می‌شناسم	llm
+idiom	a lo lejos	از دور	llm
+phrase	tengo una pregunta	یه سوال دارم	llm
+idiom	a primera hora	اول صبح	llm
+idiom	pensar con la cabeza	با عقل فکر کردن	llm
+idiom	quien más, quien menos	تقریباً همه	llm
+idiom	de alguna manera	به هر طریقی	llm
+phrase	ni qué niño muerto	چه کشک وسیاهی‌لشکری	llm
+idiom	dime a ver	چه خبر	llm
+idiom	vivir al día	هشت گرو نه بودن	llm
+phrase	dónde está el baño	دستشویی کجاست	llm
+phrase	en clase	سر کلاس	llm
+phrase	ni caso	اصلاً اهمیت ندادن	llm
+idiom	no ser plan	قرار و مدار نیست	llm
+idiom	al fin	بالاخره	llm
+idiom	dejar de lado	کنار گذاشتن	llm
+idiom	de los pies a la cabeza	از سر تا پا	llm
+idiom	no tener ni puta idea	هیچ پخی نشدن	llm
+idiom	tener las de perder	کاسه کوزه‌اش پیشاپیش باخته بودن	llm
+idiom	hacer agua	آب آوردن	llm
+idiom	matar el tiempo	وقت کشتن	llm
+idiom	al punto	همین الان	llm
+idiom	del orden de	حدوداً	llm
+idiom	a buenas horas	زهی خیال باطل	llm
+idiom	hombre muerto	مرده متحرک	llm
+idiom	de tres al cuarto	پرت و پلا	llm
+idiom	decir cuatro cosas	حساب رسیدن	llm
+idiom	no decir palabra	کلامی نگفتن	llm
+idiom	con lo puesto	با تکه پاره‌های تن	llm
+idiom	para dar y tomar	فراوان	llm
+idiom	en buenas manos	در دست‌های امن	llm
+idiom	ni de lejos	اصلاً و ابداً	llm
+idiom	ver con buenos ojos	به چشم خوب دیدن	llm
+phrase	cuánto tiempo	چه مدت	llm
+phrase	primero Dios	ان‌شاءالله	llm
+idiom	tomar en cuenta	در نظر گرفتن	llm
+proverb	jugar y nunca perder no puede ser	برد و باکت با هم است	llm
+idiom	en juego	در خطر	llm
+idiom	ni muerto	محال است	llm
+idiom	tener sin cuidado	برایم پشیزی ارزش نداشتن	llm
+idiom	venir al caso	ربط داشتن	llm
+idiom	de última hora	دقیقه نودی	llm
+idiom	comer con los ojos	دهنش آب افتادن	llm
+idiom	del tres al cuarto	درپییت	llm
+idiom	mal visto	بدنام	llm
+idiom	quieras que no	خواهی نخواهی	llm
+idiom	por lo general	معمولاً	llm
+phrase	agua va	حواست باشه	llm
+idiom	dejar en el sitio	در جا کشتن	llm
+idiom	dar buena cuenta de	جارو کردن	llm
+idiom	de puta madre	بیست بیست	llm
+phrase	la puta madre	وای از این روزگار	llm
+idiom	dar la hora	ساعت نواختن	llm
+idiom	hacer llegar	به دست رساندن	llm
+idiom	no ver ni pies ni cabeza a	سر در نیاوردن	llm
+idiom	tener las de ganar	تخم دو زرده گذاشتن	llm
+idiom	hijo de puta	حروم‌زاده	llm
+phrase	ya ves	می‌بینی؟	llm
+phrase	necesito su ayuda	من به کمک شما نیاز دارم	llm
+phrase	quizá y sin quizá	قطعاً	llm
+idiom	tener a mano	دست‌وپا داشتن	llm
+idiom	hombre de la calle	یک آدم معمولی	llm
+idiom	ni ir ni venir	ربطی به ماجرا نداره	llm
+idiom	en la cama	تو رختخواب	llm
+idiom	estar en boca de todos	روی زبان همه‌ست	llm
+phrase	necesito tu ayuda	من به کمکت نیاز دارم	llm
+idiom	por la puerta grande	با تمام عزت	llm
+idiom	venir a las manos	به دست‌وپا رسیدن	llm
+idiom	ir de mal en peor	از بد به بدتر میره	llm
+idiom	en una palabra	به اختصار	llm
+idiom	para arriba y para abajo	این جا و آن جا	llm
+idiom	con todas las de la ley	به درستی	llm
+idiom	por poder	به واسطه وکالت	llm
+phrase	vete tú a saber	خدا می‌دونه	llm
+idiom	en un momento dado	هر لحظه‌ای	llm
+idiom	ir de cuerpo	مرخصی رفتن	llm
+idiom	a lo más largo	حداکثر	llm
+idiom	a mano	برابر	llm
+idiom	buen dinero	پول خوب	llm
+idiom	de mano en mano	از دست به دست	llm
+proverb	ahora que hay modo	حدیده رو تا داغه بزن	llm
+idiom	de cuidado	کاملاً	llm
+idiom	hacer historia	تاریخ ساختن	llm
+idiom	a todas horas	دایم	llm
+idiom	poner la mira en	چشم دوختن	llm
+proverb	cuatro ojos ven más que dos	دوتا سر بهتر از یه سر فکر می‌کنه	llm
+idiom	en cualquier caso	هر جور شده	llm
+idiom	a lo vivo	زنده	llm
+idiom	dejar en visto	دیده و جواب ندادن	llm
+proverb	el que adelante no mira, atrás se queda	کی به آینده فکر نکنه، می‌مونه	llm
+phrase	vete con Dios	خدا نگهدار	llm
+phrase	no te hagas problema	نگران نباش، مهم نیست	llm
+phrase	si mal no recuerdo	اگه یادم درسته	llm
+idiom	a punto	دست‌وپا	llm
+idiom	ir con la verdad por delante	راست رو در رو گفتن	llm
+idiom	por fin	بالاخره	llm
+idiom	llegar a las manos	به دست‌وپا رسیدن	llm
+idiom	sin ir más lejos	در واقع	llm
+phrase	y punto	نقطه. تموم.	llm
+idiom	dar por hecho	مسلّم شمردن	llm
+idiom	vete con la música a otra parte	از اینجا محو شو	llm
+idiom	a todo plan	به شکوه	llm
+idiom	hablar como un libro	مثل کتاب حرف می‌زنه	llm
+idiom	dar que hablar	حاشیه می‌سازه	llm
+idiom	dar lo mismo	فرقی نداره	llm
+idiom	de un tiempo para acá	این مدته	llm
+idiom	salir a la luz	به نور میاد	llm
+phrase	me duele la cabeza	سرم درد می‌کند	llm
+idiom	poner los ojos en blanco	چشم غره رفتن	llm
+phrase	se supone	قرار است	llm
+idiom	las mil	نصف شب	llm
+idiom	en negro	پول سیاه	llm
+idiom	sin pies ni cabeza	بی سر و ته	llm
+idiom	mantener el tipo	خونسردی خود را حفظ کردن	llm
+idiom	sale y vale	قبوله!	llm
+idiom	irse de las manos	از کنترل خارج شدن	llm
+idiom	muerto de hambre	گور به گور شده	llm
+proverb	no hay peor ciego que el que no quiere ver	کوری که چشمش رو به حقیقت بسته	llm
+phrase	peor que peor	از بد هم بدتر	llm
+idiom	tomar el aire	قدم زدن	llm
+idiom	dar un paso atrás	عقب‌نشینی کردن	llm
+phrase	no hay porqué	خواهش می‌کنم	llm
+idiom	baño de sangre	خونریزی شدید	llm
+idiom	por sistema	از روی عادت	llm
+idiom	estar al cabo de la calle	کاملاً در جریان بودن	llm
+idiom	de buen principio	از همان اول	llm
+idiom	sin palabras	زبان بند آمده	llm
+phrase	con gusto	با کمال میل	llm
+idiom	darle para el pelo	حساب کسی را رسیدن	llm
+idiom	hacer boca	اشتها را تحریک کردن	llm
+idiom	por todas partes	همه جا	llm
+idiom	poner tierra en medio	جیم شدن	llm
+idiom	poner tierra por medio	جیم شدن	llm
+proverb	quien bien te quiere, te hará llorar	عصای موسی را ترکه ندانی	llm
+phrase	aquí hay tema	اینجا خبری هست	llm
+idiom	cuatro ojos	چشم‌عینک‌ئویی	llm
+idiom	poner de vuelta y media	از خجالت کسی در آمدن	llm
+idiom	con los pies por delante	افقی شدن	llm
+phrase	mil gracias	خیلی ممنون	llm
+phrase	manos arriba	دست‌ها بالا!	llm
+idiom	a pelo	بدون زین	llm
+proverb	quien algo quiere, algo le cuesta	بر هر که نگیرد طمع، رنج ببرد	llm
+phrase	madre mía	ای خدا!	llm
+phrase	me llamo	اسم من ... است	llm
+idiom	año del hambre	دوران قاجار	llm
+idiom	cierra la puerta al salir	برو گم شو!	llm
+idiom	mala gente	آدم بدذات	llm
+idiom	tal cual	دقیقاً همین طور	llm
+idiom	tener puesto	به تن داشتن	llm
+idiom	al fin y al cabo	بالاخره	llm
+idiom	dar el pie	نخ دادن	llm
+idiom	dar muerte	به قتل رساندن	llm
+phrase	ni modo	عمرا!	llm
+phrase	trato hecho	معامله‌ست!	llm
+idiom	mucha mierda	موفق باشی!	llm
+idiom	hacer pie	پای خود را به ته آب رساندن	llm
+idiom	a cada rato	مدام	llm
+idiom	cada hora	دایم	llm
+phrase	cómo dices	چی گفتی؟	llm
+phrase	mira quién habla	خودت رو نگاه کن	llm
+phrase	café para todos	یه قانون برای همه	llm
+phrase	a las armas	به سلاح!	llm
+idiom	detrás de la puerta	پشت درهای بسته	llm
+idiom	dar cuenta de	تمومش کردن	llm
+phrase	en ello	رویه	llm
+phrase	fuego de Dios	خداییش!	llm
+phrase	no hay derecho	این انصافه؟	llm
+idiom	a una voz	به یه صدا	llm
+idiom	a la fuerza	به زور	llm
+idiom	a mil por hora	با سرعت خفن	llm
+idiom	con la boca chica	با دل ناخواسته	llm
+idiom	dar más mal que un hijo tonto	بی‌حد بدجنسه	llm
+idiom	de a pie	پیاده	llm
+phrase	fuera de mi vista	از جلوی چشمام ناپدید شو	llm
+idiom	sin cuidado	بی‌خیال	llm
+idiom	perder el tiempo	وقت هدر دادن	llm
+idiom	a cara de perro	دندون به دندون	llm
+idiom	dar algo	قرقره انداختن	llm
+idiom	hacer juego	ست میشه	llm
+idiom	pensar dos veces	خوب فکر کردن	llm
+idiom	dar por supuesto	فرض گرفتن	llm
+idiom	Dios me libre	خدا نکنه	llm
+phrase	por lo que se sepa	تا جایی که می‌دونم	llm
+idiom	sin decir palabra	بدون یه کلمه	llm
+idiom	a tomar por el culo	به قله قاف	llm
+idiom	fuera de la ley	خارج از قانون	llm
+idiom	a cuerpo de rey	مثل سلطان	llm
+phrase	a lo pobre	با املت و سیب‌زمینی	llm
+idiom	de mala vida	بدزندگی	llm
+idiom	de par en par	دراز باز	llm
+idiom	dar los buenos días	صبح بخیر گفتن	llm
+idiom	hacer fiesta	مرخصی گرفتن	llm
+idiom	a toda luz	به یقین	llm
+proverb	nunca digas nunca	هرگز نگو هرگز	llm
+idiom	orden del día	دستور کار	llm
+idiom	a sangre y fuego	بی‌رحمانه	llm
+idiom	de lejos	به مراتب	llm
+idiom	entrar en suerte	توی قرعه‌کشی بودن	llm
+idiom	al pie de la palabra	کلمه به کلمه	llm
+idiom	en toda la línea	از سر تا پا	llm
+idiom	quiera que no	خوشش بیاد یا نبیاد	llm
+idiom	a buen paso	جالا جالا	llm
+idiom	más listo que el hambre	باهوشه خفن	llm
+idiom	poner alguien en su sitio	جاش رو بهش نشون دادن	llm
+phrase	necesita usted ayuda	کمک لازم داری؟	llm
+phrase	cambio y fuera	تموم	llm
+proverb	el tiempo es oro	وقت طلاست	llm
+idiom	por un pelo	به موهای یک سر	llm
+phrase	se conoce que	به نظر می‌رسه	llm
+idiom	a matar	به قتل و خونه	llm
+phrase	es un montón	خیلی سنگینه	llm
+idiom	hasta decir basta	بدجور	llm
+idiom	hecho y derecho	کامل و کامل	llm
+idiom	no encontrar ni pies ni cabeza a	سر در نیاوردن	llm
+idiom	tal para cual	هر دو یه جورین	llm
+idiom	de oído	به حفظ	llm
+idiom	dicho de otro modo	به عبارتی	llm
+idiom	con el culo en el aire	به هوا پرتاب شده	llm
+idiom	estar que se sale	روی اسبه	llm
+idiom	no poder con su alma	خسته به مرگ	llm
+phrase	nadie es perfecto	هیچکس کامل نیست	llm
+idiom	tener cuidado	مراقبت کردن	llm
+phrase	en mi sentir	به نظر من	llm
+idiom	hablar en general	به طور کلی	llm
+phrase	ay de mí	بدبختم	llm
+idiom	fuera de control	بی‌کنترل	llm
+idiom	dar la cara	سرکار اومدن	llm
+idiom	de otro modo	به شکل دیگه	llm
+idiom	ni loco	هیچ طوری	llm
+idiom	ya ni modo	چه بکنیم	llm
+idiom	dar en cara	توی صورت زدن	llm
+idiom	no tener ni pies ni cabeza	سر و پا نداره	llm
+idiom	con una mano atrás y otra delante	خالی‌دست	llm
+idiom	estar como un tren	خفنه	llm
+phrase	la bolsa o la vida	کیسه یا جان	llm
+phrase	a la puta calle	به خیابون	llm
+idiom	del mismo modo	به همین صورت	llm
+idiom	poner en razón	سرجاییش گذاشتن	llm
+idiom	por las buenas o por las malas	به خیر یا به شر	llm
+idiom	por las malas o por las buenas	به شر یا به خیر	llm
+idiom	a base de bien	بدجور	llm
+idiom	ir para largo	برده طول می‌کشه	llm
+idiom	tiempo atrás	ی مدته	llm
+phrase	cosas que van y vienen	اینم از زندگی	llm
+idiom	en plan	به یه جوری	llm
+idiom	hecho una pena	بد حاله	llm
+idiom	mano sobre mano	دست به دست	llm
+idiom	morir como un perro	مرگ سگ	llm
+idiom	pasar por alto	از کنار گذاشتن	llm
+phrase	pobre de mí	بدبختم	llm
+idiom	cuerpo a tierra	مخفی شدن	llm
+phrase	en cuanto	همین که	llm
+idiom	tal cual vez	هر از گاهی	llm
+idiom	buena mano	دست خوب	llm
+idiom	en vivo	زنده	llm
+idiom	estar de pie	ایستادن	llm
+phrase	me lo dices o me lo cuentas	منم میدونم	llm
