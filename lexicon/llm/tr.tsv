@@ -1,0 +1,2218 @@
+# AI-filled Persian (lexicon-fill.yml, source = llm). kind<TAB>source<TAB>Persian<TAB>extra
+name	Aba	آبا	f
+name	Abaza	آبازا	f
+name	Abbas	عباس	m
+name	Abdulhay	عبدالححی	m
+name	Abdulvahap	عبدالوهاب	m
+name	Abdurrahim	عبدالرحیم	m
+name	Abdurrahman	عبدالرحمن	m
+name	Abdülhamit	عبدالحمید	m
+name	Ablak	ابلاک	m
+name	Abrek	ابرک	m
+name	Abuşka	ابوشکا	m
+name	Abır	ابیر	m
+name	Acabay	آجابی	m
+name	Acabey	آجابئی	m
+name	Acahan	آجاهان	m
+name	Acarer	آجارر	m
+name	Acatay	آجاتای	m
+name	Aclan	آجلان	m
+name	Acun	اجون	m
+name	Acunal	اجونال	m
+name	Acunalan	اجونالان	m
+name	Acunalp	اجونالپ	m
+name	Acuner	اجونر	m
+name	Acunman	اجونمان	m
+name	Acunseven	اجونسِون	m
+name	Ada	آدا	m
+name	Adak	آداک	m
+name	Adal	آدال	m
+name	Adalet	عدالت	f
+name	Adam	آدام	m
+name	Adaş	آداش	m
+name	Adem	آدم	m
+name	Adil	عادل	m
+name	Adli	عدلی	m
+name	Adlı	ادلی	m
+name	Adnan	عدنان	m
+name	Adsız	ادسیز	m
+name	Adın	ادین	m
+name	Adıyaman	ادیامان	m
+name	Ahu	آهو	f
+name	Ak	آک	f
+name	Aka	آکا	m
+name	Akaner	آکانر	m
+name	Akarsu	آکارسو	m
+name	Akbay	آکبای	m
+name	Akbayar	آکبایار	m
+name	Akbora	آکبورا	m
+name	Akboğa	آکبوغا	m
+name	Akburç	آکبورچ	m
+name	Akbörü	آکبورو	m
+name	Akdağ	آکداغ	m
+name	Akdemir	آکدمیر	m
+name	Akdoğan	آکدوغان	m
+name	Akel	آکل	m
+name	Aker	آکر	m
+name	Akgül	آکگل	f
+name	Akif	عاکف	m
+name	Akil	عاقل	m
+name	Akip	عاکیف	m
+name	Akkan	آکان	m
+name	Akkaya	آکایا	m
+name	Akkaynak	آککایناک	m
+name	Akkaş	آککاش	m
+name	Akkemik	آککِمیک	m
+name	Akkerman	آککرمان	m
+name	Akkurt	آککورت	m
+name	Akkutlu	آککوتلو	f
+name	Akkuyaş	آککویاش	m
+name	Akkuş	آککوش	m
+name	Akköz	آککوز	m
+name	Akkılıç	آکقیلیچ	m
+name	Akkın	آکقین	m
+name	Aklan	آکلان	m
+name	Akman	آکمان	m
+name	Akmanalp	آکمانالپ	m
+name	Akmaner	آکمانر	m
+name	Akmaç	آکماچ	m
+name	Akmeriç	آکمریچ	m
+name	Akozan	آکوزان	m
+name	Akpay	آکپای	m
+name	Akpolat	آکپولاد	m
+name	Akpulat	آکپولات	m
+name	Aksal	آکسال	m
+name	Aksan	آکسان	m
+name	Aksay	آکسای	m
+name	Akser	آکسر	m
+name	Akses	آکسس	m
+name	Aksun	آکسون	m
+name	Aksunar	آکسونار	m
+name	Aksuner	آکسونر	m
+name	Aksungur	آکسونگور	m
+name	Aksöğüt	آکسوگوت	m
+name	Aktay	آکتای	m
+name	Aktaş	آکتاش	m
+name	Aktolga	آکتولگا	m
+name	Aktuğ	آکتوگ	m
+name	Akyol	آکیول	m
+name	Akyön	آکیون	m
+name	Akça	آکچا	m
+name	Akçael	آکچائل	m
+name	Akçakoca	آکچاکوجا	m
+name	Akçay	آکچای	m
+name	Akçiçek	آکچیچک	f
+name	Akönder	آکوندر	m
+name	Akören	آکورن	m
+name	Aköz	آکوز	m
+name	Akünal	آکونال	m
+name	Akı	آکی	m
+name	Akıl	آکیل	m
+name	Akıllı	آکیلی	m
+name	Akın	آکین	m
+name	Akıncı	آکینجی	m
+name	Akıncıbay	آکینجیبای	m
+name	Akıner	آکینر	m
+name	Akıneri	آکینری	m
+name	Akıntan	آکینتان	m
+name	Akşit	آکшит	m
+name	Akşın	آکقین	m
+name	Ala	الا	m
+name	Alabaş	آلاباش	m
+name	Aydemir	آیدمیر	m
+name	Aydinç	آیدینچ	m
+name	Aydolun	آیدولون	m
+name	Aydonat	آیدونات	m
+name	Aydoğan	آیدوغان	m
+name	Aydoğdu	آیدوگدو	m
+name	Aydoğmuş	آیدوگموش	m
+name	Aydın	آیدین	m
+name	Aydıner	آیدینر	m
+name	Aydınol	آیدینول	m
+name	Aydıntan	آیدینتان	m
+name	Aydınyol	آیدین‌یول	m
+name	Ayetullah	آیت‌الله	m
+name	Aygen	آیگن	f
+name	Aygün	آیگون	m
+name	Ayhan	آیهان	m
+name	Aykut	آیکوت	m
+name	Ayla	آیلا	f
+name	Aylin	آیلین	f
+name	Aypolat	آیپولات	m
+name	Aysel	آیسل	f
+name	Aysen	آیسن	f
+name	Aysima	آیسیما	f
+name	Aysoy	آیسوی	m
+name	Aysu	آیسو	m
+name	Aysun	آیسون	m
+name	Aytaç	آیتاچ	m
+name	Aytek	آیتک	m
+name	Aytekin	آیتکین	m
+name	Aytok	آیتوک	m
+name	Aytolun	آیتولون	m
+name	Aytop	آیتوپ	m
+name	Aytuna	آیتونا	m
+name	Aytunç	آیتونچ	m
+name	Aytutkun	آیتوتکون	f
+name	Aytuğ	آیتوگ	m
+name	Aytürk	آیتورک	m
+name	Ayub	ایوب	m
+name	Ayyıldız	آیییلدیز	m
+name	Ayça	آیچا	f
+name	Ayşegül	آایشگل	f
+name	Ayşen	آیشن	f
+name	Ayşin	آیشین	f
+name	Azat	آزات	m
+name	Azemet	آزیمت	m
+name	Azer	آذر	m
+name	Aziz	عزیز	m
+name	Açıker	اچیکر	m
+name	Açıkgün	اچیگون	m
+name	Açıl	اچیل	m
+name	Ağer	اگر	m
+name	Aşa	آشا	f
+name	Aşemez	اشمز	m
+name	Aşkın	اشکین	m
+name	Aşkıner	اشکینر	m
+name	Bacı	باجی	f
+name	Bahadır	بهادیر	m
+name	Bahriye	بحریه	f
+name	Bahtiyar	بختیار	m
+name	Bahçeli	باغچلی	m
+name	Baki	باقی	m
+name	Bakır	باکیر	m
+name	Balbay	بالبای	m
+name	Banu	بانو	f
+name	Baran	باران	m
+name	Barbaros	بارباروس	m
+name	Bartu	بارتو	m
+name	Barça	بارچا	m
+name	Barış	باریش	m
+name	Basri	باسری	m
+name	Batu	باتو	m
+name	Batuhan	باتوهان	m
+name	Batur	باتور	m
+name	Batı	باتی	m
+name	Batıhan	باتیهان	m
+name	Bayar	بایار	m
+name	Bayhan	بایهان	m
+name	Baykal	بایکال	m
+name	Bayrak	بایراک	m
+name	Bağır	باغیر	m
+name	Başak	باشاک	f
+name	Başbuğ	باشبوغ	m
+name	Başer	باشر	m
+name	Başkurt	باشکورت	m
+name	Baştuğ	باشتوغ	m
+name	Bedir	بدیر	m
+name	Bedirhan	بدیرهان	m
+name	Begüm	بیگوم	f
+name	Behçet	بهجت	m
+name	Bekir	بکر	m
+name	Beliz	بلیز	f
+name	Benay	بنای	f
+name	Bener	بنر	m
+name	Bengü	بنگو	f
+name	Bennu	بنو	f
+name	Beray	برای	f
+name	Beren	برن	m
+name	Beri	بری	m
+name	Beril	بریل	f
+name	Berk	برک	m
+name	Berkant	برکانت	m
+name	Berkay	برکای	m
+name	Berkcan	برکجان	m
+name	Berke	برکه	m
+name	Berker	برکر	m
+name	Berkok	برکوک	m
+name	Berna	برنا	m
+name	Berrin	برین	f
+name	Bersis	برسیس	m
+name	Beslan	بسلان	m
+name	Betül	بتول	f
+name	Beyaz	بیاز	f
+name	Beyazıt	بیازید	m
+name	Beyhan	بیهان	m
+name	Beyza	بیزا	f
+name	Beşer	بشر	m
+name	Beşir	بشیر	m
+name	Bican	بیجان	m
+name	Bihter	بیهتر	f
+name	Bilek	بیلک	m
+name	Bilge	بیلگه	m
+name	Bilgehan	بیلگهان	m
+name	Bilgin	بیلگین	m
+name	Binalp	بینالپ	m
+name	Binay	بینای	m
+name	Bircan	بیرجان	m
+name	Birce	بیرجه	f
+name	Birgen	بیرگن	f
+name	Birgün	بیرگون	f
+name	Biricik	بیریجیک	f
+name	Birkan	بیرکان	m
+name	Birol	بیرول	m
+name	Birtan	بیرتان	m
+name	Bob	باب	m
+name	Boncuk	بونجوک	f
+name	Bora	بورا	m
+name	Borahan	بوراهان	m
+name	Borakan	بوراکان	m
+name	Boy	بوی	m
+name	Bozkurt	بوزکورت	m
+name	Bozok	بوزوک	m
+name	Boğa	بوا	m
+name	Buket	بوکت	f
+name	Bulut	بولوت	m
+name	Burcu	بورجو	f
+name	Burhan	برهان	m
+name	Burçak	بورچاک	m
+name	Burçin	بورچین	f
+name	Buse	بوسه	f
+name	Buğra	بوغرا	m
+name	Böke	بوکه	m
+name	Bürküt	بورکوت	m
+name	Canan	جانان	m
+name	Canberk	جانبرک	m
+name	Candan	جاندان	m
+name	Caner	جانر	m
+name	Cangeri	جانگری	m
+name	Cankat	جانکات	m
+name	Canol	جانول	m
+name	Canpolat	جانپولات	m
+name	Canset	جانست	f
+name	Cavit	جاوید	m
+name	Cebrail	جبرئیل	m
+name	Cemal	جمال	m
+name	Cemre	جمره	f
+name	Cengiz	چنگیز	m
+name	Cenk	جنک	m
+name	Cennet	جنت	f
+name	Ceren	جرن	f
+name	Cevat	جواد	m
+name	Cevdet	جودت	m
+name	Cevher	جوهر	m
+name	Ceyhan	جیحان	m
+name	Ceyhun	جیحون	m
+name	Ceylan	جیلان	f
+name	Cezmi	جزمی	m
+name	Cihangir	جهانگیر	m
+name	Cihat	جهاد	m
+name	Coşkun	جوشکون	m
+name	Cumhur	جمهور	m
+name	Cüneyt	جنید	m
+name	Damar	دامار	m
+name	Damla	داملا	f
+name	Daryal	داریال	m
+name	Davut	داوود	m
+name	Dayı	دایی	m
+name	Dağ	داغ	m
+name	Dağhan	داغان	m
+name	Dede	دده	m
+name	Demet	دمت	f
+name	Demir	دمیر	m
+name	Demiray	دمیرای	m
+name	Demircan	دمیرجان	m
+name	Demirel	دمیرل	m
+name	Demirer	دمیرر	m
+name	Demirhan	دمیرهان	m
+name	Demirkan	دمیرکان	m
+name	Demirkol	دمیرکول	m
+name	Demirtekin	دمیرتکین	m
+name	Demirtuğ	دمیرتوغ	m
+name	Denk	دنک	m
+name	Denker	دنکر	m
+name	Derin	درین	m
+name	Derviş	درویش	m
+name	Derya	دریا	f
+name	Devlet	دولت	m
+name	Devletgeri	دولتگری	m
+name	Devrim	دوریم	m
+name	Değer	دگر	m
+name	Dicle	دجله	f
+name	Didem	دیدم	f
+name	Dil	دیل	m
+name	Dilan	دیلان	f
+name	Dilek	دیلک	f
+name	Dilmaç	دیلماچ	m
+name	Dilmen	دیلمن	m
+name	Dinç	دینچ	m
+name	Dinçay	دینچای	m
+name	Dinçer	دینچر	m
+name	Diri	دیری	m
+name	Dolun	دولون	m
+name	Dolunay	دولونای	m
+name	Doru	دورو	m
+name	Doruk	دوروک	m
+name	Dost	دوست	m
+name	Doğa	دوغا	m
+name	Doğan	دوغان	m
+name	Doğaner	دوغانر	m
+name	Doğru	دوغرو	m
+name	Doğu	دوغو	m
+name	Doğukan	دوغوکان	m
+name	Doğuş	دوغوش	m
+name	Durak	دوراک	m
+name	Duran	دوران	m
+name	Durmuş	دورموش	m
+name	Dursun	دورسون	m
+name	Duru	دورو	f
+name	Durul	دورول	m
+name	Duygu	دویگو	f
+name	Düşün	دوشون	m
+name	Alaca	آلاجا	m
+name	Aladoğan	آلادوغان	m
+name	Alageyik	آلاگییک	f
+name	Alakurt	آلاکورت	m
+name	Alan	آلان	m
+name	Alay	آلای	m
+name	Alaçuk	آلاچوک	m
+name	Albeni	آلبنی	f
+name	Albina	آلبینا	f
+name	Aldemir	آلدمیر	m
+name	Aldoğan	آلدوغان	m
+name	Alev	آلو	f
+name	Aleyna	آلینا	f
+name	Algül	آلگول	f
+name	Alican	علیجان	m
+name	Alihan	علیخان	m
+name	Aliş	آلیش	m
+name	Alişan	آلیشان	m
+name	Alkış	آلکیش	m
+name	Alp	آلپ	m
+name	Alpar	آلپار	m
+name	Alparslan	آلپارسلان	m
+name	Alpaslan	آلپاسلان	m
+name	Alpay	آلپای	m
+name	Alpayer	آلپایر	m
+name	Alpbilge	آلپبیلگه	m
+name	Alpdoğan	آلپدوغان	m
+name	Alper	آلپر	m
+name	Alperen	آلپرن	m
+name	Alpertunga	آلپرتونگا	m
+name	Alpgiray	آلپگیرای	m
+name	Alphan	آلپهان	m
+name	Alpman	آلپمان	m
+name	Alptekin	آلپتکین	m
+name	Alptuğ	آلپتوغ	m
+name	Alpyürek	آلپیورک	m
+name	Altan	آلتان	m
+name	Altaner	آلتانر	m
+name	Altay	آلتای	m
+name	Altın	آلتین	m
+name	Altınay	آلتینای	m
+name	Altınhan	آلتینهان	m
+name	Altınnur	آلتیننور	f
+name	Altıntop	آلتینتوپ	m
+name	Altınçiçek	آلتینچیچک	f
+name	Alya	آلیا	f
+name	Alâeddin	علاءالدین	m
+name	Alçiçek	آلچیچک	f
+name	Alım	آلیم	f
+name	Amaç	آماچ	m
+name	Amine	امینه	f
+name	Anar	انار	f
+name	Ant	آنت	m
+name	Anzavur	آنزاور	m
+name	Anzor	آنزور	m
+name	Anıl	آنیل	m
+name	Apa	آپا	m
+name	Apak	آپاک	m
+name	Aracı	آراجی	m
+name	Arbaş	آرباش	m
+name	Arda	آردا	m
+name	Ardahan	آرداهان	m
+name	Ardıç	آردیچ	m
+name	Arer	آرر	m
+name	Argın	آرگین	m
+name	Arif	عارف	m
+name	Arkadaş	آرکاداش	m
+name	Arman	آرمان	m
+name	Armağan	ارمغان	m
+name	Arna	آرنا	m
+name	Arpağ	آرپاغ	m
+name	Arsal	آرسال	m
+name	Arslan	ارسلان	m
+name	Arslaner	ارسلانر	m
+name	Artun	آرتون	m
+name	Arya	آریا	f
+name	Arzu	آرزو	f
+name	Arı	آری	m
+name	Arıer	آریار	m
+name	Arın	آرین	m
+name	Asal	آسال	m
+name	Asena	آسنا	f
+name	Asil	اصیل	m
+name	Aslan	آسلان	m
+name	Aslanbey	آسلانبی	m
+name	Aslaner	آسلانر	m
+name	Aslangeri	آسلانگری	m
+name	Astemir	آستمیر	m
+name	Asude	آسوده	f
+name	Asuman	آسمان	f
+name	Asya	آسیا	f
+name	Asım	عاصم	m
+name	Ata	آتا	m
+name	Ataan	آتاآن	m
+name	Ataergin	آتاارگین	m
+name	Atakan	آتاکان	m
+name	Atakul	آتاکول	m
+name	Atalay	آتالای	m
+name	Ataol	آتائول	m
+name	Atasoy	آتاسوی	m
+name	Ateş	آتش	m
+name	Atilla	آتیلا	m
+name	Atlı	آتلی	m
+name	Atmaca	آتماجا	m
+name	Atom	آتوم	m
+name	Atıf	عاطف	m
+name	Avcı	آوجی	m
+name	Ay	آی	m
+name	Aya	آیا	f
+name	Ayal	آیال	f
+name	Ayalp	آیالپ	m
+name	Ayaz	آیاز	m
+name	Ayben	آیبن	f
+name	Ayberk	آیبرک	m
+name	Aybora	آیبورا	m
+name	Ayboğa	آی‌بوغا	m
+name	Aybüke	آی‌بوکه	f
+name	Aycan	آی‌جان	m
+name	Ayda	آیدا	f
+name	Aydan	آیدان	f
+name	Evin	اوین	f
+name	Evran	اوران	m
+name	Evren	اورن	m
+name	Evrenkzib	اورنکزیب	m
+name	Evrim	اوریم	m
+name	Eylem	ایلم	m
+name	Eylül	ایلول	m
+name	Eymen	ایمن	m
+name	Eyüp	ایوب	m
+name	Ezel	ازل	m
+name	Ezgi	ازگی	f
+name	ezogelin	ازوگلین	f
+name	Eşe	اشه	f
+name	Eşit	اشیت	m
+name	Eşref	اشرف	m
+name	Fadime	فادیمه	f
+name	Fahrettin	فخرالدین	m
+name	Fahriye	فخریه	f
+name	Faik	فائق	m
+name	Fatih	فاتح	m
+name	Fatmagül	فاطماگل	f
+name	Fazıl	فاضل	m
+name	Fehmi	فهمی	m
+name	Ferdi	فردی	m
+name	Ferhunde	فرخنده	f
+name	Feridun	فریدون	m
+name	Ferit	فرید	m
+name	Feryal	فریال	f
+name	Fevzi	فوزی	m
+name	Feysel	فیصل	m
+name	Feyzan	فیضان	f
+name	Figen	فیگن	f
+name	Fikir	فکر	f
+name	Fikri	فکری	m
+name	Filiz	فیلیز	f
+name	Firdevs	فردوس	f
+name	Fuad	فؤاد	m
+name	Fuat	فؤاد	m
+name	Funda	فوندا	f
+name	Furkan	فرقان	m
+name	Fyodor	فیودور	m
+name	Fırat	فرات	m
+name	Gamze	غمزه	f
+name	Garip	غریب	m
+name	Gediz	گدیز	m
+name	Gelin	گلین	f
+name	Genar	گنار	m
+name	Gence	گنجه	m
+name	Gencer	گنجر	m
+name	Genç	گنچ	m
+name	Gençer	گنچر	m
+name	Gerçek	گرچک	m
+name	Giray	گیرای	m
+name	Giz	گیز	m
+name	Gizem	گیزم	f
+name	Gizer	گیزر	m
+name	Guşav	گوشاو	m
+name	Gök	گوک	f
+name	Gökay	گوکای	m
+name	Gökberk	گوک‌برک	m
+name	Gökbörü	گوک‌بورو	m
+name	Göker	گوکر	m
+name	Gökhan	گوکهان	m
+name	Gökmen	گوکمن	m
+name	Göksel	گوکسل	m
+name	Göksu	گوکسو	m
+name	Göktaş	گوکتاش	m
+name	Göktuğ	گوکتوغ	m
+name	Gökçe	گوکچه	m
+name	Gökçek	گوکچک	m
+name	Gönül	گونول	f
+name	Görgü	گورگو	m
+name	Görkem	گورکم	m
+name	Gözde	گوزده	f
+name	Göçer	گوچر	m
+name	Gülbahar	گل‌بهار	f
+name	Gülcan	گلجان	f
+name	Gülcemal	گل‌جمال	f
+name	Güldeste	گلدسته	f
+name	Gülen	گولن	f
+name	Güler	گولر	f
+name	Gülhan	گلخان	m
+name	Güliz	گولیز	f
+name	Güllü	گولو	f
+name	Gülsu	گلسو	f
+name	Gültekin	گلتکین	m
+name	Gülüm	گولوم	f
+name	Gülüş	گولوش	f
+name	Gülşah	گلشاه	f
+name	Gülşen	گلشن	f
+name	Gümüş	گوموش	m
+name	Gün	گون	m
+name	Günay	گونای	m
+name	Günaydın	گونایدین	m
+name	Gündoğan	گوندوغان	m
+name	Gündüz	گوندوز	m
+name	Gündüzalp	گوندوزآلپ	m
+name	Gündüzhan	گوندوزخان	m
+name	Günel	گونل	m
+name	Güner	گونر	m
+name	Güney	گونی	m
+name	Güneş	گونش	m
+name	Günhan	گونخان	m
+name	Güntekin	گونتکین	m
+name	Günçiçek	گون‌چیچک	f
+name	Günçiçeği	گون‌چیچگی	f
+name	Gür	گور	m
+name	Güray	گورای	m
+name	Gürbüz	گوربوز	m
+name	Gürcan	گورجان	m
+name	Gürgen	گورگن	m
+name	Gürhan	گورخان	m
+name	Gürkan	گورکان	m
+name	Güven	گوون	m
+name	Güz	گوز	f
+name	Güzel	گوزل	f
+name	Güç	گوچ	m
+name	Güçlü	گوچلو	m
+name	Hadise	حادثه	f
+name	Hadiye	هادیه	f
+name	Kamber	قنبر	m
+name	Kamer	قمر	f
+name	Kamâl	کمال	m
+name	Kanat	کانات	m
+name	Kanay	کانای	m
+name	Kanbolat	کانبولات	m
+name	Kaner	کانر	m
+name	Kansu	کانسو	m
+name	Kanşav	کانشاو	m
+name	Kaplan	کاپلان	m
+name	Kaptan	کاپتان	m
+name	Kara	کارا	m
+name	Karadağ	کاراداغ	m
+name	Karagöz	کاراگوز	m
+name	Karakalpak	کاراکالپاک	m
+name	Karaman	کارامان	m
+name	Karan	کاران	m
+name	Kardelen	کاردلن	f
+name	Kartal	کارتال	m
+name	Kasım	قاسم	m
+name	Kay	کای	m
+name	Kaya	کایا	m
+name	Kayra	کایرا	m
+name	Kayı	کایی	m
+name	Kayın	کایین	m
+name	Kazak	کازاک	m
+name	Kazbek	کازبک	m
+name	Kağan	کاغان	m
+name	Kerim	کریم	m
+name	Kevser	کوثر	f
+name	Koca	کوجا	m
+name	Kor	کور	m
+name	Koray	کورای	m
+name	Korcan	کورجان	m
+name	Korer	کورر	m
+name	Koç	کوچ	m
+name	Kubilay	کوبیلای	m
+name	Kudret	قدرت	m
+name	Kurt	کورت	m
+name	Kutay	کوتای	m
+name	Kutlu	کوتلو	m
+name	Kutsal	کوتسال	f
+name	Kuzay	کوزای	f
+name	Kuzey	کوزی	m
+name	Kuğu	کوغو	f
+name	Kâmil	کامل	m
+name	Kâzım	کاظم	m
+name	Kök	کوک	m
+name	Körpe	کورپه	f
+name	Kürşat	کورشات	m
+name	Kılıç	کیلیچ	m
+name	Kıvanç	کیوانچ	m
+name	Kızıl	کیزیل	m
+name	Lala	لالا	m
+name	Lale	لاله	f
+name	Latife	لطیفه	f
+name	Leman	لمان	f
+name	Leylim	لیلیم	f
+name	Lokman	لقمان	m
+name	Lorin	لورین	f
+name	Lüey	لؤی	m
+name	Lütfi	لطفی	m
+name	Lütfiye	لطفیه	f
+name	Lıperit	لیپریت	m
+name	Madina	مدینه	f
+name	Mahir	ماهر	m
+name	Makbule	مقبوله	f
+name	Makedon	ماکدون	m
+name	Marise	ماریس	f
+name	Masum	معصوم	m
+name	Matuk	معتوق	m
+name	Maya	مایا	f
+name	Mazhar	مظهر	m
+name	Mazlum	مظلوم	m
+name	Mecnun	مجنون	m
+name	Medine	مدینه	f
+name	Mehmed	محمد	m
+name	Mehtap	مهتاب	f
+name	Melahat	ملاحت	f
+name	Melih	ملیح	m
+name	Meliha	ملیحه	f
+name	Melik	ملک	m
+name	Melike	ملکه	f
+name	Melis	ملیس	f
+name	Melisa	ملیسا	f
+name	Meltem	ملتم	f
+name	Memduh	ممدوح	m
+name	Menderes	مندرس	m
+name	Meral	مرال	m
+name	Meriç	مریچ	m
+name	Merter	مرتر	m
+name	Mertkan	مرتکان	m
+name	Mesnet	مسند	m
+name	Mesut	مسعود	m
+name	Mete	مته	m
+name	Metehan	مته‌هان	m
+name	Metin	متین	m
+name	Metkan	متکان	m
+name	Mevlit	مولود	m
+name	Mevlüt	مولود	m
+name	Mikâil	میکائیل	m
+name	Mine	مینه	f
+name	Miraç	معراج	m
+name	Mithat	مدحت	m
+name	Muhammed	محمد	m
+name	Muhammet	محمد	m
+name	Muhsin	محسن	m
+name	Muhtar	مختار	m
+name	Mukaddes	مقدس	f
+name	Musa	موسی	m
+name	Musab	مصعب	m
+name	Mut	موت	m
+name	Mutlu	موتلو	m
+name	Muzaffer	مظفر	m
+name	Mücahit	مجاهد	m
+name	Müfit	مفید	m
+name	Müge	موگه	f
+name	Müjdat	مژدت	m
+name	Mümin	مؤمن	m
+name	Münip	منیب	m
+name	Müren	مورن	m
+name	Mürsel	مرسل	m
+name	Müslüm	مسلم	m
+name	Müstecap	مستجاب	m
+name	Naci	ناجی	m
+name	Nadir	نادر	m
+name	Nalan	نالان	f
+name	Nalmes	نالمس	f
+name	Namık	نامق	m
+name	Narin	نارین	f
+name	Nart	نارت	m
+name	Nartan	نارتان	m
+name	Nasır	ناصر	m
+name	Naz	ناز	f
+name	Nazan	نازان	f
+name	Nazenin	نازنین	f
+name	Nazik	نازیک	m
+name	Nazım	ناظم	m
+name	Necati	نجاتی	m
+name	Necdet	نجدت	m
+name	Necip	نجیب	m
+name	Necmettin	نجم‌الدین	m
+name	Necmi	نجمی	m
+name	Necmiye	نجمیه	f
+name	Nedim	ندیم	m
+name	Nehir	نهیر	f
+name	Nejat	نجات	m
+name	Nergis	نرگس	f
+name	Nerit	نریت	m
+name	Nesij	نسیج	m
+name	Nesren	نسرن	m
+name	Nevale	نواله	f
+name	Nevin	نوین	f
+name	Nevzat	نوزاد	m
+name	Neşe	نشه	f
+name	Nigâr	نگار	f
+name	Nihal	نهال	f
+name	Nihan	نیهان	f
+name	Nil	نیل	f
+name	Nilay	نیلای	f
+name	Nimet	نعمت	f
+name	Nisa	نسا	f
+name	Nisan	نیسان	m
+name	Nuh	نوح	m
+name	Numan	نعمان	m
+name	Nuran	نوران	f
+name	Nuray	نورای	m
+name	Nurbüke	نوربوکه	f
+name	Nurcan	نورجان	m
+name	Nurettin	نورالدین	m
+name	Nurgül	نورگل	f
+name	Nurhan	نورهان	m
+name	Nuri	نوری	m
+name	Nuriye	نوریه	f
+name	Nursel	نورسل	f
+name	Nurten	نورتن	f
+name	Oben	اوبن	m
+name	Ocak	اوجاک	m
+name	Ogün	اوگون	m
+name	Okan	اوکان	m
+name	Okaner	اوکانر	m
+name	Okay	اوکای	m
+name	Oktay	اوکتای	m
+name	Okur	اوکور	m
+name	Okyanus	اقیانوس	m
+name	Olcan	اولجان	m
+name	Olgun	اولگون	m
+name	Olsan	اولسان	m
+name	Oluş	اولوش	m
+name	Omar	عمر	m
+name	Onan	اونان	m
+name	Onay	اونای	m
+name	Onur	اونور	m
+name	Orak	اوراک	m
+name	Oral	اورال	m
+name	Oran	اوران	m
+name	Oray	اورای	m
+name	Orhun	اورهون	m
+name	Orkan	اورکان	m
+name	Orkide	ارکیده	f
+name	Orkut	اورکوت	m
+name	Orçun	اورچون	m
+name	Otağ	اوتاغ	m
+name	Oy	اوی	m
+name	Oya	اویا	f
+name	Ozan	اوزان	m
+name	Oğul	اوغول	m
+name	Oğur	اوغور	m
+name	Oğuzhan	اوغوزخان	m
+name	Pak	پاک	m
+name	Pamuk	پاموک	
+name	Paşetsuk	پاشتسوک	m
+name	Pek	پک	f
+name	Pelin	پلین	f
+name	Perit	پریت	m
+name	Pervin	پروین	f
+name	Polat	پولاد	m
+name	Psefit	پسفیت	m
+name	Pyotr	پیوتر	m
+name	Radi	راضی	m
+name	Rafet	رأفت	m
+name	Ragıp	راغب	m
+name	Rahel	راحیل	f
+name	Rahman	رحمان	m
+name	Rasim	راسم	m
+name	Ravza	روضه	f
+name	Raşit	راشد	m
+name	Refik	رفیق	m
+name	Remzi	رمزی	m
+name	Reyhan	ریحان	f
+name	Reşat	رشاد	m
+name	Reşit	رشید	m
+name	Rojda	روژدا	f
+name	Roksana	روکسانا	f
+name	Rotinda	روتیندا	m
+name	Rutkay	روتکای	m
+name	Rüya	رویا	f
+name	Rüştü	رشدی	m
+name	Rıdvan	رضوان	m
+name	Saadettin	سعدالدین	m
+name	Ebrar	ابرار	f
+name	Ebubekir	ابوبکر	m
+name	Eda	ادا	f
+name	Ede	اده	m
+name	Edhem	ادهم	m
+name	Ediz	ادیز	m
+name	Efe	افه	m
+name	Ege	اگه	m
+name	Egemen	اگمن	m
+name	Eke	اکه	m
+name	Ekim	اکیم	m
+name	Ekin	اکین	m
+name	Ekrem	اکرم	m
+name	Ela	الا	f
+name	Elbruz	البروز	m
+name	Eldemir	الدمیر	m
+name	Elgin	الگین	m
+name	Elik	الیک	f
+name	Elyesa	الیسع	m
+name	Elçi	الچی	m
+name	Elçin	الچین	m
+name	Emef	امف	m
+name	Emek	امک	m
+name	Emel	امل	f
+name	Emin	امین	m
+name	Emir	امیر	m
+name	Emirhan	امیرخان	m
+name	Emrah	امراه	m
+name	Ender	اندر	m
+name	Ener	انر	m
+name	Energin	انرگین	m
+name	Enes	انس	m
+name	Engin	انگین	m
+name	Er	ار	m
+name	Eral	ارال	m
+name	Eralp	ارالپ	m
+name	Eraslan	اراسلان	m
+name	Eray	ارای	m
+name	Eraydın	ارایدین	m
+name	Erbay	اربای	m
+name	Erben	اربن	m
+name	Erberk	اربرک	m
+name	Erbey	اربی	m
+name	Erbil	اربیل	m
+name	Ercan	ارجان	m
+name	Ercüment	ارجمند	m
+name	Erdal	اردال	m
+name	Erdağ	ارداغ	m
+name	Erdem	اردم	m
+name	Erdemer	اردمر	m
+name	Erdemir	اردمیر	m
+name	Erdemli	اردملی	m
+name	Erden	اردن	m
+name	Erdener	اردنر	m
+name	Erdi	اردی	m
+name	Erdil	اردیل	m
+name	Erdin	اردین	m
+name	Erdinç	اردینچ	m
+name	Erdoğan	اردوغان	m
+name	Erdoğdu	اردوغدو	m
+name	Erel	ارل	m
+name	Eren	ارن	m
+name	Erer	ارر	m
+name	Erge	ارگه	f
+name	Ergem	ارگم	f
+name	Ergen	ارگن	m
+name	Ergenekon	ارگنکون	m
+name	Ergenç	ارگنچ	m
+name	Ergi	ارگی	m
+name	Ergin	ارگین	m
+name	Ergör	ارگور	m
+name	Ergün	ارگون	m
+name	Erhan	ارهان	m
+name	Erhun	ارهون	m
+name	Erik	اریک	m
+name	Erim	اریم	m
+name	Eriz	اریز	m
+name	Eriş	اریش	m
+name	Erk	ارک	m
+name	Erke	ارکه	m
+name	Erker	ارکر	m
+name	Erkin	ارکین	m
+name	Erksan	ارکسان	m
+name	Erksun	ارکسون	m
+name	Erkut	ارکوت	m
+name	Erman	ارمان	m
+name	Ermiş	ارمیش	m
+name	Erna	ارنا	f
+name	Erol	ارول	m
+name	Ersan	ارسان	m
+name	Ersen	ارسن	m
+name	Ersevin	ارسوین	m
+name	Ersin	ارسین	m
+name	Ersoy	ارسوی	m
+name	Ersu	ارسو	m
+name	Ersöz	ارسوز	m
+name	Ertan	ارتان	m
+name	Ertaç	ارتاچ	m
+name	Ertaş	ارتاش	m
+name	Ertek	ارتک	m
+name	Ertekin	ارتکین	m
+name	Ertunç	ارتونچ	m
+name	Ertuğ	ارتوغ	m
+name	Ertuğrul	ارطغرل	m
+name	Ertün	ارتون	m
+name	Ertürk	ارترک	m
+name	Eryaman	اریامان	m
+name	Erçelik	ارچلیک	m
+name	Erçevik	ارچویک	m
+name	Eröz	اروز	m
+name	Erşan	ارشان	m
+name	Erşen	ارشن	m
+name	Ese	اسه	m
+name	Esen	اسن	m
+name	Esenboğa	اسن‌بوغا	m
+name	Eser	اثر	m
+name	Esin	اسین	m
+name	Esma	اسما	f
+name	Ethem	ادهم	m
+name	Etik	اتیک	f
+name	Tandoğan	تاندوغان	m
+name	Taner	تانر	m
+name	Tangül	تان‌گل	f
+name	Tanju	تانژو	m
+name	Tankut	تانکوت	m
+name	Tanman	تانمان	m
+name	Tanrıverdi	تانری‌وردی	m
+name	Tansal	تان‌سال	m
+name	Tansel	تان‌سل	m
+name	Tansu	تانسو	m
+name	Tantuğ	تانتوغ	m
+name	Tarkan	تارکان	m
+name	Tatar	تاتار	m
+name	Tay	تای	m
+name	Taydemir	تای‌دمیر	m
+name	Tayfun	تایفون	m
+name	Taylan	تایلان	m
+name	Tayyar	طیار	m
+name	Tayyip	طیب	m
+name	Taze	تازه	f
+name	Taçkın	تاچکین	m
+name	Taşar	تاشار	m
+name	Taşer	تاشر	m
+name	Taşkın	تاشکین	m
+name	Tebrik	تبریک	m
+name	Tek	تک	m
+name	Teker	تکر	m
+name	Tekil	تکیل	m
+name	Tekin	تکین	m
+name	Tekinalp	تکین‌آلپ	m
+name	Tekinay	تکین‌آی	m
+name	Tekiner	تکین‌ار	m
+name	Tekir	تکیر	m
+name	Tekol	تکول	m
+name	Teköz	تکوز	m
+name	Teközer	تکوزر	m
+name	Telli	تلی	m
+name	Tembot	تمبوت	m
+name	Temel	تمل	m
+name	Temir	تمیر	m
+name	Temiz	تمیز	m
+name	Temren	تمرن	m
+name	Teoman	تئومان	m
+name	Terim	تریم	m
+name	Tevfik	توفيق	m
+name	Tezal	تزال	m
+name	Tilbe	تیلبه	f
+name	Timaf	تیماف	m
+name	Timur	تیمور	m
+name	Timuçin	تیموچین	m
+name	Tin	تین	m
+name	Tipi	تیپی	m
+name	Tiğin	تیگین	m
+name	Tokalp	توک‌آلپ	m
+name	Tokdemir	توک‌دمیر	m
+name	Tolay	تولای	m
+name	Tolgay	تولگای	m
+name	Tolun	تولون	m
+name	Tolunay	تولون‌آی	m
+name	Tonguç	تونگوچ	m
+name	Toprak	توپراک	m
+name	Tor	تور	m
+name	Toraman	تورامان	m
+name	Toran	توران	m
+name	Torcan	تورجان	m
+name	Torel	تورل	m
+name	Torgay	تورگای	m
+name	Torhan	تورخان	m
+name	Torkal	تورکال	m
+name	Torkan	تورکان	m
+name	Torlak	تورلاک	m
+name	Toros	توروس	m
+name	Torumtay	تورومتای	m
+name	Torun	تورون	m
+name	Tosun	توسون	m
+name	Tosunbey	توسون‌بی	m
+name	Totuk	توتوک	m
+name	Toy	توی	m
+name	Toyboğa	توی‌بوغا	m
+name	Toycan	توی‌جان	m
+name	Toydemir	توی‌دمیر	m
+name	Toydeniz	توی‌دنیز	m
+name	Toygar	تویگار	m
+name	Toygun	تویگون	m
+name	Toyka	تویکا	m
+name	Tozan	توزان	m
+name	Tozun	توزون	m
+name	Tuana	توآنا	f
+name	Tuba	طوبی	f
+name	Tufan	طوفان	m
+name	Tulum	تولوم	m
+name	Tun	تون	m
+name	Tuna	تونا	m
+name	Tunay	تونای	m
+name	Tuncay	تونجای	m
+name	Tunga	تونگا	m
+name	Tunç	تونچ	m
+name	Tunçboğa	تونچ‌بوغا	m
+name	Tunçkol	تونچ‌کول	m
+name	Tunçok	تونچوک	m
+name	Tunçsoy	تونچ‌سوی	m
+name	Tur	تور	m
+name	Tura	تورا	m
+name	Turan	توران	m
+name	Turgay	تورگای	m
+name	Turgut	تورگوت	m
+name	Turna	تورنا	f
+name	Tutku	توتکو	m
+name	Tutkun	توتکون	m
+name	Tuvana	تووانا	f
+name	Tuğ	توغ	m
+name	Tuğal	توغال	m
+name	Tuğalp	توغ‌آلپ	m
+name	Tuğba	طوبی	f
+name	Tuğbey	توغ‌بی	m
+name	Tuğra	طغری	m
+name	Tuğrul	طغرل	m
+name	Tuğtekin	توغ‌تکین	m
+name	Tuğçe	توغچه	f
+name	Tülay	تولای	f
+name	Sabanur	صبانور	f
+name	Sabir	صابر	m
+name	Sabit	ثابت	m
+name	Sabri	صبری	m
+name	Sacit	ساجد	m
+name	Saffet	صفوت	m
+name	Safiye	صفیه	f
+name	Sait	سعید	m
+name	Saka	ساکا	m
+name	Sakin	ساکن	m
+name	Sakın	ساکین	m
+name	Salih	صالح	m
+name	Salkım	سالکیم	f
+name	Salur	سالور	m
+name	Salık	سالیک	m
+name	Samet	صمد	m
+name	Sami	سامی	m
+name	Samiye	سامیه	f
+name	San	سان	m
+name	Sancak	سانجاک	m
+name	Saniye	ثانیه	f
+name	Saral	سارال	m
+name	Sarp	سارپ	m
+name	Saru	سارو	m
+name	Saruhan	ساروخان	m
+name	Sarıaslan	ساری‌اصلان	m
+name	Sarıhan	ساری‌خان	m
+name	Satılmış	ساتیلمیش	m
+name	Savaş	ساواش	m
+name	Savun	ساوون	m
+name	Say	سای	m
+name	Sayan	سایان	m
+name	Sayar	سایار	f
+name	Saygı	سایگی	m
+name	Saykut	سایکوت	m
+name	Sayrı	سایری	m
+name	Sağanak	ساغاناک	m
+name	Sağlam	ساغلام	m
+name	Sebahat	صباحت	f
+name	Seda	صدا	m
+name	Sedat	سداد	m
+name	Sedef	صدف	f
+name	Sefa	صفا	m
+name	Seferbey	صفربیک	m
+name	Sel	سل	f
+name	Selahattin	صلاح‌الدین	m
+name	Selçuk	سلجوق	m
+name	Sema	سما	f
+name	Semih	سمیح	m
+name	Semiramis	سمیرامیس	f
+name	Sena	سنا	f
+name	Sera	سرا	f
+name	Seran	سران	f
+name	Serap	سراب	f
+name	Sercan	سرجان	m
+name	Serdar	سردار	m
+name	Seren	سرن	f
+name	Sergen	سرگن	m
+name	Sergey	سرگئی	m
+name	Serhat	سرحد	m
+name	Serim	سریم	m
+name	Serpil	سرپیل	f
+name	Sertaç	سرتاج	m
+name	Sertunç	سرتونچ	m
+name	Sertuğ	سرتوغ	m
+name	Servet	ثروت	m
+name	Setenay	ستنای	f
+name	Sevan	سوان	m
+name	Seven	سون	m
+name	Sever	سور	m
+name	Sevgili	سوگیلی	f
+name	Sevil	سویل	f
+name	Sevilay	سویلای	f
+name	Sevim	سویم	f
+name	Sevin	سوین	m
+name	Sevinç	سوینچ	m
+name	Seyhan	سیهان	m
+name	Sezen	سزن	m
+name	Sezgin	سزگین	m
+name	Seçil	سچیل	f
+name	Seçkin	سچکین	m
+name	Seçme	سچمه	m
+name	Sibel	سیبل	f
+name	Sili	سیلی	f
+name	Simla	سیملا	f
+name	Sine	سینه	f
+name	Sinem	سینم	f
+name	Solmaz	سولماز	f
+name	Som	سوم	m
+name	Sonat	سونات	m
+name	Sonbahar	سون‌بهار	f
+name	Soner	سونر	m
+name	Sonnur	سون‌نور	f
+name	Soyer	سویر	m
+name	Soylu	سویلو	m
+name	Su	سو	m
+name	Suat	سعاد	m
+name	sude	سوده	m
+name	Sun	سون	m
+name	Suna	سونا	f
+name	Suner	سونر	m
+name	Surhay	سرخای	m
+name	Suzan	سوزان	f
+name	Sözer	سوزر	m
+name	Söğüt	سوگوت	m
+name	Sümer	سومر	m
+name	Süreyya	ثریا	m
+name	Sıla	سیلا	m
+name	Taha	طاها	m
+name	Tahir	طاهر	m
+name	Talat	طلعـت	m
+name	Talip	طالب	m
+name	Tamay	تامای	m
+name	Tamaydın	تام‌آیدین	m
+name	Tamer	تامر	m
+name	Tamgül	تام‌گل	f
+name	Tamkut	تامکوت	m
+name	Tan	تان	m
+name	Tanalp	تان‌آلپ	m
+name	Tanaydın	تان‌آیدین	m
+name	Hakkı	حاکی	m
+name	Haldun	خلدون	m
+name	Hale	هاله	f
+name	Halime	حلیمه	f
+name	Hamdi	حمدی	m
+name	Hami	حامی	m
+name	Hamide	حامده	f
+name	Hamit	حامیت	m
+name	Hamiyet	حامیت	f
+name	Han	خان	m
+name	Handan	خندان	f
+name	Hanefi	حنفی	m
+name	Hangeri	خنجری	m
+name	Hanife	حنیفه	f
+name	Harun	هارون	m
+name	Haspolat	حاصپولات	m
+name	Hasret	حسرت	m
+name	Havva	حوا	f
+name	Hayal	خیال	f
+name	Hayat	حیات	f
+name	Hayran	حیران	m
+name	Hayri	خیری	m
+name	Hayriye	خیریه	f
+name	Hayrünnisa	خیرالنساء	f
+name	Hayır	خیر	m
+name	Haçik	حاجیک	m
+name	Haşmet	حشمت	m
+name	Hidayet	هدایت	m
+name	Hikmet	حکمت	m
+name	Hilmi	حلمی	m
+name	Hilâl	هلال	f
+name	Hristiyan	مسیحی	m
+name	Hûd	هود	m
+name	Hüda	هدا	f
+name	Hür	حر	m
+name	Hürriyet	حریت	m
+name	Hüsam	حسام	m
+name	Hüsnü	حسنی	m
+name	Hüsrev	خسرو	m
+name	İdi	یدی	m
+name	İdil	ایدیل	f
+name	İdris	ادریس	m
+name	İffet	عفت	f
+name	İhsan	احسان	m
+name	İkiz	ایکیز	m
+name	İl	ایل	m
+name	İlalan	ایلالان	m
+name	İlaldı	ایلالدی	m
+name	İlalmış	ایلالمیش	m
+name	İlay	ایلای	f
+name	İlayda	ایلایدا	f
+name	İlaydın	ایلایدین	m
+name	İlbasan	ایلباسان	m
+name	İlbasmış	ایلباسمش	m
+name	İlbastı	ایلباستی	m
+name	İlbaş	ایلباش	m
+name	İlbey	ایلبی	m
+name	İlbeyi	ایلبی	m
+name	İlboğa	ایلبوغا	m
+name	İldemir	ایلدمیر	m
+name	İldeniz	ایلدنیز	m
+name	İldeş	ایلدش	m
+name	İlgi	ایلگی	m
+name	İlginç	ایلگینچ	m
+name	İlgün	ایلگون	m
+name	İlham	الهام	m
+name	İlhan	ایلهان	m
+name	İlim	ایلیم	m
+name	İlkan	ایلکان	m
+name	İlkay	ایلکای	m
+name	İlkbahar	ایلک‌بهار	f
+name	İlke	ایلکه	m
+name	İlker	ایلکر	m
+name	İlknur	ایلکنور	f
+name	İlkut	ایلکوت	m
+name	İltay	ایلتای	m
+name	İltaş	ایلتاش	m
+name	İlteriş	ایلتریش	m
+name	İlyas	الیاس	m
+name	İmre	ایمره	m
+name	İmren	ایمرن	m
+name	İnal	اینال	m
+name	İnan	اینان	m
+name	İnanç	ایناچ	m
+name	İnce	اینجه	m
+name	İnci	اینجی	f
+name	İncila	انجلا	f
+name	İpek	ایپک	f
+name	İrem	ایرَم	f
+name	İren	ایرن	m
+name	İrfan	عرفان	m
+name	İsa	عیسی	m
+name	İshak	اسحاق	m
+name	İskender	اسکندر	m
+name	İslam	اسلام	m
+name	İslambey	اسلام‌بی	m
+name	İsmet	عصمت	m
+name	İstefanos	استفانوس	m
+name	İtibar	اعتبار	f
+name	İzel	ایزل	m
+name	İzgül	ایزگول	f
+name	İzzet	عزت	m
+name	İçten	ایچتن	m
+name	İçöz	ایچاوز	m
+name	Jabağı	جاباغی	m
+name	Jale	ژاله	f
+name	Jan	جان	m
+name	Janberd	جانبرد	m
+name	Janberk	جانبرک	m
+name	Jangeri	خنجری	m
+name	Jankat	جانکات	m
+name	Janset	ژانسِت	f
+name	Jansu	ژانسو	f
+name	Kaan	کائان	m
+name	Kadri	قادری	m
+name	Kadın	قادین	f
+name	Kafkas	قفقاز	m
+name	Kahraman	قهرمان	m
+name	Kai	کای	m
+name	Kam	کام	m
+name	Tümay	تومای	m
+name	Tümenboğa	تومن‌بوغا	m
+name	Tümer	تومر	m
+name	Tümkor	تومکور	m
+name	Tümkoç	تومکوچ	m
+name	Tün	تون	f
+name	Tünaydın	تونایدین	m
+name	Tüner	تونر	m
+name	Türk	تورک	m
+name	Türkay	تورکای	m
+name	Türkdoğan	تورک‌دوغان	m
+name	Türkdoğdu	تورک‌دوغدو	m
+name	Türker	تورکر	m
+name	Türkiye	تورکیه	f
+name	Türkmen	تورکمن	m
+name	Türkol	تورکول	m
+name	Türkân	تورکان	f
+name	Ufuk	افق	m
+name	Ulaş	اولاش	m
+name	Ulu	اولو	m
+name	Uludoğan	اولودوغان	m
+name	Ulus	اولوس	m
+name	Ulusoy	اولوسوی	m
+name	Uluğ	اولوغ	m
+name	Ulviye	علویه	f
+name	Umu	اومو	m
+name	Umur	امور	m
+name	Umut	اوموت	m
+name	Utku	اوتکو	m
+name	Uygar	اویگار	m
+name	Uygu	اویگو	m
+name	Uygur	اویغور	m
+name	Uysal	اویسال	m
+name	Uzay	اوزای	m
+name	Uzsoy	اوزسوی	m
+name	Uçan	اوچان	m
+name	Uçanok	اوچان‌اوک	m
+name	Uğur	اوغور	m
+name	Uğurlu	اوغورلو	m
+name	Uğurol	اوغورول	m
+name	Uğursoy	اوغورسوی	m
+name	Vahap	وهاب	m
+name	Vakkas	وقاص	m
+name	Varlık	وارلیق	m
+name	Varol	وارول	m
+name	Vatan	وطن	m
+name	Vedat	وداد	m
+name	Vehbi	وهبی	m
+name	Veli	ولی	m
+name	Veysel	ویسل	m
+name	Vural	ورال	m
+name	Yaban	یابان	m
+name	Yabgu	یابغو	m
+name	Yahya	یحیی	m
+name	Yahıy	یاهی	m
+name	Yahşi	یاخشی	m
+name	Yahşiboğa	یاخشی‌بوغا	m
+name	Yakup	یعقوب	m
+name	Yalçın	یالچین	m
+name	Yalım	یالیم	m
+name	Yalın	یالین	m
+name	Yaman	یامان	m
+name	Yamaner	یامان‌ار	m
+name	Yamansoy	یامان‌سوی	m
+name	Yamantürk	یامان‌تورک	m
+name	Yamanyiğit	یامان‌یگیت	m
+name	Yamanöz	یامان‌اوز	m
+name	Yamaç	یاماچ	m
+name	Yanık	یانیک	m
+name	Yaprak	یاپراک	f
+name	Yaren	یارن	f
+name	Yasa	یاسا	m
+name	Yasin	یاسین	m
+name	Yavuzboğa	یاووزبوغا	m
+name	Yavuzsoy	یاووزسوی	m
+name	Yay	یای	m
+name	Yazık	یازیک	m
+name	Yağmur	یاغمور	m
+name	Yağız	یاغیز	m
+name	Yağızboğa	یاغیزبوغا	m
+name	Yaşa	یاشا	m
+name	Yaşam	یاشام	m
+name	Yaşar	یاشار	m
+name	Yel	یل	m
+name	Yelboğa	یل‌بوغا	m
+name	Yelda	یلدا	f
+name	Yeliz	یلیز	f
+name	Yener	ینر	m
+name	Yenerol	ینرول	m
+name	Yengi	ینگی	m
+name	Yerstem	یرستم	m
+name	Yeter	یتر	m
+name	Yetkin	یتکین	m
+name	Yeşim	یشیم	f
+name	Yinal	ینال	m
+name	Yiğit	یگیت	m
+name	Yiğitcan	یگیت‌جان	m
+name	Yiğiter	یگیت‌ار	m
+name	Yiğithan	یگیت‌هان	m
+name	Yola	یولا	m
+name	Yolal	یولال	m
+name	Yolaç	یولاچ	m
+name	Yolbul	یولبول	m
+name	Yoldaş	یولداش	m
+name	Yoma	یوما	m
+name	Yomut	یوموت	m
+name	Yonca	یونجه	f
+name	Yordam	یوردم	m
+name	Yordamlı	یوردملی	m
+name	Yoruç	یوروچ	m
+name	Yosma	یوسما	f
+name	Yosun	یوسون	m
+name	Yoğun	یوغون	m
+name	Yoğunay	یوغون‌ای	m
+name	Yumuş	یوموش	m
+name	Yunus	یونس	m
+name	Yurt	یورت	m
+name	Yurttaş	یورتتاش	m
+name	Yönal	یونال	m
+name	Yörük	یوروک	m
+name	Ünay	اونای	m
+name	Ünlem	اونلم	m
+name	Ünlü	اونلو	m
+name	Ünlüol	اونلواول	m
+name	Ünlüsoy	اونلوسوی	m
+name	Ünsoy	اونسوی	m
+name	Ünver	اونور	m
+name	Üstol	اوستول	m
+name	Üstün	اوستون	m
+name	Üzer	اوزر	m
+name	Üçel	اوچل	m
+name	Üçok	اوچوک	m
+name	Ilgın	ایلگین	f
+name	Irmak	ایرماک	f
+name	Işık	ایشیک	m
+name	Işıktan	ایشیکتان	m
+name	Işıl	ایشیل	f
+name	Işım	ایشیم	f
+name	Işın	ایشین	m
+name	Işıt	ایشیت	f
+name	Işıtan	ایشیتان	m
+name	Şaban	شعبان	m
+name	Şafak	شفق	m
+name	Şafiye	شافیه	f
+name	Şahan	شاهان	m
+name	Şahin	شاهین	m
+name	Şahingeri	شاهینگری	m
+name	Şair	شاعر	m
+name	Şakir	شاکر	m
+name	Şamil	شامل	m
+name	Şamis	شامیس	m
+name	Şan	شان	m
+name	Şansal	شانسال	m
+name	Şefik	شفیق	m
+name	Şems	شمس	m
+name	Şemsettin	شمس‌الدین	m
+name	Şen	شن	m
+name	Şenay	شنای	f
+name	Şenol	شنول	m
+name	Şerife	شریفه	f
+name	Şermin	شرمین	f
+name	Şevket	شوکت	m
+name	Şeyda	شیدا	m
+name	Şeyma	شیما	f
+name	Şimşek	شمشک	m
+name	Şoray	شورای	m
+name	Şule	شعله	f
+name	Şöhret	شهرت	f
+name	Şükran	شکران	m
+idiom	arada sırada	گاهی اوقات	llm
+idiom	adı çıkmak	بدنام شدن	llm
+phrase	evli misiniz	متاهل هستید؟	llm
+phrase	bir varmış, bir yokmuş	یکی بود یکی نبود	llm
+phrase	yardıma ihtiyacınız var mı	کمکی از دست من برمیاد؟	llm
+phrase	İngilizce biliyor musun	انگلیسی بلدی؟	llm
+idiom	büyük oynamak	ریسک بزرگ کردن	llm
+phrase	İngilizce biliyor musunuz	انگلیسی بلدید؟	llm
+idiom	bok yoluna gitmek	به فنا رفتن	llm
+phrase	yardımına ihtiyacım var	به کمکت احتیاج دارم	llm
+phrase	di mi	مگه نه؟	llm
+phrase	bir sorum var	یه سوال دارم	llm
+idiom	can vermek	جان به جان تسلیم کردن	llm
+phrase	buradan karşıya yol olur	قد یه مناره	llm
+idiom	kafayı bulmak	لش کردن	llm
+phrase	tanıştığımıza memnun oldum	از آشنایی با شما خوشحالم	llm
+idiom	yerine getirmek	به جا آوردن	llm
+phrase	bol şans	موفق باشی	llm
+idiom	yüz tutmak	رو به مرگ بودن	llm
+idiom	ortaya çıkarmak	رو کردن	llm
+idiom	elinden gelmek	از دستم برآمدن	llm
+phrase	İngilizce bilmiyorum	انگلیسی بلد نیستم	llm
+idiom	gözü açık gitmek	با آرمان‌های برباد رفته مردن	llm
+idiom	halt etmek	گند زدن	llm
+idiom	halt yemek	گند زدن	llm
+idiom	göz önüne getirmek	تو ذهن مجسم کردن	llm
+idiom	başa çıkmak	از پسِ ... برآمدن	llm
+idiom	kulak tutmak	سراپا گوش بودن	llm
+idiom	ağaç olmak	علف زیر پا سبز شدن	llm
+idiom	el atmak	پادرمیانی کردن	llm
+idiom	ateşi bol olsun	جهنمی شود ان‌شاءالله	llm
+idiom	içine atmak	تو خودش ریختن	llm
+idiom	kafa tutmak	ایستادن جلوش	llm
+idiom	araya girmek	پادرمیانی کردن	llm
+proverb	iyilik eden iyilik bulur	تو نیکی میکن و در دجله انداز	llm
+idiom	iç çekmek	آه کشیدن	llm
+idiom	aklına gelmek	به یاد آوردن	llm
+idiom	toprak olmak	به خاک سپرده شدن	llm
+idiom	bok atmak	لجن‌پراکنی کردن	llm
+phrase	tanıştığıma memnun oldum	از آشنایی‌ات خوشحالم	llm
+idiom	yol açmak	بستر را فراهم کردن	llm
+idiom	yerden yere vurmak	خورد کردن	llm
+idiom	göt etmek	شرمنده کردن	llm
+idiom	taş çıkarmak	روی دستِ ... زدن	llm
+idiom	el altından	زیرسیبیلی	llm
+idiom	can atmak	لحظه‌شماری کردن	llm
+phrase	sana zahmet	زحمتت میشه	llm
+idiom	gözden çıkarmak	دل کندن از	llm
+idiom	gözden geçirmek	مرور کردن	llm
+idiom	gözü kara	شجاع و بی‌محابا	llm
+phrase	değil mi	مگه نه؟	llm
+phrase	öyle mi	واقعاً؟	llm
+phrase	bak sen	نشنیدی؟	llm
+phrase	ne olur	تو رو خدا	llm
+phrase	nasıl yani	یعنی چی؟	llm
+phrase	ne olur ne olmaz	محض احتیاط	llm
+phrase	ne olursa olsun	هر چی بشه	llm
+idiom	sorun nedir	مشکل چیه؟	llm
+phrase	önce sen aç	اول تو بگو	llm
+idiom	iş görmek	کار کردن	llm
+phrase	saat kaç	ساعت چنده؟	llm
+phrase	benim adım	اسم من ...	llm
+idiom	çocuk işi	کار بچه‌مثلا	llm
+phrase	boş yok	بی‌جای خالی	llm
+idiom	büyük söz söylemek	گزافه‌گویی کردن	llm
+idiom	göz göre göre	جلوی چشم همه	llm
+phrase	iyiyim, teşekkür ederim	خوبم، ممنون	llm
+idiom	kız almak	زن گرفتن	llm
+phrase	senden nefret ediyorum	ازت متنفرم	llm
+idiom	beraber olmak	با هم بودن	llm
+phrase	iyiyim, teşekkürler	خوبم، مرسی	llm
+phrase	siktir git	گم شو	llm
+phrase	şaka mısın	شوخی می‌کنی؟	llm
+idiom	kız vermek	دختر دادن	llm
+idiom	bebek işi	آب خوردن	llm
+phrase	yemin et	قسم می‌خوری؟	llm
+proverb	geç olsun da güç olmasın	دیر رسیدن بهتر از هرگز نرسیدنه	llm
+idiom	dört göz	عینکی	llm
+idiom	son nefes	آخرین نفس	llm
+idiom	baş göz olmak	سر و سامان گرفتن	llm
+phrase	hayat bitti	دیگه تمومه	llm
+phrase	iyisi mi	بهتره	llm
+phrase	yardıma ihtiyacın var mı	کمک می‌خوای؟	llm
+phrase	memnun oldum	از آشناییت خوشبختم	llm
+phrase	hayat başladı	زندگی شروع شد	llm
+phrase	herkes hata yapar	همه اشتباه می‌کنن	llm
+idiom	önünde sonunda	دیر یا زود	llm
+idiom	bok gibi	افتضاح	llm
+idiom	karşı gelmek	مقاومت کردن	llm
+phrase	ne ten	چه پوستی	llm
+idiom	yüz göz	شکرآب	llm
+idiom	kapı yapmak	زمینه‌چینی کردن	llm
+phrase	ister al, ister alma	یا می‌گیری یا نه	llm
+idiom	altın yıl	سالگرد طلایی	llm
+idiom	kendine gelmek	به خود آمدن	llm
+idiom	bok etmek	خراب کردن	llm
+idiom	ele vermek	لو دادن	llm
+idiom	başına gelmek	سر کسی آمدن	llm
+idiom	bok yemek	گند زدن	llm
+phrase	evli misin	متأهلی؟	llm
+idiom	el kaldırmak	دست بلند کردن	llm
+phrase	elveda zalim dünya	خداحافظ دنیای بی رحم	llm
+idiom	eşi benzeri olmayan	تک و توک	llm
+phrase	yalancı yalancı sana kimse inanmaz	دروغگو رو سگ گاز می‌گیره	llm
+idiom	can alıcı	حیاتی	llm
+idiom	hafife almak	دست‌کم گرفتن	llm
+idiom	sözüm ona	به‌اصطلاح	llm
+idiom	ortadan kaldırmak	از سر راه برداشتن	llm
+idiom	çocuk oyuncağı	بچه بازی	llm
+idiom	aklını kaçırmak	عقل از سر پریدن	llm
+idiom	gözden kaçırmak	از قلم انداختن	llm
+idiom	yeşil ışık yakmak	چراغ سبز نشان دادن	llm
+idiom	burun farkı	پیروزی با اختلاف کم	llm
+idiom	kol kanat olmak	پشتیبانی کردن	llm
+idiom	ulu orta	سر خود	llm
+idiom	olan biten	برو بیا	llm
+idiom	havlu atmak	تسلیم شدن	llm
+idiom	aklına takılmak	تو ذهن ماندن	llm
+idiom	toprağa vermek	به خاک سپردن	llm
+phrase	yağmur yağıyor	باران می‌بارد	llm
+idiom	çamur atmak	تنگ نظر بودن	llm
+idiom	aklıma gelmişken	راستی	llm
+idiom	özü sözü bir	یکدل	llm
+idiom	bir taşla iki kuş vurmak	با یک تیر دو نشان زدن	llm
+phrase	kar yağıyor	برف می‌بارد	llm
+idiom	kazık yemek	کلاه سر رفتن	llm
+phrase	... yaşındayım	سالم است	llm
+idiom	tekme atmak	لگد زدن	llm
+idiom	vatan millet meselesi	مسئله ملی	llm
+idiom	gözünü korkutmak	زهره ترک کردن	llm
+idiom	ağzından kaçırmak	از دهن پریدن	llm
+idiom	burnunu sokmak	دخالت کردن	llm
+idiom	kıçına tekmeyi atmak	بیرون انداختن	llm
+phrase	dindar değilim	مذهبی نیستم	llm
+idiom	burnu havada	پرافاده	llm
+idiom	sadede gelmek	سر اصل مطلب رفتن	llm
+proverb	aslan yattığı yerden belli olur	هر که را طاووس خواهد جور هندوستان کشد	llm
+idiom	sırası gelmişken	حالا که حرفش شد	llm
+phrase	işi düşmek	کارش گیر بودن	llm
+idiom	paçayı kurtarmak	جان به در بردن	llm
+phrase	... yılında doğdum	متولد شدم	llm
+idiom	kazık atmak	کلاه گذاشتن سر کسی	llm
+idiom	kanat açmak	بال و پر دادن	llm
+phrase	seneye görüşürüz	سال دیگه می‌بینمت	llm
+idiom	ana vatan kan ağlamak	عادت ماهیانه شدن	llm
+idiom	haddini bilmek	حد خود را دانستن	llm
+idiom	bayram etmek	کیف کردن	llm
+phrase	İngilizce konuşabiliyor musun	انگلیسی بلدی؟	llm
+idiom	bayram yapmak	جشن گرفتن	llm
+phrase	İngilizce konuşabiliyor musunuz	انگلیسی بلدید؟	llm
+phrase	iyi uykular	خواب‌های خوب ببینی	llm
+idiom	taşak geçmek	دست انداختن	llm
+idiom	kanadı altında	زیر پر و بال گرفتن	llm
+idiom	balta olmak	خود را قاطی ماجرا کردن	llm
+idiom	bir bardak suda fırtına koparmak	کاه را کوه کردن	llm
+idiom	bitmek bilmeyen	تمامی نداشتن	llm
+idiom	omuz atmak	شانه به شانه زدن	llm
+idiom	iple çekmek	لحظه‌شماری کردن	llm
+idiom	lafı kıçından anlamak	سر و ته حرف را نفهمیدن	llm
+idiom	altın çağ	دوران طلایی	llm
+idiom	tepesine çıkarmak	پررو کردن	llm
+idiom	önünü açmak	راه را هموار کردن	llm
+idiom	halt karıştırmak	گند زدن	llm
+phrase	elinize sağlık	دست شما درد نکند	llm
+phrase	Türkçe bilmiyorum	ترکی بلد نیستم	llm
+phrase	Türkiye Cumhuriyeti futbol takımı sahada şut attı	تیم ملی فوتبال جمهوری ترکیه در زمین شوت زد	llm
+proverb	düğün değil bayram değil, eniştem beni niye öptü	هر بامداد نوروز است، این چه بوی حلواست	llm
+idiom	kafayı çalıştırmak	کله را به کار انداختن	llm
+idiom	rahmetli olmak	به رحمت خدا رفتن	llm
+idiom	eli armut toplamak	دست روی دست گذاشتن	llm
+idiom	göz açıp kapayıncaya kadar	در یک چشم به هم زدن	llm
+idiom	kulak asmak	اعتنا کردن	llm
+idiom	tüyleri diken diken olmak	سیخ سیخ شدن موی تن	llm
+idiom	dışa vurmak	بروز دادن	llm
+idiom	aç karnına	ناشتا	llm
+idiom	beyin yıkamak	شستشوی مغزی دادن	llm
+idiom	fırça çekmek	خط و نشان کشیدن	llm
+idiom	fırça atmak	تشر زدن	llm
+idiom	cama çıkmak	لب پنجره آمدن	llm
+idiom	yüreği yerinden oynamak	دل هری ریختن	llm
+idiom	perde arkası	پشت پرده	llm
+idiom	iftira atmak	تهمت زدن	llm
+idiom	dilinde tüy bitmek	زبان مو درآوردن	llm
+idiom	indi bindi	ورودی تاکسی	llm
+idiom	muz cumhuriyeti	جمهوری ملوک‌الطوایفی	llm
+idiom	adamına göre	بسته به آدمش	llm
+idiom	can pazarı	اوضاع خیط	llm
+idiom	bel bağlamak	حساب باز کردن	llm
+phrase	ne alaka	چه ربطی دارد	llm
+phrase	iyi sabahlar	صبح بخیر	llm
+idiom	bal dök yala	دست بزنی تمیز است	llm
+idiom	turp gibi	سالم و سر حال	llm
+idiom	tuvaletini yapmak	دست به آب رفتن	llm
+idiom	içini dökmek	دل پر داشتن	llm
+proverb	kedi götünü görmüş, yaram var demiş	کاسه داغ‌تر از آش شدن	llm
+idiom	sabahın körü	سحرگاهان	llm
+idiom	yüzü asık	اخم در هم کشیده	llm
+phrase	çok yaşayın	عافیت باشد	llm
+phrase	bir şey anladıysam Arap olayım	هیچی فهمیدم اگر عرب شدم	llm
+proverb	akılsız başın cezasını ayaklar çeker	عقل که نباشد، جان در عذاب است	llm
+idiom	görmezden gelmek	نادیده گرفتن	llm
+idiom	yerle bir etmek	با خاک یکسان کردن	llm
+idiom	karşı koymak	مقاومت کردن	llm
+idiom	tadını çıkarmak	لذت بردن	llm
+idiom	bir avuç toprak olmak	به خاک تبدیل شدن	llm
+idiom	bok götürmek	کثیف و شلوغ بودن	llm
+idiom	yüce gönüllü	بزرگوار	llm
+idiom	ilk göz ağrısı	نور چشم	llm
+idiom	iç açmak	دل آدم را باز کردن	llm
+idiom	göz koymak	چشم داشتن	llm
+idiom	ortaya koymak	ارائه دادن	llm
+idiom	el koymak	ضبط کردن	llm
+phrase	göt içi kadar	به اندازه‌ی سوراخ موش	llm
+idiom	canı çıkmak	جان دادن	llm
+idiom	meydana gelmek	اتفاق افتادن	llm
+proverb	bal olan yerde sinek de olur	هر جا عسل باشه، مگس هم هست	llm
+idiom	kara çalmak	تهمت زدن	llm
+phrase	amına koyayım	لعنتی	llm
+idiom	boku yemek	گندش بنا شدن	llm
+idiom	kara gün dostu	رفیق روز سختی	llm
+idiom	gözden kaçmak	از چشم افتادن	llm
+phrase	benimle evlenir misin	با من ازدواج می‌کنی؟	llm
+idiom	şunun bunun	عمومی	llm
+idiom	dört gözle beklemek	بی‌صبرانه منتظر بودن	llm
+idiom	eninde sonunda	دیر یا زود	llm
+idiom	yüz yüze	رو در رو	llm
+idiom	dayak yemek	کتک خوردن	llm
+idiom	kendinden geçmek	از حال رفتن	llm
+idiom	göz ardı etmek	نادیده گرفتن	llm
+idiom	taş koymak	سنگ انداختن جلوی پا	llm
+idiom	hayran kalmak	مبهوت ماندن	llm
+idiom	canı çekmek	دل خواستن	llm
+idiom	çaresine bakmak	درست کردن	llm
+idiom	dile getirmek	به زبان آوردن	llm
+idiom	arazi olmak	غیب شدن	llm
+phrase	Bir Nisan	اول آوریل!	llm
+phrase	adınız ne	اسمتون چیه؟	llm
+proverb	acele yürüyen yolda kalır	عجله کار شیطونه	llm
+idiom	boku çıkmak	گندش درآمدن	llm
+idiom	diz boyu	تا زانو	llm
+idiom	yüzüne vurmak	به رخ کشیدن	llm
+idiom	tadı kaçmak	مزه‌اش پریدن	llm
+idiom	başı dertte	بدبختی	llm
+idiom	nokta koymak	نقطه گذاشتن	llm
+idiom	göz alıcı	چشم‌گیر	llm
+idiom	yok pahasına	مفت و مجانی	llm
+idiom	elden çıkmak	از دست رفتن	llm
+phrase	ve benzeri	و غیره	llm
+idiom	tavan yapmak	سر به فلک کشیدن	llm
+phrase	yardımınıza ihtiyacım var	به کمکتون نیاز دارم	llm
+idiom	çocuk aldırmak	سقط جنین کردن	llm
+idiom	pot kırmak	سوتی دادن	llm
+idiom	volta atmak	قدم زدن	llm
+idiom	karnı burnunda	پا به ماه	llm
+idiom	çomak sokmak	سنگ انداختن	llm
+idiom	mürekkep yalamak	سواد خواندن و نوشتن داشتن	llm
+idiom	halamın taşakları olsaydı, amcam olurdu	اگر عمه‌ام سبیل داشت، عمه‌ام می‌شد	llm
+idiom	boka sarmak	به گند کشیده شدن	llm
+idiom	şeytan tırnağı	ریش ریش گوشه ناخن	llm
+phrase	ya Rabbi	خدایا	llm
+phrase	ellerinize sağlık	دست شما درد نکند	llm
+phrase	körler mahallesinde ayna satmak	زیره به کرمان بردن	llm
+idiom	sineye çekmek	دندان روی جگر گذاشتن	llm
+idiom	geberip gitmek	به درک واصل شدن	llm
+idiom	içine sıçmak	گند زدن به	llm
+proverb	denize düşen yılana sarılır	آدم غریق به هر خاری چنگ می‌زند	llm
+idiom	altına sıçmak	شلوار خود را کثیف کردن	llm
+phrase	külahıma anlat	برو با یکی دیگر باش	llm
+idiom	göze batmak	تو چشم زدن	llm
+idiom	göze çarpmak	به چشم آمدن	llm
+idiom	ateşe körükle gitmek	آتش بیار معرکه شدن	llm
+idiom	ağzına sıçmak	پوزه کسی را به خاک مالیدن	llm
+idiom	göz gezdirmek	روزنامه وار نگاه کردن	llm
+idiom	ekmeğine yağ sürmek	آب به آسیاب کسی ریختن	llm
+idiom	maydanoz olmak	مداخله کردن	llm
+idiom	gözüne batmak	روی مخ کسی رفتن	llm
+proverb	yuvarlanan taş yosun tutmaz	سنگ هر جا غلطید، جلبک می‌گیرد	llm
+idiom	canı yanmak	دل کسی به درد آمدن	llm
+idiom	gözü doymak	چشم و هم چشم سیر شدن	llm
+proverb	ağaca balta vurmuşlar "sapı bedenimden" demiş	دسته تبر از چوب خودش است	llm
+idiom	boyun eğmek	گردن نهادن	llm
+phrase	ağzını açıp gözünü yummak	از خجالت کسی در آمدن	llm
+idiom	ses seda	برو بگو	llm
+idiom	canla başla	با دل و جان	llm
+idiom	gözleri dolmak	اشک در چشم حلقه زدن	llm
+phrase	kuş uçmaz, kervan geçmez	پرتگاه	llm
+proverb	vakit nakittir	وقت طلاست	llm
+idiom	kıt kanaat	بزن و بکوب	llm
+phrase	hayırlı bayramlar	عید مبارک	llm
+idiom	içler acısı	جیگرسوز	llm
+idiom	köstek olmak	سنگ جلو پای کسی انداختن	llm
+proverb	hatasız kul olmaz	انسان عاری از خطا نیست	llm
+proverb	lafla peynir gemisi yürümez	با حلوا حلوا کردن دهن شیرین نمی‌شود	llm
+idiom	açıktan açığa	آشکارا	llm
+idiom	sırra kadem basmak	آب شدن و به زمین فرو رفتن	llm
+idiom	kıçını yırtmak	خود را به آب و آتش زدن	llm
+proverb	sağır duymaz uydurur	شنیده را کی بود مانند دیده	llm
+idiom	ipe un sermek	امروز و فردا کردن	llm
+idiom	yangına körükle gitmek	بنزین روی آتش ریختن	llm
+proverb	tekerlek kırıldıktan sonra yol gösteren çok olur	بعد از خرابی بصره، مسجد ساختن	llm
+idiom	göz önünde bulundurmak	در نظر گرفتن	llm
+idiom	bam teli	رگ حساس	llm
+proverb	taş yerinde ağırdır	گل هر جا که باشد قدر دارد	llm
+phrase	iğne atsan yere düşmez	جای سوزن انداختن نیست	llm
+idiom	kemer sıkmak	کمربند را سفت کردن	llm
+idiom	aklını peynir ekmekle yemek	عقلت را دست کلاغ دادن	llm
+idiom	içine doğmak	دل گواهی دادن	llm
+idiom	keçileri kaçırmak	قاطی کردن	llm
+phrase	Allah belasını versin	خدا لعنتش کند	llm
+idiom	çantada keklik	توی مشت	llm
+proverb	can çıkar huy çıkmaz	کبوتر با کبوتر باز با باز	llm
+idiom	püf noktası	فوت کوزه‌گری	llm
+phrase	kaplumbağa deden	پاسخ الکی به سوال چرا	llm
+idiom	göz devirmek	چشم چرخاندن	llm
+idiom	ağzıyla kuş tutmak	بند بازی کردن	llm
+phrase	kel alaka	چه ربطی دارد؟	llm
+idiom	sır küpü	مخزن اسرار	llm
+idiom	sütten çıkmış ak kaşık	از پشت کوه آمده	llm
+idiom	haddini aşmak	پا را از گلیم خود درازتر کردن	llm
+idiom	çığır açmak	راه نو گشودن	llm
+idiom	itin götüne sokmak	خوار و خفیف کردن	llm
+idiom	göz dikmek	دندان طمع تیز کردن	llm
+idiom	göklere çıkarmak	آسمان و ریسمان بافتن	llm
+idiom	anası ağlamak	پوست کنده شدن	llm
+idiom	ipin ucunu kaçırmak	در رفتن کنترل	llm
+proverb	gözden ırak olan gönülden de ırak olur	از دل برود هر آنکه از دیده برفت	llm
+idiom	gözdağı vermek	خط و نشان کشیدن	llm
+idiom	göz boyamak	سر و ته یک کرباس	llm
+idiom	yüz karası	مایه‌ی ننگ	llm
+proverb	intikam soğuk yenen bir yemektir	انتقام غذایی است که باید سرد سرو شود	llm
+idiom	bokunu çıkarmak	شورش را درآوردن	llm
+phrase	güzellik mi çirkinlik mi	بازی گل یا پوچ	llm
+idiom	samanlıkta iğne	سوزن در انبار کاه	llm
+idiom	bu ne perhiz bu ne lahana turşusu	آمدی جانم به قربانت ولی حالا چرا	llm
+idiom	bardağı taşıran son damla	کاسه صبر لبریز شدن	llm
+idiom	baltayı taşa vurmak	به تخته خوردن تیر	llm
+proverb	davulun sesi uzaktan hoş gelir	مرغ همسایه غاز است	llm
+proverb	her koyun kendi bacağından asılır	هر کسی گور خودش را می‌کند	llm
+idiom	çiçeği burnunda	تازه به دوران رسیده	llm
+phrase	kılavuzu karga olanın burnu boktan kalkmaz	کور خود و بینای مردم	llm
+proverb	üzümü ye bağını sorma	آب را گل آلود کردن	llm
+idiom	yarından tezi yok	هر چه زودتر	llm
+idiom	sözüm meclisten dışarı	با شما نیستم	llm
+idiom	küplere binmek	از کوره در رفتن	llm
+phrase	sana âşığım	عاشقت هستم	llm
+idiom	oruç tutmak	روزه گرفتن	llm
+idiom	tadında bırakmak	کار را به موقع تمام کردن	llm
+idiom	oralı olmak	اعتنا کردن	llm
+phrase	halim selim	آرام و صبور	llm
+idiom	kanını emmek	خون کسی را در شیشه کردن	llm
+phrase	armut piş ağzıma düş	آب که نه، قورباغه ابوعطا می‌خونه	llm
+proverb	el elin eşeğini türkü çağırarak arar	غصهٔ دیگران رو خوردن کار هرکسی نیست	llm
+idiom	dağdan gelip bağdakini kovmak	از ده آمد و روستایی را رم داد	llm
+idiom	afyonu patlamak	یخش آب شدن	llm
+phrase	Karadeniz'de gemilerin mi battı	آسمان به زمین آمده مگه؟	llm
+proverb	tekkeyi bekleyen çorbayı içer	گر صبر کنی ز غوره حلوا سازی	llm
+proverb	kurt kocayınca köpeğin maskarası olur	شیر پیر مایهٔ مسخرهٔ شغال میشه	llm
+proverb	Zulüm ile abat olanın ahı berbat olur	از مکافات عمل غافل مشو، گندم از گندم بروید جو ز جو	llm
+phrase	Üsküdar'da sabah oldu	کار از کار گذشته	llm
+idiom	kefeni yırtmak	از دهن لک لک دررفتن	llm
+idiom	kaşla göz arasında	تو چشم بر هم زدنی	llm
+phrase	herkese, her keseye	به اندازهٔ هر کسی	llm
+idiom	foyasını ortaya çıkarmak	دست کسی رو رو کردن	llm
+idiom	balık kavağa çıkınca	وقتی مرغ پر کنده بشه	llm
+idiom	eli ayağı titremek	بند دل پاره شدن	llm
+idiom	ölme eşeğim ölme	تا اسفند سال دیگه	llm
+phrase	aynı bokun laciverti	سر و ته یک کرباسند	llm
+idiom	pireye kızıp yorgan yakmak	از کوره در رفتن	llm
+proverb	tarih tekerrürden ibarettir	تاریخ تکرار میشه	llm
+phrase	anası mezar dikecekmiş	دستور زبان فارسی	llm
+idiom	bokunda boncuk bulmak	کاسهٔ داغ‌تر از آش شدن	llm
+proverb	her sakaldan bir tel çekseler köseye sakal olur	هر کی هر چی داره وسط میذاره	llm
+phrase	pijamalı hasta Yağız şoföre çabucak güvendi	جملهٔ نمونه	llm
+proverb	imam osurursa cemaat sıçar	آقا بالا سر آدم باشه	llm
+idiom	dereyi görmeden paçaları sıvamak	جوجه رو آخر پاییز می‌شمارن	llm
+proverb	minareyi yaptırmayan yerden bitmiş sanır	کار نشد نداره	llm
+idiom	tereciye tere satmak	زیره به کرمان بردن	llm
+idiom	inceldiği yerden kopmak	هرچه بادا باد	llm
+idiom	orucu uykuya tutturmak	روزه رو با خواب گذروندن	llm
+proverb	sabreden derviş muradına ermiş	گر صبر کنی ز غوره حلوا سازی	llm
+proverb	kedi yetişemediği ciğere pis dermiş	گربه دستش به گوشت نمی‌رسه می‌گه پیفه	llm
+idiom	kırkyılda bir	هر سال سی روز، امسال هم روش	llm
+phrase	ben Türk'üm	من ترکم	llm
+idiom	dörtköşe olmak	قند توی دلش آب شدن	llm
+idiom	fevt olmak	جان به جان آفرین تسلیم کردن	llm
+phrase	Tanrı uludur	الله اکبر	llm
+idiom	kendine yedirememek	به غیرتش برخوردن	llm
+idiom	darısı başına	ان‌شاءالله عروسی خودت	llm
+phrase	savlukman kal	سلامت باشی	llm
+phrase	Afyonkarahisarlılaştıramadıklarımızdan mısınız	زبان‌شکنی	llm
+phrase	haydan gelen huya gider	باد آورده رو باد می‌بره	llm
+idiom	taklaya gelmek	کلاه سر رفتن	llm
+idiom	kulak kabartmak	گوش تیز کردن	llm
+idiom	görücüye çıkmak	به خواستگاری رفتن	llm
+idiom	can çekişmek	جان به لب رسیدن	llm
+idiom	kırkyılın başı	هر سال سی روز، امسال هم روش	llm
+idiom	kuş uçurtmamak	پر پرنده رو زدن	llm
+idiom	eli değmek	وقت کردن	llm
+idiom	başını ağrıtmak	سر درد آوردن	llm
+idiom	kanı kaynamak	خون به جوش آمدن	llm
+phrase	... lıyım	اهلِ ... هستم	llm
+idiom	büyüklerin ellerinden, küçüklerin gözlerinden öpmek	دست‌بوس بزرگترها و کوچک‌ترها هستم	llm
+idiom	maytap geçmek	سر به سر گذاشتن	llm
+idiom	ayağı yerden kesilmek	از خوشحالی روی پا بند نبودن	llm
+phrase	kan kusup kızılcık şerbeti içtim demek	دندان روی جگر گذاشتن	llm
+idiom	layığını bulmak	سزای اعمال خود را دیدن	llm
+idiom	yaka paça	کشان‌کشان و با زور	llm
+proverb	havlayan köpek ısırmaz	سگی که پارس می‌کند گاز نمی‌گیرد	llm
+idiom	beyin yormak	کله را به کار انداختن	llm
+idiom	efendime söyleyeyim	عرضم به حضورت که	llm
+idiom	yorgan döşek yatmak	زمین‌گیر شدن	llm
+idiom	götünü yırtmak	پاره کردن خود	llm
+idiom	kanat germek	پشتیبانی کردن	llm
+phrase	evvel zaman içinde, kalbur saman içinde	یکی بود یکی نبود، زیر گنبد کبود	llm
+idiom	aç açına	شکم سیر و گرسنه، ناشتا	llm
+proverb	elin ağzı torba değil ki büzesin	دهان مردم را نمی‌شود بست	llm
+phrase	Allahu ekber	الله اکبر	llm
+idiom	koynuna almak	در آغوش کشیدن	llm
+phrase	ananın amı	پدر سوخته	llm
+phrase	taş çatlasa	نهایتش	llm
+idiom	kökünü kazımak	ریشه‌کن کردن	llm
+idiom	laf işitmek	سرزنش شنیدن	llm
+idiom	salça olmak	خود را قاطی ماجرا کردن	llm
+idiom	ağızdan ağıza	دهان به دهان گشتن	llm
+proverb	elçiye zeval olmaz	پیام‌آور را که نمی‌کشند	llm
+proverb	tavşan sikini taşa sürtmüş, "dağı siktim" demiş	ریسمان را به خیال مار بستن	llm
+idiom	ev bark	زندگی و خانه و کاشانه	llm
+idiom	yanıp tutuşmak	له‌له زدن	llm
+idiom	içli dışlı	خودمانی	llm
+idiom	Mısır'daki sağır sultan bile duydu	گربه هم در حمام خبردار شد	llm
+idiom	kulak kesilmek	سراپا گوش شدن	llm
+idiom	taş kesilmek	خشک شدن از ترس یا تعجب	llm
+idiom	göz yummak	چشم‌پوشی کردن	llm
+idiom	ya bu deveyi güdersin, ya bu diyardan gidersin	خواهی نشوی رسوا، هم‌رنگ جماعت شو	llm
+proverb	ya bu deveyi gütmeli, ya bu diyardan gitmeli	یا زنگی زنگ، یا رومی روم	llm
+idiom	haşır neşir	دمخور بودن	llm
+idiom	dala çıka	با هزار دردسر	llm
+idiom	akı bokuna karışmak	زهره ترک شدن	llm
+phrase	sen sağ ben selamet	کار از کار گذشت	llm
+idiom	çıkmaz ayın son çarşambası	وقتی گل باجناق ببرد	llm
+phrase	Sevgililer Günü'n kutlu olsun	روز ولنتاین مبارک	llm
+idiom	ecel şerbeti içmek	شربت شهادت نوشیدن	llm
+proverb	Her Firavunun bir Musa'sı çıkar	دست بالای دست بسیار است	llm
+idiom	elmayla armut	سیب زمینی و پیاز	llm
+proverb	iğneyi kendine, çuvaldızı başkasına batır	کرم از درون درخت است	llm
+phrase	küçül de cebime gir	بزرگ شو برای من	llm
+idiom	kuyruğunu kısmak	دم را روی کول گذاشتن و در رفتن	llm
+idiom	tepesinin tasını attırmak	آمپر چسباندن	llm
+phrase	doğru söyleyeni dokuz köyden kovarlar	حرف حق تلخ است	llm
+proverb	armut dalının dibine düşer	پسر کو ندارد نشان از پدر	llm
+idiom	kafası şişmek	مخ ر رفتن	llm
+idiom	bardaktan boşanırcasına yağmak	مثل باران بهاری باریدن	llm
+phrase	sanılanın aksine	بر خلاف تصور	llm
+idiom	burun kıvırmak	پونزده تا یکی کردن	llm
+idiom	zıbarıp yatmak	گشاد گشاد خوابیدن	llm
+idiom	içini kemirmek	خوره افتادن به جان	llm
+idiom	ahkâm kesmek	فلسفه چیدن	llm
+idiom	ayağını çelmek	زیر پای کسی نشستن	llm
+idiom	evsiz barksız	آواره و بی‌پناه	llm
+idiom	yaka silkmek	جان به لب شدن	llm
+phrase	zıkkımın kökü	کشک	llm
+idiom	tüyleri ürpermek	سیخ سیخ شدن موی تن	llm
+idiom	tükürdüğünü yalamak	حرف خود را پس گرفتن	llm
+proverb	söz gümüşse sükût altındır	دو صد گفت چون نیم کردار نیست	llm
+idiom	postu deldirmek	گلوله خوردن	llm
+idiom	sıcağı sıcağına	تا داغ است	llm
+idiom	bata çıka	با هزار دردسر	llm
+phrase	asayiş berkemal	همه چی آرومه	llm
+phrase	buldukça bunar	پررو شدن	llm
+phrase	horozlar ötmek	سر زدن صبح	llm
+phrase	yalancıyı sikmiyorlar tabii	دروغ که کنتور نمی‌اندازد	llm
+phrase	la ilahe illallah	لا اله الا الله	llm
+proverb	güneş balçıkla sıvanmaz	آفتاب را با غربال نمی‌شود پوشاند	llm
+idiom	şehadet şerbetini içmek	شهادت نوش جان کردن	llm
+phrase	Kur'an çarpsın	به قرآن قسم	llm
+idiom	züğürt tesellisi	خوش‌خیالی	llm
+proverb	turpun büyüğü heybede	این تو باشی، ترشی بهتری	llm
+idiom	düşe kalka	با هزار مصیبت	llm
+idiom	Hakk'ın rahmetine kavuşmak	به رحمت ایزدی پیوستن	llm
+phrase	sallallahu aleyhi ve sellem	صلی الله علیه و آله و سلم	llm
+proverb	Mazlumun ahı, indirir şâhı	آه مظلوم عرش را به لرزه درمی‌آورد	llm
+phrase	A'dan Z'ye	از الف تا ی	llm
+phrase	aleyhissalatu vesselam	علیه السلام	llm
+idiom	dallandırıp budaklandırmak	کش دادن ماجرا	llm
+phrase	fıstıkçı şahap	حروف صامت بی‌صدا	llm
+phrase	radıyallahu anh	رضی الله عنه	llm
+phrase	rahmetullahi aleyh	رحمة الله علیه	llm
+idiom	tenceresini kaynatmak	نان در سفره گذاشتن	llm
+slang	akı bokuna karışmak	زهره ترک شدن / قالب تهی کردن	3
+slang	alet	کیر / شق‌ورز	3
+slang	altına sıçmak	شاشیدن به خود / تو شورت ریدن	3
+slang	amcı	جنده‌باز / آلت‌لیسان	3
+slang	amcıklar	کص‌کش‌ها / کس‌کشا	3
+slang	amcıklara	به کص‌کش‌ها / به کس‌کشا	3
+slang	amcıklarda	پیش کص‌کش‌ها / تو کص‌کش‌ها	3
+slang	amcıklardan	از کص‌کش‌ها / از کس‌کشا	3
+slang	amcıkları	کص‌کش‌ها را / کس‌کشا رو	3
+slang	amcıkların	کص‌کش‌ها / کس‌کشای	3
+slang	amcıkta	تو کص‌کش / تو کس‌کش	3
+slang	amcıktan	از کص‌کش / از کس‌کش	3
+slang	amcığa	به کص‌کش / به کس‌کش	3
+slang	amcığı	کص‌کش را / کس‌کشو	3
+slang	amcığın	کص‌کشِ / کس‌کشِ	3
+slang	amlamak	کص دادن / کوس دادن	3
+slang	amlar	کص‌ها / کوس‌ها	3
+slang	amsalak	پخمه / خنگِ گاو	3
+slang	amı	کصِ / کوسِ	3
+slang	aynı bokun laciverti	سر و ته یک کرباس / کاسه همان کاسه و آش همان آش	3
+slang	ayılık	گاو بودن / بی‌شعوری	3
+slang	ağzına sıçmak	پدرسگ شدن / خاک تو سر کردن	3
+slang	baş	کله کیر / نوک کیر	3
+slang	bellemek	گاییدن / پاره کردن	3
+slang	bok atmak	گل مالی کردن / لجن‌پراکنی کردن	3
+slang	bok etmek	به گند کشیدن / ریدن توش	3
+slang	bok götürmek	کثافت‌دونی بودن / لجن‌زار بودن	3
+slang	bok yemek	گند زدن / گوه خوردن	3
+slang	bok yoluna gitmek	به باد رفتن / به فنا رفتن	3
+slang	boka sarmak	به گوه کشیده شدن / به فنا رفتن	3
+slang	boklamak	لجن‌مال کردن / بد و بیراه گفتن	3
+slang	boklu	گوهی / گنده‌ای	3
+slang	bokmanlı	عثمانی / ترک عثمانی	3
+slang	boku yemek	خاک بر سر شدن / تو گل گیر کردن	3
+slang	boku çıkmak	شورش دراومدن / از دهن افتادن	3
+slang	bokunda boncuk bulmak	کاه روی کاه گذاشتن / ارزش قائل شدن واسه آدم بی‌ارزش	3
+slang	bokunu çıkarmak	شورشو درآوردن / گندشو درآوردن	3
+slang	bombok	افتضاح / به گوه کشیده شده	3
+slang	dalyarak	عوضیِ حرومزاده / کونیِ پدرسگ	3
+slang	domalmak	چهار دست و پا شدن / خم شدن	3
+slang	döl	آب منی / اسپرم	3
+slang	düzmek	گاییدن / کردن	3
+slang	fuckbuddy	پارتنر جنسی / دوست‌پسر/دختر صمیمی	3
+slang	füze	جلوآمده / پستان گنده	3
+slang	gaco	ترکِ ترکیه / غربی	3
+slang	gâvur	کافر / بی‌خدا	3
+slang	göt etmek	کیش و مات کردن / تو برجک یکی زدن	3
+slang	göt içi kadar	به اندازه قوطی کبریت / سه در چهار	3
+slang	göte	به کون / به ته	3
+slang	götler	کون‌ها / باسن‌ها	3
+slang	götlerde	تو کون‌ها	3
+slang	götlerden	از کون‌ها	3
+slang	götlere	به کون‌ها	3
+slang	götleri	کون‌ها را / کون‌ها رو	3
+slang	götlerin	کون‌های / کونای	3
+slang	götte	تو کون / توی کون	3
+slang	götten	از کون	3
+slang	götverende	به کون‌داده / تو کون‌داده	3
+slang	götverenden	از کون‌داده	3
+slang	götverene	به کون‌دهنده	3
+slang	orospuyu	جنده رو	3
+slang	otuz birci	جقی	3
+slang	otuz bircide	تو جقی	3
+slang	otuz birciden	از جقی	3
+slang	otuz birciler	جقی‌ها	3
+slang	otuz bircilerde	تو جقی‌ها	3
+slang	otuz bircilerden	از جقی‌ها	3
+slang	otuz bircilere	به جقی‌ها	3
+slang	otuz bircileri	جقی‌ها رو	3
+slang	otuz bircilerin	جقی‌ها	3
+slang	otuz bircinin	جقی	3
+slang	otuz birciye	به جقی	3
+slang	otuz birciyi	جقی رو	3
+slang	palavra	چرند / مزخرف	3
+slang	pasaklı	کثافت / چرک	3
+slang	paçoz	جنده / هرزه	3
+slang	pezo	کص‌کش / دیوث	3
+slang	saksocu	کص‌لیس	3
+slang	saksocuda	تو کص‌لیس	3
+slang	saksocudan	از کص‌لیس	3
+slang	saksocular	کص‌لیس‌ها	3
+slang	saksoculara	به کص‌لیس‌ها	3
+slang	saksocularda	تو کص‌لیس‌ها	3
+slang	saksoculardan	از کص‌لیس‌ها	3
+slang	saksocuları	کص‌لیس‌ها رو	3
+slang	saksocuların	کص‌لیس‌ها	3
+slang	saksocunun	کص‌لیس	3
+slang	saksocuya	به کص‌لیس	3
+slang	saksocuyu	کص‌لیس رو	3
+slang	sike	گاییدن	3
+slang	siker sikmez	به محض گاییدن	3
+slang	siki	کیر	3
+slang	sikik	کص‌مخ / کیری	3
+slang	sikilir sikilmez	به محض گاییده شدن	3
+slang	sikilmek	گاییده شدن	3
+slang	sikimsonik	مزخرف / گوهی	3
+slang	sikin	کیرت	3
+slang	sikindirik	پرت و پلا / کیری	3
+slang	sikiş	گاییدن / سکس	3
+slang	sikişmek	گاییدن / پاره کردن	3
+slang	sikko	پرت / احمق	3
+slang	siklemek	پشیزی ارزش قائل شدن / آدم حساب کردن	3
+slang	sikler	کیرها	3
+slang	siklerde	تو کیرها	3
+slang	siklerden	از کیرها	3
+slang	siklere	به کیرها	3
+slang	sikleri	کیرها	3
+slang	siklerin	کیرها	3
+slang	sikmek	گاییدن / کردن	3
+slang	sikmemek	آدم حساب نکردن / پشیزی حساب نکردن	3
+slang	sikte	تو کیر	3
+slang	sikten	از کیر	3
+slang	siktirboktan	گوهی / زهرماری	3
+slang	siktirir siktirmez	به محض گاییده شدن	3
+slang	siktirmek	گاییده شدن / گم شدن	3
+slang	siktiğim	کص‌کش / حروم‌زاده	3
+slang	siktiğimin	لعنتی / گوهی	3
+slang	sokmak	کردن / چپوندن	3
+slang	soktuğum	کص‌کش / حروم‌زاده	3
+slang	soktuğumun	لعنتی / گوهی	3
+slang	sıçmak	ریدن / عن کردن	3
+slang	tavşan sikini taşa sürtmüş, "dağı siktim" demiş	گوز به شقیقه ربط دادن / کیرم تو دهنت با این هنرت	3
+slang	taşak geçmek	خایه مالیدن / دست انداختن	3
+slang	taşaklar	خایه‌ها / تخم‌ها	3
+slang	taşaklara	به خایه‌ها / به تخم‌ها	3
+slang	taşaklarda	تو خایه‌ها / تو تخم‌ها	3
+slang	taşaklardan	از خایه‌ها / از تخم‌ها	3
+slang	taşakları	خایه‌ها را / تخم‌ها را	3
+slang	taşakların	خایه‌های / تخم‌های	3
+slang	taşaklı	خایه‌مال / پررو	3
+slang	taşakta	تو خایه / تو تخم	3
+slang	taşaktan	از خایه / از تخم	3
+slang	taşağa	به خایه / به تخم	3
+slang	taşağı	خایه را / تخم را	3
+slang	taşağın	خایەی / تخمِ	3
+slang	veledizina	حرامزاده / توله‌سگ	3
+slang	yaraklar	کیرها / کیر خرها	3
+slang	yaraklara	به کیرها / به کیر خرها	3
+slang	yaraklarda	تو کیرها / تو کیر خرها	3
+slang	yaraklardan	از کیرها / از کیر خرها	3
+slang	yarakları	کیرها را / کیر خرها را	3
+slang	yarakların	کیرهای / کیر خرهای	3
+slang	yarakta	تو کیر / تو کیر خر	3
+slang	yaraktan	از کیر / از کیر خر	3
+slang	yarağa	به کیر / به کیر خر	3
+slang	yarağı	کیر را / کیر خر را	3
+slang	yarağın	کیرِ / کیر خرِ	3
+slang	yollu	جنده / هرزه	3
+slang	yuh	پشمام / ای بابا	3
+slang	zilli	قرتی / جلف	3
+slang	zıbarmak	پوسیدن / سقط شدن	3
+slang	zıkkımlanmak	تپوندن تو شکم / کوفت کردن	3
+slang	çingene	کولی	3
+slang	Çingenede	تو کولی	3
+slang	Çingeneden	از کولی	3
+slang	Çingeneler	کولی‌ها	3
+slang	Çingenelerde	تو کولی‌ها	3
+slang	Çingenelerden	از کولی‌ها	3
+slang	Çingenelere	به کولی‌ها	3
+slang	Çingeneleri	کولی‌ها را	3
+slang	Çingenelerin	کولی‌های	3
+slang	Çingenenin	کولیِ	3
+slang	Çingeneye	به کولی	3
+slang	Çingeneyi	کولی را	3
+slang	çormak	کش رفتن / بالا کشیدن	3
+slang	çük	کیر کوچولو / چوچوله	3
+slang	çüş	چه خبره / هول نشو	3
+slang	şırfıntı	جنده / هرزه	3
+slang	aktrol	سایبری / جیره‌خور	2
+slang	akıllı	پررو / زرنگ	2
+slang	alçak	پست / عوضی	2
+slang	amparator	زن‌باز / کص‌لاور	2
+slang	ampul	آشغال / پخمه	2
+slang	ampüte	دست‌وپاچلفتی / پخمه	2
+slang	angut	خنگ / پخمه	2
+slang	ateşi bol olsun	جهنم بسوزه / گور باباش	2
+slang	avel	خنگ / منگ	2
+slang	aşağılık	پست‌فطرت / عوضی	2
+slang	barzo	دهاتی / اوباش	2
+slang	boyunsakal	پشم‌ریلو / شلخته	2
+slang	götvereni	کونی / خایه‌مال	3
+slang	götverenin	کونیِ	3
+slang	götverenler	کونی‌ها	3
+slang	götverenlerde	کونی‌ها رو	3
+slang	götverenlerden	کونی‌ها رو	3
+slang	götverenlere	کونی‌ها رو	3
+slang	götverenleri	کونی‌ها رو	3
+slang	götverenlerin	کونی‌ها رو	3
+slang	götü	کونش	3
+slang	götün	کونت	3
+slang	götünü yırtmak	کونت رو پاره کنی / خودت رو جر بدی	3
+slang	halamın taşakları olsaydı, amcam olurdu	اگه عمه‌ام خایه داشت، عمو می‌شد	3
+slang	herbokolog	همه‌چیزدان / خفه‌شناس	3
+slang	hırt	کرد / کُرده	3
+slang	imam osurursa cemaat sıçar	آشغال گه می‌خوره، نوچه‌ها هم می‌ریزن به گه خوردن	3
+slang	itin götüne sokmak	توی کون سگ فرو کردن	3
+slang	içine sıçmak	گه زدن توش / خرابش کردن	3
+slang	kahrolsun	لعنتی / گه بخوری	3
+slang	kaltaklar	جنده‌ها	3
+slang	kaltaklara	جنده‌ها رو	3
+slang	kaltaklarda	جنده‌ها رو	3
+slang	kaltaklardan	جنده‌ها رو	3
+slang	kaltakları	جنده‌ها رو	3
+slang	kaltakların	جنده‌ها رو	3
+slang	kaltakta	جنده‌ی	3
+slang	kaltaktan	جنده‌ی	3
+slang	kaltağa	جنده‌ی	3
+slang	kaltağı	جنده‌ی	3
+slang	kaltağın	جنده‌ی	3
+slang	kancık	جنده / سگ‌ماده	3
+slang	kavat	دیوث / قرمساق	3
+slang	kaymak	گاییدن / کس دادن	3
+slang	kedi götünü görmüş, yaram var demiş	گربه کونش رو دیده، می‌گه زخم دارم	3
+slang	kevaşe	جنده / کس‌کش	3
+slang	kâfir	کافر / گبر	3
+slang	köklemek	تا خایه فرو رفتن / تا ته گاییدن	3
+slang	kömür	سیاه / کاکاسیاه	3
+slang	kıç	کون	3
+slang	kıçına tekmeyi atmak	لگد زدن به کونش / بیرون انداختنش	3
+slang	kıçını yırtmak	کونش رو پاره کردن / خودش رو جر دادن	3
+slang	lafı kıçından anlamak	حرف رو از کونش فهمیدن	3
+slang	lanet olsun	لعنتی / گه بخوری	3
+slang	Lepako	ترک / ترکِ خرف	3
+slang	madara	آشغال / گند	3
+slang	madaralaşmak	آشغال شدن / گندیدن	3
+slang	marsık	سیاه / کاکاسیاه	3
+slang	müslo	مسلمون / مسی	3
+slang	nah	نه / گه خوردی	3
+slang	oe	مادرجنده / کونی	3
+slang	orobje	جنده / لخت‌کن	3
+slang	orospuda	جنده‌ی	3
+slang	orospudan	جنده‌ی	3
+slang	orospular	جنده‌ها	3
+slang	orospulara	جنده‌ها رو	3
+slang	orospularda	جنده‌ها رو	3
+slang	orospulardan	جنده‌ها رو	3
+slang	orospuları	جنده‌ها رو	3
+slang	orospuların	جنده‌ها رو	3
+slang	orospunun	جنده‌ی	3
+slang	orospuya	جنده‌ی	3
