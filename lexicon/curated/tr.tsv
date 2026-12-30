@@ -81,7 +81,7 @@ greeting	Sıhhatler olsun	عافیت باشه
 greeting	Buyrun	بفرمایید
 greeting	Buyur	بفرما
 greeting	Hoş bulduk	ممنون
-phrase	Allah aşkına	تو رو خدا	as surprise: جدی؟ / واقعاً؟
+phrase	Allah aşkına	تو رو خدا	pleading -> تو رو خدا; as surprise -> جدی؟ / واقعاً؟; never literal 'for the love of God'
 phrase	Allah'ını seversen	تو رو خدا
 phrase	Allah rızası için	محض رضای خدا
 phrase	Allah korusun	خدا نکنه
@@ -523,7 +523,7 @@ name	Levent	لونت	m
 name	Volkan	ولکان	m
 name	Cemil	جمیل	m
 name	Celal	جلال	m
-name	Kamil	کامل	m
+name	Kamil	کامیل	m; not=کامل,کاملاً
 name	Faruk	فاروق	m
 name	Hamza	حمزه	m
 name	Haydar	حیدر	m
@@ -584,3 +584,27 @@ word	nikah	عقد
 word	düğün	عروسی
 word	müjde	مژده
 word	konak	عمارت
+name	Azat	آزات	m; not=عذاب,آزاد
+name	Sadi	سادی	m; not=سعدی,ساده
+name	Tayfun	تایفون	m; not=طوفان,توفان
+name	Yakup	یاکوپ	m; not=یعقوب
+name	Eşref	اشرف	m
+# sense: words whose Persian depends on the scene. Turkish column = comma-separated forms (a trailing * = any ending
+# of the last word). Persian column = the note the translator gets; extra = when which meaning applies.
+sense	sıkmak,sık,sıkın,sıkalım,sıkayım,sıkarım,sıkacağım,sıkacak*,sıktı*,sıkıyor*,sıkar mısın,kurşun sık*,mermi sık*,kafasına sık*	با اسلحه/گلوله: شلیک کردن، زدن (بزنیمش، بزن، زدش)؛ وگرنه: فشار دادن	gun, bullet, killing or a vote to kill -> شلیک کردن / زدن; hand, lemon, rules -> فشار دادن / سخت گرفتن; 'canını sıkmak' -> ناراحت کردن
+sense	yakmak,yakıp*,yaktı*,yakarım,yakacağım,yakacak*,yakın onu,yakalım,diri diri yak*,yakıp gönder*	سوزوندن (زنده‌زنده سوزوندن)؛ 'yakıp gönderdi' = سوزوند و فرستاد	fire, burning a person or place -> سوزوندن; 'ışığı yakmak' -> چراغ روشن کردن; 'sigara yakmak' -> سیگار روشن کردن; 'yakmak' is never 'healthy/safe'
+sense	vurmak,vur,vurun,vuralım,vurdu*,vuracağım,vururlar	با اسلحه: زدن/شلیک کردن؛ با دست: زدن؛ 'kafaya vurmak' = مست کردن	gun -> زدن (با تیر), hit -> زدن
+sense	gebertmek,gebert*	کشتن، سقط کردن (خشن)	violent, keep the strength: کشتن / سقطش کردن
+sense	indirmek,indir*	با اسلحه: زدن/کشتن (ناکار کردن)؛ وگرنه: پایین آوردن، دانلود کردن	gun/killing -> زدن/کشتن
+sense	temizlemek,temizle*	در دنیای مافیا/جنایت: کشتن، سر به نیست کردن؛ وگرنه: تمیز کردن	crime context -> کشتن / سر به نیست کردن
+idiom	kara sevda	عشق جنون‌آمیز / عشق دیوانه‌وار	never literal 'black love'
+idiom	kara sevdaya düşmek	دیوانه‌وار عاشق شدن
+idiom	aşık olmak	عاشق شدن	keep the person: aşık oldum = عاشق شدم, aşık oldun = عاشق شدی
+idiom	iki elim kanda olsa	حتی اگه دستم بند باشه / هر چقدر هم گرفتار باشم
+idiom	bu iş buraya kadar	این کار همین‌جا تموم شد / دیگه بسه
+idiom	dişine takmak	باهاش درافتادن، کینه‌شو به دل گرفتن
+idiom	arkam sağlam	پشتم گرمه
+idiom	göz kulak olmak	حواس‌ش بودن، مراقب بودن
+idiom	kulak tıkamak	گوش ندادن، خودشو به نشنیدن زدن
+phrase	Ne olur	تو رو خدا / خواهش می‌کنم
+phrase	Aman ha	مبادا / حواست باشه (as a reaction: خدا نکنه)

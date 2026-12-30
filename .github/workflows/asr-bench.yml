@@ -41,6 +41,7 @@ jobs:
         run: |
           python tools/test_ensemble.py
           python tools/test_lexicon.py
+          python tools/test_fit.py
       - name: Speech-to-text benchmark
         if: inputs.english == '1' || inputs.persian == '1'
         env:

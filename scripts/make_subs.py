@@ -52,13 +52,14 @@ def write_ass(cues, path="out/_fa.ass"):
                 f.write(f"Dialogue: 0,{L.ass_time(a)},{L.ass_time(b)},Default,,0,0,0,,"
                         + "\\N".join(RLE + l + PDF for l in lines) + "\n")
 
-def write_all(fa_cues, src_cues=None, lang="", mode="asr", engine="", low=(), asr_stats=None, lex_stats=None):
+def write_all(fa_cues, src_cues=None, lang="", mode="asr", engine="", low=(), asr_stats=None, lex_stats=None,
+              sub_stats=None):
     open("out/subtitles.fa.srt", "w", encoding="utf-8").write(L.to_srt(fa_cues))
     open("out/subtitles.fa.txt", "w", encoding="utf-8").write(L.to_txt(fa_cues))
     write_ass(fa_cues)
     state = {"v": 1, "lang": lang, "mode": mode, "engine": engine, "context": CONTEXT_RAW, "rules": RULES,
              "locked": [], "hist": [], "low": list(low), **({"asr_stats": asr_stats} if asr_stats else {}),
-             **({"lex_stats": lex_stats} if lex_stats else {}),
+             **({"lex_stats": lex_stats} if lex_stats else {}), **({"sub_stats": sub_stats} if sub_stats else {}),
              "cues": [[round(a, 3), round(b, 3), (src_cues[i][2] if src_cues else ""), t]
                       for i, (a, b, t) in enumerate(fa_cues)]}
     json.dump(state, open("out/state.json", "w", encoding="utf-8"), ensure_ascii=False)
@@ -127,6 +128,7 @@ def enforce_lex_names(tr, texts, lx, stats):
 
 # ---- source cues
 engine, mode, conf = "", "asr", None
+sub_stats = {}
 lx, lex_stats = None, {}
 tr, summary, names, analyzed, ens_stats = None, "", [], False, None
 if flag == "--translate":
@@ -238,6 +240,23 @@ else:
             if not (t or "").strip(): fa[i] = texts[i]     # only if every translator failed
         rest = L.untranslated(texts, fa, lang)
         log(f"untranslated lines left: {len(rest)}" + (f" {rest[:20]}" if rest else ""))
+    # 5) completeness: a line much shorter than its source probably lost a clause -> AI check in batches of 25,
+    #    which returns the full translation of the lines it finds incomplete (or in the wrong person)
+    if os.environ.get("SUB_COMPLETE", "1") == "1":
+        import time as _t
+        t0 = _t.time()
+        sus = L.incomplete_lines(texts, fa, lang)
+        sub_stats.update(comp_flagged=len(sus), comp_fixed=0)
+        if sus and tr.providers():
+            tr.ROT = 0
+            for i, t in tr.verify_complete(texts, fa, sus).items():
+                old = fa[i] or ""
+                if t and not L.latin_left(t) and L.chars(t) >= 0.9 * L.chars(old) and t != old:
+                    fa[i] = t; sub_stats["comp_fixed"] += 1
+        sub_stats["comp_left"] = len(set(L.incomplete_lines(texts, fa, lang)) & set(sus))
+        log(f"completeness: {len(sus)} suspicious, {sub_stats['comp_fixed']} re-translated, "
+            f"{sub_stats['comp_left']} still short ({_t.time() - t0:.0f}s)")
+    fa = L.fix_name_confusions(texts, fa, lx, names, sub_stats, log)
     tr.ROT = 0
     fa = L.same_line_same_translation(texts, fa)
     if lx is not None:
@@ -247,10 +266,25 @@ else:
     json.dump({"summary": summary, "names": names, "weak": weak, "lexicon": lex_stats}, open("out/analysis.json", "w"),
               ensure_ascii=False)
 # reading speed is measured on the Persian text: ASR cues get their ends extended into silence, files keep their times
-fa_cues = L.cleanup([(a, b, t) for (a, b, _), t in zip(segs, fa)], mode)
-src_cues = [(a, b, s) for (a, b, _), s in zip(fa_cues, texts)]
-write_orig([(a, b, L.wrap_text(s)) for a, b, s in src_cues])
+# Too fast: the end is extended into the gap, then the cue is split in two at a clause boundary; nothing is cut.
+words = None
+if mode == "asr":
+    try:
+        import asr as _asr
+        words = _asr.LAST.get("words")
+    except Exception:
+        words = None
+info = {}
+fa_cues = L.cleanup([(a, b, t) for (a, b, _), t in zip(segs, fa)], mode, words, info)
+origin = info.get("origin") or list(range(len(fa_cues)))
+sub_stats.update(info.get("stats", {}))
+log("reading speed: " + json.dumps(info.get("stats", {})))
+src_cues = [(a, b, texts[o]) for (a, b, _), o in zip(fa_cues, origin)]
+# the original-language file keeps one cue per spoken cue (ends extended into the gap like the Persian, no split)
+orig = L.fix_overlaps([(a, b, s) for (a, b, _), s in zip(segs, texts)])
+write_orig([(a, b, L.wrap_text(s)) for a, b, s in (L.extend_for_reading(orig) if mode == "asr" else orig)])
 json.dump({"lang": lang, "engine": engine}, open("out/orig.json", "w"))
-low = [i for i, c in enumerate(conf or []) if c is not None and c < L.LOW_CONF]
+low_src = {i for i, c in enumerate(conf or []) if c is not None and c < L.LOW_CONF}
+low = [j for j, o in enumerate(origin) if o in low_src]
 if low: log(f"low-confidence speech lines: {len(low)}")
-write_all(fa_cues, src_cues, lang, mode, engine, low, ens_stats, lex_stats or None)
+write_all(fa_cues, src_cues, lang, mode, engine, low, ens_stats, lex_stats or None, sub_stats or None)

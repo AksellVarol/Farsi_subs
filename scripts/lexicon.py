@@ -85,9 +85,16 @@ class Lexicon:
         self.stats = {"tokens": 0, "unknown": 0, "glossary_batches": 0, "phrases": 0, "slang": 0, "names": 0,
                       "words": 0}
         self.overlay = {"phrase": {}, "slang": {}, "name": {}, "word": {}}
+        self.senses = []          # curated 'sense' rows: words whose meaning depends on the scene (sıkmak, yakmak)
         for src_name, path in (("llm", os.path.join(ROOT, "llm", f"{lang}.tsv")),
                                ("curated", os.path.join(ROOT, "curated", f"{lang}.tsv"))):
             for kind, src, fa, extra in _read_tsv(path):
+                if kind == "sense":
+                    forms = [key_of(f.strip(), lang).split() + (["*"] if f.strip().endswith("*") else [])
+                             for f in src.split(",") if f.strip()]
+                    self.senses.append({"w": src.split(",")[0].strip().rstrip("*"), "forms": forms, "fa": fa,
+                                        "extra": extra})
+                    continue
                 cat = {"greeting": "phrase", "idiom": "phrase", "proverb": "phrase", "phrase": "phrase"}.get(kind, kind)
                 if cat not in self.overlay:
                     continue
@@ -288,6 +295,36 @@ class Lexicon:
         keys = [key_of(w, self.lang) for w, _, _ in res]
         return [x for x, k in zip(res, keys) if not any(k != kk and f" {k} " in f" {kk} " for kk in keys)]
 
+    def senses_in(self, text):
+        """Curated 'sense' rows matched in the line: a form is a token list; a trailing '*' makes its last token a
+        prefix ('yakıp*' matches yakıp, 'sıkt*' matches sıktı / sıktım)."""
+        toks = key_of(text, self.lang).split()
+        out = []
+        for e in self.senses:
+            hit = False
+            for f in e["forms"]:
+                pref = f[-1:] == ["*"]
+                ft = f[:-1] if pref else f
+                n = len(ft)
+                for i in range(len(toks) - n + 1):
+                    seg = toks[i:i + n]
+                    if seg[:-1] == ft[:-1] and (seg[-1] == ft[-1] or (pref and seg[-1].startswith(ft[-1]))):
+                        hit = True; break
+                if hit:
+                    break
+            if hit:
+                out.append(e)
+        return out
+
+    def name_confusions(self, word):
+        """Common Persian words a curated name is often mistranslated as ('Azat' -> عذاب): from the extra column,
+        e.g. 'm; not=عذاب,عذابه'."""
+        o = self.overlay["name"].get(key_of(word, self.lang).split("'")[0])
+        if not o:
+            return []
+        m = re.search(r"not\s*=\s*([^;]+)", o.get("extra") or "")
+        return [x.strip() for x in m.group(1).split(",") if x.strip()] if m else []
+
     def names_in(self, texts, need_fa=True):
         """[(name as written, Persian)] for capitalized tokens that are known names (sentence starts only when the
         word is not also a common word)."""
@@ -302,7 +339,7 @@ class Lexicon:
                 if k in seen or len(k) < 2:
                     continue
                 start = not line[:m.start()].strip() or re.search(r"[.!?…:\-–—]\s*$", line[:m.start()])
-                if start:
+                if start and not self.name_confusions(base):     # a curated name with known confusions is always a name
                     f = self.form(k)
                     if f and f[0] and f[0] <= 3000:
                         continue       # 'Deniz' / 'Can' at a sentence start may just be 'sea' / 'soul'
@@ -328,6 +365,9 @@ class Lexicon:
         for e in self.phrases_in(text):
             if key_of(e["w"], self.lang) not in seen:
                 add(e["w"], e["fa"], e["kind"]); self.stats["phrases"] += 1
+        for e in self.senses_in(text):
+            add(e["w"], e["fa"], "meaning depends on the scene: " + (e["extra"] or "pick the sense the context needs"))
+            self.stats["senses"] = self.stats.get("senses", 0) + 1
         if names:
             for a, b in self.names_in(lines):
                 add(a, b, "name"); self.stats["names"] += 1

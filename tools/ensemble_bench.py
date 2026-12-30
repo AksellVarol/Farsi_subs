@@ -147,14 +147,15 @@ p = subprocess.run([sys.executable, "scripts/make_subs.py", "tr.wav", "large-v3-
                    capture_output=True, text=True)
 md(f"- make_subs end to end (lexicon on): exit {p.returncode}, {time.time() - t1:.0f}s")
 for line in p.stdout.splitlines():
-    if line.startswith(("lexicon", "ensemble: {", "whisper hotwords")):
+    if line.startswith(("lexicon", "ensemble: {", "whisper hotwords", "completeness", "reading speed", "name fix",
+                        "translator:")):
         md(f"  - `{line[:400]}`")
 if p.returncode == 0:
     st = json.load(open("out/state.json"))
     srcs = [c[2] for c in st["cues"]]; fas = [c[3] for c in st["cues"]]
     md(f"- {len(fas)} cues, untranslated left: {len(L.untranslated(srcs, fas))}, blank: {sum(1 for t in fas if not t.strip())}")
     md("```\n" + L.report([(c[0], c[1], c[3]) for c in st["cues"]], [], st.get("low", []), st.get("asr_stats"),
-                           st.get("lex_stats")) + "\n```")
+                           st.get("lex_stats"), st.get("sub_stats")) + "\n```")
     md("```\n" + open("out/subtitles.fa.srt", encoding="utf-8").read()[:1500] + "\n```")
 else:
     md("```\n" + (p.stdout[-3000:] + p.stderr[-3000:]) + "\n```")

@@ -275,6 +275,8 @@ def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False
             LAST.update(primary=pieces, secondary=sec, primary_engine=engine, secondary_engine=sec_engine)
             info = {"secondary": sec_engine, "secondary_seconds": round(time.time() - t1)}
             log(f"second engine {sec_engine}: done in {time.time() - t1:.0f}s")
+    # word timings of the primary engine: make_subs splits an over-long cue at a real pause between words
+    LAST["words"] = sorted((w[0], w[1]) for p in pieces if not isinstance(p, tuple) for w in p if w[2].strip())
     cues, conf = L.words_to_cues(pieces, with_conf=True)
     log(f"ASR done: engine={engine} lang={lang} cues={len(cues)} in {time.time() - t0:.0f}s")
     with open(os.path.join(workdir, "asr.json"), "w") as f:

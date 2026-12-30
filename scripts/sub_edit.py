@@ -94,7 +94,8 @@ def apply(st, text, translator_factory=None):
     if head == "vtt":
         return "📄 نسخه‌ی VTT:", False, "vtt"
     if head == "گزارش":
-        return L.report(fa_cues(st), locked_idx(st), low_idx(st), st.get("asr_stats"), st.get("lex_stats")), False, None
+        return L.report(fa_cues(st), locked_idx(st), low_idx(st), st.get("asr_stats"), st.get("lex_stats"),
+                        st.get("sub_stats")), False, None
     if head == "برگشت":
         if not st["hist"]:
             raise ValueError("تغییری برای برگشت نیست.")

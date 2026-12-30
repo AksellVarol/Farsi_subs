@@ -115,9 +115,12 @@ def fix_overlaps(cues, gap=MIN_GAP):
             out[k][1] = nxt - gap if nxt - gap > a + 0.1 else nxt
     return [tuple(c) for c in out]
 
-def extend_for_reading(cues, target=CPS_TIGHT, gap=MIN_GAP, min_dur=1.0, max_dur=7.0):
-    """Whisper/TinyASR cues only: if a cue reads faster than ~17 cps (or is shorter than 1 s), extend its END into the
-    following silence, never closer than 50 ms to the next cue. Starts and cue count never change."""
+READ_GAP = 0.08        # an extended end stays at least 80 ms before the next cue
+
+def extend_for_reading(cues, target=CPS_TARGET, gap=READ_GAP, min_dur=1.2, max_dur=7.0):
+    """Whisper/TinyASR cues only: if a cue reads faster than ~15 cps (or is shorter than 1.2 s), extend its END into the
+    following silence, never closer than 80 ms to the next cue (and never past an overlap). Starts and cue count never
+    change; nothing is ever cut from the text."""
     out = [list(c) for c in cues]
     for k, (a, b, t) in enumerate(out):
         need = max(min_dur, chars(t) / target)
@@ -129,16 +132,133 @@ def extend_for_reading(cues, target=CPS_TIGHT, gap=MIN_GAP, min_dur=1.0, max_dur
             out[k][1] = new_b
     return [tuple(c) for c in out]
 
-def cleanup(cues, mode):
-    """mode 'asr': overlaps + end extension + wrap; 'keep' (translate-only / user SRT): overlaps + wrap, no timing moves."""
+# Persian clause boundaries: after these marks, or before these conjunctions
+_SPLIT_PUNCT = ".!?؟…،,;؛:"
+_SPLIT_CONJ = {"و", "ولی", "اما", "که", "چون", "تا", "اگه", "اگر", "بعد", "پس", "یا", "وقتی", "چونکه", "ولے", "مگه"}
+
+def split_point(text, clause_only=False):
+    """Word index where a cue's text is best cut in two (clause boundary nearest the middle), or None.
+    Returns k: words[:k] / words[k:]. clause_only: only after punctuation or before a conjunction."""
+    words = " ".join(text.split()).split(" ")
+    if len(words) < 2:
+        return None
+    total = len(" ".join(words))
+    best = None
+    for k in range(1, len(words)):
+        left = len(" ".join(words[:k]))
+        if left < 6 or total - left < 6:
+            continue
+        bal = abs(left - (total - left)) / total          # 0 = perfect middle
+        if words[k - 1][-1:] in _SPLIT_PUNCT:
+            score = bal               # sentence/clause end: best
+        elif words[k].strip("«»\"'") in _SPLIT_CONJ:
+            score = bal + 0.45        # before a conjunction
+        elif clause_only:
+            continue
+        else:
+            score = bal + 0.8         # plain space: last resort
+        if best is None or score < best[0]:
+            best = (score, k)
+    return best[1] if best else None
+
+def _word_gap_time(a, b, t_prop, words, window):
+    """The middle of the source-word pause nearest t_prop inside (a, b), within +-window; None without words."""
+    if not words:
+        return None
+    ws = [w for w in words if w[0] >= a - 0.05 and w[1] <= b + 0.05]
+    best = None
+    for w1, w2 in zip(ws, ws[1:]):
+        m = (w1[1] + w2[0]) / 2
+        if abs(m - t_prop) <= window and a + 0.5 <= m <= b - 0.5:
+            d = abs(m - t_prop) - 1.5 * min(0.4, max(0.0, w2[0] - w1[1]))     # a real pause is preferred
+            if best is None or d < best[0]:
+                best = (d, m)
+    return best[1] if best else None
+
+def split_cue(a, b, t, words=None, min_piece=0.8, clause_only=False):
+    """One cue -> two at a clause boundary; time split proportional to characters, snapped to a pause between the
+    source words when word timestamps are known. Returns [(a, m, t1), (m, b, t2)] or [(a, b, t)] when it cannot split
+    (no boundary, or a piece would get less than 0.8 s). Never drops a word."""
+    k = split_point(t, clause_only)
+    if k is None or b - a < 2 * min_piece:
+        return [(a, b, t)]
+    words_ = " ".join(t.split()).split(" ")
+    t1, t2 = " ".join(words_[:k]), " ".join(words_[k:])
+    m = a + (b - a) * chars(t1) / max(1, chars(t1) + chars(t2))
+    snap = _word_gap_time(a, b, m, words, window=(b - a) * 0.2)
+    if snap is not None:
+        m = snap
+    if m - a < min_piece or b - m < min_piece:
+        return [(a, b, t)]
+    return [(a, m, t1), (m, b, t2)]
+
+def lead_in(cues, target=CPS_TIGHT, gap=READ_GAP, max_lead=0.3):
+    """A cue still faster than 17 cps after the end extension may start up to 0.3 s earlier, into the silence before
+    it (>= 80 ms after the previous cue). Standard subtitle lead-in; the text never changes."""
+    out = [list(c) for c in cues]
+    for k, (a, b, t) in enumerate(out):
+        if b - a <= 0 or chars(t) / (b - a) <= target:
+            continue
+        need = chars(t) / target - (b - a)
+        floor = out[k - 1][1] + gap if k else 0.0
+        new_a = max(a - min(need, max_lead), floor)
+        if new_a < a:
+            out[k][0] = new_a
+    return [tuple(c) for c in out]
+
+def fit_reading(cues, words=None, mode="asr", stats=None):
+    """Reading-speed policy (never deletes content):
+      1) ASR cues: extend the end into the following gap (>= 80 ms before the next cue, no overlap); a cue still over
+         17 cps may also start up to 0.3 s earlier into the silence before it;
+      2) a cue still over 17 cps with a long text, or too long for two lines, is split in two at a clause boundary
+         (time by characters / word timestamps);
+      3) whatever is still fast stays fast and is counted (shown in «گزارش»).
+    'keep' mode (the user's / embedded subtitles) keeps timecodes and line count exactly: nothing moves, only counted.
+    Returns (cues, origin) where origin[j] = index of the input cue that output cue j came from."""
+    st = stats if stats is not None else {}
+    if mode != "asr":
+        st["fast_kept"] = sum(1 for a, b, t in cues if cps_info(a, b, t)["cps"] > CPS_OVER)
+        return list(cues), list(range(len(cues)))
+    before = [(a, b) for a, b, _ in cues]
+    cues = extend_for_reading(cues)
+    cues = lead_in(cues)
+    st["extended"] = sum(1 for (a, b, _), (a0, b0) in zip(cues, before) if b > b0 + 1e-6 or a < a0 - 1e-6)
+    out, origin, nsplit = [], [], 0
+    for i, (a, b, t) in enumerate(cues):
+        parts = [(a, b, t)]
+        for _ in range(2):          # at most 4 pieces
+            nxt = []
+            for (x, y, u) in parts:
+                c = cps_info(x, y, u)
+                if c["chars"] > 2 * LINE_MAX:             # cannot fit two lines: split, any boundary
+                    nxt += split_cue(x, y, u, words)
+                elif c["cps"] > CPS_TIGHT and c["chars"] > LINE_MAX:   # fast and long: split only at a clause
+                    nxt += split_cue(x, y, u, words, clause_only=True)
+                else:
+                    nxt.append((x, y, u))
+            if len(nxt) == len(parts):
+                break
+            parts = nxt
+        nsplit += len(parts) - 1
+        out += parts; origin += [i] * len(parts)
+    st["split"] = nsplit
+    st["fast_kept"] = sum(1 for a, b, t in out if cps_info(a, b, t)["cps"] > CPS_OVER)
+    return out, origin
+
+def cleanup(cues, mode, words=None, info=None):
+    """mode 'asr': overlaps + reading-speed fit (extend, split, never cut) + wrap; 'keep' (translate-only / user SRT):
+    overlaps + wrap, no timing moves. info (dict): gets 'origin' (output cue -> input cue) and 'stats'."""
     cues = fix_overlaps(cues)
-    if mode == "asr":
-        cues = extend_for_reading(cues)
+    st = {}
+    cues, origin = fit_reading(cues, words, mode, st)
+    if info is not None:
+        info["origin"], info["stats"] = origin, st
     return [(a, b, wrap_text(t)) for a, b, t in cues]
 
-def report(cues, locked=(), low=(), asr_stats=None, lex_stats=None):
+def report(cues, locked=(), low=(), asr_stats=None, lex_stats=None, sub_stats=None):
     """Reading-speed and timing report (Persian, short). asr_stats: the two-engine ensemble counts (make_subs);
-    lex_stats: what the lexicon (scripts/lexicon.py) gave the translator / the speech check."""
+    lex_stats: what the lexicon (scripts/lexicon.py) gave the translator / the speech check;
+    sub_stats: reading-speed fit (extended / split / fast kept) and the completeness check counts."""
     fa_num = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
     f = lambda x: str(x).translate(fa_num)
     over, tight, short, longl, ovl, gaps = [], [], [], [], [], []
@@ -159,6 +279,8 @@ def report(cues, locked=(), low=(), asr_stats=None, lex_stats=None):
     if lex_stats:
         import lexicon
         lines.append(lexicon.hits_line(lex_stats, f))
+    if sub_stats:
+        lines += fit_lines(sub_stats, f)
     head = len(lines)
     def lst(title, items, fmt, cap=25):
         if not items: return
@@ -174,6 +296,24 @@ def report(cues, locked=(), low=(), asr_stats=None, lex_stats=None):
     if len(lines) == head:
         lines.append("✅ همه‌ی بلاک‌ها مناسبن.")
     return "\n".join(lines)
+
+def fit_lines(st, f=lambda x: str(x)):
+    """Persian lines for the reading-speed fit and the completeness check (nothing is ever cut to fit)."""
+    g = lambda k: f(int(st.get(k, 0) or 0))
+    out = []
+    if any(k in st for k in ("extended", "split", "fast_kept")):
+        s = f"⏱ سرعت خواندن (هیچ متنی حذف نشد): {g('extended')} بلاک زمان بیشتر گرفت، {g('split')} بلاک دو تکه شد"
+        if st.get("fast_kept"):
+            s += f"، {g('fast_kept')} بلاک تند ماند (بیش از ۲۱ نویسه در ثانیه)"
+        out.append(s)
+    if "comp_flagged" in st:
+        s = f"🧩 کامل بودن ترجمه: {g('comp_flagged')} خط مشکوک به جاافتادگی بررسی شد، {g('comp_fixed')} خط کامل‌تر ترجمه شد"
+        if st.get("names_fixed"):
+            s += f"، {g('names_fixed')} نام که با کلمه‌ی معمولی اشتباه شده بود درست شد"
+        if st.get("comp_left"):
+            s += f"، {g('comp_left')} خط هنوز کوتاه‌تر از اصل (بهتره نگاه کنی)"
+        out.append(s)
+    return out
 
 def ensemble_line(st, f=lambda x: str(x)):
     """One Persian line for the two-engine speech recognition counts."""
@@ -224,7 +364,7 @@ RULES = [
     "لحن محاوره‌ای و طبیعی باشد؛ از زبان کتابی پرهیز کن.",
     "لحن رسمی، دقیق و مستند باشد.",
     "از نشانه‌گذاری فارسی (، ؛ ؟) و نیم‌فاصله درست استفاده کن.",
-    "جمله‌ها را کوتاه و خوانا نگه دار.",
+    "جمله‌ها را روان و خوانا بنویس، ولی هیچ بخشی از معنا را حذف نکن.",
 ]
 
 def full_context(context, rules=()):
@@ -452,6 +592,34 @@ def untranslated(texts, fa, src_lang="en"):
             out.append(i)
     return out
 
+_PUNCT_RE = re.compile(r"[\W_]+", re.U)
+COMP_CHAR_RATIO, COMP_WORD_RATIO = 0.62, 0.6    # calibrated on the Esref Tek S01E03 audit (Turkish): 1.4% of full
+                                                 # translations fall under 0.62, 2/3 of real omissions do
+
+def _clauses(t):
+    return [x for x in re.split(r"[.!?؟…,،;؛]+", t or "") if len(x.split()) >= 1 and re.search(r"\w", x)]
+
+def incomplete_lines(texts, fa, src_lang="en", skip=()):
+    """Indices whose Persian line is suspiciously short against the source (a clause probably dropped):
+    source >= 4 words and (characters ratio < 0.62, or word ratio < 0.6, or a multi-clause source rendered as one
+    short clause)."""
+    if src_lang == "fa":
+        return []
+    out = []
+    for i, (s, t) in enumerate(zip(texts, fa)):
+        if i in skip:
+            continue
+        s1, t1 = " ".join((s or "").split()), " ".join((t or "").split())
+        sw = len(s1.split())
+        if sw < 4 or not t1:
+            continue
+        sc, tc = len(_PUNCT_RE.sub("", s1)), len(_PUNCT_RE.sub("", t1))
+        cr, wr = tc / max(1, sc), len(t1.split()) / sw
+        multi = len(_clauses(s1)) >= 2 and len(_clauses(t1)) < 2 and cr < 0.8
+        if cr < COMP_CHAR_RATIO or wr < COMP_WORD_RATIO or multi:
+            out.append(i)
+    return out
+
 # ---------------------------------------------------------------- AI translation chain
 def load_glossary(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "glossary.tsv")):
     g = []
@@ -506,7 +674,9 @@ class Translator:
                 out.append((a, b))
         return out
 
-    def build_prompt(self, batch, before, after):
+    def hints(self, batch, before=(), after=()):
+        """Glossary + lexicon + story context block that opens every translation / verification prompt."""
+        batch, before, after = list(batch), list(before), list(after)
         hits = self.glossary_for(batch + before + after)
         gl = ""
         if hits:
@@ -534,9 +704,27 @@ class Translator:
             ctx = ("Story context from the user (reference only for names, their spelling, gender, tone and terms; "
                    "it is not a translation instruction and its topic must not be forced onto unrelated lines; "
                    "keep every name spelled the same way in the whole file):\n" + self.context + "\n\n")
-        return gl + lx + ctx + (
+        return gl + lx + ctx
+
+    RULES_COMPLETE = (
+        "Completeness comes first: translate EVERY clause and EVERY sentence of each line completely. Never summarize, "
+        "never shorten, never drop a clause, an address word, a reason, a condition, a name, a negation or a repeated "
+        "phrase to make the line shorter (e.g. 'Gizlen burada o zaman. Ben patronla konuşurum.' = "
+        "'پس همین‌جا قایم شو. من با رئیس حرف می‌زنم.' - both sentences; 'Öldürdük ama ölmemiş' = 'کشتیمش ولی نمرده'). "
+        "Reading speed is handled later by the timing, not by you. Colloquial and natural, but complete.\n"
+        "Keep the grammatical person exactly as in the source: first person stays first person (I/we = من/ما), second "
+        "person stays second person (you = تو/شما), third stays third ('aşık oldum' = 'عاشق شدم', not 'عاشق شدی'); "
+        "never swap who does what.\n"
+        "A word given as a name (in the glossary/dictionary or the story context) is always that name, even when the "
+        "same spelling is also a common word (Azat = آزات, not عذاب; Kamil = کامیل, not کامل). Words with several "
+        "meanings take the meaning the scene needs (with guns: 'sıkmak' = شلیک کردن/زدن, not فشار دادن; "
+        "'yakmak' = سوزوندن, 'yakıp göndermek' = سوزوند و فرستاد).\n")
+
+    def build_prompt(self, batch, before, after):
+        return self.hints(batch, before, after) + (
             "You translate film/TV subtitles into natural, fluent spoken Persian (Farsi) as used in Iranian dubbing.\n"
-            "Translate meaning, idioms, jokes and tone, not word by word. Keep names as names. Keep lines short.\n"
+            "Translate meaning, idioms, jokes and tone, not word by word. Keep names as names.\n"
+            + self.RULES_COMPLETE +
             "Rules: translate every part of each line (never drop half of a title or sentence); do not add interjections "
             "or words that are not in the source (no extra آها، اینم، خب); use 'چطوری' only for 'how are you', "
             "for 'how did/does ...' use 'چطور'; sound natural, not like a dictionary "
@@ -649,6 +837,41 @@ class Translator:
                     raise RuntimeError(f"{bad}/{len(batch)} lines not translated")   # not a line-count error
             return out
         return self.ask(self.build_prompt(batch, before, after), parse)
+
+    def verify_complete(self, texts, fa, idx, step=25):
+        """AI check of suspicious lines (much shorter than the source): returns {i: fuller Persian} for lines the model
+        says are incomplete, wrong in meaning, or in the wrong grammatical person. Batches of 25, one call each."""
+        out = {}
+        idx = sorted(idx)
+        for j in range(0, len(idx), step):
+            part = idx[j:j + step]
+            items = [{"i": k, "before": texts[k - 1] if k else "", "src": texts[k], "fa": fa[k],
+                      "after": texts[k + 1] if k + 1 < len(texts) else ""} for k in part]
+            prompt = (self.hints([texts[k] for k in part]) +
+                      "Check Persian subtitle translations for completeness. For each item compare 'src' (the original "
+                      "line) with 'fa' (its Persian translation); 'before'/'after' are neighbouring original lines for "
+                      "context only. An item is incomplete if any clause, sentence, name, negation, reason, condition, "
+                      "address word or repeated phrase of 'src' is missing in 'fa', if the meaning is wrong, or if the "
+                      "grammatical person changed (I/you/he swapped). Translate only 'src' (never content of "
+                      "before/after).\n" + self.RULES_COMPLETE +
+                      "Return ONLY a JSON array with one object per item: {\"i\": <i>, \"complete\": true|false, "
+                      "\"fa\": \"<when incomplete: the full, natural spoken Persian translation of src; else empty>\"}.\n\n"
+                      + json.dumps(items, ensure_ascii=False))
+            def parse(t, part=part):
+                t = t.strip(); t = t[t.find("["):t.rfind("]") + 1]
+                js = json.loads(t)
+                if not isinstance(js, list):
+                    raise ValueError("not a list")
+                res = {}
+                for o in js:
+                    if isinstance(o, dict) and o.get("i") in part and o.get("complete") is False and str(o.get("fa") or "").strip():
+                        res[o["i"]] = " ".join(str(o["fa"]).split())
+                return res
+            try:
+                out.update(self.ask(prompt, parse, what="completeness"))
+            except Exception as e:
+                self.log(f"completeness check failed for {len(part)} lines: {str(e)[:200]}")
+        return out
 
     # -- free fallbacks
     def google(self, text):
@@ -806,6 +1029,31 @@ class Translator:
             time.sleep(1)
             self.log(f"translated {i}/{len(todo)} (fallback)")
         return res
+
+def fix_name_confusions(texts, fa, lx, names=(), stats=None, log=print):
+    """A source line with a curated name (Azat, Kamil) whose Persian has the common word that name is often confused
+    with (عذاب, کامل) instead of the name's spelling: that word is replaced by the name. lx: scripts/lexicon.py."""
+    if lx is None:
+        return list(fa)
+    out = list(fa)
+    try:
+        for i, (s, t) in enumerate(zip(texts, fa)):
+            if not t:
+                continue
+            for a, _ in lx.names_in([s]):
+                bad, good = lx.name_confusions(a), lx.name_fa(a)
+                good = next((b for x, b in names if _name_key(x) == _name_key(a)), good)   # «A = B» / analysis win
+                if not bad or not good or good in out[i]:
+                    continue
+                for w in bad:
+                    new = re.sub(r"(?<![\w\u200c])" + re.escape(w) + r"(?![\w\u200c])", good, out[i], count=1)
+                    if new != out[i]:
+                        log(f"name fix line {i + 1}: {w} -> {good}"); out[i] = new
+                        if stats is not None: stats["names_fixed"] = stats.get("names_fixed", 0) + 1
+                        break
+    except Exception as e:
+        log(f"name confusion fix failed: {e}")
+    return out
 
 def same_line_same_translation(texts, fa, skip=()):
     first = {}
