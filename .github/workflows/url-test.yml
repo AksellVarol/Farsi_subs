@@ -1,0 +1,64 @@
+name: Direct link test
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TIGRIS_KEY: ${{ secrets.SUB_TIGRIS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Disk before / after the subtitle.yml cleanup (sets the real size cap)
+        run: |
+          df -B1 / | tail -1 | awk '{print "before cleanup: free " $4/1e9 " GB of " $2/1e9 " GB"}'
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -B1 / | tail -1 | awk '{print "after cleanup: free " $4/1e9 " GB"}'
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg aria2 >/dev/null
+          df -B1 / | tail -1 | awk '{print "after ffmpeg+aria2: free " $4/1e9 " GB"}' | tee -a $GITHUB_STEP_SUMMARY
+          df -h /
+      - name: Unit tests (local server)
+        run: python tools/test_url_check.py
+      - name: Tigris 12-hour link, expired, 404, HTML
+        run: |
+          set -u
+          S=$GITHUB_STEP_SUMMARY; echo "### direct links" >> $S
+          ffmpeg -v error -y -f lavfi -i testsrc=duration=8:size=640x360:rate=25 -f lavfi -i sine=duration=8 \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest clip.mp4
+          ls -l clip.mp4
+          L=$(bash scripts/s3_upload.sh 5 clip.mp4 | tail -1); rm -f play.txt
+          echo "12h link: ${L%%\?*}?…"
+          r=0
+          J=$(python scripts/url_check.py "$L"); echo "probe: $J"
+          echo "$J" | python -c "import sys,json,os;d=json.load(sys.stdin);ok=d['kind']=='file' and d['size']==os.path.getsize('clip.mp4') and 40000<(d['expires_in'] or 0)<=43200;print('signed 12h link:', d['kind'], d['size'], d['expires_in'], 'OK' if ok else 'FAIL');sys.exit(0 if ok else 1)" >> $S || r=1
+          python -c "import sys;sys.path.insert(0,'scripts');import url_check as U;ok,t,_=U.check_link(sys.argv[1]);print('bot reply:', ok, t)" "$L" | tee -a $S
+          start=$(date +%s)
+          if bash scripts/fetch_url.sh "$L" in/src && cmp -s in/src clip.mp4; then echo "fetch_url: identical file in $(( $(date +%s) - start ))s OK" >> $S; else echo "fetch_url FAIL" >> $S; r=1; fi
+          # an expired signature: same object, presigned for 1 second
+          export AWS_ACCESS_KEY_ID="${TIGRIS_KEY%%:*}" AWS_SECRET_ACCESS_KEY="${TIGRIS_KEY#*:}" AWS_DEFAULT_REGION=auto
+          B=directly-link-$(echo -n "$AWS_ACCESS_KEY_ID" | sha1sum | cut -c1-8)
+          K=$(echo "${L%%\?*}" | sed -E 's#https://[^/]+/##; s#^'"$B"'/##')
+          E=$(aws s3 presign "s3://$B/$K" --endpoint-url https://t3.storage.dev --expires-in 1); sleep 4
+          J=$(python scripts/url_check.py "$E"); echo "expired probe: $J"
+          echo "$J" | grep -q '"kind": "expired"' && echo "expired link: expired OK" >> $S || { echo "expired link FAIL: $J" >> $S; r=1; }
+          set +e; bash scripts/fetch_url.sh "$E" in/x; rc=$?; set -e
+          [ $rc = 4 ] && echo "fetch_url expired: rc 4, reason: $(cat in/x.why)" >> $S || { echo "fetch_url expired FAIL rc=$rc" >> $S; r=1; }
+          # a missing object with a valid signature (what Tigris returns for it is logged)
+          M=$(aws s3 presign "s3://$B/missing-$(date +%s).mp4" --endpoint-url https://t3.storage.dev --expires-in 600)
+          J=$(python scripts/url_check.py "$M"); echo "missing object: $J" | tee -a $S
+          echo "$J" | grep -q -e '"kind": "notfound"' -e '"kind": "denied"' || r=1
+          J=$(python scripts/url_check.py "https://github.com/AksellVarol/Farsi_subs/releases/download/none/none.mp4"); echo "404: $J"
+          echo "$J" | grep -q '"kind": "notfound"' && echo "github 404: notfound OK" >> $S || { echo "404 FAIL: $J" >> $S; r=1; }
+          J=$(python scripts/url_check.py "https://example.com/"); echo "html: $J"
+          echo "$J" | grep -q '"kind": "page"' && echo "HTML page: page OK" >> $S || { echo "HTML FAIL: $J" >> $S; r=1; }
+          python -c "import sys;sys.path.insert(0,'scripts');import url_check as U;ok,t,_=U.check_link('https://example.com/');print('bot reply HTML:', ok, t)" | tee -a $S
+          aws s3 rm "s3://$B/$K" --endpoint-url https://t3.storage.dev >/dev/null || true
+          df -h / | tee -a $S
+          exit $r

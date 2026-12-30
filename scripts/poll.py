@@ -5,6 +5,7 @@ import json, os, re, sys, time, urllib.request, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import subs_lib as L
 import botapi
+import url_check
 
 TOKEN = os.environ["TG_BOT_TOKEN"]
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -151,9 +152,18 @@ def handle(m):
         tg("sendMessage", chat_id=chat, reply_to_message_id=mid,
            text="فیلم، فایل صوتی یا لینک مستقیم فیلم رو بفرست.")
         return
+    note = ""
+    if job.get("video_url") and not media_of(m):
+        # a direct (e.g. 12-hour signed) cloud link: check it now, before anything starts
+        ok, note, res = url_check.check_link(job["video_url"])
+        print("link check", json.dumps({k: res.get(k) for k in ("kind", "status", "size", "name", "expires_in")}), flush=True)
+        if not ok:
+            tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text=note); return
     if job.get("lang"):
+        if note: tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text=note)
         start_job(chat, job, job["lang"]); return
     what = "🎧 فایل صوتی رسید." if job.get("input_kind") == "audio" else "🎬 دریافت شد."
+    if note: what = note
     tg("sendMessage", chat_id=chat, reply_to_message_id=mid, text=what + "\n🎙 زبان گفتارش چیه؟", reply_markup=lang_kb(mid))
 
 def reburn(m, chat, mid):

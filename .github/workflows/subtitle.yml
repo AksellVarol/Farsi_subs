@@ -98,6 +98,33 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           df -h /
 
+      - name: Fetch the link right away (signed links expire)
+        if: inputs.video_url != '' && inputs.srt_only != '1' && inputs.file_id == ''
+        env:
+          URL: ${{ inputs.video_url }}
+        run: |
+          mkdir -p in
+          command -v aria2c >/dev/null || sudo apt-get install -y -qq aria2 >/dev/null 2>&1 \
+            || (sudo apt-get update -qq && sudo apt-get install -y -qq aria2 >/dev/null 2>&1) || true
+          set +e
+          bash scripts/fetch_url.sh "$URL" in/src; rc=$?
+          set -e
+          echo "fetch_url rc=$rc"; ls -l in; df -h /
+          [ $rc = 0 ] && exit 0
+          if [ $rc = 3 ]; then rm -f in/src; echo "a web page: the download step tries yt-dlp"; exit 0; fi
+          WHY=$(cat in/src.why 2>/dev/null || true)
+          [ -n "$WHY" ] || WHY="⚠️ دانلود لینک نشد."
+          rm -f in/src
+          if [ -n "$TG_CHAT" ]; then
+            if [ "$PLATFORM" = "bale" ]; then
+              python scripts/bale.py send "$TG_CHAT" "$TG_MSG" "$WHY" || true
+            else
+              python -c "import sys;sys.path.insert(0,'scripts');import botapi;botapi.call('sendMessage',chat_id=sys.argv[2],reply_to_message_id=sys.argv[3],allow_sending_without_reply='true',text=sys.argv[1])" "$WHY" "$TG_CHAT" "$TG_MSG" || true
+            fi
+          fi
+          touch reported_failure
+          exit 1
+
       - name: Install tools
         run: |
           sudo apt-get update -qq
@@ -120,6 +147,7 @@ jobs:
           URL: ${{ inputs.video_url }}
         run: |
           mkdir -p in
+          if [ -s in/src ]; then echo "already downloaded by the early step"; ls -lh in; exit 0; fi
           if [ "$PLATFORM" = "bale" ] && [ -n "${{ inputs.file_id }}" ]; then
             python scripts/bale.py download "${{ inputs.file_id }}" in/src
             ls -lh in; exit 0
@@ -274,7 +302,7 @@ jobs:
           fi
 
       - name: Report failure
-        if: failure() && inputs.tg_chat != ''
+        if: failure() && inputs.tg_chat != '' && hashFiles('reported_failure') == ''
         run: |
           if [ "$PLATFORM" = "bale" ]; then S=scripts/bale.py; else S=scripts/tg.py; fi
           python $S send "$TG_CHAT" "$TG_MSG" "❌ کار با خطا تموم شد. جزئیات: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
