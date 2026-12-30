@@ -158,12 +158,24 @@ def run(lang, T, tr, W, deadline, workers):
 
     def one(job):
         kind, items = job
-        if time.time() > deadline or not tr.providers():
-            return
-        try:
-            ans = tr.ask(prompt(lang, kind, items), lambda t: parse(t, len(items)), what=f"{lang}:{kind}")
-        except Exception as e:
-            log(f"  {lang}:{kind} batch failed: {str(e)[:150]}"); stats["failed_batches"] += 1; return
+        ans = None
+        for attempt in range(6):
+            if time.time() > deadline:
+                return
+            with LOCK:
+                if not tr.providers():
+                    # every model answered 429/503 (free-tier rate limits): wait and bring them all back
+                    log(f"  all providers rate-limited; waiting {60 * (attempt + 1)}s")
+                    time.sleep(60 * (attempt + 1))
+                    tr.DEAD.clear(); tr.HITS.clear()
+            try:
+                ans = tr.ask(prompt(lang, kind, items), lambda t: parse(t, len(items)), what=f"{lang}:{kind}")
+                break
+            except Exception as e:
+                log(f"  {lang}:{kind} batch attempt {attempt + 1} failed: {str(e)[:150]}")
+                time.sleep(20 * (attempt + 1))
+        if ans is None:
+            stats["failed_batches"] += 1; return
         rows, skips = [], []
         for i, it in enumerate(items):
             fa = ans.get(i, "")
