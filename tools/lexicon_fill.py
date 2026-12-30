@@ -12,6 +12,7 @@ import lexicon as X, subs_lib as L
 LN = {"tr": "Turkish", "en": "English", "es": "Spanish"}
 ROOT = X.ROOT
 LOCK = threading.Lock()
+WAIT = threading.Lock()     # one worker waits out a rate limit; writing results never waits for it
 log = lambda *a: print(*a, flush=True)
 
 def done_keys(lang):
@@ -162,7 +163,7 @@ def run(lang, T, tr, W, deadline, workers):
         for attempt in range(6):
             if time.time() > deadline:
                 return
-            with LOCK:
+            with WAIT:
                 if not tr.providers():
                     # every model answered 429/503 (free-tier rate limits): wait and bring them all back
                     log(f"  all providers rate-limited; waiting {60 * (attempt + 1)}s")

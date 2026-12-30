@@ -1,6 +1,10 @@
 name: Lexicon fill (AI)
 
 on:
+  # nightly top-up while anything is left (02:30 Tehran): resumes where the last run stopped, exits at once when done.
+  # Kept to night hours so the free AI quotas are not used up while films are being translated.
+  schedule:
+    - cron: "0 23 * * *"
   workflow_dispatch:
     inputs:
       langs:
@@ -20,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: lexicon-fill-${{ inputs.langs }}
+  group: lexicon-fill-${{ inputs.langs || 'tr,en,es' }}
   cancel-in-progress: false
 
 jobs:
@@ -42,7 +46,7 @@ jobs:
           LEXICON_COMMIT: "1"
         run: |
           git config user.name "lexicon-fill"; git config user.email "actions@users.noreply.github.com"
-          python tools/lexicon_fill.py --langs "${{ inputs.langs }}" --words "${{ inputs.words }}" --seconds "${{ inputs.seconds }}"
+          python tools/lexicon_fill.py --langs "${{ inputs.langs || 'tr,en,es' }}" --words "${{ inputs.words || '25000' }}" --seconds "${{ inputs.seconds || '14000' }}"
           wc -l lexicon/llm/*.tsv || true
       - name: Lexicon tests with the new rows
         run: python tools/test_lexicon.py
