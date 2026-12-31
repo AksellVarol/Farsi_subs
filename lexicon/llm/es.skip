@@ -1,6 +1,5 @@
 phrase	dar una vista
 slang	cagadero
-word	nuestros
 word	john
 word	jack
 word	sam
@@ -31,7 +30,6 @@ word	billy
 word	johnny
 word	eddie
 word	mark
-word	maría
 word	robert
 word	chris
 word	will
@@ -68,11 +66,8 @@ word	rose
 word	susan
 word	phil
 word	smith
-word	it
 word	dave
-word	sir
 word	grace
-word	of
 word	annie
 word	alan
 word	clark
@@ -152,7 +147,6 @@ word	todd
 word	kenny
 word	holmes
 word	eric
-word	mr
 word	anna
 word	kate
 word	hannah
@@ -178,13 +172,11 @@ word	ethan
 word	shawn
 word	ellen
 word	éi
-word	west
 word	casey
 word	nate
 word	wayne
 word	brad
 word	steven
-word	that
 word	elena
 word	vince
 word	stephen
@@ -321,7 +313,6 @@ word	clay
 word	what
 word	allen
 word	uu
-word	times
 word	pat
 word	april
 word	christopher
