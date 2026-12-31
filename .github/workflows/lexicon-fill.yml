@@ -2,10 +2,10 @@ name: Lexicon fill (AI)
 
 on:
   # Nonstop until everything is filled (Ali, 2026-12-30: no films now, sharing the AI keys is fine).
-  # Each run re-dispatches the next one when rows remain; the 6-hourly cron is only a safety net if a run dies.
-  # When nothing is left the gate job sees 0 and the run ends at once (no AI calls, no re-dispatch).
-  schedule:
-    - cron: "17 */6 * * *"
+  # Each run starts the next one itself (job `next`, tools/lexicon_chain.py): normal fill first, then the retry of the
+  # .skip rows in passes, until a full pass fills nothing (done) or every model is out of quota (quota_exhausted).
+  # The safety net (a lost dispatch, a dead run, quota back) is lexicon-chain-watch.yml, hourly; it replaces the old cron.
+  # State for Hark / Ali: https://raw.githubusercontent.com/AksellVarol/Farsi_subs/main/lexicon/chain_status.json
   workflow_dispatch:
     inputs:
       langs:
@@ -76,6 +76,8 @@ jobs:
     if: needs.gate.outputs.left != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    outputs:
+      result: ${{ steps.fill.outputs.result }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,6 +86,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fill missing Persian with the AI chain (commits every ~10 min; waits out rate limits)
+        id: fill
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
@@ -101,39 +104,69 @@ jobs:
           EDGEONE_KEY: ${{ secrets.EDGEONE_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
           LEXICON_COMMIT: "1"
+          LEXICON_RESULT: ${{ runner.temp }}/fill_result.json
         run: |
           git config user.name "lexicon-fill"; git config user.email "actions@users.noreply.github.com"
           python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" $RETRY --seconds "${{ inputs.seconds || '20400' }}"
           wc -l lexicon/llm/*.tsv || true
+          [ -s "$LEXICON_RESULT" ] && echo "result=$(cat "$LEXICON_RESULT")" >> "$GITHUB_OUTPUT" || true
       - name: Lexicon tests with the new rows
         run: python tools/test_lexicon.py
-      - name: Start the next run when rows remain
-        if: success() || failure()   # not after a manual cancel: cancelling must stop the chain
+
+  next:
+    # after every run that was not cancelled (also when the gate found nothing in this mode): pick and start the next run
+    needs: [gate, fill]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main       # the rows this run committed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Decide (normal / retry / stop) and write lexicon/chain_status.json
+        id: d
         env:
-          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.fill.outputs.result }}
         run: |
-          git fetch -q origin main && git checkout -q origin/main -- lexicon/llm || true
-          git clean -fdq lexicon/llm || true      # a local .retried that never reached main must not hide rows
-          left=$(python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" $RETRY --dry | sed -n 's/^summary: //p' \
-                 | python -c "import json,sys;print(sum(sum(v.values()) for v in json.load(sys.stdin).values()))")
-          before="${{ needs.gate.outputs.left }}"
-          echo "rows left: $left (were $before at the start)"
-          if [ "$left" != "0" ] && [ "$left" -ge "$before" ]; then
-            echo "no progress in this run (only rows the AI keeps failing on are left): not re-dispatching; the 6-hourly cron retries"
-          elif [ "$left" != "0" ]; then
-            others=0
-            for st in queued in_progress pending waiting requested; do
-              k=$(gh api "repos/${{ github.repository }}/actions/workflows/lexicon-fill.yml/runs?status=$st&per_page=20" \
-                   --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
-              others=$((others + ${k:-0}))
-            done
-            if [ "$others" != "0" ]; then
-              echo "another fill run is already queued or running ($others): not starting a second one"; exit 0
-            fi
-            gh workflow run lexicon-fill.yml --repo "${{ github.repository }}" --ref main \
-              -f langs="$LANGS" -f words="$WORDS" -f seconds="${{ inputs.seconds || '20400' }}" \
-              -f retry_skips="${{ inputs.retry_skips && 'true' || 'false' }}"
-            echo "next run dispatched"
-          else
-            echo "lexicon complete: no more runs"
+          printf '%s' "$RESULT" > "$RUNNER_TEMP/fill_result.json"
+          python tools/lexicon_chain.py after --mode "${{ inputs.retry_skips && 'retry' || 'normal' }}" \
+            --before "${{ needs.gate.outputs.left || '0' }}" --fill "${{ needs.fill.result }}" --result "$RUNNER_TEMP/fill_result.json"
+          python tools/lexicon_chain.py publish || true
+      - name: Start the next run
+        if: steps.d.outputs.next != 'none'
+        run: |
+          others=0
+          for st in queued in_progress pending waiting requested; do
+            k=$(gh api "repos/${{ github.repository }}/actions/workflows/lexicon-fill.yml/runs?status=$st&per_page=20" \
+                 --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+            others=$((others + ${k:-0}))
+          done
+          if [ "$others" != "0" ]; then
+            echo "another fill run is already queued or running ($others): it chains on; lexicon-chain-watch.yml covers a gap"; exit 0
           fi
+          gh workflow run lexicon-fill.yml --repo "${{ github.repository }}" --ref main \
+            -f langs="$LANGS" -f words="$WORDS" -f seconds="${{ inputs.seconds || '20400' }}" \
+            -f retry_skips="${{ steps.d.outputs.next == 'retry' && 'true' || 'false' }}"
+          echo "next run dispatched: ${{ steps.d.outputs.next }}"
+
+  stopped:
+    # cancelling a run by hand stops the chain: the watch starts nothing until Ali dispatches a run again
+    needs: [gate, fill]
+    if: ${{ cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/lexicon_chain.py stopped && python tools/lexicon_chain.py publish || true

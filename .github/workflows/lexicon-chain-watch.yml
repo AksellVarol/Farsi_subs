@@ -1,0 +1,59 @@
+name: Lexicon chain watch
+
+# Safety net for the self-continuing lexicon fill (lexicon-fill.yml): hourly, and only when no fill run is queued or running,
+# it looks at main (tools/lexicon_chain.py watch) and starts the fill run that should be going (normal or retry) when one was
+# lost (dispatch dropped by the concurrency group, a run died) or when the AI quota is back (2 h after quota_exhausted).
+# It never starts a second fill, starts nothing when the lexicon is done or a run was cancelled by hand (state stopped),
+# and runs no AI itself. Status: https://raw.githubusercontent.com/AksellVarol/Farsi_subs/main/lexicon/chain_status.json
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: lexicon-chain-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Any fill run queued or running?
+        id: busy
+        run: |
+          n=0
+          for st in queued in_progress pending waiting requested; do
+            k=$(gh api "repos/${{ github.repository }}/actions/workflows/lexicon-fill.yml/runs?status=$st&per_page=20" \
+                 --jq ".workflow_runs | length")
+            n=$((n + ${k:-0}))
+          done
+          echo "busy=$n" >> "$GITHUB_OUTPUT"; echo "fill runs queued/running: $n"
+      - uses: actions/checkout@v4
+        if: steps.busy.outputs.busy == '0'
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: steps.busy.outputs.busy == '0'
+        with:
+          python-version: "3.12"
+      - name: Decide
+        id: d
+        if: steps.busy.outputs.busy == '0'
+        run: |
+          python tools/lexicon_chain.py watch
+      - name: Publish the status when it changed
+        if: steps.busy.outputs.busy == '0' && steps.d.outputs.publish == '1'
+        run: python tools/lexicon_chain.py publish || true
+      - name: Start the fill run that should be going
+        if: steps.busy.outputs.busy == '0' && steps.d.outputs.next != 'none'
+        run: |
+          gh workflow run lexicon-fill.yml --repo "${{ github.repository }}" --ref main \
+            -f retry_skips="${{ steps.d.outputs.next == 'retry' && 'true' || 'false' }}"
+          echo "started a ${{ steps.d.outputs.next }} fill run"

@@ -5,8 +5,11 @@ Results are appended to lexicon/llm/<lang>.tsv (kind<TAB>source<TAB>Persian<TAB>
 every few minutes when LEXICON_COMMIT=1 (lexicon-fill.yml). Re-running continues where it stopped.
 --retry-skips: ask again for the rows in lexicon/llm/<lang>.skip (the AI gave up on them). A row is filled only when the
 answer is confident (see decide()): two different models agree, or a strong model answers and no other model contradicts.
-Filled rows move to <lang>.tsv (and leave .skip); the rest stay in .skip and are listed in <lang>.retried so the next
-chained run does not ask again. Models may answer '?' (not sure): that is never filled.
+Filled rows move to <lang>.tsv (and leave .skip); the rest stay in .skip and are listed in <lang>.retried (tagged with the
+pass number) so the next chained run of the same pass does not ask again. Models may answer '?' (not sure): that is never filled.
+Passes (lexicon/llm/retry-passes.retried, append-only, union-merged like every .retried): when every .skip row was asked in
+the current pass and that pass filled at least one row, the next --retry-skips run starts a new pass and asks them all again;
+a full pass with no new fill (or MAX_PASSES passes) means the uncertain rows are done (tools/lexicon_chain.py stops the chain).
 usage: lexicon_fill.py [--langs tr,en,es] [--words 25000] [--seconds 19000] [--workers 3] [--dry] [--retry-skips]"""
 import argparse, json, os, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -363,20 +366,69 @@ def _pick(raw, agreed):
     rest = [x for x in parts if x not in first]
     return pre + " / ".join((first + rest)[:3])
 
-def retried_keys(lang):
+PASSES = "retry-passes.retried"     # start<TAB>pass<TAB>utc | fill<TAB>pass<TAB>lang<TAB>kind<TAB>key | filled<TAB>pass<TAB>n<TAB>note
+MAX_PASSES = 6                      # a hard stop so the retry can never loop forever on rows the AI keeps disagreeing on
+
+def _pass_lines():
+    return [p for p in X._lines(os.path.join(ROOT, "llm", PASSES)) if len(p) >= 2]
+
+def current_pass():
+    """The retry pass in progress (pass 1 = every .retried line written before passes were tagged)."""
+    return max([int(p[1]) for p in _pass_lines() if p[0] == "start" and p[1].isdigit()] + [1])
+
+def pass_filled(n):
+    """Rows the retry filled (moved out of .skip) in pass n."""
+    out = 0
+    for p in _pass_lines():
+        if p[0] == "fill" and p[1] == str(n):
+            out += 1
+        elif p[0] == "filled" and p[1] == str(n) and len(p) >= 3 and p[2].isdigit():
+            out += int(p[2])
+    return out
+
+def start_pass(n):
+    with open(os.path.join(ROOT, "llm", PASSES), "a", encoding="utf-8") as f:
+        f.write(f"start\t{n}\t{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\n")
+
+def skip_left(lang):
+    """Every .skip row not filled since (the uncertain rows, whatever pass)."""
+    filled = set()
+    for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
+        for kind, src, fa, extra in X._read_tsv(path):
+            filled.add((kind if kind in ("word", "name", "slang") else "phrase", X.key_of(src, lang)))
+    return len({tuple(p) for p in X._lines(os.path.join(ROOT, "llm", f"{lang}.skip"))
+                if len(p) == 2 and p[0] in ("word", "phrase", "slang", "name") and tuple(p) not in filled})
+
+def retried_keys(lang, pass_no=None):
+    """(kind, key) already asked in this pass (lines without a pass column belong to pass 1)."""
+    n = str(pass_no or current_pass())
     try:
-        return {tuple(l.rstrip("\n").split("\t")[:2]) for l in open(os.path.join(ROOT, "llm", f"{lang}.retried"), encoding="utf-8") if l.strip()}
+        out = set()
+        for l in open(os.path.join(ROOT, "llm", f"{lang}.retried"), encoding="utf-8"):
+            p = l.rstrip("\n").split("\t")
+            if len(p) >= 2 and l.strip() and (p[2] if len(p) >= 3 else "1") == n:
+                out.add((p[0], p[1]))
+        return out
     except FileNotFoundError:
         return set()
 
-def skip_targets(lang):
-    """The .skip rows not filled since and not retried yet, with the same item fields as targets()."""
+def retry_plan(langs, pass_no=None):
+    """-> (pass to run, {lang: rows to ask}, rollover): when the current pass has asked every row and filled at least one,
+    the next pass (all unresolved .skip rows again) is the one to run, unless MAX_PASSES is reached."""
+    n = pass_no or current_pass()
+    todo = {l: sum(len(v) for v in skip_targets(l, n).values()) for l in langs}
+    if sum(todo.values()) == 0 and pass_filled(n) > 0 and n < MAX_PASSES and sum(skip_left(l) for l in langs) > 0:
+        return n + 1, {l: sum(len(v) for v in skip_targets(l, n + 1).values()) for l in langs}, True
+    return n, todo, False
+
+def skip_targets(lang, pass_no=None):
+    """The .skip rows not filled since and not retried yet in this pass, with the same item fields as targets()."""
     lx = X.Lexicon(lang)
     filled = set()
     for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
         for kind, src, fa, extra in X._read_tsv(path):
             filled.add((kind if kind in ("word", "name", "slang") else "phrase", X.key_of(src, lang)))
-    done = retried_keys(lang)
+    done = retried_keys(lang, pass_no)
     rv = X.revoked(lang)
     filled -= rv
     rechecked = {(p[0], p[1]) for p in X._lines(os.path.join(ROOT, "llm", f"{lang}.rechecked")) if len(p) >= 2}
@@ -454,7 +506,7 @@ def remove_skips(lang, keys):
     keep = [l for l in lines if tuple(l.split("\t")[:2]) not in keys]
     open(path, "w", encoding="utf-8").write("".join(l + "\n" for l in keep))
 
-def run_retry(lang, T, tr, W, deadline, workers, samples):
+def run_retry(lang, T, tr, W, deadline, workers, samples, pass_no=1):
     size = {"word": 40, "phrase": 25, "slang": 30, "name": 40}
     jobs = []
     for kind in ("name", "phrase", "slang", "word"):
@@ -573,9 +625,12 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
         with LOCK:
             if moved:
                 remove_skips(lang, moved)
+                with open(os.path.join(ROOT, "llm", PASSES), "a", encoding="utf-8") as f:
+                    for kd, k in sorted(moved):
+                        f.write(f"fill\t{pass_no}\t{lang}\t{kd}\t{k}\n")
             with open(os.path.join(ROOT, "llm", f"{lang}.retried"), "a", encoding="utf-8") as f:
                 for s in still:
-                    f.write("\t".join(s) + "\n")
+                    f.write("\t".join(s) + f"\t{pass_no}\n")
             if recheck:
                 with open(os.path.join(ROOT, "llm", f"{lang}.rechecked"), "a", encoding="utf-8") as f:
                     for k, res in recheck:
@@ -597,15 +652,28 @@ if __name__ == "__main__":
     a = ap.parse_args()
     deadline = time.time() + a.seconds
     W = Writer(); summary = {}; samples = []
-    for lang in a.langs.split(","):
-        if a.retry_skips:
+    langs = a.langs.split(",")
+    result = {"mode": "retry" if a.retry_skips else "normal", "langs": {}}   # for tools/lexicon_chain.py
+    P = None
+    if a.retry_skips:
+        for lang in langs:
             n = auto_revoke(lang)
             if n: log(f"{lang}: {n} rows filled under the old two-model rule for non-dictionary forms taken back for a recheck")
-        T = skip_targets(lang) if a.retry_skips else targets(lang, a.words)
+        P, _, roll = retry_plan(langs)
+        if roll:
+            log(f"retry pass {P - 1} asked every row and filled {pass_filled(P - 1)}: starting pass {P} (every uncertain row again)")
+            if not a.dry:
+                start_pass(P)
+        log(f"retry pass {P}")
+        result["pass"] = P
+    for lang in langs:
+        T = skip_targets(lang, P) if a.retry_skips else targets(lang, a.words)
         counts = {k: len(v) for k, v in T.items()}
         log(f"{lang}: to fill {json.dumps(counts)}")
         if a.dry:
             summary[lang] = counts; continue
+        if not sum(counts.values()):
+            summary[lang] = {"todo": counts}; continue
         tr = L.Translator("", lang, log)
         # Ali: every row is filled by the AI only (several meanings), never by Google Translate / Argos.
         # The fill only calls tr.ask (AI chain); these guards make sure no free fallback can slip in.
@@ -617,13 +685,19 @@ if __name__ == "__main__":
             log("no AI provider keys"); sys.exit(1)
         log(f"{lang}: AI order: " + ", ".join(f"{p}:{m}" for p, m in tr.providers()))
         if a.retry_skips:
-            summary[lang] = {"todo": counts, **run_retry(lang, T, tr, W, deadline, a.workers, samples)}
+            summary[lang] = {"todo": counts, **run_retry(lang, T, tr, W, deadline, a.workers, samples, P)}
             if tr.TOKENS.get("edgeone"):
                 summary[lang]["edgeone_tokens"] = tr.TOKENS["edgeone"]
                 log(f"{lang}: EdgeOne tokens used: {tr.TOKENS['edgeone']}")
         else:
             summary[lang] = {"todo": counts, **run(lang, T, tr, W, deadline, a.workers)}
+        st = summary[lang]
+        result["langs"][lang] = {"todo": sum(counts.values()), "asked": st.get("asked", 0),
+                                 "filled": st.get("filled", st.get("rows", 0)), "failed_batches": st.get("failed_batches", 0),
+                                 "all_gone": bool(tr.all_gone())}
     log("summary: " + json.dumps(summary))
+    if os.environ.get("LEXICON_RESULT") and not a.dry:
+        open(os.environ["LEXICON_RESULT"], "w").write(json.dumps(result))
     if samples:
         log("retry samples (filled rows and the models that agreed):")
         for x in samples[:60]:

@@ -252,5 +252,47 @@ check("EdgeOne: retry batches larger than EDGEONE_MAX_ITEMS leave it out; the re
       'len(items) > L.EDGEONE_MAX_ITEMS' in src and "tr.retry_opinions = a.retry_skips" in src and L.EDGEONE_MAX_ITEMS <= 15)
 check("merge: .retried is a union", M.merge_texts(["word\ta\n", "word\tb\nword\ta\n"], "x/tr.retried") == "word\ta\nword\tb\n")
 
+# --- self-continuing chain (Ali 2026-12-31): retry passes and the next-run decision (tools/lexicon_chain.py)
+import lexicon_chain as C
+_root = tempfile.mkdtemp(); os.makedirs(os.path.join(_root, "llm")); _old_root, _old_froot = X.ROOT, F.ROOT; X.ROOT = F.ROOT = _root
+open(os.path.join(_root, "llm", "tr.tsv"), "w").write(M.HEADER + "\nword\tyağmur\tباران\tllm\n")
+open(os.path.join(_root, "llm", "tr.skip"), "w").write("word\ta\nword\tb\nword\tyağmur\n")
+open(os.path.join(_root, "llm", "tr.retried"), "w").write("word\ta\nword\tb\t2\n")
+check("pass: untagged .retried lines are pass 1, tagged ones their pass",
+      F.retried_keys("tr", 1) == {("word", "a")} and F.retried_keys("tr", 2) == {("word", "b")})
+check("pass: no pass log = pass 1, nothing filled", F.current_pass() == 1 and F.pass_filled(1) == 0)
+open(os.path.join(_root, "llm", F.PASSES), "w").write("filled\t1\t535\tseed\nstart\t2\tT\nfill\t2\ttr\tword\tx\nfill\t2\ttr\tword\ty\n")
+check("pass: the log gives the current pass and its fills", F.current_pass() == 2 and F.pass_filled(1) == 535 and F.pass_filled(2) == 2)
+check("pass: skip_left counts unresolved .skip rows only (a filled one moved)", F.skip_left("tr") == 2)
+_st = F.skip_targets
+F.skip_targets = lambda lang, n=None: {"word": [] if n == 2 else [{"src": "a"}], "phrase": [], "slang": [], "name": []}
+check("pass: a finished pass that filled rows rolls over to the next", F.retry_plan(["tr"]) == (3, {"tr": 1}, True))
+open(os.path.join(_root, "llm", F.PASSES), "w").write("start\t2\tT\n")
+check("pass: a finished pass with no new fill is the end", F.retry_plan(["tr"]) == (2, {"tr": 0}, False))
+open(os.path.join(_root, "llm", F.PASSES), "w").write(f"start\t{F.MAX_PASSES}\tT\nfill\t{F.MAX_PASSES}\ttr\tword\tx\n")
+F.skip_targets = lambda lang, n=None: {"word": [], "phrase": [], "slang": [], "name": []}
+check("pass: never more than MAX_PASSES passes", F.retry_plan(["tr"])[2] is False)
+F.skip_targets = _st
+X.ROOT, F.ROOT = _old_root, _old_froot; shutil.rmtree(_root)
+_ok = {"langs": {"tr": {"todo": 40, "asked": 40, "filled": 5, "all_gone": False}}}
+_gone = {"langs": {"tr": {"todo": 40, "asked": 10, "filled": 1, "all_gone": True}, "en": {"todo": 0, "asked": 0, "all_gone": False},
+                   "es": {"todo": 9, "asked": 0, "filled": 0, "all_gone": False}}}
+check("chain: normal rows left and progress -> next normal run", C.after("normal", 100, "success", _ok, {}, 60, 500, 0)[:2] == ("normal", "running"))
+check("chain: normal stuck (no progress) -> the retry of .skip rows",
+      C.after("normal", 10, "success", _ok, {}, 10, 500, 0)[:3] == ("retry", "running", 10))
+check("chain: normal stuck stays stuck in later runs", C.after("retry", 500, "success", _ok, {"normal_stuck": 10}, 10, 400, 0)[:2] == ("retry", "running"))
+check("chain: retry pass rows left -> next retry run", C.after("retry", 500, "success", _ok, {}, 0, 400, 0)[:2] == ("retry", "running"))
+check("chain: retry done (no pending, no rollover) -> stop, done", C.after("retry", 500, "success", _ok, {}, 0, 0, 0)[:2] == ("none", "done"))
+check("chain: every language lost all models -> stop, quota_exhausted", C.after("retry", 500, "success", _gone, {}, 0, 400, 0)[:2] == ("none", "quota_exhausted"))
+check("chain: one language still had models -> go on", not C.run_exhausted({"langs": {"tr": _gone["langs"]["tr"], "es": _ok["langs"]["tr"]}}))
+check("chain: a crashed fill (no summary) does not loop at once", C.after("retry", 500, "failure", None, {}, 0, 400, 0)[0] == "none")
+check("chain: gate found nothing in this mode -> no same-mode re-dispatch, other mode yes",
+      C.after("normal", 0, "skipped", None, {}, 0, 400, 0)[0] == "retry" and C.after("retry", 0, "skipped", None, {}, 0, 400, 0)[0] == "none")
+check("watch: quota_exhausted waits COOLDOWN, then resumes", C.watch({"state": "quota_exhausted", "ts": 1000}, 0, 400, 1000 + 60)[0] == "none"
+      and C.watch({"state": "quota_exhausted", "ts": 1000}, 0, 400, 1000 + C.COOLDOWN + 1)[0] == "retry")
+check("watch: a lost chain is restarted; stopped by hand stays stopped; done stays done",
+      C.watch({"state": "running"}, 5, 0, 0)[0] == "normal" and C.watch({"state": "stopped"}, 5, 400, 0)[0] == "none"
+      and C.watch({"state": "done"}, 0, 0, 0) == ("none", "done"))
+
 print("ALL PASSED" if not fails else f"FAILED {fails}")
 sys.exit(1 if fails else 0)
