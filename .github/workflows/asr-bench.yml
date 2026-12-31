@@ -64,6 +64,7 @@ jobs:
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
           VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
+          DLNEW_KEY: ${{ secrets.DLNEW_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
           SUB_CONTEXT: "Pride and Prejudice audiobook; Mr. Bennet = آقای بنت، Mrs. Bennet = خانم بنت"
         run: |
@@ -91,5 +92,6 @@ jobs:
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
           VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
+          DLNEW_KEY: ${{ secrets.DLNEW_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
         run: python tools/ensemble_bench.py

@@ -191,6 +191,7 @@ jobs:
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
           VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
+          DLNEW_KEY: ${{ secrets.DLNEW_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
         run: |
           if [ "${{ inputs.srt_only }}" = "1" ]; then

@@ -1,5 +1,5 @@
 name: Provider quality test (temporary)
-# Temporary (2026-12-31, again for LLM7 + OpenRouter :free, then Pollinations + BazaarLink): Persian quality gate (tools/provider_qa.py). Deleted after use.
+# Temporary (2026-12-31, again for LLM7 + OpenRouter :free, then Pollinations + BazaarLink, Vaaya, dl.new): Persian quality gate (tools/provider_qa.py). Deleted after use.
 on:
   workflow_dispatch:
     inputs:
@@ -21,9 +21,10 @@ jobs:
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
           VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
+          DLNEW_KEY: ${{ secrets.DLNEW_KEY }}
         run: |
-          echo "POLLINATIONS_KEY length: ${#POLLINATIONS_KEY}"; echo "BAZAARLINK_KEY length: ${#BAZAARLINK_KEY}"; echo "VAAYA_KEY length: ${#VAAYA_KEY}"
-          echo "secrets: POLLINATIONS_KEY ${#POLLINATIONS_KEY} chars, BAZAARLINK_KEY ${#BAZAARLINK_KEY} chars, VAAYA_KEY ${#VAAYA_KEY} chars" >> "$GITHUB_STEP_SUMMARY"
+          echo "POLLINATIONS_KEY length: ${#POLLINATIONS_KEY}"; echo "BAZAARLINK_KEY length: ${#BAZAARLINK_KEY}"; echo "VAAYA_KEY length: ${#VAAYA_KEY}"; echo "DLNEW_KEY length: ${#DLNEW_KEY}"
+          echo "secrets: POLLINATIONS_KEY ${#POLLINATIONS_KEY} chars, BAZAARLINK_KEY ${#BAZAARLINK_KEY} chars, VAAYA_KEY ${#VAAYA_KEY} chars, DLNEW_KEY ${#DLNEW_KEY} chars" >> "$GITHUB_STEP_SUMMARY"
       - name: Quality test
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
@@ -35,6 +36,7 @@ jobs:
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
           VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
+          DLNEW_KEY: ${{ secrets.DLNEW_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
         run: |
           if [ -n "${{ inputs.models }}" ]; then python tools/provider_qa.py --models "${{ inputs.models }}" --out qa

@@ -209,6 +209,23 @@ check("Vaaya: off without VAAYA_KEY; only its two free models; 402 / daily token
 check("Vaaya gemma-4-26b = Cloudflare gemma-4-26b (one opinion, strong); Vaaya DeepSeek = FreeModel DeepSeek",
       F.family(("vaaya", "google/gemma-4-26b-a4b-it:free")) == F.family(GM) and F.strong(("vaaya", "google/gemma-4-26b-a4b-it:free"))
       and F.family(("vaaya", "deepseek/deepseek-v4.1-flash:free")) == F.family(("freemodel", "deepseek-v4.1-flash-1017")))
+_t = L.Translator("", "tr", lambda *a: None)
+check("dl.new: off without DLNEW_KEY; only DeepSeek V4.1 Flash 1214; 402 / weekly quota drop it, plain 429 cools",
+      not [x for x in _t.candidates() if x[0] == "dlnew"] and L.DLNEW_PASSED == ["deepseek/deepseek-v4.1-flash-1214"]
+      and all(m in L.DLNEW_FREE for m in L.DLNEW_PASSED)
+      and _t._failure("dlnew", "deepseek/deepseek-v4.1-flash-1214", 402, "{}", 0) == "provider"
+      and _t._failure("dlnew", "deepseek/deepseek-v4.1-flash-1214", 429, '{"error":{"message":"weekly token quota exceeded"}}', 0) == "provider"
+      and _t._failure("dlnew", "deepseek/deepseek-v4.1-flash-1214", 429, '{"error":"slow down"}', 5) == "rate"
+      and _t._failure("dlnew", "x/y", 400, '{"error":{"code":"model_not_allowed"}}', 0) == "model")
+os.environ.update({"DLNEW_KEY": "x", "POLLINATIONS_KEY": "x", "CF_AI_TOKEN": "x", "CF_ACCOUNT_ID": "x", "GEMINI_KEY": "x"})
+_t = L.Translator("", "tr", lambda *a: None); _t._models_cache["cf"] = None
+_c = _t.candidates(); _d = _c.index(("dlnew", "deepseek/deepseek-v4.1-flash-1214"))
+check("dl.new: right after Pollinations GLM-5.3, before Cloudflare qwen",
+      _d == _c.index(("pollinations", "z-ai/glm-5.3")) + 1 and _d < _c.index(("cf", "@cf/qwen/qwen3.8-27b")))
+for _k in ("DLNEW_KEY", "POLLINATIONS_KEY", "CF_AI_TOKEN", "CF_ACCOUNT_ID", "GEMINI_KEY"): os.environ.pop(_k, None)
+check("dl.new DeepSeek 1214 = FreeModel DeepSeek 1017 = Vaaya DeepSeek (one opinion in the retry), not strong",
+      F.family(("dlnew", "deepseek/deepseek-v4.1-flash-1214")) == F.family(("freemodel", "deepseek-v4.1-flash-1017"))
+      == F.family(("vaaya", "deepseek/deepseek-v4.1-flash:free")) and not F.strong(("dlnew", "deepseek/deepseek-v4.1-flash-1214")))
 check("merge: .retried is a union", M.merge_texts(["word\ta\n", "word\tb\nword\ta\n"], "x/tr.retried") == "word\ta\nword\tb\n")
 
 print("ALL PASSED" if not fails else f"FAILED {fails}")

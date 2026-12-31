@@ -689,6 +689,17 @@ BAZAARLINK_PASSED = ["stealth/glyph-cluster:free", "reflection/beam-contributor:
 # Cloudflare gemma-4-26b; the same weights count as one opinion in the lexicon retry).
 VAAYA_FREE = ("deepseek/deepseek-v4.1-flash:free", "google/gemma-4-26b-a4b-it:free")
 VAAYA_PASSED = {}     # gate not run yet: both free models answered 502 "Free model host unreachable" on 2026-12-31 (2 CI runs)
+# dl.new (api.dl.new/v1, OpenAI-compatible; repo secret DLNEW_KEY, missing = off). Free plan: 10M tokens/week per account,
+# reset Monday 00:00 UTC (03:30 Tehran); its key serves only DeepSeek V4.1 Flash 1214 for us (the December checkpoint;
+# the 1017 checkpoint failed the gate elsewhere). 402 / 429 quota answers drop it for the run. Placed right after
+# Pollinations GLM-5.3. In the lexicon retry every DeepSeek V4.1 Flash checkpoint counts as one opinion (family()).
+DLNEW_FREE = ("deepseek/deepseek-v4.1-flash-1214",)
+DLNEW_EFFORT = {"deepseek/deepseek-v4.1-flash-1214": None}     # None = omit the field: its default reasoning
+# Gate 2026-12-31 (17 hard items; reference Gemini 3.5 Flash / CF gemma-4-26b / Pollinations GLM-5.3): passed with its default
+# reasoning (باردار, اجرای حکم, فشار بدیم / بزنیم, دمت گرم, ببخشید, زد به چاک / در رفت, دلخورده / شاکی, غیبش زد, باشه / کوپن /
+# می‌ارزه, داداش / رفیق, گاییدن). With reasoning_effort "none" it failed like the other DeepSeek Flash builds (vale = قبض,
+# ghosted = کات کردن first), so the field is left out. Cost ~0.5-1k reasoning tokens per batch, well inside 10M/week.
+DLNEW_PASSED = ["deepseek/deepseek-v4.1-flash-1214"]
 
 
 class Translator:
@@ -742,6 +753,8 @@ class Translator:
         self.BL_MODELS = [m for m in BAZAARLINK_PASSED if m.endswith(":free")]    # never a paid model
         self.VAAYA_KEY = env("VAAYA_KEY")
         self.VAAYA_MODELS = {m: v for m, v in VAAYA_PASSED.items() if m in VAAYA_FREE}
+        self.DLNEW_KEY = env("DLNEW_KEY")
+        self.DLNEW_MODELS = [m for m in DLNEW_PASSED if m in DLNEW_FREE]
         self.POLL_KEY = env("POLLINATIONS_KEY")
         self.POLL_MODELS = [m for m in POLLINATIONS_PASSED if m in POLLINATIONS_EFFORT]
         self.purpose = "film"           # tools/lexicon_fill.py sets 'lexicon'
@@ -839,7 +852,7 @@ class Translator:
             "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False))
 
     # -- providers
-    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0, "bazaarlink": 7.0, "vaaya": 2.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
+    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0, "bazaarlink": 7.0, "vaaya": 2.0, "dlnew": 1.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
 
     @property
     def DEAD(self):               # old name, still read by tests/tools
@@ -872,6 +885,7 @@ class Translator:
         out += g("cf", self.CF_KEY, cfm[:k])                  # ... Cloudflare gemma-4-26b
         out += g("vaaya", self.VAAYA_KEY, [m for m, v in self.VAAYA_MODELS.items() if v == "gemma"])
         out += g("pollinations", self.POLL_KEY, self.POLL_MODELS)   # then Pollinations (passed models, cheapest first)
+        out += g("dlnew", self.DLNEW_KEY, self.DLNEW_MODELS)        # then dl.new DeepSeek V4.1 Flash 1214
         out += g("cf", self.CF_KEY, cfm[k:])
         out += self._keyless(1)
         out += g("openrouter", self.OR_KEY, self.OR_MODELS[:1])
@@ -942,6 +956,7 @@ class Translator:
         if prov == "cf": return (f"https://api.cloudflare.com/client/v4/accounts/{self.CF_ACCOUNT}/ai/v1/chat/completions",
                                  {**J, "Authorization": "Bearer " + self.CF_KEY})
         if prov == "sambanova": return "https://api.sambanova.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.SAMBANOVA_KEY}
+        if prov == "dlnew": return "https://api.dl.new/v1/chat/completions", {**J, "Authorization": "Bearer " + self.DLNEW_KEY}
         if prov == "vaaya": return "https://vaaya.ai/api/llm/v1/chat/completions", {**J, "Authorization": "Bearer " + self.VAAYA_KEY}
         if prov == "bazaarlink": return "https://api.bazaarlink.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.BL_KEY, "X-Free-Fallback": "false"}
         if prov == "pollinations": return "https://gen.pollinations.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.POLL_KEY}
@@ -983,6 +998,10 @@ class Translator:
                 body["max_tokens"] = 8192
             if provider == "vaaya":
                 body["max_tokens"] = 8192
+            if provider == "dlnew":
+                body["max_tokens"] = 8192          # reasoning model: a small budget can end with empty content
+                eff = DLNEW_EFFORT.get(model)
+                if eff: body["reasoning_effort"] = eff
             if provider == "bazaarlink":
                 body["max_tokens"] = 8192          # reasoning models (Beam asks for >= 1024)
             if provider == "pollinations":
@@ -1021,6 +1040,13 @@ class Translator:
                 m = re.search(r'"retry_after"\s*:\s*(\d+)', b)
                 wait = max(retry_after or 0, float(m.group(1)) if m else 0)
                 return "provider" if wait > 3600 else "rate"   # the free allowance is per IP, shared by its models
+        if prov == "dlnew":          # 10M free tokens/week per account: quota answers end it for the run
+            if code in (401, 402, 403):
+                return "provider"
+            if code == 404 or (code == 400 and ("model_not_allowed" in b or ("model" in b and ("not found" in b or "invalid" in b)))):
+                return "model"
+            if code == 429 and (any(w in b for w in self._QUOTA_WORDS + ("quota", "token", "week")) or (retry_after or 0) > 3600):
+                return "provider"
         if prov == "vaaya":          # 200k free tokens/day per account, shared by both models
             if code in (401, 402, 403):
                 return "provider"
