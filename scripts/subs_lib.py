@@ -637,7 +637,10 @@ def load_glossary(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 
 # Keyless models that passed the Persian quality gate (tools/provider_qa.py, 2026-12-31, against Gemini 3.5 Flash):
 # model -> (tier, purposes). tier 1 = right after the strong keyed models, 2 = near the end.
-KILO_PASSED = {}
+# Passed: Kilo intellect-4 (meanings right, natural, several senses; a bit below Gemini). Failed: Kilo Nemotron 3.5
+# Super VL / Lightning / Solar Mini (wrong senses for bail/salty/ghosted, broken words). OVH keyless answers one request per
+# model per IP and then 429s with a ~12 h Retry-After, so none is listed (unusable for the fill whatever the quality).
+KILO_PASSED = {"prime-intellect/intellect-4:free": (2, ("lexicon", "film"))}
 OVH_PASSED = {}
 
 
@@ -667,7 +670,12 @@ class Translator:
         self.GROQ_MODELS = ["qwen/qwen3.8-27b"]
         # Cloudflare free plan: DeepSeek V4.1 Flash and GLM-5.3 need a paid plan, so not listed. Neuron cost per M
         # output tokens: gemma-4-26b 27k, llama-3.3-70b 205k, qwen3.8-27b 291k (10k neurons/day for the account)
-        self.CF_MODELS = ["@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+        # Quality gate 2026-12-31: gemma-4-26b passed (close to Gemini, and cheapest), qwen3.8-27b passed (slow, often 504),
+        # llama-3.3-70b failed (wrong slang senses, stray Chinese), gpt-oss-120b/20b failed. DeepSeek V4.1 Flash and GLM-5.3
+        # answer 403 "not available on the Workers Free plan" (set CF_PAID=1 to try them on a paid plan; not quality-tested).
+        self.CF_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/qwen/qwen3.8-27b"]
+        if env("CF_PAID") == "1":
+            self.CF_MODELS = ["@cf/deepseek-ai/deepseek-v4.1-flash-1214", "@cf/zai-org/glm-5.3"] + self.CF_MODELS
         self.SAMBANOVA_MODELS = ["gemma-4-31B-it"]
         self.COHERE_MODELS = ["command-a-translate-08-2025"]
         # gpt-oss (Groq/Cloudflare/SambaNova/OVH): Ali has not approved them; off unless GPT_OSS=1 after the
@@ -776,7 +784,7 @@ class Translator:
             "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False))
 
     # -- providers
-    MIN_GAP = {"ovh": 31.0}       # OVH keyless: 2 requests/min per model -> one call per model every 31 s
+    MIN_GAP = {"ovh": 31.0, "kilo": 18.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour
 
     @property
     def DEAD(self):               # old name, still read by tests/tools
@@ -803,10 +811,10 @@ class Translator:
             if self.KEYLESS: out += [("ovh", m) for m in self.GPT_OSS_MODELS["ovh"][:1]]
         out += g("freemodel", self.FREEMODEL_KEY, self.FREEMODEL_MODELS)
         out += g("orca", self.ORCA_KEY, self.ORCA_MODELS)
+        out += g("cf", self.CF_KEY, self.CF_MODELS)
         out += self._keyless(1)
         out += g("openrouter", self.OR_KEY, self.OR_MODELS[:1])
         out += g("groq", self.GROQ_KEY, self.GROQ_MODELS)
-        out += g("cf", self.CF_KEY, self.CF_MODELS)
         out += g("sambanova", self.SAMBANOVA_KEY, self.SAMBANOVA_MODELS)
         out += g("zai", self.ZAI_KEY, self.ZAI_MODELS)
         out += g("openrouter", self.OR_KEY, self.OR_MODELS[1:])
@@ -837,9 +845,9 @@ class Translator:
         return not [x for x in self.candidates() if x not in self.GONE and (x[0], "*") not in self.GONE]
 
     def _resolve(self, prov, models):
-        """Check model ids once per run against the provider's GET /models (Groq, Cloudflare, SambaNova); ids that
+        """Check model ids once per run against the provider's GET /models (Groq, SambaNova); ids that
         are not served are left out (logged). If the list cannot be read, the ids are kept (a 404 drops them)."""
-        if prov not in ("groq", "sambanova", "cf"):
+        if prov not in ("groq", "sambanova"):      # Cloudflare has no GET /ai/v1/models (ids from its catalog)
             return models
         if prov not in self._models_cache:
             have = None
@@ -902,6 +910,9 @@ class Translator:
             body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
             if provider == "zai": body["thinking"] = {"type": "disabled"}
             if provider == "cf": body["max_tokens"] = 8192       # Workers AI defaults to a short answer
+            if "gpt-oss" in model:
+                body["reasoning_effort"] = "low"   # otherwise its reasoning can use the whole answer budget (empty reply)
+                body["max_tokens"] = 8192
             if provider == "groq" and model.startswith("qwen/"):
                 body["max_tokens"] = 1000          # Groq free tier: 1000 output tokens/min for Qwen (bigger asks are refused)
                 body["reasoning_effort"] = "none"  # its thinking would eat that budget
@@ -916,7 +927,8 @@ class Translator:
 
     # error answers that mean "this will not work again in this run"
     _KEY_WORDS = ("insufficient_quota", "insufficient credit", "insufficient balance", "out of credit", "no credit",
-                  "not enough credit", "payment required", "invalid api key", "invalid_api_key",
+                  "not enough credit", "payment_method_required",
+                  "\"balance_units\":0", "payment required", "invalid api key", "invalid_api_key",
                   "api key not valid", "unauthorized", "account is suspended", "account has been suspended")
     _QUOTA_WORDS = ("per day", "perday", "per_day", "daily", "requests per day", "(rpd)", "tokens per day", "(tpd)",
                     "per month", "permonth", "monthly", "per year", "peryear", "limit: 0", "neurons",
@@ -926,8 +938,12 @@ class Translator:
         """Classify a failed call. Returns 'provider' (key/credit: drop the whole provider for the run), 'model'
         (drop this model for the run), 'rate' (rate limit: cool it down) or 'error' (anything else)."""
         b = (body or "").lower()
-        if code in (401, 402, 403):
+        if code == 403 and ("not available on the" in b or "free plan" in b):
+            return "model"           # Cloudflare: this model needs Workers Paid; the others still work
+        if code in (401, 403):
             return "provider"
+        if code == 402:              # no credit: the whole account when the answer says so, else this model
+            return "provider" if any(w in b for w in self._KEY_WORDS) else "model"
         if "neuron" in b:            # Cloudflare's 10k free neurons/day are per account: every CF model is done
             return "provider"
         if "request too large" in b:  # Groq: the answer would pass the per-minute output cap; not a rate limit

@@ -186,7 +186,7 @@ jobs:
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || vars.CF_ACCOUNT_ID }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || vars.CF_ACCOUNT_ID || 'b0b862115b4ccb6a81d572bddf41e9f9' }}
           COHERE_KEY: ${{ secrets.COHERE_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
         run: |
