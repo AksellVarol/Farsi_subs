@@ -201,6 +201,14 @@ check("BazaarLink: 402 / spent daily units drop it, plain 429 cools",
       _t._failure("bazaarlink", "qwen/qwen3.7-flash:free", 402, "{}", 0) == "provider"
       and _t._failure("bazaarlink", "qwen/qwen3.7-flash:free", 429, '{"error":"daily free units exhausted"}', 0) == "provider"
       and _t._failure("bazaarlink", "qwen/qwen3.7-flash:free", 429, '{"error":"rate limit: 10 requests per minute"}', 6) == "rate")
+_t = L.Translator("", "tr", lambda *a: None)
+check("Vaaya: off without VAAYA_KEY; only its two free models; 402 / daily tokens drop it",
+      not [x for x in _t.candidates() if x[0] == "vaaya"] and all(m in L.VAAYA_FREE for m in L.VAAYA_PASSED)
+      and _t._failure("vaaya", "deepseek/deepseek-v4.1-flash:free", 429, '{"error":"daily token limit reached"}', 0) == "provider"
+      and _t._failure("vaaya", "deepseek/deepseek-v4.1-flash:free", 429, '{"error":"30 requests per minute"}', 2) == "rate")
+check("Vaaya gemma-4-26b = Cloudflare gemma-4-26b (one opinion, strong); Vaaya DeepSeek = FreeModel DeepSeek",
+      F.family(("vaaya", "google/gemma-4-26b-a4b-it:free")) == F.family(GM) and F.strong(("vaaya", "google/gemma-4-26b-a4b-it:free"))
+      and F.family(("vaaya", "deepseek/deepseek-v4.1-flash:free")) == F.family(("freemodel", "deepseek-v4.1-flash-1017")))
 check("merge: .retried is a union", M.merge_texts(["word\ta\n", "word\tb\nword\ta\n"], "x/tr.retried") == "word\ta\nword\tb\n")
 
 print("ALL PASSED" if not fails else f"FAILED {fails}")

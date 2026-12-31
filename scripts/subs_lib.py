@@ -679,6 +679,12 @@ POLLINATIONS_PASSED = ["z-ai/glm-5.3"]
 BAZAARLINK_PENDING = ["qwen/qwen3.7-flash:free", "deepseek/deepseek-flash-free:free", "reflection/beam-contributor:free",
                       "stealth/glyph-cluster:free"]
 BAZAARLINK_PASSED = []
+# Vaaya (vaaya.ai/api/llm/v1, OpenAI-compatible; repo secret VAAYA_KEY, missing = off). Free: 200k tokens/day + 30 RPM per
+# account, reset at midnight IST (22:00 Tehran). Only these two :free models (gpt-oss stays off with all gpt-oss).
+# A model joins after the hard-word gate: VAAYA_PASSED model -> place ('high' = right after Gemini, 'gemma' = right after
+# Cloudflare gemma-4-26b; the same weights count as one opinion in the lexicon retry).
+VAAYA_FREE = ("deepseek/deepseek-v4.1-flash:free", "google/gemma-4-26b-a4b-it:free")
+VAAYA_PASSED = {}
 
 
 class Translator:
@@ -730,6 +736,8 @@ class Translator:
         self.LLM7_MODELS = {m: v for m, v in LLM7_PASSED.items() if m in LLM7_FREE}   # never a paid model
         self.BL_KEY = env("BAZAARLINK_KEY")
         self.BL_MODELS = [m for m in BAZAARLINK_PASSED if m.endswith(":free")]    # never a paid model
+        self.VAAYA_KEY = env("VAAYA_KEY")
+        self.VAAYA_MODELS = {m: v for m, v in VAAYA_PASSED.items() if m in VAAYA_FREE}
         self.POLL_KEY = env("POLLINATIONS_KEY")
         self.POLL_MODELS = [m for m in POLLINATIONS_PASSED if m in POLLINATIONS_EFFORT]
         self.purpose = "film"           # tools/lexicon_fill.py sets 'lexicon'
@@ -827,7 +835,7 @@ class Translator:
             "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False))
 
     # -- providers
-    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0, "bazaarlink": 7.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
+    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0, "bazaarlink": 7.0, "vaaya": 2.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
 
     @property
     def DEAD(self):               # old name, still read by tests/tools
@@ -847,6 +855,7 @@ class Translator:
         """Every model in quality order: Gemini, then the strongest other models, then the rest, Cohere last."""
         g = lambda prov, key, models: [(prov, m) for m in self._resolve(prov, models)] if key else []
         out = g("gemini", self.GEMINI_KEY, self.GEMINI_MODELS)
+        out += g("vaaya", self.VAAYA_KEY, [m for m, v in self.VAAYA_MODELS.items() if v == "high"])
         if self.GPT_OSS:          # gpt-oss-120b class (only after Ali approves it from the quality test)
             out += g("groq", self.GROQ_KEY, self.GPT_OSS_MODELS["groq"][:1])
             out += g("cf", self.CF_KEY, self.GPT_OSS_MODELS["cf"][:1])
@@ -857,6 +866,7 @@ class Translator:
         cfm = self.CF_MODELS
         k = next((i + 1 for i, m in enumerate(cfm) if "gemma-4-26b" in m), 0)
         out += g("cf", self.CF_KEY, cfm[:k])                  # ... Cloudflare gemma-4-26b
+        out += g("vaaya", self.VAAYA_KEY, [m for m, v in self.VAAYA_MODELS.items() if v == "gemma"])
         out += g("pollinations", self.POLL_KEY, self.POLL_MODELS)   # then Pollinations (passed models, cheapest first)
         out += g("cf", self.CF_KEY, cfm[k:])
         out += self._keyless(1)
@@ -928,6 +938,7 @@ class Translator:
         if prov == "cf": return (f"https://api.cloudflare.com/client/v4/accounts/{self.CF_ACCOUNT}/ai/v1/chat/completions",
                                  {**J, "Authorization": "Bearer " + self.CF_KEY})
         if prov == "sambanova": return "https://api.sambanova.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.SAMBANOVA_KEY}
+        if prov == "vaaya": return "https://vaaya.ai/api/llm/v1/chat/completions", {**J, "Authorization": "Bearer " + self.VAAYA_KEY}
         if prov == "bazaarlink": return "https://api.bazaarlink.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.BL_KEY, "X-Free-Fallback": "false"}
         if prov == "pollinations": return "https://gen.pollinations.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.POLL_KEY}
         if prov == "kilo": return "https://ai-gateway.kilo.ai/api/v1/chat/completions", {**J, "User-Agent": "farsi-subs/1.0"}
@@ -965,6 +976,8 @@ class Translator:
             if provider == "cf": body["max_tokens"] = 8192       # Workers AI defaults to a short answer
             if "gpt-oss" in model:
                 body["reasoning_effort"] = "low"   # otherwise its reasoning can use the whole answer budget (empty reply)
+                body["max_tokens"] = 8192
+            if provider == "vaaya":
                 body["max_tokens"] = 8192
             if provider == "bazaarlink":
                 body["max_tokens"] = 8192          # reasoning models (Beam asks for >= 1024)
@@ -1004,6 +1017,13 @@ class Translator:
                 m = re.search(r'"retry_after"\s*:\s*(\d+)', b)
                 wait = max(retry_after or 0, float(m.group(1)) if m else 0)
                 return "provider" if wait > 3600 else "rate"   # the free allowance is per IP, shared by its models
+        if prov == "vaaya":          # 200k free tokens/day per account, shared by both models
+            if code in (401, 402, 403):
+                return "provider"
+            if code == 404 or (code == 400 and "model" in b and ("not found" in b or "invalid" in b)):
+                return "model"
+            if code == 429 and (any(w in b for w in self._QUOTA_WORDS + ("token",)) or (retry_after or 0) > 3600):
+                return "provider"
         if prov == "bazaarlink":     # one free daily allowance for every free model; never pay
             if code in (401, 402, 403):
                 return "provider"

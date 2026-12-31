@@ -96,6 +96,7 @@ jobs:
           COHERE_KEY: ${{ secrets.COHERE_KEY }}
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
+          VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
           LEXICON_COMMIT: "1"
         run: |
