@@ -17,7 +17,7 @@ def _lang(path):
 
 def merge_texts(texts, path):
     """texts: versions of one file, oldest first. Returns the union, rows in first-seen order."""
-    if path.endswith(".skip"):
+    if path.endswith((".skip", ".retried")):
         seen, out = set(), []
         for t in texts:
             for line in (t or "").splitlines():
@@ -44,11 +44,27 @@ def merge_texts(texts, path):
                 if ex: val[k][3] = ex
     return HEADER + "\n" + "".join("\t".join(val[k]) + "\n" for k in order)
 
+def filled_cats(text, path):
+    """(cat, key) of a merged .tsv, in the .skip categories (word / name / slang / phrase for every phrase kind)."""
+    lang = _lang(path); out = set()
+    for l in (text or "").splitlines():
+        p = l.split("\t")
+        if l.startswith("#") or len(p) < 3 or not p[1].strip() or not p[2].strip():
+            continue
+        k = p[0].strip()
+        out.add((k if k in ("word", "name", "slang") else "phrase", X.key_of(p[1], lang)))
+    return out
+
+def drop_filled(skip_text, filled):
+    """A .skip line whose row has Persian in the .tsv now was filled later (--retry-skips): it moved, not lost."""
+    return "".join(l + "\n" for l in (skip_text or "").splitlines()
+                   if l.strip() and tuple(l.split("\t")[:2]) not in filled)
+
 def count(text, path):
     return sum(1 for l in (text or "").splitlines() if l.strip() and not l.startswith("#"))
 
 def keys(text, path):
-    if path.endswith(".skip"):
+    if path.endswith((".skip", ".retried")):
         return {l for l in (text or "").splitlines() if l.strip()}
     return {(l.split("\t")[0].strip(), X.key_of(l.split("\t")[1], _lang(path)))
             for l in (text or "").splitlines() if l.strip() and not l.startswith("#") and "\t" in l}
@@ -68,8 +84,13 @@ if __name__ == "__main__":
         if os.path.exists(p):
             texts.append(open(p, encoding="utf-8").read())
         merged = merge_texts(texts, f)
+        moved = set()
+        if f.endswith(".skip"):           # rows filled since (in the .tsv) are not put back into .skip
+            t = os.path.join(root, f[:-5] + ".tsv")
+            moved = filled_cats(open(t, encoding="utf-8").read() if os.path.exists(t) else "", t)
+            merged = drop_filled(merged, moved)
         cur = texts[-1] if texts else ""
         mk = keys(merged, f)
-        assert all(keys(t, f) <= mk for t in texts), f
+        assert all({k for k in keys(t, f) if tuple(k.split("\t")[:2]) not in moved} <= mk for t in texts), f
         open(p, "w", encoding="utf-8").write(merged)
         print(f"{f}: {count(cur, f)} lines ({len(keys(cur, f))} keys) -> {count(merged, f)} (max ever {max(len(keys(t, f)) for t in texts)} keys, {len(revs)} versions)")

@@ -985,11 +985,13 @@ class Translator:
             if self.ERRS[k] >= 3:
                 self.COOL.add(k); self.ERRS[k] = 0
 
-    def ask(self, prompt, parse, what="block"):
+    def ask(self, prompt, parse, what="block", exclude=(), with_model=False):
         """One prompt through the provider chain; parse(text) must return the result or raise ValueError.
         No credit / bad key (401/402/403, quota-exhausted answers) drops the model or the whole provider for the
         rest of the run; 404 drops the model; rate limits cool a model down (3 x 429 in a row), and a model that is
-        rate-capped three times without a success in between is dropped too."""
+        rate-capped three times without a success in between is dropped too.
+        exclude: (provider, model) pairs to leave out for this call only (lexicon retry asks a second, different model);
+        with_model: return (result, (provider, model)) instead of the result. Both unused by the film path."""
         import urllib.error
         last, count_err = "no model left", False
         for rnd in range(2):
@@ -997,6 +999,8 @@ class Translator:
             for prov, model in self.providers():
                 if (prov, "*") in self.GONE or (prov, model) in self.GONE or (prov, model) in self.COOL:
                     continue          # dropped by another failure in this same pass (e.g. 402 on a sibling model)
+                if (prov, model) in exclude or (prov, "*") in exclude:
+                    continue
                 gap = self.MIN_GAP.get(prov)
                 if gap:
                     with self.lock:
@@ -1010,7 +1014,7 @@ class Translator:
                     with self.lock:
                         for d in (self.HITS, self.ERRS, self.COOLED): d.pop((prov, model), None)
                     self.log(f"  {what} ok via {prov}:{model}")
-                    return out
+                    return (out, (prov, model)) if with_model else out
                 except urllib.error.HTTPError as e:
                     try: body = e.read().decode("utf-8", "replace")[:600]
                     except Exception: body = ""

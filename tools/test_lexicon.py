@@ -100,5 +100,33 @@ check("asr hot kwargs", asr.hot_kwargs() == {"hotwords": "Aliye, Cihan, Pakize"}
 asr.set_hotwords("tr", "")
 check("no context -> no hotwords", "WHISPER_HOTWORDS" not in os.environ)
 
+# --- lexicon fill: retry of skipped rows (only confident answers are filled) and the .skip -> .tsv move in the merge
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lexicon_fill as F, lexicon_merge as M
+G, GM, QW, QC, KI = ("gemini", "gemini-3.5-flash"), ("cf", "@cf/google/gemma-4-26b-a4b-it"), ("groq", "qwen/qwen3.8-27b"), \
+    ("cf", "@cf/qwen/qwen3.8-27b"), ("kilo", "prime-intellect/intellect-4:free")
+check("retry: two models agree (alternatives overlap, ZWNJ/ي normalized)",
+      (F.decide([(QW, "می‌رم / میرم"), (KI, "ميرم")]) or [""])[0].startswith("می‌رم"))
+check("retry: the agreed alternative comes first", (F.decide([(QW, "الف / باران"), (KI, "باران")]) or [""])[0].startswith("باران"))
+check("retry: two answers that differ are not filled", F.decide([(QW, "باران"), (KI, "برف")]) is None)
+check("retry: one weak model alone is not filled", F.decide([(QW, "باران"), (KI, "?")]) is None)
+check("retry: a strong model + an abstaining model is filled", F.decide([(G, "باران"), (KI, "?")]) is not None)
+check("retry: a strong model + a contradicting model is not filled", F.decide([(G, "باران"), (KI, "برف")]) is None)
+check("retry: strong, abstain, then a third that contradicts: not filled",
+      F.decide([(G, "باران"), (KI, "?"), (QW, "برف")]) is None)
+check("retry: the same model from two providers is one opinion", F.decide([(QW, "باران"), (QC, "باران")]) is None)
+check("retry: everyone abstains: not filled", F.decide([(G, "?"), (GM, ""), (KI, "؟")]) is None)
+check("retry: NAME and a word never agree", F.decide([(QW, "NAME: باران"), (KI, "باران")]) is None)
+check("retry: 2 agree against a strong model: not filled (needs 3)",
+      F.decide([(GM, "برف"), (QW, "باران"), (KI, "باران")]) is None)
+check("retry: 3 agree against a strong model: filled",
+      F.decide([(GM, "برف"), (QW, "باران"), (KI, "باران"), (G, "باران")]) is not None)
+check("retry: latin answer is no answer", F.decide([(G, "rain"), (KI, "?")]) is None)
+_tsv = M.HEADER + "\nword\tyağmur\tباران\tllm\nidiom\tkolay gelsin\tخسته نباشی\tllm\n"
+_sk = "word\tyağmur\nword\tkar\nphrase\tkolay gelsin\nslang\tyağmur\n"
+check("merge: filled rows leave .skip, every other line stays",
+      M.drop_filled(M.merge_texts([_sk], "x/tr.skip"), M.filled_cats(_tsv, "lexicon/llm/tr.tsv")) == "word\tkar\nslang\tyağmur\n")
+check("merge: .retried is a union", M.merge_texts(["word\ta\n", "word\tb\nword\ta\n"], "x/tr.retried") == "word\ta\nword\tb\n")
+
 print("ALL PASSED" if not fails else f"FAILED {fails}")
 sys.exit(1 if fails else 0)

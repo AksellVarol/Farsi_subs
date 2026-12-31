@@ -20,6 +20,11 @@ on:
         description: "Time budget in seconds (the next run continues)"
         required: false
         default: "20400"
+      retry_skips:
+        description: "Retry the rows the AI gave up on (.skip); fill only when two models agree (or a strong one and no contradiction)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -34,6 +39,7 @@ concurrency:
 env:
   LANGS: ${{ inputs.langs || 'tr,en,es' }}
   WORDS: ${{ inputs.words || '25000' }}
+  RETRY: ${{ inputs.retry_skips && '--retry-skips' || '' }}       # Ali 2026-12-31: confident answers only, else stays in .skip
 
 jobs:
   gate:
@@ -61,7 +67,7 @@ jobs:
       - name: Rows left
         id: left
         run: |
-          python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" --dry | tee dry.txt
+          python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" $RETRY --dry | tee dry.txt
           left=$(python -c "import json,re;s=open('dry.txt').read().split('summary: ')[-1];print(sum(sum(v.values()) for v in json.loads(s).values()))")
           echo "left=$left" >> "$GITHUB_OUTPUT"; echo "rows left: $left"
 
@@ -92,7 +98,7 @@ jobs:
           LEXICON_COMMIT: "1"
         run: |
           git config user.name "lexicon-fill"; git config user.email "actions@users.noreply.github.com"
-          python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" --seconds "${{ inputs.seconds || '20400' }}"
+          python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" $RETRY --seconds "${{ inputs.seconds || '20400' }}"
           wc -l lexicon/llm/*.tsv || true
       - name: Lexicon tests with the new rows
         run: python tools/test_lexicon.py
@@ -102,7 +108,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch -q origin main && git checkout -q origin/main -- lexicon/llm || true
-          left=$(python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" --dry | sed -n 's/^summary: //p' \
+          git clean -fdq lexicon/llm || true      # a local .retried that never reached main must not hide rows
+          left=$(python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" $RETRY --dry | sed -n 's/^summary: //p' \
                  | python -c "import json,sys;print(sum(sum(v.values()) for v in json.load(sys.stdin).values()))")
           before="${{ needs.gate.outputs.left }}"
           echo "rows left: $left (were $before at the start)"
@@ -119,7 +126,8 @@ jobs:
               echo "another fill run is already queued or running ($others): not starting a second one"; exit 0
             fi
             gh workflow run lexicon-fill.yml --repo "${{ github.repository }}" --ref main \
-              -f langs="$LANGS" -f words="$WORDS" -f seconds="${{ inputs.seconds || '20400' }}"
+              -f langs="$LANGS" -f words="$WORDS" -f seconds="${{ inputs.seconds || '20400' }}" \
+              -f retry_skips="${{ inputs.retry_skips && 'true' || 'false' }}"
             echo "next run dispatched"
           else
             echo "lexicon complete: no more runs"

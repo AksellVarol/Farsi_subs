@@ -3,7 +3,11 @@ Targets per language: the top N word forms of the frequency list without a direc
 (rough English-pivot ones are redone too), idioms/greetings/proverbs, slang/profanity and given names without Persian.
 Results are appended to lexicon/llm/<lang>.tsv (kind<TAB>source<TAB>Persian<TAB>extra, source = llm) and committed
 every few minutes when LEXICON_COMMIT=1 (lexicon-fill.yml). Re-running continues where it stopped.
-usage: lexicon_fill.py [--langs tr,en,es] [--words 25000] [--seconds 19000] [--workers 3] [--dry]"""
+--retry-skips: ask again for the rows in lexicon/llm/<lang>.skip (the AI gave up on them). A row is filled only when the
+answer is confident (see decide()): two different models agree, or a strong model answers and no other model contradicts.
+Filled rows move to <lang>.tsv (and leave .skip); the rest stay in .skip and are listed in <lang>.retried so the next
+chained run does not ask again. Models may answer '?' (not sure): that is never filled.
+usage: lexicon_fill.py [--langs tr,en,es] [--words 25000] [--seconds 19000] [--workers 3] [--dry] [--retry-skips]"""
 import argparse, json, os, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -155,14 +159,23 @@ def commit(msg):
         g("read-tree", "origin/main", env=env)
         remote = set(g("ls-tree", "--name-only", "origin/main", "lexicon/llm/").stdout.split())
         local = {f"lexicon/llm/{f}" for f in os.listdir(os.path.join(ROOT, "llm"))
-                 if f.endswith((".tsv", ".skip"))}
+                 if f.endswith((".tsv", ".skip", ".retried"))}
         changed = False
-        for f in sorted(remote | local):
+        filled = {}      # lang -> (cat, key) of the merged .tsv: a .skip line for a filled row is dropped (moved)
+        for f in sorted(remote | local, key=lambda f: (not f.endswith(".tsv"), f)):   # .tsv first
             r = g("show", f"origin/main:{f}").stdout if f in remote else ""
             p = os.path.join(repo, f)
             l = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
             m = M.merge_texts([r, l], f)
-            if not M.keys(r, f) <= M.keys(m, f):
+            if f.endswith(".tsv"):
+                filled[M._lang(f)] = M.filled_cats(m, f)
+            elif f.endswith(".skip"):
+                m = M.drop_filled(m, filled.get(M._lang(f), set()))
+            need = M.keys(r, f)
+            if f.endswith(".skip"):       # a skip line whose row is in the .tsv now moved there; every other must stay
+                moved = filled.get(M._lang(f), set())
+                need = {k for k in need if tuple(k.split("\t")[:2]) not in moved}
+            if not need <= M.keys(m, f):
                 log("merge would drop remote rows; not committing", f); return False
             if m != l:
                 open(p, "w", encoding="utf-8").write(m)    # take the other copy's rows into ours too
@@ -236,16 +249,252 @@ def run(lang, T, tr, W, deadline, workers):
         list(ex.map(one, jobs))
     return stats
 
+# ---------------------------------------------------------------- retry of the rows the AI gave up on (--retry-skips)
+STRONG = {("gemini", "*"), ("cf", "@cf/google/gemma-4-26b-a4b-it")}
+ABSTAIN = ("If you are not confident about an item (you do not know the word, or are unsure of its meaning), answer "
+           "'?' for it. Never guess: '?' is better than a wrong Persian.")
+
+def strong(pm):
+    return (pm[0], "*") in STRONG or tuple(pm) in STRONG
+
+def family(pm):
+    """Same weights served by two providers count as one model (Groq and Cloudflare qwen3.8-27b)."""
+    m = pm[1].lower().split("/")[-1].replace(":free", "")
+    return "gemini" if pm[0] == "gemini" else m
+
+def fa_norm(s):
+    import re
+    s = s.replace("ي", "ی").replace("ى", "ی").replace("ك", "ک").replace("ۀ", "ه").replace("ة", "ه")
+    s = s.replace("أ", "ا").replace("إ", "ا").replace("ٱ", "ا")
+    s = re.sub(r"\([^)]*\)", "", s)
+    s = re.sub(r"[\u064B-\u065F\u0670\u0640\u200c\u200d\u200e\u200f\s.,،؛;:!?؟«»\"'…-]", "", s)
+    return s
+
+def alts(ans, kind="word"):
+    """A model's answer -> (is_name, set of normalized alternatives), or None when it abstained / is not Persian."""
+    import re
+    a = (ans or "").strip()
+    is_name = a.startswith("NAME:")
+    if is_name:
+        a = a[5:].strip()
+    if not a or a.strip("?؟ ") == "" or not persian_ok(a):
+        return None
+    parts = re.split(r"\s*[/|؛;]\s*" + (r"|\s*[,،]\s*" if kind != "phrase" else ""), a)
+    out = {fa_norm(x) for x in parts if fa_norm(x)}
+    return (is_name, frozenset(out)) if out else None
+
+def decide(answers, kind="word"):
+    """answers: [((provider, model), raw answer)] from different models, strongest first not required.
+    Returns (Persian, [models that agree]) when confident, else None. Confident = two different models give overlapping
+    alternatives (same NAME/word type), or exactly one model answered, it is strong (Gemini / Cloudflare gemma-4-26b),
+    and at least one other model looked at it and abstained (did not contradict). Any other answer = not confident."""
+    seen, got = set(), []
+    for pm, raw in answers:
+        f = family(pm)
+        if f in seen:
+            continue
+        seen.add(f); got.append((pm, raw, alts(raw, kind)))
+    said = [g for g in got if g[2] is not None]
+    rank = lambda g: (0 if strong(g[0]) else 1)
+    best, agree = None, []
+    for i in range(len(said)):
+        for j in range(i + 1, len(said)):
+            a, b = said[i], said[j]
+            if a[2][0] == b[2][0] and a[2][1] & b[2][1]:
+                grp = [x for x in said if x[2][0] == a[2][0] and x[2][1] & (a[2][1] & b[2][1])]
+                if len(grp) > len(agree):
+                    agree, best = grp, a[2][1] & b[2][1]
+    if agree:
+        # a strong model that answered something else entirely is a contradiction only when it is not outvoted
+        others = [x for x in said if x not in agree]
+        if any(strong(x[0]) for x in others) and len(agree) < 2 + len([x for x in others if strong(x[0])]):
+            return None
+        top = sorted(agree, key=rank)[0]
+        return _pick(top[1], best), [f"{x[0][0]}:{x[0][1]}" for x in agree]
+    if len(said) == 1 and strong(said[0][0]) and len(got) >= 2:
+        return said[0][1].strip(), [f"{said[0][0][0]}:{said[0][0][1]} (others abstained: "
+                                    + ", ".join(f"{g[0][0]}:{g[0][1]}" for g in got if g[2] is None) + ")"]
+    return None
+
+def _pick(raw, agreed):
+    """Keep the model's own spelling; the agreed alternatives first, then its others (at most 3)."""
+    import re
+    a = raw.strip()
+    pre = ""
+    if a.startswith("NAME:"):
+        pre, a = "NAME: ", a[5:].strip()
+    parts = [x.strip() for x in re.split(r"\s*/\s*", a) if x.strip()]
+    first = [x for x in parts if fa_norm(x) in agreed or any(fa_norm(y) in agreed for y in re.split(r"\s*[,،|؛;]\s*", x))]
+    rest = [x for x in parts if x not in first]
+    return pre + " / ".join((first + rest)[:3])
+
+def retried_keys(lang):
+    try:
+        return {tuple(l.rstrip("\n").split("\t")[:2]) for l in open(os.path.join(ROOT, "llm", f"{lang}.retried"), encoding="utf-8") if l.strip()}
+    except FileNotFoundError:
+        return set()
+
+def skip_targets(lang):
+    """The .skip rows not filled since and not retried yet, with the same item fields as targets()."""
+    lx = X.Lexicon(lang)
+    filled = set()
+    for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
+        for kind, src, fa, extra in X._read_tsv(path):
+            filled.add((kind if kind in ("word", "name", "slang") else "phrase", X.key_of(src, lang)))
+    done = retried_keys(lang)
+    want = {"word": set(), "phrase": set(), "slang": set(), "name": set()}
+    try:
+        for line in open(os.path.join(ROOT, "llm", f"{lang}.skip"), encoding="utf-8"):
+            p = tuple(line.rstrip("\n").split("\t"))
+            if len(p) == 2 and p[0] in want and p not in filled and p not in done:
+                want[p[0]].add(p[1])
+    except FileNotFoundError:
+        pass
+    T = {"word": [], "phrase": [], "slang": [], "name": []}
+    if want["word"]:
+        got = set()
+        for w, rank, lemma in lx.qa("SELECT w, rank, lemma FROM forms WHERE rank IS NOT NULL ORDER BY rank"):
+            k = X.key_of(w, lang)
+            if k in want["word"] and k not in got:
+                got.add(k)
+                g = lx.q1("SELECT gloss FROM fa WHERE w=?", lemma or w)
+                T["word"].append({"src": w, "hint": (g[0] if g else "")[:80]})
+        T["word"] += [{"src": k, "hint": ""} for k in sorted(want["word"] - got)]
+    if want["phrase"]:
+        got = set()
+        for w, k, kind, gloss, score in lx.qa("SELECT w, key, kind, gloss, score FROM phrases ORDER BY score"):
+            if k in want["phrase"] and k not in got:
+                got.add(k); T["phrase"].append({"src": w, "kind": kind, "hint": (gloss or "")[:100], "score": score})
+        T["phrase"] += [{"src": k, "hint": ""} for k in sorted(want["phrase"] - got)]
+    if want["slang"]:
+        got = set()
+        for w, k, sev, gloss in lx.qa("SELECT w, key, severity, gloss FROM slang ORDER BY severity DESC"):
+            if k in want["slang"] and k not in got:
+                got.add(k); T["slang"].append({"src": w, "severity": sev, "hint": (gloss or "")[:100]})
+        T["slang"] += [{"src": k, "severity": 1, "hint": ""} for k in sorted(want["slang"] - got)]
+    if want["name"]:
+        got = set()
+        for w, k, gender in lx.qa("SELECT w, key, gender FROM names"):
+            if k in want["name"] and k not in got:
+                got.add(k); T["name"].append({"src": w, "gender": gender})
+        T["name"] += [{"src": k.capitalize()} for k in sorted(want["name"] - got)]
+    return T
+
+def remove_skips(lang, keys):
+    """Take moved rows out of the local .skip (every other line kept as it is)."""
+    path = os.path.join(ROOT, "llm", f"{lang}.skip")
+    lines = open(path, encoding="utf-8").read().splitlines()
+    keep = [l for l in lines if tuple(l.split("\t")[:2]) not in keys]
+    open(path, "w", encoding="utf-8").write("".join(l + "\n" for l in keep))
+
+def run_retry(lang, T, tr, W, deadline, workers, samples):
+    size = {"word": 40, "phrase": 25, "slang": 30, "name": 40}
+    jobs = []
+    for kind in ("name", "phrase", "slang", "word"):
+        items = T[kind]
+        jobs += [(kind, items[k:k + size[kind]]) for k in range(0, len(items), size[kind])]
+    stats = {"filled": 0, "uncertain": 0, "asked": 0, "failed_batches": 0}
+
+    def ask_one(kind, items, exclude):
+        for attempt in range(6):
+            if time.time() > deadline:
+                return None
+            with WAIT:
+                if tr.all_gone():
+                    log("  no AI model left for this run (all dropped)"); return None
+                left = [x for x in tr.providers() if x not in exclude and (x[0], "*") not in exclude]
+                if not left:
+                    usable = [x for x in tr.candidates() if x not in exclude and (x[0], "*") not in exclude
+                              and x not in tr.GONE and (x[0], "*") not in tr.GONE]
+                    if not usable:
+                        return None        # no other model at all (the others are dropped): no second opinion
+                    log(f"  other models rate-limited; waiting {60 * (attempt + 1)}s")
+                    time.sleep(60 * (attempt + 1)); tr.restore_cooled()
+            try:
+                return tr.ask(prompt(lang, kind, items) + "\n\n" + ABSTAIN, lambda t: parse(t, len(items)),
+                              what=f"{lang}:{kind} retry", exclude=exclude, with_model=True)
+            except Exception as e:
+                log(f"  {lang}:{kind} retry attempt {attempt + 1} failed: {str(e)[:150]}")
+                time.sleep(20 * (attempt + 1))
+        return None
+
+    def excl(used):
+        fams = {family(pm) for pm in used}
+        return {pm for pm in tr.candidates() if family(pm) in fams}
+
+    def one(job):
+        kind, items = job
+        r1 = ask_one(kind, items, set())
+        if r1 is None:
+            stats["failed_batches"] += 1; return
+        answers = {i: [(r1[1], r1[0].get(i, ""))] for i in range(len(items))}
+        used = [r1[1]]
+        r2 = ask_one(kind, items, excl(used))
+        if r2 is None:
+            stats["failed_batches"] += 1; return       # no second opinion: ask again in a later run
+        used.append(r2[1])
+        for i in range(len(items)):
+            answers[i].append((r2[1], r2[0].get(i, "")))
+        # a third model for the rows two models could not settle (one weak answer, or two different answers)
+        # (also for 'one strong model answered, the other abstained': a third model must not contradict it either)
+        open_ = []
+        for i in range(len(items)):
+            d = decide(answers[i], kind)
+            if (d is None and any(alts(a, kind) is not None for _, a in answers[i])) or (d and len(d[1]) == 1):
+                open_.append(i)
+        third = {}
+        if open_ and time.time() < deadline - 300:
+            sub = [items[i] for i in open_]
+            r3 = ask_one(kind, sub, excl(used))
+            if r3 is not None:
+                for j, i in enumerate(open_):
+                    answers[i].append((r3[1], r3[0].get(j, "")))
+        rows, moved, still = [], set(), []
+        for i, it in enumerate(items):
+            k = X.key_of(it["src"], lang)
+            d = decide(answers[i], kind)
+            if d is None:
+                still.append((kind, k)); continue
+            fa, who = d
+            if kind == "word" and fa.startswith("NAME:"):
+                fa = fa[5:].strip()
+                rows.append(("name", it["src"].capitalize() if lang != "tr" else it["src"][:1].replace("i", "İ").upper() + it["src"][1:], fa, ""))
+                still.append((kind, k))       # the word itself stays in .skip (it is a name)
+            elif kind == "word":
+                rows.append(("word", it["src"], fa, "llm")); moved.add((kind, k))
+            elif kind == "phrase":
+                rows.append((it.get("kind") or "phrase", it["src"], fa, "llm")); moved.add((kind, k))
+            elif kind == "slang":
+                rows.append(("slang", it["src"], fa, str(it["severity"]))); moved.add((kind, k))
+            else:
+                rows.append(("name", it["src"], fa, it.get("gender") or "")); moved.add((kind, k))
+            with LOCK:
+                if len(samples) < 400:
+                    samples.append({"lang": lang, "kind": kind, "src": it["src"], "fa": fa, "agree": who})
+        with LOCK:
+            if moved:
+                remove_skips(lang, moved)
+            with open(os.path.join(ROOT, "llm", f"{lang}.retried"), "a", encoding="utf-8") as f:
+                for s in still:
+                    f.write("\t".join(s) + "\n")
+        W.add(lang, rows, [])
+        stats["filled"] += len(moved); stats["uncertain"] += len(still); stats["asked"] += len(items)
+        log(f"  {lang}:{kind} retry filled {len(moved)}/{len(items)} (total {stats['filled']}, uncertain {stats['uncertain']})")
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(one, jobs))
+    return stats
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--langs", default="tr,en,es"); ap.add_argument("--words", type=int, default=25000)
     ap.add_argument("--seconds", type=float, default=19000); ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--retry-skips", action="store_true", help="ask again for the .skip rows; fill only confident answers")
     a = ap.parse_args()
     deadline = time.time() + a.seconds
-    W = Writer(); summary = {}
+    W = Writer(); summary = {}; samples = []
     for lang in a.langs.split(","):
-        T = targets(lang, a.words)
+        T = skip_targets(lang) if a.retry_skips else targets(lang, a.words)
         counts = {k: len(v) for k, v in T.items()}
         log(f"{lang}: to fill {json.dumps(counts)}")
         if a.dry:
@@ -259,10 +508,17 @@ if __name__ == "__main__":
         if not tr.providers():
             log("no AI provider keys"); sys.exit(1)
         log(f"{lang}: AI order: " + ", ".join(f"{p}:{m}" for p, m in tr.providers()))
-        summary[lang] = {"todo": counts, **run(lang, T, tr, W, deadline, a.workers)}
+        if a.retry_skips:
+            summary[lang] = {"todo": counts, **run_retry(lang, T, tr, W, deadline, a.workers, samples)}
+        else:
+            summary[lang] = {"todo": counts, **run(lang, T, tr, W, deadline, a.workers)}
     log("summary: " + json.dumps(summary))
+    if samples:
+        log("retry samples (filled rows and the models that agreed):")
+        for x in samples[:60]:
+            log("  " + json.dumps(x, ensure_ascii=False))
     if os.environ.get("LEXICON_COMMIT") == "1" and not a.dry:
-        commit(f"lexicon: AI-filled Persian ({W.n} rows)")
+        commit(f"lexicon: AI-filled Persian ({W.n} rows{', retry of skipped rows' if a.retry_skips else ''})")
     s = os.environ.get("GITHUB_STEP_SUMMARY")
     if s:
         open(s, "a").write("### lexicon fill\n```\n" + json.dumps(summary, indent=1) + "\n```\n")
