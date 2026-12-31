@@ -678,13 +678,17 @@ POLLINATIONS_PASSED = ["z-ai/glm-5.3"]
 # opinions late in the order. Nemotron 3.5 Lightning is not a candidate (failed the gate on Kilo, same weights).
 BAZAARLINK_PENDING = ["qwen/qwen3.7-flash:free", "deepseek/deepseek-flash-free:free", "reflection/beam-contributor:free",
                       "stealth/glyph-cluster:free"]
-BAZAARLINK_PASSED = []
+# Gate 2026-12-31 (CI runs 52986713985, 52987566427): passed Glyph Cluster (all senses right: شلیک کنیم / فشار بدیم, دمت گرم,
+# جیم شد / پیچوند, شاکی, غیبش زد, باشه / کوپن / می‌ارزه) and Beam Contributor (dast marizad, در رفتن / پیچوندن, تلخ / بدخلاق,
+# غیب زدن; reasoning model, slower; under its contributor terms Reflection may use prompts/outputs for training).
+# Failed: Qwen3.7 Flash (salty = نمک‌پاشی شده, ghosted = گوست شد), DeepSeek Flash Free (vale = قبض, ghosted = کات کردن, ulan = هی / ای بابا).
+BAZAARLINK_PASSED = ["stealth/glyph-cluster:free", "reflection/beam-contributor:free"]
 # Vaaya (vaaya.ai/api/llm/v1, OpenAI-compatible; repo secret VAAYA_KEY, missing = off). Free: 200k tokens/day + 30 RPM per
 # account, reset at midnight IST (22:00 Tehran). Only these two :free models (gpt-oss stays off with all gpt-oss).
 # A model joins after the hard-word gate: VAAYA_PASSED model -> place ('high' = right after Gemini, 'gemma' = right after
 # Cloudflare gemma-4-26b; the same weights count as one opinion in the lexicon retry).
 VAAYA_FREE = ("deepseek/deepseek-v4.1-flash:free", "google/gemma-4-26b-a4b-it:free")
-VAAYA_PASSED = {}
+VAAYA_PASSED = {}     # gate not run yet: both free models answered 502 "Free model host unreachable" on 2026-12-31 (2 CI runs)
 
 
 class Translator:
