@@ -76,7 +76,7 @@ name	Annabel	آنابل	f
 name	Annabella	آنابلاً	f
 name	Annabelle	آنابل	f
 name	Annabeth	آنابث	f
-name	Annalise	آنالیز	f
+name	Annalise	آنالیس	f
 name	Annapurna	آناپورنا	f
 name	Anne	آن	m
 name	Annemarie	آن‌ماری	f
@@ -778,7 +778,7 @@ name	Castiel	کاستیل	m
 name	Cat	کت	f
 name	Catalina	کاتالینا	f
 name	Cate	کیت	f
-name	Cath	کت	f
+name	Cath	کث	f
 name	Cathal	کاهال	m
 name	Catharine	کاترین	f
 name	Cathie	کتی	f
@@ -917,7 +917,7 @@ name	Cort	کورت	m
 name	Cory	کوری / ماهی کوری	m
 name	Cosima	کوسیما	f
 name	Cosmo	کوزمو	m
-name	Costas	کستاس	m
+name	Costas	کوستاس	m
 name	Council	کونسل	m
 name	Courtenay	کورتنی	m
 name	Courteney	کورتنی	f
@@ -1677,7 +1677,7 @@ name	Gertrude	گرترود	f
 name	Gervase	جرویس	m
 name	Ghani	غنی	m
 name	Ghislaine	گیلن	f
-name	Gia	گیا	f
+name	Gia	جیا	f
 name	Aaliyah	آلیا	f
 name	Aanchal	آنچال	f
 name	Aarav	آراو	m
@@ -2247,7 +2247,7 @@ name	Hayden	هِیز	m
 name	Hayes	هیز	m
 name	Hayley	هِیز	m
 name	Hays	هِیوُرد	m
-name	Hayward	هِیز	m
+name	Hayward	هیوارد	m
 name	Haze	هِیزِل	f
 name	Hazel	هِیزِلتُن	f
 name	Hazelton	هِیث	m
@@ -3351,7 +3351,7 @@ name	Mattie	ماتی	f
 name	Mattison	ماتیسون	f
 name	Matty	متی / گره‌خورده	m
 name	Matvey	ماتوی	m
-name	Maud	مود	f
+name	Maud	ماد	f
 name	Maude	مود	f
 name	Maudie	مودی	f
 name	Maulik	مولیک	m
@@ -3361,7 +3361,7 @@ name	Maurice	موریس	m
 name	Mauritius	موریشیوس	m
 name	Maury	موری	m
 name	Maverick	ماوریک	m
-name	Mavis	ماویس	f
+name	Mavis	مویس	f
 name	Max	مکس	m
 name	Maxie	مکسی	m
 name	Maxim	ماکسیم	m
@@ -3613,7 +3613,7 @@ name	Miller	میلر	m
 name	Millicent	میلیسنت	f
 name	Millie	ملی	f
 name	Mills	میلز	m
-name	Milly	ملی	f
+name	Milly	میلی	f
 name	Milo	میلو	m
 name	Milos	میلاش	m
 name	Milutin	میلوتین	m
@@ -4682,7 +4682,7 @@ name	Ronny	رانی	m
 name	Roopa	روپا	f
 name	Roosevelt	روزوولت	m
 name	Rory	روری	m
-name	Ros	راس	f
+name	Ros	رز	f
 name	Rosa	روزا	f
 name	RosaLee	روزالی	f
 name	Rosaleen	розالین	f
@@ -4994,7 +4994,7 @@ name	Svetlana	سوتالانا	f
 name	Swastika	سواستیکا	f
 name	Sweet	سوئیت	f
 name	Swithin	سوین	m
-name	Sy	سای	m
+name	Sy	سی	m
 name	Sybil	سیبیل	f
 name	Syd	سید	m
 name	Sye	سای	m
@@ -5323,7 +5323,7 @@ name	Travis	تراوئیس	m
 name	Tray	تری	f
 name	Treasure	تریجر	f
 name	Tres	تریس	m
-name	Trev	ترو	m
+name	Trev	ترور	m
 name	Trevor	تروور	m
 name	Trey	تری	m
 name	Tricia	تریشیا	f
@@ -20094,3 +20094,3853 @@ word	fearsome	ترسناک / وحشتناک / مهیب	llm
 word	widower	زن‌مرده / مرد زن‌مرده	llm
 word	draper	پارچه‌فروش / بزاز	llm
 word	endanger	به خطر انداختن / تهدید کردن	llm
+word	drool	آب‌دهن ریختن / لُچ افتادن	llm
+name	Taelons	تیلون‌ها	
+word	informal	خودمونی / غیررسمی	llm
+word	authorize	مجوز دادن / اجازه دادن	llm
+word	promptly	فوراً / سریع / بی‌درنگ	llm
+name	Robotnik	روباتنیک	
+word	faithfully	صادقانه / با وفاداری	llm
+word	gemini	متولد خرداد / دوپیکر	llm
+word	selfless	ازخودگذشته / فداکار	llm
+word	sassy	پررو / زبون‌دراز / جسور	llm
+word	vegetation	پوشش گیاهی / گیاهان	llm
+word	nab	گیر انداختن / خفت کردن / دستگیر کردن	llm
+name	Lim	لیم	
+word	carton	کارتن / جعبه مقوایی	llm
+word	scapegoat	سپر بلا / قربانی	llm
+word	burr	گره چوب / براده / زبری	llm
+word	regroup	تجدید قوا کردن / دوباره جمع شدن	llm
+name	Heller	هلر	
+word	rebellious	یاغی / سرکش / معترض	llm
+word	reconcile	آشتی دادن / کنار اومدن / حل و فصل کردن	llm
+word	merits	مزایا / شایستگی‌ها / ارزش‌ها	llm
+word	unrelated	بی‌ربط / نامربوط	llm
+word	aroma	عطر / رایحه / بوی خوش	llm
+name	Pe	پی	
+word	crumbling	در حال فروپاشی / خردشده	llm
+name	Manila	مانیل	
+word	snowball	گلوله برفی	llm
+word	volts	ولت / ولت‌ها	llm
+word	evasive	طفره‌رو / مبهم / دوپه‌لو	llm
+word	commodity	کالا / جنس	llm
+word	bimbo	خوشگلِ خنگ	llm
+name	Starbucks	استارباکس	
+word	riverside	کنار رودخونه / حاشیه رودخونه	llm
+word	dada	بابا / بابایی	llm
+word	cheerleading	گروه مشوق‌ها / تشویق‌چی‌ها	llm
+word	haystack	پشته کاه / توده یونجه	llm
+word	perv	منحرف / چشم‌چران	llm
+word	contamination	آلودگی / سرایت	llm
+word	blurry	تار / مات	llm
+word	lowlife	بی‌سروپا / لات / رذل	llm
+word	gah	اه / ای بابا	llm
+word	fascism	فاشیسم	llm
+word	outgoing	برون‌گرا / خوش‌برخورد / اجتماعی	llm
+word	penniless	بی‌پول / مفلس / پاپتی	llm
+word	weaken	ضعیف کردن / ضعیف شدن	llm
+word	wrongly	اشتباهی / به ناحق / نادرست	llm
+word	whirs	ویز ویز می‌کنه / صدای چرخیدن میده	llm
+word	patiently	صبورانه / با صبوری	llm
+word	spartan	ساده و سخت / اسپارتی / بی‌تکلف	llm
+word	colombian	کلمبیایی	llm
+name	Kaos	کائوس	
+word	prohibition	ممنوعیت / منع قانونی	llm
+word	requirement	شرط / نیاز / الزامات	llm
+word	lew	الک کردن	llm
+word	grazie	مرسی / ممنون / گراتسی	llm
+word	aviation	هوانوردی / صنعت هوانوردی	llm
+word	inferno	جهنم / آتش‌سوزی مهیب	llm
+word	swoop	شیرجه زدن / فرود ناگهانی	llm
+word	quill	شاه‌پَر / قلم پر	llm
+word	diverse	متنوع / گوناگون	llm
+word	payoff	رشوه / نتیجه کار / سود	llm
+word	retaliation	تلافی / انتقام / پاسخ متقابل	llm
+name	Raines	رینز	
+word	whorehouse	فاحشه‌خونه / جاحبه‌خونه	llm
+name	Megatron	مگاترون	
+name	Patel	پاتل	
+word	relevance	ارتباط / ربط / اهمیت	llm
+word	novelist	رمان‌نویس	llm
+word	mambo	مامبو / رقص مامبو	llm
+word	shoplifting	مغازه‌دزدی / دزدی از مغازه	llm
+word	amp	آمپر / آمپلی‌فایر	llm
+word	suffocated	خفه شد / خفه شده	llm
+name	Soho	سوهو	
+word	grotesque	عجیب و غریب / کریه / زشت	llm
+word	stewardess	مهماندار / مهماندار هواپیما	llm
+word	jukebox	دستگاه پخش موزیک / جوک‌باکس	llm
+word	oo	اوه	llm
+word	atheist	خداناباور / آتئیست	llm
+word	algae	جلبک / جلبک‌ها	llm
+word	uni	دانشگاه	llm
+name	Pandora	پاندورا	
+word	trojan	تروجان / تروایی	llm
+word	disadvantage	عيب / نقطه ضعف / ضرر	llm
+word	nevermind	بیخیال / مهم نیست / خیالی نیست	llm
+word	headless	بی‌سر	llm
+word	cortex	قشر مغز / پوسته	llm
+word	valium	والیوم	llm
+word	berserk	دیوونه / زنجیری / قاطی	llm
+name	Ritz	ریتز	
+word	flack	پدافند هوایی / انتقاد شدید	llm
+word	adamant	سرسخت / مصمم / یه کلام	llm
+word	distinctly	کاملاً / واضح / به روشنی	llm
+word	doorknob	دستگیره در	llm
+word	ruptured	پاره شده / ترکیده	llm
+word	indoor	سرپوشیده / توخونه‌ای / داخلی	llm
+name	Carmela	کارملا	
+word	residency	اقامت / دوره دستیاری	llm
+word	conveniently	به راحتی / بی‌دردسر / راحت	llm
+word	foil	فویل / خنثی کردن / رو دست زدن	llm
+name	Jaffa	یافا	
+word	troublemaker	دردسرساز / فتنه / شرور	llm
+word	floss	نخ دندون / نخ دندون کشیدن	llm
+word	hap	شانس / بخت / اتفاق	llm
+word	maw	دهن / شکم / گلو	llm
+word	shushing	هیس‌هیس کردن / ساکت کردن	llm
+word	carnage	کشتار / حمام خون / قتل‌عام	llm
+word	rapper	خواننده رپ / رپر	llm
+word	vogue	مد / مد روز / مد بودن	llm
+word	troopers	سربازها / مامورای پلیس / نظامی‌ها	llm
+word	squeaky	جیرجیری / دارای صدای جیرجیر	llm
+word	undertaker	مرده‌شور / مسئول کفن و دفن / گورکن	llm
+word	burrows	سوراخ‌ها / لانه‌ها	llm
+word	retro	قدیمی / رترو / کلاسیک	llm
+name	Cincinnati	سینسیناتی	
+word	mainframe	کامپیوتر مرکزی / مِین‌فریم	llm
+word	sociopath	جامعه‌ستیز / روانی	llm
+word	namely	یعنی / به خصوص / به عبارت دیگه	llm
+word	spraying	اسپری کردن / پاشیدن	llm
+word	craziness	دیوونگی / جنون	llm
+word	ballistic	بالستیک / جوگیر	llm
+word	uncanny	عجیب غریب / مرموز / غیرطبیعی	llm
+word	ebay	تو ای‌بی فروختن / ای‌بی	llm
+word	confederate	هم‌پیمان / متفق	llm
+word	kelvin	کلوین	llm
+word	unethical	غیراخلاقی / خلاف اخلاق	llm
+name	Nai	نای	
+name	Yue	یوئه	
+word	jer	یر	llm
+word	ringtone	زنگ گوشی / صدای زنگ	llm
+word	chronicle	تاریخچه / وقایع‌نگاری / شرح وقایع	llm
+word	trademark	علامت تجاری / برند	llm
+word	trampled	له شده / زیر پا له شده	llm
+word	mules	قاطرها / استرها	llm
+name	Shang	شانگ	
+word	brilliance	درخشش / هوش فوق‌العاده / تلالو	llm
+name	Toledo	تولدو	
+word	viewer	بیننده / تماشاگر	llm
+word	mormon	مورمون	llm
+word	redneck	دهاتی / بی‌کلاس / امل	llm
+word	seatbelt	کمربند ایمنی / کمربند	llm
+word	richter	ریشتر	llm
+word	atone	تاوان دادن / جبران کردن	llm
+word	envoy	فرستاده / نماینده / سفیر	llm
+word	sentiments	احساسات / نظرات / دیدگاه‌ها	llm
+word	improper	نامناسب / ناشایست / غلط	llm
+word	niagara	نیاگارا / سیلاب	llm
+word	highland	ارتفاعات / کوهستانی / سرزمین مرتفع	llm
+word	enlist	ثبت‌نام کردن / داوطلب شدن / اعزام شدن	llm
+word	medically	از نظر پزشکی / پزشکی	llm
+word	chittering	جیک‌جیک / پچ‌پچ	llm
+word	pappy	بابا / باباجون / لهیده	llm
+word	faucet	شیر آب / شیر	llm
+word	gobble	بلعیدن / لمبوندن / سریع خوردن	llm
+word	gibbering	هذیان گفتن / نامفهوم حرف زدن	llm
+word	rican	پورتریکویی	llm
+name	Rica	ریکا	
+word	widespread	گسترده / همه‌گیر / شایع	llm
+word	boutique	بوتیک / فروشگاه	llm
+word	quake	زلزله / تکون / لرزش	llm
+word	ignite	آتیش زدن / روشن کردن / شعله‌ور ساختن	llm
+word	provider	نان‌آور / تامین‌کننده / سرویس‌دهنده	llm
+word	contradict	تناقض داشتن / رد کردن / خلافش رو گفتن	llm
+word	indestructible	غیرقابل‌تخریب / فناناپذیر / نشکن	llm
+word	electrocuted	برق‌گرفته / دچار برق‌گرفتگی	llm
+word	silverware	ظروف نقره / قاشق چنگال	llm
+word	everytime	هر بار / هر وقت که	llm
+word	armory	انبار اسلحه / اسلحه‌خانه	llm
+word	cyclops	سایکلاپس / غول یک‌چشم	llm
+word	auditorium	سالن همایش / تالار کنفرانس / آمفی‌تئاتر	llm
+word	kashmir	کشمیر	llm
+word	inspirational	الهام‌بخش / انگیزشی	llm
+word	doodle	خط‌خطی کردن / نقاشی سرسری	llm
+word	emery	سمباده	llm
+word	honorary	افتخاری	llm
+word	concession	امتیاز / کوتاه آمدن / تخفیف	llm
+word	midway	نیمه‌راه / وسط راه	llm
+word	reload	خشاب عوض کردن / دوباره پر کردن	llm
+word	dormitory	خوابگاه	llm
+word	fluke	شانس / اتفاقی / خوش‌شانسی	llm
+word	nutrition	تغذیه / مواد مغذی	llm
+word	warlock	جادوگر	llm
+word	exploiting	سوءاستفاده کردن / بهره‌برداری	llm
+word	bloated	بادکرده / متورم	llm
+word	proclaim	اعلام کردن / جار زدن / اعلان کردن	llm
+word	choreography	طراحی رقص	llm
+word	patriotism	میهن‌پرستی / وطن‌دوستی	llm
+word	detached	جداشده / بی‌تفاوت / مستقل	llm
+word	fest	جشن / فستیوال / جشنواره	llm
+word	intensely	شدیداً / خیلی زیاد	llm
+word	sprint	دو سرعت / سریع دویدن	llm
+word	endorsement	تایید / پشتیبانی / حمایت	llm
+word	hobo	ولگرد / بی‌آمان / کارتن‌خواب	llm
+word	gauntlet	دستکش آهنی / چالش سخت	llm
+word	inseparable	جدانشدنی / رفیق فاب	llm
+word	chopsticks	چاپستیک / چوبک غذاخوری	llm
+name	Foo	فو	
+word	fiat	حکم / فرمان / فیات	llm
+word	thrusters	پیشران‌ها / موتورهای رانش	llm
+word	tink	جینگ‌جینگ / صدای جینگ	llm
+word	visibility	دید / میدان دید / رؤیت‌پذیری	llm
+word	passionately	با اشتیاق / مشتاقانه / پرشور	llm
+word	wannabe	ادایی / عشقِ شهرت / تازه‌به‌دوران‌رسیده	llm
+word	tiresome	خسته‌کننده / رو اعصاب / ملال‌آور	llm
+word	complexity	پیچیدگی	llm
+word	homicidal	آدم‌کش / قاتل / خطرناک	llm
+word	scolding	سرزنش / دعوا کردن / تشر زدن	llm
+word	prix	پری / جایزه	llm
+word	uninvited	سرزده / ناخوانده / دعوت‌نشده	llm
+word	insider	نفوذی / فرد مطلع / خودی	llm
+word	bondage	اسارت / بندگی / بردگی	llm
+word	taser	شوکر / اسلحه شوک‌دهنده	llm
+word	indifference	بی‌تفاوتی / بی‌اعتنایی	llm
+word	tum	شکم / دل	llm
+word	slang	اصطلاح عامیانه / کوچه بازاری	llm
+word	resistant	مقاوم / سرسخت	llm
+word	copycat	تقلیدکار / اصکی‌کار / مقلد	llm
+name	Wilde	وایلد	
+word	damnation	عذاب الهی / لعنت / تباهی	llm
+word	dodging	جاخالی دادن / طفره رفتن	llm
+word	canopy	سایه‌بان / چتر نجات / سقف	llm
+word	twister	گردباد / پیچنده	llm
+word	reflexes	رِفلکس‌ها / واکنش‌های غیرارادی	llm
+word	extraordinarily	به طور فوق‌العاده‌ای / فوق‌العاده	llm
+word	chunks	تکه‌ها / تیکه‌ها	llm
+name	Shekhar	سیکهار	
+word	obsolete	منسوخ / ازرده‌خارج	llm
+word	agreeable	موافق / قابل قبول	llm
+word	impostor	شیاد / کلاهبردار	llm
+word	lobo	گرگ	llm
+word	maturity	بلوغ / پختگی	llm
+word	sheik	شیخ	llm
+word	brilliantly	درخشان / به طرز درخشانی	llm
+word	surfer	موج‌سوار	llm
+word	selma	سلما	llm
+word	assumptions	فرض‌ها / پیش‌فرض‌ها	llm
+word	capability	قابلیت / توانایی	llm
+word	bridegroom	داماد	llm
+word	mysteriously	به طرز مرموزی / مرموزانه	llm
+word	defective	معیوب / خراب	llm
+word	joss	جاس	llm
+word	tombstone	سسنگ قبر	llm
+word	rach	سگ شکاری	llm
+word	delicacy	لطافت / حساسیت	llm
+word	tumble	سقوط / تلرپ / غلت خوردن	llm
+word	silva	جنگل	llm
+word	speculate	گمانه‌زنی کردن / حدس زدن	llm
+word	sha	ش	llm
+word	stabilize	ثابت کردن / تثبیت کردن	llm
+word	deuce	دو (در ورق یا تاس)	llm
+word	significantly	به طور قابل توجهی / به چشم	llm
+word	sighted	بینا	llm
+word	riddance	خلاص شدن / رفع	llm
+word	picket	پیکت (نوعی بازی ورق)	llm
+word	abc	الفبا / الف تا ی	llm
+word	mecca	مکه / کعبه آمال	llm
+word	pendant	آویز / پلاک	llm
+word	ich	من	llm
+word	heartache	دل‌تنگی / غصه / درد دل	llm
+word	betcha	شک نکن / حتماً	llm
+word	reddy	ردی	llm
+word	pasture	مرتع / چراگاه	llm
+word	horrified	وحشت‌زده / مرعوب	llm
+word	sprained	به‌رگ‌به‌رگ‌شده / پیچ‌خورده	llm
+word	lovebirds	مرغ عشق	llm
+word	rivalry	رقابت	llm
+word	vial	شیشه آزمایشگاهی / بطری کوچک	llm
+word	rv	سفر با ماشین کاروان	llm
+word	talisman	طلسم / حرز	llm
+word	stats	آمارها / مشخصات	llm
+word	intake	ورودی / مکش	llm
+word	takeover	تصاحب / خرید شرکت	llm
+word	scanners	اسکنرها	llm
+word	gareth	گرث	llm
+word	lotte	لچه	llm
+word	rewarding	ارزشمند / پربار	llm
+word	firearm	سلاح گرم / اسلحه	llm
+word	squawks	جیغ‌و‌داد / صدای جیغ	llm
+name	Shepard	شپرد	
+word	superboy	سوپرپسر / پسر استثنایی	llm
+word	infectious	مسری / واگیردار	llm
+word	morrow	فردا / روز بعد	llm
+word	yahoo	یاهو / آدم بی‌سواد و دهاتی	llm
+word	pious	مؤمن / پارسا	llm
+word	quantities	مقادیر / مقدارها	llm
+word	colourful	رنگارنگ / پرجلوه	llm
+word	bribery	رشا و ارتشاء / رشوه	llm
+word	jacuzzi	جکوزی	llm
+word	geological	زمین‌شناسی	llm
+word	crossword	جدول کلمات متقاطع	llm
+word	undead	نامرده / زنده	llm
+word	linger	پرسه زدن / معطل شدن / کش آمدن	llm
+word	roster	فهرست / لیست پرسنل	llm
+word	rebuilding	بازسازی	llm
+word	comms	ارتباطات / بی‌سیم	llm
+word	grinder	دستگاه آسیاب / سابنده	llm
+word	weber	وبر	llm
+word	harem	حرمسرا	llm
+word	proxy	نماینده / پروکسی	llm
+word	mendoza	مندوزا	llm
+word	originated	سرچشمه گرفته / ابداع شده	llm
+word	tracing	ردیابی / کپی‌برداری	llm
+word	wham	بنگ / ضربه محکم	llm
+word	nemo	نیمو	llm
+word	relive	دوباره زندگی کردن / مرور کردن	llm
+word	aggravated	تشدیدشده / وخیم‌شده / عصبانی	llm
+word	downright	کاملاً / راست‌راکی	llm
+word	confessing	اعتراف کردن	llm
+word	paso	پاسو	llm
+word	quaint	عجیب‌وغریب / مکار	llm
+word	magically	به طور جادویی / معجزه‌آسا	llm
+word	cramped	گرفته (عضله) / تنگ	llm
+word	instagram	اینستاگرام	llm
+word	curt	کوتاه و خشک / بی‌ملاحظه	llm
+word	fend	دیو / اهریمن	llm
+word	lux	لوکس	llm
+word	crummy	گند / داغون / آشغال	llm
+word	coil	حلقه / فنر مارپیچ	llm
+word	geronimo	جرونیمو	llm
+word	transmitting	در حال مخابره / در حال ارسال	llm
+name	Manolo	مانولو	
+word	trespass	تجاوز به حریم / ورود غیرمجاز	llm
+word	elegance	ظرافت / شیک‌پوشی	llm
+word	sats	اشباع اکسیژن / سطح اکسیژن	llm
+word	navigator	ناوبری‌کننده / ناوبر	llm
+word	anew	دوباره / از نو	llm
+word	raiders	مهاجمان / غارتگران	llm
+word	spam	اسپم / هرزنامه	llm
+word	teeny	کوچولو / نقلی	llm
+word	scandalous	رسوایی‌آفرین / ننگین	llm
+word	esteem	عزت‌نفس / احترام / ارج	llm
+word	carmine	قرمز سیر / کارمین	llm
+word	givin	دادن / دارن میدن	llm
+word	devi	دوی (ایزدبانوی هندی)	llm
+word	bb	ساچمه‌ای / تفنگ ساچمه‌ای	llm
+word	snails	حلزون‌ها	llm
+word	compose	ساختن / تصنیف کردن / آرام کردن	llm
+word	amidst	در میان / وسطِ	llm
+word	awakening	بیدارگری / بیداری	llm
+word	bop	ضربه آرام / پاپ	llm
+word	hoof	سم اس	llm
+word	timetable	برنامه زمانی / جدول زمان‌بندی	llm
+word	stomping	پا کوبیدن / محکم راه رفتن	llm
+word	judgmental	قضاوت‌گر / عیب‌جو	llm
+word	bagels	نان بگل	llm
+word	nightgown	لباس خواب	llm
+word	demolished	تخریب‌شده / باخاک‌یکسان‌شده	llm
+word	lafayette	ماهی لافایت	llm
+word	calculation	محاسبه / حساب‌کتاب	llm
+word	dreamy	رؤیایی / خیالی	llm
+word	vigilant	هوشیار / مراقب	llm
+word	asgard	آسگارد	llm
+word	companionship	همدمی / مصاحبت	llm
+word	dangling	آویزان / معلق	llm
+word	pic	عکس / تصویر	llm
+word	withholding	دریغ کردن / پنهان کردن	llm
+word	bolivia	بولیوی	llm
+word	demented	مجنون / دیوانه	llm
+word	learner	آموزش‌گیرنده / یادگیرنده	llm
+word	minions	نوچه‌ها / دست‌نشانده‌ها	llm
+word	toro	تورو	llm
+name	Sandro	ساندرو	
+word	fda	سازمان غذا و دارو	llm
+word	overreacted	واکنش بیش از حد نشان داد	llm
+word	contradiction	تناقض / تضاد	llm
+word	rev	گاز دادن / بالا بردن دور موتور	llm
+word	puny	ضعیف و نحیف / ریزه‌میزه	llm
+word	insolence	گستاخی / پررویی	llm
+word	fm	اف‌ام	llm
+word	concede	اعتراف کردن / تن دادن به	llm
+word	hierarchy	سلسله‌مراتب	llm
+word	remnants	بقایا / ته ‌مانده	llm
+word	detectors	ردیاب‌ها / حسگرها	llm
+word	sever	قطع کردن / جدا کردن	llm
+word	nachos	ناچوز	llm
+name	Jens	ینس	
+word	munitions	تجهیزات جنگی / مهمات	llm
+word	emerges	پدیدار میشه / بیرون میاد	llm
+word	chilli	فلفل چیلی	llm
+word	hotline	خط تلفن مستقیم / خط اضطراری	llm
+word	seduction	فریفتن / اغوا	llm
+word	hazardous	خطرناک	llm
+word	taelon	تائلون	llm
+name	Pancho	پانچو	
+word	asteroids	سیارک‌ها	llm
+word	meatloaf	گوشت قلقلی قالبی / متلوف	llm
+word	boobies	مرغ‌های دریایی پابرهنه	llm
+word	collide	تصادف کردن / برخورد کردن	llm
+word	porky	چاقالو / خوک‌مانند	llm
+word	coulda	می‌تونست	llm
+word	sheltered	در پناه / محافظت‌شده	llm
+word	revoked	لغو شده / باطل‌شده	llm
+word	variation	تنوع / تغییر	llm
+word	asa	آسا	llm
+word	undertake	به عهده گرفتن / تقبل کردن	llm
+word	stellar	ستاره‌ای / فوق‌العاده	llm
+word	dud	جنس خراب / آدم به درد نخور	llm
+word	isles	جزایر	llm
+word	elmer	راهنما / مربی	llm
+word	latitude	عرض جغرافیایی	llm
+word	crucify	به صلیب کشیدن	llm
+word	sledge	پتک سنگین	llm
+word	blurred	تار / محو	llm
+word	spatter	پاشیدن / ترشح کردن	llm
+word	filet	فیله	llm
+word	lexx	لکس	llm
+word	locally	محلی / در این ناحیه	llm
+word	consistently	به طور مداوم / پیوسته	llm
+word	synchronized	همگام‌سازی‌شده / هماهنگ	llm
+word	tres	ترس	llm
+word	thrashed	کتک مفصل خورد	llm
+word	ingenuity	ابتکار / ذکاوت	llm
+word	visualize	تجسم کردن / تصور کردن	llm
+word	juggling	ژانگولر بازی / شعبده‌بازی	llm
+word	hypnotized	هیپنوتیزم‌شده	llm
+word	marseilles	مارسی	llm
+word	bedford	بدفورد	llm
+word	uphill	سربالا / در جهت سرسربالایی	llm
+name	Claudio	کلودیو	
+word	ravine	دره تنگ / دره باریک	llm
+word	prolonged	طولانی‌شده / طول‌یافته	llm
+word	baloney	کالباس بلونیا / حرف مفت	llm
+word	sweatshirt	سویشرت	llm
+word	nutcase	روانی / آدم دیوانه	llm
+word	developer	توسعه‌دهنده / برنامه‌نویس	llm
+word	quebec	کبک	llm
+word	unni	اونّی	llm
+word	pokémon	پوکمون	llm
+word	hype	هیاهو / تبلیغات اغراق‌آمیز	llm
+word	shackles	پابندها / غل و زنجیر	llm
+word	housework	کارهای خانه	llm
+word	mami	مامان / مامی	llm
+word	snort	فین‌فین کردن / خرناس کشیدن	llm
+word	kiev	مرغ کی‌یف	llm
+word	ghostly	شبح‌وار / روحی	llm
+word	dubious	مشکوک / تردیدآمیز	llm
+word	mstoll	استول	llm
+word	bubbly	پر از حباب / گازدار	llm
+word	jacky	جکی	llm
+word	follower	پیرو / دنبال‌کننده	llm
+word	sup	جرعه جرعه نوشیدن / چشیدن	llm
+word	consuming	مصرف‌کننده / فراگیر	llm
+word	neighboring	همسایه / مجاور	llm
+word	titty	سینه / پستان	llm
+word	dual	دوجانبه / دوگانه	llm
+word	bitchy	بدجنس / غرغرو	llm
+word	nicotine	نیکوتین	llm
+word	boop	بوق زدن / صدای بوت	llm
+word	tremendously	به شدت / فوق‌العاده	llm
+word	madhouse	تیمارستان / جای شلوغ و پلوغ	llm
+word	hearse	نعش‌کش	llm
+word	snickering	پوزخند زدن / زیر لب خندیدن	llm
+word	humankind	نوع بشر / انسان‌ها	llm
+word	partisans	پارتیزان‌ها / هواداران متعصب	llm
+word	recollection	خاطره / به یاد آوردن	llm
+word	holdup	سرقت مسلحانه / معطلی	llm
+word	martyrs	شهدا / جان‌باختگان	llm
+word	baldy	کچل / طاس	llm
+word	supporter	حامی / طرفدار	llm
+word	fundamentally	اساساً / ریشه‌ای	llm
+word	exclude	بیرون گذاشتن / محروم کردن	llm
+word	traveller	مسافر	llm
+name	Ichi	ایچی	
+word	vp	معاون	llm
+word	unravel	باز کردن / گره گشودن	llm
+word	stabilized	ثابت‌شده / پایدارشده	llm
+word	banter	بگو مگو / شوخی‌‌های کلامی	llm
+word	consecutive	متوالی / پشت سر هم	llm
+word	untouchable	مصون / دست‌نخورده	llm
+word	señorita	خانم / دخترخانم	llm
+word	pesetas	پزتا	llm
+word	embark	سوار شدن / راه افتادن	llm
+word	quad	حیاط زندان / محوطه	llm
+word	sellers	فروشندگان / فروشنده‌ها	llm
+word	fatter	چاق‌تر	llm
+word	soaring	اوج‌گیرنده / در حال اوج	llm
+word	résumé	رزومه / سابقه کار	llm
+word	tyrone	تایران	llm
+word	vamos	بریم	llm
+word	charmer	دلبری‌کننده / جذاب	llm
+word	aligned	هم‌راستا / مرتب‌شده	llm
+word	gnome	کوتوله باغی / جن	llm
+word	paddles	پاروها	llm
+word	laddie	پسرجون / پسربچه	llm
+word	blitz	بمباران ناگهانی / حمله برق‌آسا	llm
+word	dole	مقرری / اعانه	llm
+word	mildly	تا حدی / ملایم	llm
+word	reflecting	بازتاب‌دهنده / منعکس‌کننده	llm
+word	cylons	سایلون‌ها	llm
+word	boldly	باجرات / شجاعانه	llm
+word	vocation	رسالت / شغل حرفه‌ای	llm
+word	infidelity	خیانت	llm
+word	nugget	تکه / کلوخه / ناگت	llm
+name	Aki	آکی	
+word	dialysis	دیالیز	llm
+word	wharf	اسکله	llm
+word	recipient	دریافت‌کننده / گیرنده	llm
+word	atta	اینه که / همینه	llm
+word	beetles	سوسک‌ها	llm
+word	puttin	گذاشتن	llm
+word	complication	پیچیدگی / دردسر	llm
+word	hemorrhage	خونریزی داخلی / هموراژی	llm
+word	reconstruct	بازسازی کردن	llm
+word	anesthetic	داروی بی‌حسی / بی‌حس‌کننده	llm
+word	consort	همسر شاه یا ملکه	llm
+word	revived	احیاشده / به هوش آمده	llm
+word	unorthodox	غیرمتعارف / سنت‌شکن	llm
+word	slop	لباس گشاد / مندرس	llm
+word	meticulous	موکد جزئیات / خیلی دقیق	llm
+word	seagull	مرغ دریایی	llm
+word	forthcoming	در راه / به زودی	llm
+word	manually	دستی / با دست	llm
+word	attila	آتیلا	llm
+word	cranberry	قره‌قاط	llm
+word	persist	پافشاری کردن / اصرار کردن	llm
+word	puffy	پف‌کرده / ورم‌کرده	llm
+word	swiped	قاپیده شده / کش رفته	llm
+word	startle	پریدن از روی ترس / رم کردن	llm
+word	wingman	مرد بال / همراه پرواز	llm
+word	daffy	دیوانه‌وار / خل‌وچل	llm
+word	erect	راست‌قامت / سیخ	llm
+word	mutually	متقابلاً / دوطرفه	llm
+word	roadside	کنار جاده	llm
+word	prodigy	نابغه / معجزه	llm
+word	governess	سرپرست بچه / معلم خصوصی خانگی	llm
+word	canine	سگ‌سان / مربوط به سگ	llm
+word	lifeline	طناب نجات	llm
+word	hors	پیش‌غذا	llm
+word	brighten	روشن‌تر کردن / درخشان کردن	llm
+word	optical	نوری / اپتیکی	llm
+word	lug	کشیدن / با زحمت حمل کردن	llm
+word	lag	تاخیر / افت سرعت	llm
+word	hark	گوش دادن / شنیدن	llm
+word	hopelessly	به طرز ناامیدانه‌ای	llm
+word	bouncy	بشاش / فنری	llm
+word	bueno	خوب	llm
+word	kimchi	کیمچی	llm
+word	jong	جونگ	llm
+name	Moretti	مورتی	
+word	slaughterhouse	کشتارگاه	llm
+word	shilling	شیلینگ	llm
+word	overslept	خواب ماندن	llm
+word	grinning	پوزخند زنان / دندان‌نما خندان	llm
+word	yuen	یون	llm
+word	billings	صورتحساب‌ها	llm
+word	selfishness	خودخواهی	llm
+word	unloading	در حال تخلیه بار	llm
+word	mets	متس	llm
+word	eviction	تخلّیه ملک / بیرون راندن	llm
+word	rog	راگ	llm
+word	bae	بی‌آئی‌ئی	llm
+word	manhunt	تعقیب گسترده / آدم‌شکار	llm
+word	dodo	پرنده دودو	llm
+name	Munna	مونا	
+word	riviera	ریویرا	llm
+word	millimeter	میلی‌متر	llm
+word	wield	به دست گرفتن / به کار بردن	llm
+word	detachment	جدایی / دلبستگی‌زدایی	llm
+word	mps	ام‌پی‌اس	llm
+word	legions	لژیون‌ها / لشکران	llm
+word	hooper	قوی هوپر	llm
+name	Crabtree	کرب‌تری	
+word	fragrant	خوشبو / معطر	llm
+word	delaware	دلاور	llm
+word	hurley	چوب هورلی	llm
+word	faction	حزب / دسته / جناح	llm
+word	ive	من هستم	llm
+word	sleepwalking	راه رفتن در خواب	llm
+word	hairstyle	مدل مو	llm
+word	cryin	گریه	llm
+word	synchro	همگام‌سازی / هماهنگ	llm
+word	spotless	برق‌نزده / کاملاً پاکیزه	llm
+word	sobriety	هوشیاری / پاکی از مستی	llm
+word	beka	بکا	llm
+word	gulp	قورت / جرعه	llm
+word	intensifies	تشدید می‌کند / شدیدتر می‌کند	llm
+word	heirloom	یادگاری / میراث خانوادگی	llm
+word	merrily	با شادی / شادمانه	llm
+word	unified	متحد / یکپارچه	llm
+word	aesthetic	زیبایی‌شناختی	llm
+word	swarming	گله‌گله / هجوم‌آور	llm
+word	campers	کمپ‌کننده‌ها / چادرنشین‌ها	llm
+word	priestess	کاهنه / راهبه	llm
+word	entertainer	سرگرم‌کننده / هنرمند	llm
+word	whirl	چرخش سریع / گردباد	llm
+word	aspen	صنوبر لرزان	llm
+word	pia	نرم‌شامه	llm
+word	ipad	آی‌پد	llm
+word	devastation	ویرانی / خرابی	llm
+word	lumpy	تکه‌تکه / ناهموار / گلوله‌گلوله	llm
+word	podium	ریبون / تریبون	llm
+word	discreetly	با احتیاط / بی‌سروصدا / پنهانی	llm
+word	chunky	تکه‌تکه / درشت و توپر	llm
+name	Cj	سی‌جی	
+word	discredit	بدنام کردن / بی‌اعتبار کردن	llm
+word	ajax	اینجا / نزدیک	llm
+word	pawnee	گروگان / در رهن	llm
+word	compel	مجبور کردن / واداشتن	llm
+word	midtown	مرکز شهر / بخش میانی شهر	llm
+word	ottoman	پاف / مبل بدون پشتی	llm
+word	mano	سنگ سایش	llm
+name	Makoto	ماکوتو	
+word	gibbons	گیبون / نوعی میمون	llm
+word	ru	روسی	llm
+word	pretzels	چوب‌شور	llm
+word	yumi	کمان ژاپنی	llm
+word	visitation	بازدید / ملاقات	llm
+name	Lavon	لاوون	
+word	commute	رفت‌وآمد کردن / تخفیف دادن مجازات	llm
+word	stutters	لکنت داشتن / تپق زدن	llm
+word	wholly	کاملاً / سراسر	llm
+word	checkbook	دسته چک	llm
+word	stronghold	دژ / پناهگاه امن	llm
+word	specialize	تخصص پیدا کردن / مختص کردن	llm
+word	mould	قالب	llm
+word	revival	احیا / بازگشت	llm
+word	compulsive	وسواسی / غیرقابل‌کنترل	llm
+word	parisian	پاریسی	llm
+word	shui	فنگ‌شویی	llm
+word	cubic	مکعبی	llm
+word	yogi	یوگی	llm
+word	seasonal	فصلی / موسمی	llm
+word	restart	راه‌اندازی مجدد / شروع دوباره	llm
+word	kryptonite	کریپتونایت	llm
+word	proverb	ضرب‌المثل	llm
+word	airlock	دریچه هوا / محفظه هوا	llm
+word	medicinal	دارویی / درمانی	llm
+word	depraved	فاسد / تباه‌شده	llm
+word	mimicking	تقلید کردن / مسخره کردن	llm
+word	heathen	کافر / بت‌پرست	llm
+word	urgh	اه! / ای وای! (نفرت)	llm
+word	addictive	اعتیادآور	llm
+word	heartbreaking	جگرسوز / دردناک	llm
+word	outward	بیرونی / رو به بیرون	llm
+word	rambling	پرسه زدن / پیاده‌روی تفریحی	llm
+word	conservatory	هنرستان / گلخانه	llm
+word	horsemen	سوارکاران	llm
+word	clarissa	کلاریس	llm
+word	frisbee	فریس‌بی / بشقاب پرنده بازی	llm
+word	momo	مومو / نوعی پیراشکی	llm
+word	diminished	کاهش‌یافته / کوچک‌شده	llm
+word	stoked	هیجان‌زده / شارژ شده	llm
+word	councilor	عضو شورا	llm
+word	oww	آخ! / اوه!	llm
+word	starr	سند بدهی	llm
+word	appliances	لوازم خانگی / تجهیزات	llm
+word	conspicuous	توجه‌برانگیز / آشکار	llm
+word	gloom	تاریکی / دلتنگی / غم	llm
+word	muy	خیلی	llm
+word	handcuff	دستبند (فلزی)	llm
+word	crusaders	جنگجویان جنگ‌های صلیبی	llm
+word	shep	سار	llm
+word	soprano	سوپرانو	llm
+word	frightful	ترسناک / وحشتناک	llm
+word	omelette	املت	llm
+word	polka	رقص پولکا	llm
+word	ordinarily	معمولاً / طبق روال	llm
+word	travers	آن طرف / عرضی	llm
+word	cipher	رمز / صفر / رقم	llm
+word	tonnes	تن	llm
+word	bolo	قمه / کارد بزرگ	llm
+word	chou	نان خامه‌ای / شیرینی شو	llm
+word	denounce	محکوم کردن / افشا کردن	llm
+word	impersonating	خود را به جای دیگری جا زدن	llm
+word	taxpayers	مالیات‌دهندگان	llm
+word	perceptive	نکته‌سنج / زیرک / باهوش	llm
+word	hugely	به شدت / به میزان زیاد	llm
+word	lowering	پایین آوردن / افت	llm
+word	affidavit	سوگندنامه / استشهادیه	llm
+word	premeditated	از پیش برنامه‌ریزی‌شده	llm
+word	paloma	کوکتل پالوما	llm
+word	shipyard	کشتی‌سازی	llm
+word	gloss	برق / جلا / لایه براق	llm
+word	phoney	تقلبی / قلابی	llm
+word	mannequin	مانکن / آدمک	llm
+word	toyota	تویوتا	llm
+word	bren	سوزاندن / آتش زدن	llm
+word	nooo	نــــــــه!	llm
+word	papal	پاپ‌وار / مربوط به پاپ	llm
+word	yorker	توپ یورکر (کریکت)	llm
+word	yearn	اشتیاق داشتن / دلتنگ بودن	llm
+word	bel	بل (واحد صدا)	llm
+word	fluent	روان / مسلط	llm
+word	minivan	ماشین ون کوچک	llm
+word	lister	فهرست‌کننده	llm
+word	takeout	غذای بیرون‌بر	llm
+word	ahjussi	آجوشی / مرد میانسال کره‌ای	llm
+word	hillbilly	روستایی کوهستانی / آدم ساده‌لوح	llm
+word	generating	تولید کردن / به وجود آوردن	llm
+word	unofficial	غیررسمی	llm
+word	renovation	بازسازی / نوسازی	llm
+word	misled	گمراه شده	llm
+word	pastures	مرتع / چراگاه	llm
+word	clogged	گرفته / مسدود / کفش چوبی	llm
+word	lax	ماهی آزاد	llm
+word	clank	خوردوخمیر / صدای برخورد فلز	llm
+word	mow	چمن زدن / گندم زدن	llm
+word	whiskers	دوغاله / ریش	llm
+word	tourism	توریسم / گردشگری	llm
+word	rebirth	تولد دوباره / تجدد	llm
+word	predicament	شرایط / موقعیت	llm
+word	patriots	وطن پرست / میهن دوست	llm
+word	hounds	سگ شکاری / سگ هانت	llm
+word	malicious	بدخواه / شرور	llm
+word	psyche	روح / روان	llm
+word	honda	حلقه / گره	llm
+word	florist	فروشنده گل	llm
+word	unthinkable	غیرقابل باور	llm
+word	frail	ضعیف / شکننده	llm
+word	planetary	سیاره ای / سیستمی	llm
+word	hitched	کشیده شدن / گیر کردن	llm
+word	flair	استعداد / شیفتگی	llm
+word	heavyweight	وزن سنگین / سنگین وزن	llm
+word	diplomacy	دیپلماسی	llm
+word	nutty	دارا گردو / آجیلی	llm
+word	extravagant	اسراف آمیز / پر زرق و برق	llm
+word	skeptical	شکاک	llm
+word	ideology	ایدئولوژی / باور	llm
+word	chainsaw	اره زنجیری	llm
+word	prudent	محتاط / حساب شده	llm
+word	cutler	سازنده چاقو	llm
+word	laundering	پولشویی	llm
+word	succession	جانشینی / پیروزی	llm
+word	structural	ساختاری	llm
+word	atmospheric	جویبار / اتمسفر	llm
+word	administer	اداره کردن / توزیع کردن	llm
+word	pinocchio	دروغگو	llm
+word	individually	به صورت جداگانه / شخصاً	llm
+word	flask	فلاسک / بطری	llm
+word	swain	پسر جوان / خدمتکار	llm
+word	burgess	شهروند / اهالی شهر	llm
+word	booster	افزایش دهنده / تقویت کننده	llm
+word	erratic	نا منظم / غیر قابل پیش بینی	llm
+word	undergo	تجربه کردن / گذروندن	llm
+word	bearded	دارا ریش	llm
+word	salami	سالامی	llm
+word	downfall	سقوط / فروپاشی	llm
+word	domination	سلطه / برتری	llm
+word	arthritis	آرتروز	llm
+word	refusal	رد کردن / انکار	llm
+word	juvie	زندان نوجوانان	llm
+word	volatile	فراروینده / ناپایدار	llm
+word	performers	هنرمند / اجرا کننده	llm
+word	seaman	ملوان	llm
+word	sputtering	پاشیدن / پراکندگی	llm
+word	sled	سورتمه / اسکلت	llm
+word	mortality	مرگ و میر / فنا	llm
+word	beseech	تقاضا کردن / التماس کردن	llm
+word	miscarriage	سقط جنین / شکست	llm
+word	racer	رقبا / مسابقه دهنده	llm
+word	hoop	حلقه / طوق	llm
+word	dojo	دوجو / سالن ورزش	llm
+word	unfamiliar	ناآشنا / غریبه	llm
+word	slab	تخته / پلاک	llm
+word	monarchy	پادشاهی	llm
+word	philosophical	فلسفی	llm
+word	soften	نرم کردن	llm
+word	herpes	هرپس	llm
+word	foggy	مه آلود / مبهم	llm
+word	specialized	متخصص	llm
+word	reins	لگام / رین	llm
+word	duet	دوئت	llm
+word	beginner	مبتدی / تازه کار	llm
+word	fascination	جذابیت / وسواس	llm
+word	elect	منتخب	llm
+word	collier	زغالچی	llm
+word	evaluate	ارزیابی کردن / سنجیدن	llm
+word	microscopic	میکروسکوپی	llm
+word	hearty	صمیمی / گرم	llm
+word	photographic	در حال پایین آمدن	llm
+word	stakeout	دیده بانی / کمین	llm
+word	submission	تسلیم / ارسال	llm
+word	ointment	پماد	llm
+word	hr	منابع انسانی	llm
+word	actively	فعالانه	llm
+word	mortuary	مراسم خاکسپاری / جنازه	llm
+word	serenity	آرامش / سکوت	llm
+word	assurance	اطمینان / تضمین	llm
+word	zapping	صاعقه / برق	llm
+word	bossy	دستوری / خودبین	llm
+word	commentary	توضیحات / تحلیل	llm
+word	waffle	وافل	llm
+word	unnoticed	نادیده گرفته شده	llm
+word	onward	به جلو / رو به جلو	llm
+word	cleanup	پاکسازی / تمیزکاری	llm
+word	plow	اره کشیدن / شخم زدن	llm
+word	deluxe	لوکس / درجه یک	llm
+word	aft	عقب / پشت	llm
+word	neurotic	عصبی / وسواسی	llm
+word	tanker	نفتکش / تانکر	llm
+word	bio	بیو / معرفی	llm
+word	rosen	گل رز	llm
+word	snowman	بچه برفی	llm
+word	transactions	تراکنش / معامله	llm
+word	remington	رمینگتون	llm
+word	fiesta	جشن محلی / فستا	llm
+word	sweetly	با طعم شیرین / با عشوه	llm
+word	jie	جی	llm
+word	lashes	ضربه شلاق / شلاق	llm
+word	illicit	غیرقانونی / قاچاق	llm
+word	degrading	تحقیرآمیز / خفت‌بار	llm
+word	similarly	به همین ترتیب / به شکل مشابه	llm
+word	raffle	قرعه‌کشی	llm
+word	gs	جی	llm
+word	delphine	دلفین‌وار	llm
+word	stasis	ایستایی / سکون	llm
+word	dicky	مشکوک / ناجور	llm
+word	nobleman	اشراف‌زاده / نجیب‌زاده	llm
+word	fuji	ابریشم فوجی	llm
+word	momentarily	لحظه‌ای / برای لحظه‌ای	llm
+word	slender	باریک / لاغر	llm
+word	implicated	دست‌داشته / متهم / پای‌بند	llm
+word	maverick	یاغی / خودسر	llm
+word	contraption	دستگاه قراضه / وسیله‌ی عجیب‌وغریب	llm
+word	dancin	دارم می‌رقصم / رقص	llm
+word	fester	چرک کردن / عفونت کردن	llm
+word	stairway	راه‌پله	llm
+word	flake	تکه‌تکه / پوسته‌پوسته / آدم شل و ول	llm
+word	cubicle	اتاقک / باکسی	llm
+word	harrington	کاپشن هرینگتون	llm
+word	rainer	باران‌ساز	llm
+word	indispensable	ضروری / واجب	llm
+word	trivia	اطلاعات پیش‌پاافتاده / چیزهای بی‌اهمیت	llm
+word	alderman	عضو شورای شهر	llm
+word	bickering	بگو مگو / دعوای سرسری	llm
+word	bruv	داداش / مشتی	llm
+word	kimura	کیمورا	llm
+word	entourage	محافظان / همراهان	llm
+word	pretzel	پرتزل / چوب‌شور گرهی	llm
+word	hickey	مک‌مِک / کبودی گردن	llm
+word	conspired	توطئه کردند / دسیسه چیدند	llm
+word	thaw	یخ‌زدگی باز شدن / آب شدن	llm
+word	unexplained	توجیه‌نشده / نامعلوم	llm
+word	acquisition	خرید / تصاحب	llm
+word	unholy	شیطانی / نامقدس	llm
+word	keypad	صفحه کلید / کیپد	llm
+word	imposter	شیاد / متقلب / نفوذی	llm
+word	conceited	مغرور / خودپسند	llm
+name	Hewes	هیوس	
+word	pubic	عانه / شرمگاهی	llm
+word	infernal	جهنمی / لعنتی	llm
+word	defiant	سرکش / گستاخ	llm
+word	correctional	اصلاحی و تربیتی / زندان‌بانی	llm
+word	insanely	به طرز دیوانه‌واری / به شدت	llm
+word	finder	پیداکننده / یابنده	llm
+word	dividing	تقسیم‌کننده / مرز	llm
+word	huff	قهر / پف‌کرده از خشم	llm
+word	lyin	دارم دروغ می‌گم / دروغ گفتن	llm
+word	naught	هیچ / پوچ	llm
+word	merle	توکا سیاه	llm
+word	gauze	گاز / پارچه‌ی توری نازک	llm
+word	dredge	لایروبی کردن / بیرون کشیدن	llm
+word	rabble	اوباش / داد و بیداد کردن	llm
+word	vaginal	واژنی	llm
+word	corral	آغل / حصار دام	llm
+word	augustine	آگوستینی	llm
+word	ditto	همچنین / عیناً همین طور	llm
+word	likelihood	احتمال	llm
+word	archaeological	باستان‌شناسی	llm
+word	coastline	خط ساحلی	llm
+word	não	نه	llm
+word	nestor	نستور / ریش‌سفید	llm
+name	Javi	خاوی	
+word	rigor	سختی / موشکافی	llm
+word	misconduct	تخلف / رفتار نادرست	llm
+word	lucid	روشن / واضح / هشیار	llm
+word	dolan	دولان	llm
+word	imagery	تصویرسازی / تصاویر	llm
+word	masturbating	دارم جق می‌زنم / خودارضایی	llm
+word	glare	نور خیره‌کننده / خیره نگاه کردن	llm
+word	hanuman	هانومان	llm
+word	watchin	دارم نگاه می‌کنم / تماشا	llm
+word	exceeded	فراتر رفت / بیشتر بود	llm
+word	aston	استون	llm
+word	flaps	لبه‌ها / پره‌ها	llm
+word	sculptures	مجسمه‌ها	llm
+word	accompanying	همراه / ضمیمه	llm
+word	sami	سامی	llm
+word	invoice	فاکتور / صورت‌حساب	llm
+word	mime	پانتومیم / میم	llm
+word	diverted	منحرف شده / تغییر مسیر داده	llm
+word	tilly	تیلی / ابلغ	llm
+word	shiv	چاقوی دست‌ساز / تیغ موکت‌بری	llm
+word	domino	دومینو	llm
+name	Ephram	افرام	
+word	upgraded	ارتقایافته / بهبودیافته	llm
+word	inserted	تعبیه شده / وارد شده	llm
+word	oop	شیءگرا	llm
+word	gunmen	مردان مسلح / افراد مسلح	llm
+word	unprotected	محافظت‌نشده / بی‌دفاع	llm
+word	roper	طناب‌ساز / گیرانداز	llm
+word	chimps	کاکاسیاه / آدم سیاه‌پوست	llm
+word	rejoin	پیوستن دوباره / ملحق شدن	llm
+word	cordon	نوار افتخار / کمربند محاصره	llm
+word	suitor	خواستگار	llm
+word	emir	امیر	llm
+word	arouse	تحریک کردن / برانگاختن	llm
+word	travellers	مسافران / گردشگران	llm
+word	monumental	بزرگ / عظیم‌المنش	llm
+word	unwind	باز کردن / ریلکس کردن	llm
+word	supervised	نظارت‌شده	llm
+word	drinkin	دارم می‌نوشم / نوشیدن	llm
+word	devout	مؤمن / متدین	llm
+word	trilling	تریل / ریزه‌کاری صوتی	llm
+word	medina	مدینه / بخش قدیمی شهر	llm
+word	paved	سنگ‌فرش‌شده	llm
+word	waterfront	اسکله / ساحل	llm
+name	Perrine	پرین	
+word	unmarked	بدون علامت / ناشناس	llm
+word	tenure	تصدی / دوره خدمت / رسمی بودن	llm
+word	seein	دارم می‌بینم / دیدن	llm
+word	abundant	فراوان / زیاد	llm
+word	knicks	شلوارک / نیکرز	llm
+word	miraculously	به طرز معجزه‌آسایی	llm
+word	char	ذغالی کردن / سیاه‌کردن / سوخته‌کردن	llm
+word	jamaican	جامائیکایی	llm
+word	dismantle	باز کردن / پیاده کردن / قطعه‌قطعه کردن	llm
+word	lingering	کش‌دار / ماندگار / طولانی	llm
+word	rachael	ساندویچ ریچل	llm
+word	claustrophobic	تنگناسی / ترس از فضای بسته	llm
+word	hick	دهاتی / نیمچه / امل	llm
+word	barack	باراک	llm
+word	chivalry	سواره‌نظام	llm
+word	meena	مینا	llm
+word	bonkers	خل‌وضل / دیوونه / خفن	llm
+word	teammate	هم‌تیمی / هم‌گروهی	llm
+word	lager	آبجو	llm
+word	incarcerated	زندانی‌شده / حبس‌شده	llm
+word	stylist	استایلیست / طراح استایل / پیرایشگر	llm
+word	novice	تازه کار / مبتدی / کارآموز	llm
+word	bloodthirsty	خون‌خوار / خون‌ریز / جانی	llm
+word	nightcap	کلاه خواب	llm
+word	entries	ورودی‌ها / ثبت‌ها	llm
+word	chants	ذکرها / سرودها / وردها	llm
+word	viceroy	نایب‌السلطنه	llm
+word	communal	اشتراکی / عمومی / دسته‌جمعی	llm
+word	pu	پی‌وی	llm
+word	hemorrhaging	خونریزی شدید	llm
+word	springtime	فصل بهار / بهاران	llm
+word	avi	آوی	llm
+word	ballpark	استادیوم بیسبال / ورزشگاه / تخمین تقریبی	llm
+word	plagued	طاعون‌زده / بلازده / گرفتار	llm
+word	consistency	ثبات / پایداری / غلظت	llm
+word	untraceable	ردناپذیر / ردنشدنی / غیرقابل ردیابی	llm
+word	relativity	نسبیت	llm
+word	grazing	چرای دام / ساییدن / خراش برداشتن	llm
+word	recharge	شارژ مجدد / دوباره شارژ کردن	llm
+word	ahhhh	آه... / اوه...	llm
+word	polluted	آلوده	llm
+name	Karthik	کارتیک	
+word	drivin	دارم رانندگی می‌کنم / رانندگی	llm
+word	smoky	دودی / پر از دود	llm
+word	revered	محترم / مقتدر / ارج‌نهاده	llm
+word	aman	آمان	llm
+word	nandu	ریان	llm
+name	Vittorio	ویتوریو	
+word	bloodbath	کشتار جمعی / حمام خون / خون‌ریزی	llm
+word	mulligan	فرصت دوباره / شانس مجدد	llm
+word	cbi	سی‌بی‌آی	llm
+word	repercussions	عواقب / پیامدها / بازتاب‌ها	llm
+word	krang	پاره‌های پیه نهنگ	llm
+word	bub	رفیق / داداش	llm
+word	mme	مادام	llm
+word	rhetorical	خطابی / تشریفاتی / لفاظانه	llm
+word	unsettling	نگران‌کننده / ناآرام‌کننده / آزاردهنده	llm
+word	wacko	دیوونه / خل‌وضل / عجیب‌وغریب	llm
+word	famished	از گرسنگی تلف‌شده / بسیار گرسنه	llm
+word	distortion	تحریف / اعوجاج / به هم ریختگی	llm
+word	reunite	دوباره دور هم جمع شدن / متحد شدن	llm
+word	chinaman	چینی‌فروش	llm
+name	Starsky	استارکی	
+word	tock	تیک‌تاک / صدای ساعت	llm
+word	lapse	خطا / لغزش / وقفه	llm
+word	gayle	بیماری گیل	llm
+word	unloaded	تخلیه شده / بار خالی‌کرده	llm
+word	trendy	مد روز / ترند / به روز	llm
+word	sears	پژمرده / خشکیده	llm
+word	conspiring	توطئه‌چینی / توطئه کردن / نقشه کشیدن	llm
+word	sadist	سادیست / آزارگر جنسی یا روانی	llm
+word	seminary	حوزه علمیه / دانشکده الهیات	llm
+word	sculpting	مجسمه‌سازی / تراشیدن	llm
+word	condescending	از بالا به پایین نگاه کردن / تکبرآمیز / منت گذاشتن	llm
+word	moonshine	مهتاب / عرق دست‌ساز / خیالبافی	llm
+word	incurable	علاج‌ناپذیر / درمان‌ناپذیر	llm
+word	wholesome	مفید / سالم / پربرکت	llm
+word	thunderbird	مرغ طوفان / تاندربرد	llm
+word	frigid	یخ‌زده / سرد / بی‌عاطفه	llm
+word	ese	داداش / رفیق / داش‌مشتی	llm
+word	summertime	فصل تابستان / تابستان	llm
+word	skype	اسکایپ کردن / تماس اسکایپی	llm
+word	bikers	موتورسواران	llm
+word	missionaries	مبلغان مذهبی / مبلغان	llm
+word	lacrosse	لاکراس	llm
+word	rarity	کمیابی / نادری	llm
+word	brood	جوجه‌ها / بچه‌ها / در فکر فرو رفتن	llm
+word	creamy	خامه‌ای / کرمی	llm
+word	weenie	سوسول / آدم بی‌عرضه / سوسیس	llm
+word	eggman	تخم‌مرغ‌فروش	llm
+word	supergirl	سوپرگرل / دختر خارق‌العاده	llm
+word	roadblocks	راه‌بندان‌ها / موانع جاده‌ای	llm
+name	Lennie	لنی	
+word	seductive	وسوسه‌انگیز / اغواگر / جذاب	llm
+word	annoys	اذیت می‌کند / آزار می‌دهد / کلافه می‌کند	llm
+name	Tintin	تن‌تن	
+word	dimensional	بعدی / ابعادی	llm
+word	reverence	تکریم / احترام عمیق / ستایش	llm
+word	lavatory	دستشویی / توالت / روشویی	llm
+word	cabbie	تاکسی‌ران / راننده تاکسی	llm
+word	extinguisher	خاموش‌کننده / کپسول آتش‌نشانی	llm
+name	Vader	ویدر	
+word	madagascar	ماداگاسکاری	llm
+word	cadaver	جنازه / لاشه / جسد	llm
+word	fluff	پرز / کرک / پف‌کی	llm
+word	bewitched	سحرشده / جادو شده / طلسم‌شده	llm
+word	cannonball	گلوله توپ	llm
+word	sidelines	خطوط کناری / حاشیه	llm
+word	aqua	آب / رنگ آبی مایل به سبز	llm
+word	quitter	بُرخورده / ول‌کننده / تسلیم‌شونده	llm
+word	pulitzer	پولیتزر	llm
+word	trucker	راننده کامیون / آدم کثیف	llm
+word	clinks	صدای به هم خوردن استکان یا فلز	llm
+word	tau	تا (حرف یونانی)	llm
+word	overtake	سبقت گرفتن / جلو زدن	llm
+word	cultured	فرهنگ‌یافته / بافرهنگ / متمدن	llm
+word	magnets	آهن‌رباها	llm
+word	cartridge	فشنگ / خشاب / کارتریج	llm
+word	nuggets	تکه‌ها / قطعات کوچک / ناگت	llm
+word	shanti	شانتی / صلح و آرامش	llm
+word	soothe	آرام کردن / تسکین دادن / مرهم گذاشتن	llm
+word	gazette	روزنامه رسمی / روزنامه / بولتن	llm
+word	unhappiness	ناشادمانی / تیره روزی / ناراحتی	llm
+word	bertram	بترتام	llm
+word	packaging	بسته‌بندی	llm
+word	sheba	ملکه سبا	llm
+word	enmity	دشمنی / خصومت	llm
+word	staple	مرکز تجاری / کالای اساسی	llm
+word	sitcom	کمدی موقعیت / سریال کمدی	llm
+word	vary	تغییر کردن / متغیر بودن	llm
+word	singin	دارد می‌خواند / آواز خواندن	llm
+word	laird	ارباب اسکاتلندی / مالک بزرگ	llm
+word	liner	آسترکشی / خط‌کش	llm
+word	molecule	مولکول	llm
+word	petite	ریزه میزه / نقلی	llm
+word	synagogue	کنیسه / کنیسا	llm
+word	gynecologist	متخصص زنان و زایمان	llm
+word	stutter	لکنت داشتن / من من کردن	llm
+word	warhead	کلاهک جنگی	llm
+word	articulate	روشن بیان کردن / واضح گفتن	llm
+name	Giulio	جولیو	
+word	nudge	با آرنج زدن / تکان کوچک دادن	llm
+name	Jumong	جومونگ	
+word	brooding	تخم‌گذاری / در فکر فرو رفته	llm
+word	therapeutic	درمانی / پزشکی	llm
+word	booker	رزروکننده / بلیت‌فروش	llm
+word	coordination	هماهنگی / همگام‌سازی	llm
+word	atf	اداره الکل، تنباکو و اسلحه	llm
+word	smeared	لکه‌دار شده / مالیده شده	llm
+name	Mizuki	میزুকی	
+word	uncontrollable	غیرقابل کنترل / سرکش	llm
+word	amor	عشق / روابط عاشقانه	llm
+word	prospective	احتمالی / آینده	llm
+word	conduit	مجرا / کانال	llm
+word	dipper	ملاقه / آب‌گردان	llm
+word	avenger	انتقام‌جو	llm
+word	sentry	نگهبان / پاسدار	llm
+word	mishap	حادثه / اتفاق ناگوار	llm
+word	lyric	غنایی / احساسی	llm
+word	disapprove	تأیید نکردن / بد دانستن	llm
+word	intimidation	ایجاد ترس / ارعاب	llm
+name	Sachin	ساچین	
+word	shootin	دارد تیراندازی می‌کند / تیراندازی	llm
+word	limitless	بی‌کران / بی‌نهایت	llm
+word	caveman	انسان غارنشین	llm
+word	grandeur	شکوه / عظمت	llm
+word	deke	گول زدن / فریب دادن در هاکی	llm
+word	prasad	نذری / هدیه مذهبی	llm
+word	dildo	دیلدو / آلت مصنوعی	llm
+word	corroborate	تأیید کردن / گواهی دادن	llm
+word	contingency	پیشامد احتمالی / اضطراری	llm
+word	primo	بخش اصلی / پریمو	llm
+word	bestow	اعطا کردن / بخشیدن	llm
+word	godforsaken	پرتافتاده / نفرین‌شده	llm
+word	stout	درشت‌هیکل / قوی‌هیکل	llm
+word	glaciers	یخچال‌های طبیعی / یج‌رود	llm
+word	mahal	کاخ / عمارت	llm
+word	moby	موبی	llm
+word	valentino	مرد جذاب / دون ژوان	llm
+word	dishonor	بی‌آبرویی / سرافکندگی	llm
+word	eminent	برجسته / سرشناس	llm
+word	java	قهوه / مرغ جاوا	llm
+word	seasick	دریازده / دچار تهوع دریایی	llm
+name	Mani	مانی	
+word	presumptuous	پروانه / خودسر	llm
+word	subversive	برانداز / مخرب	llm
+word	pristine	دست‌نخورده / بکر	llm
+word	accomplishments	دستاوردها / مهارت‌ها	llm
+word	impaired	مختل شده / آسیب‌دیده	llm
+word	remembrance	یادبود / خاطره	llm
+word	strangulation	خفگی / خفه کردن	llm
+word	prying	فضول / سرک‌کشنده	llm
+word	hermes	هرمس	llm
+word	sphinx	ابوالهول	llm
+word	internally	از درون / داخلی	llm
+word	fisk	این‌طرف و آن‌طرف دویدن	llm
+word	douchebag	آدم احمق / روانی	llm
+word	lotto	لاتاری / بخت‌آزمایی	llm
+word	rephrase	جور دیگری گفتن / بازنویسی کردن	llm
+word	ventilator	دستگاه تهویه / ونتیلاتور	llm
+word	kraut	آلمانی / کروات	llm
+word	sanitation	بهداشت / بهسازی	llm
+word	ekg	نوار قلب / الکتروکاردیوگرام	llm
+word	eskimo	اسکیمو	llm
+word	ruddy	گلگون / سرخ‌فام	llm
+word	brodie	دور درجا زدن با ماشین	llm
+word	reconnect	دوباره وصل کردن	llm
+word	plymouth	پلیموت	llm
+word	rearrange	دوباره چیدن / جابه‌جا کردن	llm
+name	Guillermo	گیرمو	
+word	nibble	گاز کوچک گرفتن / ریزریز خوردن	llm
+word	forcibly	به زور / اجباراً	llm
+word	insinuating	موذیانه / کنایه‌آمیز	llm
+word	enslaved	به بند کشیده شده / برده	llm
+word	canister	قوطی فلزی / بشکه	llm
+word	intersect	قطع کردن / تقاطع داشتن	llm
+word	undefeated	شکست‌ناخورده	llm
+word	candlelight	نور شمع	llm
+word	clancy	سرریز / نشتی	llm
+word	mythbusters	افسانه‌زدایان / حقیقت‌یابان	llm
+name	Meng	منگ	
+name	Britta	بریتا	
+word	hairdo	مدل مو / آرایش مو	llm
+word	oblivious	بی‌خبر / حواس‌پرت	llm
+word	crisps	چیپس / ترد	llm
+word	petit	کوچک / ریزه	llm
+word	shootout	درگیری مسلحانه / تیراندازی سنگین	llm
+word	abduct	ربودن / دزدیدن	llm
+word	dazzle	کور کردن چشم / خیره کردن	llm
+word	coronary	سرخرگی / مربوط به قلب	llm
+word	jive	لاف زدن / دوز و کلک زدن	llm
+name	Mathieu	ماتیو	
+word	lard	چربی خوک / پیه	llm
+word	poaching	آب‌پز کردن / پوچ‌خوری	llm
+word	immaculate	بی‌نقص / پاکیزه	llm
+word	hefty	گنده‌منده / سنگین و حسابی	llm
+word	satanic	شیطانی / اهریمنی	llm
+word	linear	خطی / مستقیم	llm
+word	swami	سوامی / مرشد هندی	llm
+word	blackmailer	باج‌گیر / اخاذ	llm
+word	bora	مراسم بلوغ بومیان	llm
+word	endorse	تأیید کردن / حمایت کردن	llm
+word	enid	نوعی حلزون	llm
+word	liege	سرور / ارباب وفاداری	llm
+word	looky	یالله / نگاه کن	llm
+word	subsequent	بعدی / متعاقب	llm
+word	madden	عصبانی کردن / دیوونه کردن	llm
+word	snip	قیچی کردن / بریدن	llm
+word	hernia	فتق	llm
+word	bloodline	تبار / ریشه و نژاد	llm
+word	septic	عفونی	llm
+word	logically	از روی منطق / منطقاً	llm
+word	oaf	آدم شوت / دست‌وپاچلفتی	llm
+word	prompt	سریع / به‌موقع / فرز	llm
+word	mushy	له‌ورده / وا رفته	llm
+name	Shinji	شینجی	
+word	campsite	اردوگاه / کمپ	llm
+word	safeguard	محافظ / پشتیبان	llm
+word	bling	تزئینات جیغ و براق / طلا و جواهرات نمایشی	llm
+word	flex	خودنمایی کردن / عضله نشان دادن / منعطف بودن	llm
+word	fruitcake	کیک میوه‌ای	llm
+word	danes	دانمارکی‌ها	llm
+word	heiress	دختر ثروتمند / وارث	llm
+name	Amaar	عمار	
+word	ganesh	گنش	llm
+word	parson	کشیش	llm
+word	gazing	خیره شدن	llm
+word	pap	فرنی / غذای له شده بچه‌ها	llm
+word	imprint	ردپا / اثر / نشان	llm
+word	jigsaw	اره مویی / پازل	llm
+word	coven	محفل جادوگران / صومعه	llm
+word	ach	آخ	llm
+word	sheesh	وای / خدا منو بکشه	llm
+name	Lisbeth	لیسبت	
+word	unlawful	غیرقانونی	llm
+word	birthplace	زادگاه	llm
+word	wank	جق زدن	llm
+word	hepatitis	هپاتیت	llm
+word	publicist	مسئول روابط عمومی / سخنگو	llm
+word	insistent	سمج / پیگیر	llm
+word	tentacles	شاخک / بازو	llm
+word	schiller	درخشش فلزی	llm
+word	submerged	زیر آب رفته / غرق‌شده	llm
+word	rd	خیابان	llm
+word	intoxicating	مست‌کننده / از خود بیخودکننده	llm
+word	hither	به اینجا	llm
+word	cliche	کلیشه	llm
+word	castor	ریخته‌گر / چرخونک	llm
+word	timeless	جاودانه / ابدی	llm
+word	enquiries	استعلام‌ها / پرسش‌ها	llm
+word	occurrence	رویداد / اتفاق	llm
+word	pilates	پیلاتس	llm
+word	hypocritical	ریاکارانه / منافقانه	llm
+word	manufacturers	تولیدکنندگان / سازندگان	llm
+word	resurrected	زنده شده / احیا شده	llm
+word	hearst	گوزن ماده جوان	llm
+word	cushions	کوسن / بالشتک	llm
+word	butchers	قصاب‌ها	llm
+word	ponytail	دم‌اسبی	llm
+word	dilated	گشاد شده / گشاد	llm
+word	garbled	نامفهوم / مخدوش	llm
+word	prognosis	پیش‌آگهی / پیش‌بینی پزشکی	llm
+word	airtight	ضد هوا / هوابند	llm
+word	jazzy	جسی / شاد و شنگول	llm
+word	coney	خرگوش کوهی	llm
+word	armageddon	آخرالزمان / آرماگدون	llm
+word	contributing	مشارکت‌کننده / مؤثر	llm
+word	inauguration	مراسم تحصن / آغاز به کار / افتتاحیه	llm
+word	restraints	ابزار مهار / بندها / محدودکننده‌ها	llm
+word	cavern	غار بزرگ	llm
+word	kremlin	کرملین	llm
+word	militant	ستیزه‌جو / مبارز	llm
+word	newscaster	گوینده اخبار	llm
+word	calculator	ماشین حساب	llm
+word	kiddie	بچه / جوجه	llm
+word	tibetan	تبتی	llm
+word	righto	باشه / حله	llm
+word	mono	تک‌چرخ	llm
+word	tingling	گزگز کردن / مورمور شدن	llm
+word	brits	بریتانیایی‌ها	llm
+word	cherokee	چروکی	llm
+word	tov	شرکت با مسئولیت محدود	llm
+word	neanderthals	انسان‌های نئاندرتال	llm
+word	perk	مزیت / امتیاز اضافی	llm
+word	sensory	حسی	llm
+word	moping	تو دماغی بودن / غصه خوردن	llm
+word	bj	ساک	llm
+word	popeye	چشم‌پف‌کرده / بیرون‌زده	llm
+word	minefield	میدان مین	llm
+word	sp	اسپانیایی	llm
+word	distrust	بی‌اعتمادی	llm
+word	yapping	پارس کردن / واق‌واق کردن	llm
+word	vigil	شب‌زنده‌داری / کشیک	llm
+word	problematic	مسئله‌دار / دردسرساز	llm
+word	smitten	شیفته / دلباخته	llm
+word	invoke	فرا خواندن / طلبیدن / استناد کردن	llm
+word	unconventional	غیرمتعارف / سنت‌شکن	llm
+word	ralphie	رافلی	llm
+word	rundown	خلاصه / گزارش سریع	llm
+name	Giacomo	جاکومو	
+word	prejudiced	دارای پیش‌داوری / متعصب	llm
+word	scrambling	دست‌وپا زدن / با عجله دویدن	llm
+word	arose	سر برآورد / بلند شد / رخ داد	llm
+word	corky	طعم چوب پنبه گرفته	llm
+word	discard	دور انداختن / پس زدن	llm
+word	hijack	ربودن / هایجک کردن	llm
+word	yam	سیب‌زمینی شیرین / یام	llm
+word	arises	سر برمی‌آورد / رخ می‌دهد	llm
+word	fetching	جذاب / دلربا / آوردنی	llm
+word	eagerly	با اشتیاق / با شوق	llm
+word	orbital	مدار / مداری	llm
+word	nationality	تابعیت / ملیت	llm
+word	cheddar	پنیر چدار	llm
+word	mana	نیروی ماورایی / برکت	llm
+word	alignment	تراز / هم‌راستا سازی	llm
+word	fats	چربی‌ها	llm
+word	heinz	هاینز	llm
+word	eatin	در حال خوردن	llm
+word	irritate	عصبانی کردن / روی اعصاب رفتن	llm
+word	emissary	فرستاده / مأمور مخفی	llm
+word	taunting	دست انداختن / سر به سر گذاشتن	llm
+name	Bjorn	بیورن	
+word	whimsical	مرموز / عجیب و غریب / هوسی	llm
+word	format	قالب / ساختار	llm
+word	peachy	عالی / بی‌نظیر / خوشمزه	llm
+word	godspeed	به سلامت / سفر به خیر	llm
+word	sony	سونی	llm
+word	hitman	آدم‌کش / قاتل مزدور	llm
+word	jove	به خدا / عجب	llm
+word	overflowing	سرریز	llm
+word	hispanic	اسپانیایی‌تبار / هیسپانیک	llm
+word	bestowed	اعطا شده / بخشیده شده	llm
+word	obsessing	دارد فکرم رو درگیر می‌کنه / تو فکرِ... هست	llm
+word	bachelorette	دختر مجرد / مراسم مجردی دخترانه	llm
+word	tabloid	قرص / روزنامه زرد	llm
+word	vanquish	شکست دادن / مغلوب کردن	llm
+word	zorro	زورو	llm
+word	slurps	ملچ‌ملوچ کردن / با صدا خوردن	llm
+word	preschool	پیش‌دبستانی	llm
+word	remake	بازسازی / نسخه دوباره	llm
+word	heresy	بدعت / ارتداد	llm
+word	homeboy	رفیق / بچه‌محل	llm
+word	ag	آه / اوه	llm
+word	ravishing	خیره‌کننده / فریبنده	llm
+word	finesse	زرنگی / زیرکی / کاردانی	llm
+word	minimize	به حداقل رساندن / کم کردن	llm
+word	nil	صفر / هیچ	llm
+word	selective	گزینشی / انتخابی	llm
+word	choo	چو / صدای قطار	llm
+word	arraignment	فهماندن اتهام / تفهیم اتهام	llm
+word	superpowers	قدرت‌های بزرگ / ابرقدرت‌ها	llm
+word	springer	پرنده / فنرزن	llm
+word	impenetrable	غیرقابل نفوذ	llm
+word	underdog	تیم ضعیف‌تر / بازنده از پیش تعیین‌شده	llm
+word	jig	جیگ / رقص محلی تند	llm
+word	poached	آب‌پز (تخم‌مرغ)	llm
+word	sculpt	تراشیدن / مجسمه‌سازی کردن	llm
+word	hokkaido	هوکایدو	llm
+word	vinyl	وینیل	llm
+word	malpractice	قصور پزشکی / خطای پزشکی	llm
+word	vs	در برابر / مقابلِ	llm
+word	forefathers	نیاکان / اجداد	llm
+word	grit	ریگ / سنگ ریزه / شهامت	llm
+name	Etienne	اتین	
+name	Emilie	املی	
+word	soles	نتِ سو / سُل	llm
+word	nylon	نایلون	llm
+word	blob	توده / لکه / چیز نامشخص	llm
+name	Valentin	والنتین	
+word	collaborate	همکاری کردن	llm
+word	clothed	لباس‌پوشیده / لباس به تن	llm
+word	uproar	سر و صدا / هیاهو	llm
+word	gentry	اشراف‌زادگان / خرده‌مالکان	llm
+name	Krusty	کراستی	
+word	lawfully	به طور قانونی / از راه قانونی	llm
+word	cade	بره‌شیرخوار دستی	llm
+word	ver	دیدن / تماشا	llm
+word	mimic	تقلید کردن / تقلید درآوردن	llm
+word	nacho	ناچو	llm
+word	thoughtless	بی‌محابا / بی‌ملاحظه / نادانسته	llm
+word	shitload	خروار / خروارها / یه عالمه	llm
+word	thrice	سه بار	llm
+word	schoolboy	دانش‌آموز پسر / پسربچه مدرسه‌ای	llm
+word	ori	اوری	llm
+word	tabloids	روزنامه‌های زرد / مجلات زرد	llm
+word	residual	باقی‌مانده / پس‌مانده	llm
+word	striped	راه‌راه / خط‌خطی	llm
+word	dod	قهر کردن / لج کردن	llm
+word	aftermath	پیامد / عواقب	llm
+word	inhaler	اسپری تنفسی / دستگاه بخور	llm
+word	qualifies	صلاحیت دارد / واجد شرایط است	llm
+word	lube	روغن / روان‌ساز / گریس	llm
+word	continuum	پیوستار / طیف پیوسته	llm
+word	guan	گوان / نوعی پرنده	llm
+word	uma	اوما	llm
+word	observant	مواظب / حواس‌جمع / زیرک	llm
+word	peng	پنگ	llm
+word	neanderthal	نئاندرتال / آدم نادان	llm
+word	pierrot	پیررو / دلقک	llm
+word	measurement	اندازه‌گیری / سنجش	llm
+word	prima	اصلی / اولیه / عمده	llm
+word	authenticity	اصالت / اعتبار	llm
+word	soundtrack	موسیقی متن / ساندترک	llm
+word	ensemble	گروه / مجموعه هماهنگ	llm
+word	signore	جناب / آقا	llm
+word	disrupted	به هم ریخته / مختل شده	llm
+word	medics	پزشکان / کادر درمان	llm
+word	confided	در میان گذاشتن / درد دل کردن	llm
+word	wreath	حلقه گل / تاج گل	llm
+word	clergy	روحیون / کشیشان / روحانیت	llm
+word	aida	پارچه آیدا	llm
+word	retaliate	تلافی کردن / انتقام گرفتن	llm
+word	vacancy	موقعیت خالی / جای خالی / اتاق خالی	llm
+word	diligence	پشتکار / کوشش	llm
+name	Neela	نیلا	
+word	impertinent	گستاخ / بی‌ادب	llm
+word	hwan	هوان	llm
+word	advancement	پیشرفت / ارتقا	llm
+word	cavalier	بی‌مبالات / بی‌احتیاط / بی‌تفاوت	llm
+word	specializes	تخصص دارد / متمرکز است	llm
+word	massa	ماسا	llm
+word	compulsion	وسواس / اجبار روانی	llm
+word	criticized	مورد انتقاد قرار گرفته	llm
+word	beneficiary	ذینفع / وارث	llm
+word	punjabi	پنجابی	llm
+word	graphics	گرافیک / تصاویر	llm
+word	huntsmen	شکارچیان	llm
+word	interpreted	تفسیر شده / ترجمه شده	llm
+word	incomprehensible	غیرقابل فهم / گیج‌کننده	llm
+word	lenient	ملایم / آسان‌گیر / باگذشت	llm
+word	perky	بشاش / سرزنده / پرانرژی	llm
+word	retract	پس کشیدن / عقب کشیدن	llm
+word	compression	فشرده‌سازی / تراکم	llm
+word	doña	دونا	llm
+word	demolish	تخریب کردن / خراب کردن	llm
+word	generously	به طریقه سخاوتمندانه / دست‌ودل‌بازانه	llm
+word	anonymously	به طور ناشناس / بی‌نام‌ونشان	llm
+word	crocker	کوزه گر / سفالگر	llm
+word	amid	در میانِ / وسطِ	llm
+word	dispense	توزیع کردن / دادن / عرضه کردن	llm
+word	occupational	شغلی / حرفه‌ای	llm
+word	loudspeaker	بلندگو / اسپیکر	llm
+word	stardate	تاریخ ستاره‌ای	llm
+word	milkman	شیرفروش	llm
+word	hillside	دامنه تپه	llm
+word	transcripts	کارنامه تحصیلی / ریزنمرات	llm
+word	prevention	جلوگیری / پیشگیری	llm
+word	tout	دلال / بازارگرم‌کن	llm
+word	toenails	ناخن پا	llm
+name	Mazel	مازل	
+word	imaginative	خیال‌پردازانه / خلاقانه	llm
+word	hives	کندو	llm
+word	squawk	قدقد کردن / جیغ کشیدن	llm
+word	subsequently	تعاقباً / بعدش / متعاقباً	llm
+name	Cardassian	کارداسی	
+word	clanks	صدای فلز / خرت‌خرت	llm
+name	São	سائو	
+word	shocker	چیز تکان‌دهنده / خبر شوکه‌کننده	llm
+word	spectacles	عینک	llm
+word	quickie	کار فوری / رابطه جنسی سریع	llm
+word	senorita	خانم / دخترخانم	llm
+word	deadbeat	بیکاره / آدم تنبل / آدم بی‌عار	llm
+name	Burbank	بربانک	
+word	mooney	ماه‌مانند / دیوانه	llm
+word	nav	ناوبری	llm
+word	millennia	هزاره‌ها	llm
+word	subscription	اشتراک	llm
+word	marquise	مارکیز	llm
+word	warlord	سالار جنگ / جنگ‌سالار	llm
+word	zed	زد / حرف زد	llm
+word	unintelligible	نامفهوم	llm
+word	dag	تکه‌پارچه / آویزون	llm
+word	withheld	دریغ‌شده / پنهان‌شده / فاش‌نشده	llm
+word	involuntary	غیرارادی	llm
+word	rosetta	رزتا	llm
+word	boa	مار بوا / شال گردن خز	llm
+word	pelt	پوست حیوان	llm
+word	brittle	شکننده	llm
+word	unprepared	ناآماده / غافلگیر	llm
+word	willingness	میل / تمایل	llm
+word	cutters	برش‌دهنده‌ها / قیچی‌ها	llm
+word	coarse	زبر / خشن	llm
+word	mala	مالا	llm
+word	portrayed	به تصویر کشیده شده	llm
+word	blaster	بلستر / تفنگ لیزری	llm
+word	simmer	جوش ملایم خوردن / قل‌قل کردن	llm
+word	valencia	پرتقال والنسیا	llm
+word	textbooks	کتاب‌های درسی	llm
+word	filipino	فیلیپینی	llm
+word	jawohl	بله قربان / حتماً	llm
+word	ps	پی‌اس	llm
+word	firewall	دیوار آتش / فایروال	llm
+name	Lyons	لیونز	
+word	conserve	منطقه حفاظت شده	llm
+word	stepdad	پدرخوانده / شوهر مادر	llm
+word	divulge	لو دادن / افشا کردن	llm
+word	gab	پرچانه / ورور کردن	llm
+word	quartet	گروه چهارنفره / کوارتت	llm
+word	silicone	سیلیکون	llm
+word	breathless	نفس‌نفس‌زنندگان / نفس‌بندآمده	llm
+word	mantra	مانترا / ذکر	llm
+word	epiphany	مکاشفه ناگهانی / جرقه فکری	llm
+word	motherhood	مادری	llm
+word	perch	ماهی پرچ	llm
+word	flux	تغییر مداوم / نوسان	llm
+word	totem	توتم	llm
+word	secluded	دورافتاده / خلوت	llm
+word	smother	خفه کردن / پوشاندن	llm
+word	patronize	حمایت کردن / از بالا نگاه کردن	llm
+word	mower	چمن‌زن	llm
+name	Keung	کیونگ	
+word	jehovah	شاهدی از یهوه	llm
+word	dem	اونا / اینا	llm
+word	pooch	سگ / پشمالو	llm
+word	anti	ضد	llm
+word	reinstated	بازگشته به سمت / احیاشده	llm
+word	disputes	اختلافات / درگیری‌ها	llm
+word	knowingly	عمدی / باآگاهی	llm
+word	stalag	استالاگ / اردوگاه اسرای جنگی	llm
+word	blabbering	ور زدن / پرحرفی	llm
+word	curriculum	برنامه درسی / سرفصل دروس	llm
+word	firehouse	ایستگاه آتش‌نشانی	llm
+word	chopin	شوپن	llm
+word	rebekah	ربکا	llm
+word	dictated	دیکته‌شده / تحمیل‌شده	llm
+name	Dios	دیوس	
+word	valor	شجاعت / دلاوری	llm
+word	dahlia	گل داهیا	llm
+word	liras	لیره	llm
+word	affordable	خوش‌قیمت / مناسب / ارزان	llm
+word	scrawny	لاغر مرده / استخوانی	llm
+word	unattractive	نازیبا / جذاب نبودن	llm
+word	eulogy	مدحیه / مرثیه	llm
+word	gent	آقا / جنتلمن	llm
+word	misdemeanor	جرم سبک / تخلف	llm
+word	optimist	خوش‌بین	llm
+word	crammed	چپونده‌شده / انباشته	llm
+word	accommodations	محل اقامت / اقامتگاه	llm
+word	possessive	مالکانه / انحصارطلب	llm
+word	shutdown	تعطیلی / خاموشی	llm
+word	compressed	فشرده	llm
+word	geologist	زمین‌شناس	llm
+word	aspiring	آرزومند / جویای نام	llm
+word	fateful	سرنوشت‌ساز	llm
+word	rooftops	پشت‌بام‌ها	llm
+word	cremation	سوزاندن جسد / سوزاندن مردگان	llm
+word	petroleum	نفت	llm
+word	lamborghini	لامبورگینی	llm
+word	dysfunctional	ناکارآمد / معیوب	llm
+name	Ifl	ای‌اف‌ال	
+word	debrief	بازخواست پس از ماموریت / تخلیه اطلاعاتی	llm
+word	condone	چشم‌پوشی کردن / نادیده گرفتن	llm
+word	excitedly	با هیجان	llm
+word	antarctic	قطب جنوب	llm
+word	chaser	تعقیب‌کننده / نوشیدنی دنباله	llm
+word	chatty	پرحرف / اهل گفت‌وگو	llm
+word	readily	به راحتی / به‌آسانی	llm
+word	baffled	گیج و منگ / سردرگم	llm
+word	insatiable	سیری‌ناپذیر	llm
+word	upstanding	درستکار / محترم	llm
+word	sheng	شنگ	llm
+word	foolproof	خطاناپذیر / ضدگل‌وهدف	llm
+word	nutter	دیوونه / آدم روانی	llm
+word	fam	رفیق / بچه‌ها	llm
+word	diablo	شیطان / دیابلو	llm
+word	leone	لئون	llm
+word	daydreaming	تو ابرها سیر کردن / تو هپروت بودن	llm
+word	abba	آبا / پدر	llm
+word	unanswered	بی‌پاسخ / بی‌جواب	llm
+word	shorten	کوتاه کردن / مختصر کردن	llm
+word	biggs	بیگز	llm
+word	guise	قیافه / ظاهر / لباس مبدل	llm
+word	graze	تراشیدن / خراش	llm
+word	scavenger	آشغال‌جمع‌کن / لاشخور	llm
+word	middleman	واسطه / دلال	llm
+word	alot	خیلی زیاد	llm
+word	crusader	جنگجوی صلیبی	llm
+name	Mcduck	اسکروج	
+word	baa	مع‌مع کردن / بع‌بع	llm
+word	propane	پروپان	llm
+word	sickening	حال‌به‌هم‌زن / تهوع‌آور	llm
+word	toothache	دندان‌درد	llm
+word	overhear	یواشکی شنیدن / اتفاقی شنیدن	llm
+word	tudor	تودور	llm
+word	zhen	ژِن	llm
+word	superpower	ابرقدرت	llm
+word	enraged	خشمگین / عصبانی	llm
+word	aagh	آخ / اه	llm
+word	unpopular	نامحبوب / منفور	llm
+word	ordinance	مصوبه / آیین‌نامه	llm
+word	grocer	خواربارفروش / بقال	llm
+word	courtship	خواستگاری / دلربایی	llm
+word	zak	زک	llm
+word	pics	عکس‌ها	llm
+word	ripple	موج / موج‌دار کردن	llm
+word	winch	وینچ / جرثقیل دستی	llm
+word	glorified	توجیه شده / بزرگ‌نمایی شده	llm
+word	mongrel	دورگه / ناخالص	llm
+word	ifwe	اگر ما	llm
+word	dui	رانندگی در حالت مستی	llm
+word	projections	پیش‌بینی‌ها / برجستگی‌ها	llm
+word	soggy	خیس‌خالی / له‌لَه / خمیر	llm
+word	regal	شاهانه / سلطنتی	llm
+word	boycott	تحریم کردن	llm
+word	klingons	کلینگون‌ها	llm
+word	bradshaw	برادفورد	llm
+word	unclean	ناپاک / کثیف	llm
+word	mesa	مسا / فلات	llm
+word	stafford	استافورد	llm
+word	excursion	گشت‌وگذار / اردو	llm
+word	heartland	مرکز / قلب کشور	llm
+word	gm	جی‌ام	llm
+word	mmhmm	اووم / اوهوم	llm
+word	spontaneously	خودبه‌خود / یه‌دفعه‌ای	llm
+word	modifications	تغییرات / اصلاحات	llm
+word	droid	دروید / ربات	llm
+word	premise	پیش‌فرض / مقدمه	llm
+word	fiver	پنج دلاری / اسکناس پنج تایی	llm
+word	outburst	طغیان / فوران	llm
+word	handbook	کتاب راهنما / مرجع	llm
+word	derived	مشتق شده / گرفته شده	llm
+word	croak	قورقور کردن / صدای زاغ	llm
+word	interim	موقت / موقتی	llm
+word	scourge	بلا / عذاب / شلاق	llm
+name	Pippi	پیپی	
+word	crore	ده میلیون	llm
+word	tic	تیک عصبی / پرش	llm
+word	adrift	سرگردان / بلا تکلیف روی آب	llm
+word	spunk	غیرت / جربزه / جرئت	llm
+word	hyper	هایپر / بیش‌فعال	llm
+word	expendable	مصرف‌شدنی / قابل فدا کردن	llm
+word	chandu	چاندو / تریاک	llm
+word	ono	خوشمزه	llm
+word	hazy	مه‌آلود / غبارآلود	llm
+word	relocate	جابه‌جا کردن / نقل مکان کردن	llm
+word	financials	صورت‌های مالی / مالی	llm
+word	irritable	زودرنج / عصبی	llm
+word	hanger	آویز / چوب‌لباسی	llm
+word	neuro	عصبی / مغزی	llm
+name	Kalinda	کالیندا	
+word	popsicle	بستنی یخی	llm
+word	urging	وسوسه / اصرار / پافشاری	llm
+word	encyclopedia	دایرةالمعارف / دانشنامه	llm
+word	stripe	راه راه / خط	llm
+word	stationary	ثابت / ایستا	llm
+word	ptsd	اختلال استرس پس از سانحه	llm
+word	guinness	گینس / آبجو گینس	llm
+word	ravioli	راویولی	llm
+word	excruciating	طاقت‌فرسا / وحشتناک	llm
+word	consensual	توافقی / با رضایت	llm
+word	compute	محاسبه کردن	llm
+word	overjoyed	سرراز ذوق / از خود بی‌خود شده از خوشحالی	llm
+name	Harald	هارالد	
+word	cartridges	فشنگ‌ها / خشاب	llm
+word	sustainable	پایدار / قابل دفاع	llm
+word	commissar	کمیسر سیاسی	llm
+word	soiled	کثیف / لکه‌دار	llm
+word	standpoint	دیدگاه / موضع	llm
+word	fruity	میوه‌ای	llm
+word	stayin	موندن	llm
+word	watcher	نگهبان / ناظر / بیننده	llm
+word	thereafter	از آن به بعد / سپس	llm
+name	Egon	اگون	
+word	drifter	آواره / بی‌خانمان / سرگردان	llm
+word	fairytale	افسانه‌ای / پری‌وار	llm
+word	intimately	صمیمانه / خودمانی	llm
+word	wrapper	روکش / کاغذ کادو / پوشش	llm
+word	spectator	تماشاچی	llm
+word	maki	ماکی / لومور	llm
+word	rutherford	رادرفورد	llm
+name	Holling	هلینگ	
+word	deprivation	محرومیت	llm
+word	curing	درمان / فرآوری	llm
+word	deluded	فریب‌خورده / گول‌خورده	llm
+word	wynn	وین	llm
+word	eject	بیرون انداختن / پرت کردن بیرون	llm
+name	Kouji	کوجی	
+word	banzai	بانزای / دیوانه‌وار	llm
+word	qc	کیو سی	llm
+word	botched	خرابکاری شده / ماست‌مالی شده / گندزده شده	llm
+word	botox	بوتاکس زدن	llm
+word	pinto	اسب ابلغ / اسب خال‌خالی	llm
+word	tinkle	تنگ‌تنگ / زنگ زدن / جیرجیر کردن	llm
+word	nfl	لیگ فوتبال آمریکایی	llm
+word	overcooked	وا رفته / له شده / خیلی پخته شده	llm
+word	immersed	غوطه‌ور / غرق	llm
+word	crucifix	صلیب مصلوب‌شدن	llm
+word	tamed	اهلی شده / دست‌آموز	llm
+word	czar	نماینده تام‌الاختیار / فرمانده / ناظر ارشد	llm
+word	withhold	دریغ کردن / ندادن / قایم کردن	llm
+word	muppet	احمق / آدم دست‌وپاچلفتی	llm
+word	charred	ذغالی شده / سوخته	llm
+word	floorboards	تخته‌های کف زمین	llm
+word	tycoon	غول تجاری / سرمایه‌دار بزرگ	llm
+word	aristocrat	اشراف‌زاده / اشرافی	llm
+word	vocals	خوانندگی / بخش آوازی	llm
+word	recurring	تکرارشونده / دوجاره‌پیدا‌کننده	llm
+word	shakily	با دست‌لرزان / لرزان‌لرزان	llm
+word	wakey	آماده باش برای حرکت	llm
+word	poachers	شکارچیان غیرقانونی	llm
+word	balm	مرهم / پماد گیاهی	llm
+word	cooker	اجاق گاز / پلوپز	llm
+word	swaying	تاب خوردن / نوسان	llm
+word	mach	ماخ	llm
+word	yippee	هورا / آخ‌جون	llm
+word	fifi	آلت مصنوعی	llm
+word	quirky	عجیب‌وغریب / دمدمی‌مزاج	llm
+name	Ritter	ریتر	
+word	nim	ربودن / قاپیدن	llm
+word	flunked	رد شدن / مردود شدن	llm
+word	fiercely	به شدت / با خشم	llm
+word	impound	توپ‌جمع‌کنی / توقیف کردن	llm
+word	bengal	گربه بنگال	llm
+word	cache	انبار مخفی / کشو / حافظه پنهان	llm
+name	Ramón	رامون	
+word	lifeboat	قایق نجات	llm
+name	Daeso	دائه‌سو	
+name	Rhine	راین	
+word	consequently	در نتیجه / بنابراین	llm
+word	shim	لقمه / تاکوز / زیرپر	llm
+word	rosewood	چوب رز / چوب سرخ	llm
+word	larvae	لارو / کرم‌حشره	llm
+word	fluttering	بال‌بال زدن / پرپر زدن	llm
+word	mandela	اثر ماندلا	llm
+word	occupying	اشغال کردن / در حال تصرف	llm
+word	aphrodite	آفرودیت	llm
+name	Lasse	لاسه	
+word	snuggle	در آغوش کشیدن / لم دادن به هم	llm
+word	riled	عصبانی / خشمگین شده	llm
+word	turnover	گردش مالی / میزان فروش	llm
+word	misleading	گمراه‌کننده / فریبنده	llm
+word	presiding	ریاست‌کننده / در حال اداره جلسه	llm
+word	kicker	لگدزن / ضربه‌زننده	llm
+word	pre	پیش / قبل از	llm
+word	ordained	منصوب‌شده / مقررشده	llm
+word	nassau	ناسائو	llm
+word	hombre	مرد / رفیق / یارو	llm
+word	brazen	پررو / گستاخ / برنجی	llm
+word	eah	آها	llm
+word	prof	استاد / پروفسور	llm
+word	zheng	چنگ چینی	llm
+word	lovingly	با عشق / با محبت	llm
+word	colonists	مهاجران مستعمره / بنیان‌گذاران مستعمره	llm
+word	unwise	عاقلانه نیست / ناخردمندانه	llm
+word	affliction	درد / رنج / بلا	llm
+word	aspire	آرزو داشتن / طمع داشتن / مشتاق بودن	llm
+word	hooch	مشروب دست‌ساز / عرق دست‌ساز	llm
+name	Pai	پای	
+word	lacerations	بریدگی‌ها / پارگی‌های پوست	llm
+word	tasteless	بی‌مزه / بدون طعم	llm
+word	unbreakable	نشکن / ناگسستنی	llm
+word	melodramatic	ملودرام / احساساتی و اغراق‌آمیز	llm
+word	sentinel	نگهبان / پاسبان	llm
+word	yelping	توی‌توی کردن / پارس کوتاه کردن	llm
+word	unattended	بدون مراقب / رهاشده	llm
+word	hellhole	جهنم‌دره / جای نکبت‌بار	llm
+word	efficiently	به طور کارآمد / با راندمان بالا	llm
+word	wobbly	لق‌لقو / لرزان / ناپایدار	llm
+word	recruitment	استخدام / جذب نیرو	llm
+word	reek	بو گند دادن / بوی تعفن	llm
+word	dept	دپارتمان / اداره	llm
+word	chore	کار خانه / وظیفه روزمره	llm
+word	scat	فرار کردن / جیم شدن	llm
+word	chardonnay	شراب شاردونی / انگور شاردونی	llm
+word	lowry	واگن باری روباز	llm
+word	vixen	روباه ماده / زن ستیزه‌جو	llm
+word	deactivate	غیرفعال کردن / از کار انداختن	llm
+word	goblins	اجنه / کوتوله‌های شرور	llm
+word	regrettable	قابل تاسف / مایه تاسف	llm
+word	tac	حشیش / ماری‌جوآنا	llm
+word	evasion	فرار / شانه خالی کردن / گریز	llm
+word	clementine	نارنگی کوچک / کلمنتین	llm
+word	overworked	بیش از حد کارکرده / خسته از کار	llm
+word	pta	انجمن اولیاء و مربیان	llm
+word	alamo	درخت صنوبر / آلامو	llm
+word	halibut	ماهی قزل‌آلای بزرگ / هالیبوت	llm
+name	Seon	سئون	
+word	communicator	ارتباط‌دهنده / وسیله ارتباطی	llm
+word	supervising	سرپرستی / نظارت	llm
+word	slogans	شعارها / شعار تبلیغاتی	llm
+word	garnish	تزیین کردن غذا / چاشنی زدن	llm
+word	kam	کج‌وکوله / ناراست	llm
+word	spruce	درخت صنوبر / کاج نوئل	llm
+word	implicate	دست داشتن در / پای کسی را وسط کشیدن	llm
+word	unpacking	باز کردن وسایل / بستهه‌گشایی	llm
+word	ponder	فکر کردن / تعمق کردن	llm
+name	Chakotay	چاکوتای	
+word	femur	استخوان ران	llm
+word	detonated	منفجر شده / منفجر کردن	llm
+word	technicality	نکته فنی / ریزه‌کاری قانونی	llm
+word	situated	واقع شده / مستقر	llm
+word	vindictive	انتقام‌جو / کینه‌ای	llm
+word	twit	سرزنش کردن / دست انداختن	llm
+word	lutz	پرش لوتز	llm
+name	Waldorf	والدورف	
+word	gopi	گوپی / چوپان‌زن افسانه‌ای	llm
+word	shogunate	شگون‌سالاری / حکومت شوگون	llm
+word	mural	نقاشی دیواری / دیوارنگاره	llm
+word	rolex	رولکس	llm
+word	seriousness	جدی بودن / سنگینی	llm
+word	immensely	بی‌نهایت / به شدت	llm
+word	overlooking	چشم‌انداز / مشرف	llm
+word	airway	مجاری تنفسی / نای	llm
+word	rickshaw	رکشا	llm
+word	propulsion	پیش‌رانش / نیروی محرکه	llm
+word	butchered	تکه‌تکه شده / کشتار شده	llm
+word	comprehensive	جامع / کامل	llm
+word	reckoning	تسویه حساب / محاسبه	llm
+word	fabian	فابیانی	llm
+word	checkup	چکاپ / معاینه پزشکی	llm
+word	aeroplane	هواپیما	llm
+word	shootings	تیراندازی‌ها	llm
+word	mandate	ماموریت / دستور رسمی	llm
+word	drapes	پرده	llm
+name	Socrates	سقراط	
+word	subspace	زیرفضا	llm
+word	hyuk	هههه	llm
+word	shiro	شیرو	llm
+word	lala	لالا	llm
+word	cram	چپاندن / فشردن	llm
+word	infinitely	بی‌نهایت	llm
+word	exemplary	نمونه / قابل تحسین	llm
+word	replicate	تکثیر کردن / کپی کردن	llm
+word	reproach	سرزنش / انتقاد	llm
+word	medusa	عروس دریایی / مدوسا	llm
+name	Karev	کارِف	
+word	adversary	دشمن / رقیب	llm
+word	captions	زیرنویس‌ها / تیترها	llm
+word	doyou	تو	llm
+word	abruptly	ناگهان / یکباره	llm
+word	hoodie	هودی	llm
+word	unison	هم‌صدا / هم‌آهنگ	llm
+word	bozo	ابله / آدم احمق	llm
+word	enrolled	ثبت‌نام شده	llm
+word	fink	خبرچین / آدم فروش	llm
+word	visionary	آینده‌نگر / رویاپرداز	llm
+name	Borden	بوردن	
+word	sie	فرو رفتن / افتادن	llm
+word	kemp	موی زبر	llm
+word	unkind	نامهربان / سنگدل	llm
+word	conservation	حفاظت / محافظت	llm
+word	veto	وتو / حق وتو	llm
+word	heartfelt	صمیمانه / از ته دل	llm
+word	outlook	چشم‌انداز / دیدگاه	llm
+word	wrinkled	چین و چروک‌دار / چروکیده	llm
+word	teleport	دورنوردی کردن / جابجایی آنی	llm
+word	diabolical	شیطانی / شرورانه	llm
+word	breather	استراحت کوتاه / نفس‌تازه کردن	llm
+word	tut	توف / ابراز نارضایتی	llm
+word	sightseeing	گردشگری / شهرگردی	llm
+word	profoundly	عمیقاً / به عمق	llm
+word	dearie	عزیز دلم / عزیزم	llm
+word	toki	توکی	llm
+word	outright	کاملاً / سرراست	llm
+name	Ito	ایتو	
+word	downside	نقطه ضعف / جنبه منفی	llm
+word	administered	تجویز شده / اجرا شده	llm
+word	downward	رو به پایین	llm
+word	jihad	جهاد	llm
+word	emmet	مورچه	llm
+name	Lucrezia	لوکرزیا	
+word	enduring	ماندگار / مقاوم	llm
+word	thrashing	کتک مفصل / شلاق‌زنی	llm
+word	vibration	لرزش / ارتعاش	llm
+word	musketeers	تفنگداران / سه تفنگدار	llm
+word	tumour	تومور	llm
+word	stature	قامت / قد	llm
+word	petrified	سنگ‌شده /خک‌خورده از ترس	llm
+word	hiss	فیس‌فیس / صدای هیس	llm
+word	rematch	بازی مجدد / مسابقه مجدد	llm
+word	lightweight	سبک‌وزن	llm
+word	rah	هورا	llm
+word	attentive	مواس / حواس‌جمع / بااتصال	llm
+word	ge	گ	llm
+word	equity	عدالت / انصاف	llm
+word	ringer	زنگ‌زن / بدل	llm
+word	brooch	سنجاق سینه / گل‌سینه	llm
+word	sculptor	مجسمه‌ساز	llm
+word	netherlands	بخش پایینی / کفل	llm
+word	inca	اینکا	llm
+word	ado	سرصدا / دردسر بی‌خود	llm
+name	Marisol	ماری‌سول	
+word	neurological	عصب‌شناختی / مربوط به مغز و اعصاب	llm
+word	strife	نزاع / درگیری	llm
+word	coordinator	هماهنگ‌کننده	llm
+word	charismatic	خوش‌جذاب / کاریسماتیک	llm
+word	garret	اتاق زیرشیروانی	llm
+word	startling	تکان‌دهنده / غافلگیرکننده	llm
+word	historically	به لحاظ تاریخی	llm
+word	curator	متولی / مدیر موزه	llm
+word	campfire	آتش اردو / آتش کمپ	llm
+word	storeroom	انبار / انبارک	llm
+word	jez	زن خراب	llm
+word	pinball	پین‌بال	llm
+word	decaf	بدون کافئین	llm
+word	sharpen	تیز کردن	llm
+word	refreshments	تنقلات / نوشیدنی و پذیرایی	llm
+word	mckinley	مک‌کینلی / اسکناس پانصد دلاری	llm
+word	reconciliation	آشتی / صلح	llm
+word	waterloo	شکست قطعی / واترلو	llm
+word	ofyou	از شما	llm
+word	cosmetic	آرایشی / زیبایی	llm
+word	grooming	رسیدگی به ظاهر / آراستن	llm
+word	dalek	دالک	llm
+word	wasteland	برهوت / زمین بایر	llm
+word	blueprint	نقشه فنی / طرح اولیه	llm
+word	smokey	دودآلود / مه‌آلود	llm
+word	nostalgic	دلتنگ / نوستالژیک	llm
+word	leprechaun	کوتوله افسانه‌ای / لپرکان	llm
+word	zulu	زولو	llm
+word	clandestine	مخفیانه‌ / پنهانی	llm
+word	smudge	لکه‌ی کثیفی / لک‌ولک	llm
+word	bona	خوب / عالی	llm
+word	moray	مارماهی مورین	llm
+word	cuddy	کابین کشتی	llm
+word	beastly	وحشیانه / حیوانی	llm
+word	specter	روح / شبح	llm
+word	nabbed	دستگیر شد / قاپیدن	llm
+word	bayou	باتلاق / مرداب	llm
+word	sorceress	جادوگر	llm
+word	litigation	دعوای حقوقی / دادگاه‌بازی	llm
+word	kraft	کاغذ کرافت / پاکت کاغذی	llm
+word	extermination	پاکسازی / نابودی کامل	llm
+word	arsonist	آتش‌افروز / آتش‌زن	llm
+word	tubby	تپلو / چاقالو	llm
+word	refreshment	تنقلات / نوشیدنی و خوراکی	llm
+word	bony	استخوانی	llm
+word	diligent	کوشا / زحمتکش	llm
+word	handiwork	دست‌ساز / کار دست	llm
+word	transvestite	دگرپوش / لباس‌پوش جنس مخالف	llm
+word	pecker	نوک‌زن	llm
+word	intestine	روده	llm
+word	md	دکتر پزشکی / پزشک	llm
+word	mont	کوه	llm
+word	blunder	گاف / اشتباه بزرگ	llm
+word	panty	شورت	llm
+word	detox	سم‌زدایی / ترک	llm
+word	anticipating	پیش‌بینی‌کننده / چشم‌به‌راه	llm
+word	scoffing	مسخره‌کنان / ریش‌خند	llm
+word	headmistress	مدیر مدرسه زن	llm
+word	telepathic	تله‌پاتیک / ذهنی	llm
+word	spineless	بی‌اراده / بدون تیغ	llm
+word	dopey	خنگ / منگ	llm
+word	trusty	قابل اعتماد / وفادار	llm
+word	reassigned	دوباره منصوب شده / واگذارشده	llm
+name	Elly	الی	
+name	Faber	فابر	
+word	pusher	فروشنده مواد / هل‌دهنده	llm
+word	col	گردنه کوه	llm
+word	chucky	جوجه / مرغی	llm
+word	cashmere	کشمیر	llm
+word	etcetera	و غیره / وغیره	llm
+name	Seol	سئول	
+name	Delinda	دلیندا	
+word	tranquility	آرامش	llm
+word	mais	ولی / اما	llm
+word	indicator	نشانگر / راهنما	llm
+word	phaser	فیزر / تفنگ لیزری	llm
+word	nutritious	مغذی / مقوی	llm
+word	rb	آر اند بی / موزیک ریتم و بلوز	llm
+word	mutated	جهش‌یافته	llm
+word	varied	متنوع / گوناگون	llm
+word	blatant	آشکار / وقیحانه	llm
+word	proclamation	بیانیه / اعلامیه رسمی	llm
+word	keepin	نگه‌داشتن / در حال نگه داشتن	llm
+word	ticklish	قلقلکی	llm
+word	ideally	ایده‌آل / در اصل	llm
+word	oars	پاروها	llm
+word	vengeful	کینه‌توز / انتقام‌جو	llm
+word	brit	انگلیسی	llm
+word	salted	نمک‌سود / شور	llm
+word	surpassed	پیشی‌گرفته / پشت‌سرگذاشته	llm
+word	exert	به کار گرفتن / اعمال کردن	llm
+word	systematically	سیستماتیک / اصولی	llm
+word	evac	تخلیه اضطراری / تخلیه	llm
+word	radically	اساسی / ریشه‌ای	llm
+word	vibrate	لرزیدن / ویبره رفتن	llm
+word	transgender	ترنسجندر / ترنس	llm
+word	lofty	بلند / رفیع	llm
+word	nance	سوسول / مرد زن‌نما	llm
+word	touché	گل / عجب حرفی زدی	llm
+word	addy	قرص ادِرل / اَد‌ی	llm
+word	illustrated	مصور / تصویرسازی شده	llm
+word	nurturing	پرورش / مراقبت دلسوزانه	llm
+word	generates	تولید می‌کند / به وجود می‌آورد	llm
+word	disloyal	نامتعهد / بی‌وفا	llm
+word	aggressively	پرخاشگرانه / تهاجمی	llm
+word	skywalker	اسکای‌واکر	llm
+word	improv	نمایش بدل‌کاری / ایمپروو	llm
+word	unpunished	مجازات‌نشده / بی‌سزا	llm
+word	displaced	آواره / جابه‌جا شده	llm
+name	João	ژائو	
+word	semi	خانه دوواحدی / نیمه	llm
+word	dipshit	احمق / پخمه	llm
+word	levy	وضع کردن / مالیات بستن	llm
+word	unaccounted	نامعلوم / گم‌شده	llm
+word	licorice	شیرین‌بیان	llm
+word	homeroom	کلاس اولی‌ها / اتاق ثبت‌نام	llm
+word	grievous	فجیع / دردناک	llm
+word	trample	لگدمال کردن / زیر پا گذاشتن	llm
+word	nani	چی؟ / جان؟	llm
+word	rigorous	سخت‌گیرانه / دقیق	llm
+word	bistro	بیسترو / کافه رستوران کوچک	llm
+word	hao	هائو	llm
+word	wainwright	گاری‌ساز	llm
+word	bottomless	بی‌پایان / ته	llm
+word	erupted	فوران کرد / ترکید	llm
+word	autobots	اتوبات‌ها	llm
+word	tidings	اخبار / مژدگانی	llm
+word	stubbornness	لجبازی / یکدندگی	llm
+word	pelican	پلیکان	llm
+word	matchmaker	معرف / واسطه ازدواج	llm
+word	mucho	زیاد / کلی	llm
+word	binge	زیاده‌روی / خوره	llm
+word	tiff	بحث کوچک / دلخوری	llm
+word	hunchback	گوژپشت	llm
+word	margins	حاشیه‌ها / گوشه‌های کاغذ	llm
+name	Provenza	پروونزا	
+word	relocated	تغییر مکان داده / جابه‌جا شده	llm
+word	gable	شیروانی / زیرشیروانی	llm
+word	swirling	چرخان / در حال چرخش	llm
+word	filly	کره اسب ماده	llm
+word	revisit	دوباره سر زدن / بازدید مجدد	llm
+word	concerto	کنسرتو	llm
+word	unbeatable	شکست‌ناپذیر	llm
+name	Rupaul	روپال	
+word	matey	رفیقانه / صمیمی	llm
+word	loophole	روزنه / راه فرار قانونی	llm
+word	beeper	پیجر / بوق زن	llm
+word	enlarged	بزرگ‌شده / بزرگ‌تر	llm
+word	woven	بافته	llm
+word	contender	رقیب / مدعی	llm
+word	margaritas	مارگاریتا	llm
+word	prolong	کش دادن / طولانی کردن	llm
+word	whistler	سوت‌زن	llm
+word	chihuahua	چی‌واوا	llm
+word	bs	چرندیات / مزخرف	llm
+word	ie	هندواروپایی	llm
+word	foes	دشمنان	llm
+word	tig	دست‌به‌سر کردن / سر به سر گذاشتن	llm
+word	proprietor	صاحب / مالک	llm
+name	Rosita	روزیتا	
+word	gills	آب‌شش‌ها	llm
+word	olé	اوله	llm
+word	fingernail	ناخن دست	llm
+word	starry	پراز ستاره / ستاره‌باران	llm
+word	lolly	آبنبات چوبی	llm
+word	cardio	ورزش هوازی / کاردیو	llm
+word	savoy	کلم ساووی	llm
+word	chaste	پاکدامن / نجیب	llm
+word	barricades	موکب‌ها / موانع	llm
+word	berth	فاصله ایمن / پهلو گرفتن	llm
+word	stoner	سنگ‌انداز / معتاد	llm
+word	hitter	ضربه زننده	llm
+word	anonymity	ناشناس بودن / گمنامی	llm
+word	clippings	بریده‌ها / تکه‌ها	llm
+word	mod	ماد / مدل مدرن	llm
+word	dodd	قهر کردن / لج کردن	llm
+word	insecurity	ناامنی / بی‌ثباتی	llm
+word	incriminate	متهم کردن / لو دادن	llm
+word	startin	شروع کردن	llm
+word	chloroform	کلروفرم	llm
+word	poised	آماده / متعادل	llm
+word	abrupt	ناگهانی / تند	llm
+word	exodus	کوچ دسته جمعی / مهاجرت	llm
+word	refinery	پالایشگاه	llm
+word	gonzo	گنزو / عجیب و غریب	llm
+word	proclaimed	اعلام شده / اعلام کرد	llm
+word	dislocated	دررفته / جابجا شده	llm
+word	intervened	پادرمیانی کرد / دخالت کرد	llm
+word	confessional	اعتراف‌گونه	llm
+word	sideshow	برنامه فرعی / حاشیه	llm
+word	allegation	اتهام / ادعا	llm
+word	polio	فلج اطفال	llm
+word	lastly	در نهایت / آخر سر	llm
+word	duped	فریفته شده / گول‌خورده	llm
+word	mun	باید	llm
+word	rupa	روپا	llm
+word	undergoing	تحت / در حال گذراندن	llm
+word	smothered	خفه شده / خفه کردن	llm
+word	sulu	سولو	llm
+word	nowt	هیچ‌چی	llm
+word	micro	میکرو / ریز	llm
+word	garvey	گاروی	llm
+word	teapot	قوری	llm
+word	diplomats	دیپلمات‌ها	llm
+word	confronting	رودررو شدن / مواجهه	llm
+word	healthcare	بهداشت و درمان	llm
+word	buick	بیوک	llm
+word	climber	کوهنورد / صعودکننده	llm
+word	switchboard	تابلو برق / مرکز تلفن	llm
+word	yap	پارس کردن / واق‌واق	llm
+word	disoriented	گیج و منگ / سردرگم	llm
+word	cater	کارت چهار / تاس چهار	llm
+word	vigorous	پرانرژی / شدید	llm
+word	excel	پیشتاز بودن / عالی بودن	llm
+word	fraulein	دوشیزه / دختر جوان	llm
+word	appetit	نوش جان	llm
+word	reggae	رِگِی	llm
+word	revere	ستودن / احترام گذاشتن	llm
+word	lore	افسانه‌ها / دانش سنتی	llm
+word	creditors	طلبکاران	llm
+word	hindsight	حکمت پسینی / بعد از واقعه	llm
+word	bedding	رختخواب / بستر	llm
+word	craven	بزدلانه / ترسو	llm
+word	shitless	زهره‌ترک / به شدت ترسیده	llm
+word	songwriter	ترانه‌سرا	llm
+word	locomotive	لوکوموتیو / قطار	llm
+word	jolt	تکان شدید / شوک	llm
+word	gucci	گوچی	llm
+word	venetian	ونتیزی / اهل ونیز	llm
+name	Evey	ایوی	
+word	logistics	لجستیک	llm
+name	Ahmet	احمد	
+word	dieter	رژیم‌گیرنده	llm
+word	rampant	سرکش / بی‌حساب	llm
+word	hock	شراب سفید	llm
+word	chrome	کروم	llm
+word	sandman	مرد شنی / فرشته خواب	llm
+word	superhuman	فرابشری / فوق‌بشری	llm
+word	infested	پر از / آلوده	llm
+word	benz	بنز / آمفتامین	llm
+name	Kolchak	کولچاک	
+word	folklore	فولکلور / فرهنگ عامه	llm
+word	ade	نوشیدنی میوه‌ای	llm
+word	amiss	اشتباه / خراب / ناخوش	llm
+word	detergent	ماده شوینده / پاک‌کننده	llm
+word	afflicted	گرفتار / مصیبت‌زده	llm
+name	Dethklok	دث‌کلاک	
+word	reboot	راه‌اندازی مجدد / ریبوت	llm
+word	sputters	تف کردن / ترشح کردن	llm
+word	slammer	زندان / بازداشتگاه	llm
+word	attendants	خدمه / همراهان	llm
+word	excrement	مدفوع / فضولات	llm
+word	dictates	دستورات / دیکته‌ها	llm
+word	epstein	اپستین کردن / قتل به شکل خودکشی	llm
+word	ethic	اخلاق / اصول اخلاقی	llm
+word	boulders	تخته‌سنگ‌ها	llm
+word	tb	سل / تی‌بی	llm
+word	locksmith	کلیدساز	llm
+word	circulating	در حال چرخش / در گردش	llm
+word	seine	تور ماهیگیری	llm
+word	rattlesnake	مار زنگی	llm
+word	chitchat	پچ‌پچ / گپ‌وگفت	llm
+name	Peppino	پپینو	
+word	partisan	پارتیزان / چریک	llm
+word	cluck	قدقد کردن	llm
+word	beatings	دست زدن / کتک زدن	llm
+word	gots	باید / مجبورم	llm
+word	tumbling	افتادن / غلتیدن	llm
+word	nurture	تربیت کردن / پرورش دادن	llm
+word	uber	فوق العاده / خیلی خوب	llm
+word	kebab	کباب	llm
+word	yuko	یوکو	llm
+word	goalie	دروازه بان	llm
+word	superiority	برتری / برتری داشتن	llm
+name	Bernardo	برناردو	
+name	Giovanna	جیوانا	
+word	uncool	بدک / ناجور / تو ذوق نیومده	llm
+word	mileage	کیلومتر شماره / مسافت طی شده	llm
+name	Mako	ماکو	
+word	starlight	نور ستاره	llm
+word	shucks	پوست / پوسته	llm
+word	surrounds	اطرافش رو گرفتن / احاطه کردن	llm
+word	suture	دوختن / بخیه	llm
+word	hover	شناور ماندن / معلق ماندن	llm
+name	Foyle	فویل	
+word	tinkling	صدای زنگ زدن / جیغ زدن	llm
+word	rimmer	ابزار برای تراشیدن لبه	llm
+name	Bojack	بو جک	
+word	terminator	مخترع / قاتل / نابودگر	llm
+word	restrained	محدود کردن / کنترل کردن	llm
+word	rupture	شکستن / پاره شدن	llm
+word	variations	تغییرات / تنوع	llm
+word	jodi	جیدی (مردی که با زن دیگه رابطه داره)	llm
+word	gloat	شادمانی / مسخره کردن	llm
+name	Nein	ناین	
+word	babs	بچه	llm
+word	ridiculously	مسخرانه / بیخود	llm
+word	horrendous	فاجعه بار / وحشتناک	llm
+word	angrily	عصبانیانه / با خشم	llm
+word	bowler	بولر (بولینگ)	llm
+word	naruto	ناروتو (غذا)	llm
+word	caterer	پذیرایی کننده / مجری مراسم	llm
+word	cultivate	کشاورزی کردن / پرورش دادن	llm
+word	rampage	خشمگینانه رفت کردن / ویران کردن	llm
+word	holloway	جاده پست	llm
+word	forsake	ترک کردن / رها کردن	llm
+word	nightly	شبانه	llm
+name	Ust	اوست	
+word	severance	جدایی / قطع کردن	llm
+word	varsity	دانشگاه	llm
+name	Damascus	دمشق	
+word	digestive	هضم کننده / گوارش	llm
+word	retained	نگه داشتن / پس زدن	llm
+word	throbbing	تپش زدن / درد کردن	llm
+word	firefighters	آتش نشان	llm
+word	exploits	شگفتی / کارهای شجاعانه	llm
+word	reeks	بوی بد / بدبو	llm
+word	deficit	کمبود / عقب افتادگی	llm
+word	barrister	وکیل پایه یک	llm
+word	pepsi	پپسی	llm
+word	evade	فرار کردن / به دردسر انداختن	llm
+word	doggone	بیخود / لعنت	llm
+word	christening	غسل تعمید دادن	llm
+word	gothic	قوطی / گوتیک	llm
+word	dingo	دینگو (سگ)	llm
+word	stimulation	تحریک کردن / برانگیختن	llm
+word	betrothed	نامزد کردن / عقد کردن	llm
+word	scrabble	خاراندن / دست و پا زدن	llm
+word	visually	به صورت بصری	llm
+word	evenly	مساوی / یکنواخت	llm
+name	Dooley	دولی	
+word	metre	متر	llm
+word	conqueror	فاتح	llm
+name	Qui	کیو	
+word	favorable	مطلوب / خوشایند	llm
+word	marv	عالی / فوق العاده	llm
+word	tarp	رو پوشوندن	llm
+word	mayan	مایایی	llm
+word	overturned	برعکس کردن / واژگون کردن	llm
+word	holster	کلاهک اسلحه	llm
+word	realization	درک کردن / متوجه شدن	llm
+word	faintly	کم رنگ / ضعیف	llm
+word	statistically	از نظر آماری	llm
+word	capri	کاپری (رنگ)	llm
+word	modify	تغییر دادن / اصلاح کردن	llm
+name	Clary	کلری	
+word	inhaling	دمیدن / تنفس کردن	llm
+word	exceed	فراتر رفتن / بیشتر بودن	llm
+word	flutter	پریدن / لرزاندن	llm
+word	detest	ناپسندیدن / متنفر بودن	llm
+name	Kingston	کینگستون	
+word	foresee	پیش بینی کردن	llm
+word	unsuccessful	ناموفق	llm
+word	odyssey	سفر ماجراجویانه	llm
+word	premonition	پیشگویی / پیش داوری	llm
+name	Hani	هانی	
+name	Therese	ترز	
+word	templar	شوالیه معبد	llm
+word	creak	صدای جیغ / خرخر	llm
+word	yip	جیغ زدن / پارس کوتاه	llm
+word	rotating	چرخیدن / دور زدن	llm
+word	behavioral	رفتاری	llm
+word	subtitled	زیرنویس شده	llm
+name	Meatwad	میت واد	
+word	indies	آزاد / مستقل	llm
+word	intricate	پیچیده / ظریف	llm
+word	nirvana	نروانا	llm
+name	Cyprus	قبرس	
+word	coloring	رنگ کردن	llm
+name	Aristotle	ارسطو	
+name	Suh	سو	
+word	independently	به صورت مستقل	llm
+word	robust	محکم / قوی	llm
+name	Danke	دانکه	
+word	deduction	کسر کردن / استنتاج	llm
+word	dependable	قابل اعتماد	llm
+word	pestering	آزار دادن / اذیت کردن	llm
+name	Carlin	کارلین	
+word	relapse	عود کردن / بازگشت	llm
+word	injure	صدمه زدن / آسیب رساندن / زخمی کردن	llm
+word	align	هم‌راستا کردن / مرتب کردن	llm
+word	whence	از کجا / از چه طریق	llm
+word	admirers	طرفداران / ستایشگران	llm
+word	mislead	گمراه کردن / به بیراهه کشیدن	llm
+word	treadmill	تردمیل	llm
+word	ferrara	شمشیر فرارا	llm
+word	resurrect	زنده کردن / احیا کردن	llm
+word	fetal	جینینی	llm
+word	coca	کوکا	llm
+word	hoots	هوو کشیدن / هو کردن	llm
+word	mania	مانیا / جنون	llm
+word	unplug	از برق کشیدن / جدا کردن	llm
+word	veggie	سبزیجات / گیاهی	llm
+word	timely	به‌موقع / به‌هنگام	llm
+word	telugu	تلوگو	llm
+word	appropriately	به‌درستی / مناسب	llm
+word	recap	مرور کردن / خلاصه کردن	llm
+word	dinky	نقلی / کوچولو و بامزه	llm
+name	Mikael	میکائیل	
+word	strangler	خفه کننده / قاتل زنجیره‌ای	llm
+word	nic	نیکوتین	llm
+word	nothingness	نیستی / پوچی	llm
+name	Katarina	کاترینا	
+word	bogart	زورگو / انحصارطلب	llm
+word	ibm	آی‌بی‌ام	llm
+word	corp	شرکت	llm
+word	compulsory	اجباری	llm
+word	taft	گشاد کردن لوله / فلنج زدن	llm
+word	famously	به‌نام / به طرزی معروف	llm
+word	gibraltar	جبل‌الطارق	llm
+word	cuckold	مرد زن‌خیانت‌دیده	llm
+word	uneven	ناهموار / ناهمطراز	llm
+word	reopened	دوباره باز شده	llm
+word	blip	نقطه نورانی / پارازیت	llm
+word	valhalla	والهالا	llm
+word	midori	میدوری	llm
+word	frodo	فروشنده	llm
+word	gizmo	خرمگس / وسیله عجیب و غریب	llm
+word	swindler	کلاهبردار / شیاد	llm
+word	topper	کلاه لبه‌دار / سرآمد	llm
+word	reeling	گیج و منگ / متزلزل	llm
+word	outlets	خروجی‌ها / پریزها	llm
+word	unrealistic	غیرواقعی	llm
+word	endangering	به خطر انداختن	llm
+word	gist	ته مایه / اصل مطلب / لب کلام	llm
+word	adventurer	ماجراجو	llm
+word	prosthetic	مصنوعی / پروتزی	llm
+word	bismarck	بیسمارک	llm
+word	dresden	درسدن	llm
+word	encoded	رمزگذاری شده	llm
+word	luce	ماهی اردک‌ماهی	llm
+word	pollock	ماهی پولاک	llm
+name	Hélène	هلن	
+word	overgrown	پوشیده از علف هرز / بیش از حد رشد کرده	llm
+name	Rahl	رال	
+word	alfa	آلفا	llm
+word	maru	مارو	llm
+word	ohhhh	اووووه	llm
+word	abbas	عباس	llm
+word	resilient	برگشت‌پذیر / انعطاف‌پذیر / مقاوم	llm
+word	abominable	منفور / وحشتناک	llm
+word	condor	کاندور	llm
+word	apaches	آپاشی‌ها	llm
+word	advertised	تبلیغ شده / آگهی شده	llm
+word	quixote	دون کیشوت‌وار / ایده‌آلیست	llm
+word	excavation	حفاری / خاک‌برداری	llm
+word	flung	پرت شده / پرتاب شده	llm
+word	neurons	نورون‌ها / سلول‌های عصبی	llm
+word	nutshell	پوسته گردو / خلاصه	llm
+word	savor	لذت بردن / مزه کردن / عطر و بو	llm
+word	cbc	سی‌بی‌سی	llm
+word	pol	سیاستمدار	llm
+word	cleansed	پاکسازی شده / تمیز شده	llm
+word	rigging	طناب‌کشی / دکل‌بندی	llm
+word	inconclusive	بی‌نتیجه / نامطمئن	llm
+word	callous	سنگدل / بی‌رحم	llm
+word	bosch	بوش	llm
+word	decapitated	گردن زده شده	llm
+word	admittedly	اعتراف‌گونه / مسلماً	llm
+word	gimmick	حقه / ترفند تبلیغاتی	llm
+word	lobos	گرگ‌ها	llm
+word	verb	فعل	llm
+word	fightin	جنگجو	llm
+word	abrasions	خراش‌ها / سائیدگی‌ها	llm
+word	stow	جا دادن / انبار کردن	llm
+word	unchanged	بدون تغییر / دست‌نخورده	llm
+word	neglecting	تلف کردن / غافل شدن / بی‌توجهی کردن	llm
+word	hypnotic	هیپنوتیزمی / خواب‌آور	llm
+word	distributing	توزیع کردن / پخش کردن	llm
+word	waive	صرف‌نظر کردن / گذشت کردن	llm
+word	cultivated	کشت شده / پرورش‌یافته / بافرهنگ	llm
+word	buffoon	دلقک / آدم ابله	llm
+word	obstructing	مسدود کردن / سد کردن	llm
+word	rapture	وجد / سرخوشی شدید	llm
+word	armchair	مبل راحتی دسته دار	llm
+word	floppy	شل / نرم و انعطاف‌پذیر	llm
+word	clement	خوش‌قلب / مهربان / بخشنده	llm
+word	drainage	زهکشی / آبروها	llm
+word	scruples	وجدان / عذاب وجدان	llm
+word	frisky	بازیگوش / پرانرژی	llm
+word	sovereignty	حاکمیت / استقلال	llm
+word	betrayer	خیانتکار / خبرچین	llm
+word	promoter	مروج / تهیه‌کننده	llm
+word	merged	ادغام شده	llm
+word	aggie	تیله سنگی	llm
+word	regression	پس‌روی / بازگشت به عقب	llm
+name	Susana	سوزانا	
+word	punishable	قابل مجازات / مستوجب تنبیه	llm
+name	Ganges	گنگ	
+word	forgetful	فراموشکار	llm
+word	asha	آشا	llm
+word	pilate	پیلاتوس	llm
+word	disgruntled	ناراضی / دلخور	llm
+word	deceitful	فریبکار / مکار	llm
+word	splat	تکه‌ی پشتی صندلی	llm
+word	movers	باربر / اسباب‌کشی‌کننده‌ها	llm
+word	cryptic	مرموز / مبهم / کنایه‌آمیز	llm
+word	jefe	رئیس / گنده لات	llm
+word	sculpted	تراشیده شده / مجسمه‌سازی شده	llm
+word	assert	تأکید کردن / ادعا کردن	llm
+word	pelvic	لگنی / مربوط به لگن خاصره	llm
+word	requiring	مستلزم / نیازمند	llm
+word	entities	موجودیت‌ها / اشیاء مستقل	llm
+word	tenor	تنور / صدای تنور	llm
+word	measly	ناچیز / حقیر	llm
+name	Tino	تینُو	
+word	hoodlums	اوباش / اراذل و اوباش	llm
+word	indie	مستقل / ایندی	llm
+word	tasteful	خوش‌سلیقه / باکلاس	llm
+word	shaker	تکان‌دهنده / بطری لرزاننده	llm
+word	maritime	دریایی / دریانوردی	llm
+word	absorbing	جذاب / سرگرم‌کننده	llm
+word	mclaren	مک‌لارن	llm
+word	splendor	شکوه / جلال	llm
+word	sax	ساکسوفون / خنجر	llm
+word	denounced	محکوم کرده / افشا کرده	llm
+word	antics	شیطنت‌ها / دلقک‌بازی‌ها	llm
+word	meanest	بدجنس‌ترین / خسیس‌ترین	llm
+word	trampoline	ترامپولین	llm
+word	swag	تاب خوردن / لرزاندن	llm
+word	roaches	ماهی کپور / سوسک‌های حمام	llm
+word	lifesaver	نجات‌دهنده	llm
+word	slurring	نامفهوم حرف زدن / نوک‌زبانی حرف زدن	llm
+word	hoi	های	llm
+word	cretin	کندذهن / احمق	llm
+word	harshly	با خشونت / با تندی	llm
+name	Camila	کامیلا	
+word	krypton	کریپتون	llm
+word	humorous	خنده‌دار / بامزه	llm
+word	hussy	زن خراب / هرزه	llm
+word	stinkin	گندیده / کثیف	llm
+word	comp	هم‌نوازی کردن	llm
+word	fiscal	مالی / مالیاتی	llm
+word	gracefully	با وقار / با ظرافت	llm
+word	promenade	رژه / پیاده‌روی	llm
+word	exorcist	جن‌گیر	llm
+word	courtesan	زن دربار / روسپی لوکس	llm
+word	alloy	آلیاژ	llm
+word	kun	کون (تلفظ ژاپنی)	llm
+word	simran	سیمران	llm
+word	plaid	پارچه چهارخانه پشمی	llm
+word	flannel	فلانل / پارچه نخی کرکی	llm
+word	mata	ماتا	llm
+word	hysterically	به شکل هیستریک / جیغ‌وداد کنان	llm
+word	bathrobe	حوله حمام / لباس حمام	llm
+word	atrocious	افتضاح / وحشتناک	llm
+name	Calleigh	کالی	
+word	borough	منطقه شهری / شهرک	llm
+word	airspace	حریم هوایی	llm
+word	hesitant	مردد / دوددل	llm
+word	seamstress	خیاط زنانه	llm
+word	feverish	تب‌دار / تب‌آلود	llm
+word	regeneration	بازسازی / نوسازی	llm
+word	scorpio	عقرب (متولد آبان)	llm
+word	suitors	خواستگاران	llm
+word	dotty	خرفت / گیج	llm
+word	horseshit	چرندیات / مزخرفات	llm
+word	extinguish	خاموش کردن / از بین بردن	llm
+word	juggle	لعبت‌بازی کردن / شعبده‌بازی کردن	llm
+word	yon	آن‌طرف / آن‌جا	llm
+word	mobilize	بسیج کردن	llm
+word	hakeem	حکیم / طبیب سنتی	llm
+word	kan	کان (واحد وزن ژاپنی)	llm
+word	fräulein	فرای‌لاین / دوشیزه	llm
+word	attackers	مهاجمان	llm
+word	prenup	توافق‌نامه پیش از ازدواج	llm
+word	parry	دفاع کردن / جاخالی دادن	llm
+word	respective	مربوطه / هر یک	llm
+word	prerogative	حق ویژه / امتیاز انحصاری	llm
+word	chipper	بشاش / سرزنده	llm
+name	Ramiro	رامیارو	
+word	woulda	می‌شد که	llm
+word	mortified	شرمنده شده / سرافکنده	llm
+name	Gérard	ژرار	
+word	bitcoin	بیت‌کوین	llm
+word	pickpocket	جیب‌بر	llm
+word	flammable	قابل اشتعال	llm
+word	apos	دفتر پست هوایی نظامی	llm
+word	kickin	باحال / خفن	llm
+word	leicester	لستر	llm
+word	blanc	سفیدپوست	llm
+word	henchmen	مباشران / نوچه‌ها	llm
+word	whims	هوس‌ها / خیال‌های آنی	llm
+word	muff	موف / دستکش خز	llm
+word	cauldron	دیگ بزرگ / پاتیل	llm
+word	estranged	دورافتاده / غریبه شده با هم	llm
+word	phobia	فوبیا / ترس مرضی	llm
+name	Aang	آنگ	
+word	watchers	تماشاگران / ناظران	llm
+word	piazza	میدان شهر	llm
+word	goth	گات / سیاه‌پوش	llm
+word	projectile	پرتابه / گلوله	llm
+word	jitters	دلشوره / اضطراب	llm
+word	crybaby	بچه‌ننه گریو / جیغ‌جیغو	llm
+word	upstream	بالابردن / خلاف جهت آب	llm
+word	notification	اعلان / اطلاع‌رسانی	llm
+word	fabricated	ساخته شده / جعلی	llm
+word	ish	تو مایه های / تقریباً	llm
+word	inga	اینگا	llm
+word	textile	پارچه / منسوجات	llm
+word	realism	واقع‌گرایی / رئالیسم	llm
+word	dominance	تسلط / برتری	llm
+word	circulate	به گردش درآوردن / پخش شدن	llm
+word	autistic	اوتیسمی	llm
+word	sickly	بیمارگونه / ضعیف‌الجلقه	llm
+word	sac	کیسه / کیسه صفرا یا هوا	llm
+word	spiritually	از نظر معنوی	llm
+word	recreational	تفریحی / سرگرمی	llm
+word	fliers	تراکت‌ها / اعلامیه‌ها	llm
+word	prowl	پرسه زدن / کمین کردن	llm
+word	quot	نقل‌قول	llm
+word	atop	بالایِ / رویِ	llm
+name	Mcgarrett	مک‌گرت	
+word	suburb	حومه شهر	llm
+word	aztec	ازتک	llm
+word	mocha	موکا	llm
+word	accursed	لعنت‌شده / نفرین‌شده	llm
+word	kern	دانه / هسته	llm
+word	launcher	پرتابگر / لانچر	llm
+word	improvised	بدیهه‌گویی‌شده / در لحظه ساخته‌شده	llm
+name	Sofie	سوفی	
+word	mitt	دستکش	llm
+word	taurus	اردیبهشت / برج ثور	llm
+word	warheads	کلاهک‌های هسته‌ای / کلاهک‌ها	llm
+word	inspected	بازرسی‌شده / بازبینی‌شده	llm
+word	perm	فر دادن مو / پرم	llm
+name	Takumi	تاکومی	
+name	Touya	تویا	
+word	weakling	ضعیف / آدم ضعیف	llm
+word	barman	بارمن / پیش‌خدمت بار	llm
+word	straits	مضیقه / شرایط سخت	llm
+word	annulment	ابطال / فسخ	llm
+word	mapping	نقشه‌برداری / نگاشت	llm
+word	zing	ویز / زینگ	llm
+word	decode	رمزگشایی کردن / دیکد کردن	llm
+word	umbilical	بند ناف / نافی	llm
+word	blackboard	تخته سیاه	llm
+word	cutlery	قاشق و چنگال / کارد و چنگال	llm
+word	booger	مغز بینی / آشغال دماغ	llm
+word	hasta	هاستا	llm
+word	redeemed	بازپس‌گرفته‌شده / تبرئه شده	llm
+word	bleedin	لعنتی	llm
+word	exterminator	سم‌پاش / نابودگر	llm
+word	bongo	بونگو	llm
+word	glum	گرفته / عبوس / دل‌تنگ	llm
+name	Farnon	فارنون	
+word	gloucester	پنیر گلوستر	llm
+word	perilous	خطرناک	llm
+word	processor	پردازشگر	llm
+word	ascertain	فهمیدن / کشف کردن / مشخص کردن	llm
+word	reproductive	تولیدمثلی	llm
+word	instinctively	غریزی	llm
+word	reassured	خیال‌راحت‌شده / مطمئن‌شده دوباره	llm
+word	phasers	فیسرها	llm
+word	monoxide	مونواکسید	llm
+word	armada	ناوگان / آرمادا	llm
+word	overreact	واکنش بیش از حد نشان دادن	llm
+word	twirl	چرخش / دور زدن	llm
+word	interstellar	بین‌ستاره‌ای	llm
+word	subdue	مغلوب کردن / سرکوب کردن / رام کردن	llm
+name	Massimo	ماسیمو	
+word	simulate	شبیه‌سازی کردن	llm
+word	arbitrary	دلخواه / خودسرانه / بی‌دلیل	llm
+name	Poldark	پولدارک	
+word	coos	کوکو کردن / صدای کبوتر	llm
+word	handmade	دست‌ساز	llm
+word	ahjumma	آجوما / زن میانسال کره‌ای	llm
+word	bluebell	استکانی آبی / گل استکانی	llm
+word	higgs	هیگز	llm
+word	dub	لقب دادن / دوبله کردن / شمشیر زدن به عنوان لقب	llm
+word	shrek	شرک	llm
+word	basque	باسک	llm
+word	burrow	لانه / سوراخ زیرزمینی	llm
+word	boardwalk	پیاده‌روی چوبی	llm
+word	scrapbook	دفتر خاطرات / آلبوم عکس و یادگاری	llm
+word	fantasize	خیال‌پردازی کردن	llm
+word	watered	آب‌داده / آبیاری‌شده	llm
+word	overkill	تخریب بیش از حد نیاز / زور اضافه	llm
+word	sodom	سدوم	llm
+word	discord	ناهمگونی / اختلاف / ناسازگاری	llm
+word	pigsty	طویله خوک / جای کثیف	llm
+word	aristocrats	اشراف‌زاده‌ها	llm
+word	undies	لباس زیر	llm
+word	dashboard	داشبورد	llm
+word	chez	خانهٔ / نزدِ	llm
+word	inconsistent	ناهمسوان / متناقض	llm
+word	wickedness	شرارت / بدی	llm
+word	bok	باک	llm
+word	piccolo	پیکولو	llm
+word	vila	ویلا / پری اسلاو	llm
+name	Soto	سوتو	
+word	fiddler	ویولن‌زن	llm
+name	Matteo	ماتئو	
+word	nitro	نیترو	llm
+word	guacamole	گوآکاموله	llm
+name	Cosette	کوزت	
+word	verde	سبز	llm
+word	vd	سرعت حدی طراحی	llm
+word	extinguished	خاموش‌شده / ازبین‌رفته	llm
+word	enquire	پرسیدن / تحقیق کردن	llm
+word	prude	آدم خشک / مته به خشخاش‌گذار	llm
+word	lik	لیک	llm
+word	boundless	بی‌کران / بی‌نهایت	llm
+word	climbers	کوهنوردان / صعودکنندگان	llm
+word	romantically	به‌طور رمانتیک / عشقولانه	llm
+word	hula	هولا / رقص هاوایی	llm
+word	sou	سو	llm
+word	corresponding	مربوط / متناظر	llm
+word	kindred	خویشاوندان / بستگان	llm
+word	repel	پس‌زدن / دفع کردن	llm
+word	pil	پیل	llm
+word	genoa	کیک جنوا	llm
+word	durham	دورهام	llm
+word	squish	له کردن / فشردن	llm
+word	shopkeeper	مغازه‌دار	llm
+word	grownups	بزرگسالان	llm
+word	showroom	نمایشگاه / سالن نمایش	llm
+word	overdoing	زیاده‌روی کردن	llm
+word	laundromat	رخت‌شوی‌خانه خودکار	llm
+word	dreadfully	به‌طور وحشتناکی / به شدت	llm
+word	cheery	بشاش / شاداب	llm
+word	shenanigans	دوز و کلک / شیطنت‌ها	llm
+word	std	استاندارد / کتابخانه استاندارد	llm
+word	rhythmically	ریتمیک / با ریتم	llm
+name	Françoise	فرانسواز	
+word	hbo	اچ‌بی‌او	llm
+word	barrage	بند آب / سد بندی / آتشبار	llm
+word	blockhead	کله‌خر / آدم احمق	llm
+word	annihilated	نابودشده / خاکسترشده	llm
+word	glover	دست‌کش‌دوز / دست‌کش‌فروش	llm
+word	overloaded	بار اضافه / پُرشده	llm
+word	narc	مامور مواد مخدر / خبرچین	llm
+name	Timo	تیمو	
+word	taxpayer	مالیات‌دهنده	llm
+word	menacing	تهدیدکننده / خطرناک	llm
+word	clippers	قیچی / ماشین اصلاح	llm
+word	spiderman	مرد عنکبوتی	llm
+word	foreboding	دل‌شوره / حس شوم	llm
+word	exhilarating	هیجان‌انگیز / بهجت‌آور	llm
+word	understudy	بازیگر بدل / جایگزین	llm
+word	cv	رزومه	llm
+word	maman	مامان	llm
+word	schematics	نقشه‌کشی / طرح‌های فنی	llm
+word	provision	آذوغه / تدارکات / مواد غذایی	llm
+word	manga	مانگا	llm
+word	doghouse	لانه سگ / سگ‌دانی	llm
+name	César	سزار	
+word	ny	نیویورک	llm
+word	fab	عالی / فوق‌العاده	llm
+word	warbling	چهچهه زدن / ریزه‌خوانی	llm
+word	ofcourse	معلومه / قطعا	llm
+word	ghouls	لشکر لاشخورها / غول بیابان	llm
+word	applicants	متقاضیان / داوطلبان	llm
+word	tigger	تیگر	llm
+word	stringer	نخ‌کش / سیم‌کش / بندبند	llm
+word	critters	موجودات / حیوونا	llm
+name	Yemen	یمن	
+word	vantage	مزیت / نقطه قوت	llm
+word	abandonment	رها کردن / طرد شدن / ول‌کردنی	llm
+word	commemorate	گرامیداشت / یاد کردن	llm
+word	compressions	فشرده‌سازی‌ها / تراکم‌ها	llm
+word	nerdy	خپلو / گیک / پخمه	llm
+name	Aegisshi	اگیشی	
+word	ld	ال‌دی	llm
+word	nourishment	تغذیه / مایه حیات	llm
+word	sender	فرستنده	llm
+word	argentine	نقره‌ای / آرژانتینی	llm
+word	consciously	آگاهانه / با قصد	llm
+word	tenner	ده‌دلاری / اسکناس ده تایی	llm
+word	waiver	صرف‌نظر کردن / معافیت / چشم‌پوشی	llm
+word	woodwork	چوب‌کاری / در و پنجره چوبی	llm
+word	nils	هیچ / صفر	llm
+word	dysfunction	اختلال / نارسایی	llm
+word	hijacking	ربودن / هواپیماربایی / گروگان‌گیری هواپیما	llm
+word	vanquished	شکست‌خورده / مغلوب	llm
+word	widen	گشاد کردن / پهن‌تر کردن / عریض کردن	llm
+word	mobility	تحرک / جابه‌جایی	llm
+word	provisional	موقت / علی‌الحساب	llm
+word	hamper	سبد لباس چرک / سبد بزرگ / مانع شدن	llm
+word	horst	گسل بلوکی / هورست	llm
+word	hahaha	هاهاها	llm
+word	lecturer	مدرس / استاد دانشگاه	llm
+word	maxi	ماکسی / بلند	llm
+word	tangle	گره / پیچ‌وخم / درهم‌پیچیدگی	llm
+word	succumb	تسلیم شدن / تن دادن	llm
+word	presentable	آبرومند / مرتب / قابل ارائه	llm
+word	prompted	سریع / به‌موقع / تشویق‌شده	llm
+word	eichmann	آیشمن	llm
+word	yuk	یخ / پیف	llm
+word	hypothermia	افت شدید دمای بدن / هایپوترمی	llm
+word	sasquatch	پای گنده / ساسکواچ	llm
+word	binder	زونکن / جلدکننده / چسباننده	llm
+word	lookie	یالله / یواش / نگاه کن	llm
+word	bohemian	هنرمند دوره‌گرد / کولی‌وار / بوهمی	llm
+word	jester	دلقک / دلقک دربار	llm
+word	uniquely	به طرز بی‌نظیری / منحصراً	llm
+word	regulate	تنظیم کردن / قانون‌گذاری کردن	llm
+word	factions	حزب‌ها / دسته‌ها / جناح‌ها	llm
+word	irreplaceable	تکرارنشدنی / بی‌همتا	llm
+name	Smithers	اسمیترز	
+word	unofficially	غیررسمی / خودمانی	llm
+word	canterbury	جا روزنامه‌ای / قفسه	llm
+word	alpine	کوهستانی / آلپی	llm
+word	prowess	مهارت / تبحر / دلاوری	llm
+word	trashy	دریوری / مزخرف / بی‌ارزش	llm
+word	blower	دمنده / هواکش	llm
+word	tenderly	با مهربانی / با لطافت	llm
+word	depicted	به تصویر کشیده شده / ترسیم‌شده	llm
+word	mali	مالی	llm
+word	homies	بچه‌محل‌ها / رفقا	llm
+word	boasting	پز دادن / لاف زدن	llm
+word	passageway	راهرو / گذرگاه	llm
+word	ranting	داد و فریاد / چرت و پرت گفتن	llm
+word	pixie	پری دریایی / پری کوچک / کوتوله	llm
+word	nitrate	نیترات	llm
+word	hyperspace	فضا-زمان / ابرفضا	llm
+word	insurgents	شورشیان / ارتش آزادی‌بخش	llm
+word	ferengi	فرنگی / تاجر فضایی	llm
+word	elevation	ارتفاع / بالابردن	llm
+word	figaro	فیگارو	llm
+word	fricking	لعنتی / فاکینگ	llm
+word	spec	مشخصات فنی / طراحی ساخت	llm
+word	abolished	لغو شده / ملغی‌شده	llm
+word	earthlings	زمینی‌ها / آدم‌های روی زمین	llm
+word	evict	بیرون انداختن / تخلیه کردن ملک	llm
+name	Janeiro	ژانیرو	
+word	pricey	گرون / لاکچری	llm
+word	mending	تعمیر / وصله پینه	llm
+word	pesky	مزاحم / سمج / دردسرساز	llm
+word	attributes	ویژگی‌ها / صفات	llm
+word	dο	انجام دادن	llm
+word	albino	آلبینو / زال	llm
+word	activation	فعال‌سازی / راه‌اندازی	llm
+word	polling	نظرسنجی / رای‌گیری	llm
+word	lor	لور / بابا	llm
+word	verity	حقیقت / راستی	llm
+word	granddaddy	پدربزرگ / پیرمرد	llm
+word	dominican	دومینیکن	llm
+word	flattened	صاف شده / تخت‌شده	llm
+word	mba	ام‌بی‌ای	llm
+word	untimely	به‌موقع نبودن / نابه‌هنگام	llm
+word	reversal	واژگونی / تغییر روند / برگشت	llm
+name	Elka	الکا	
+word	kensington	کنسینگتون	llm
+word	ambiguous	پرمهنا / مبهم / دوپهلو	llm
+word	glock	گلاک	llm
+word	sundae	بستنی ساندا / دسر بستنی	llm
+word	lum	دودکش / سر دودکش	llm
+name	Frylock	فرای‌لاک	
+word	diagnose	تشخیص دادن / معاینه کردن	llm
+word	thermos	فلاسک	llm
+word	lookit	ببین / گوش کن / قضیه اینه که	llm
+word	midge	پشه ریز / مگس ریز	llm
+word	untied	باز شده / گره‌اش واشده	llm
+word	bulge	برآمدگی / ورم	llm
+word	sheen	درخشان / براق	llm
+word	optic	بینایی / چشمی	llm
+word	ridin	سواری / موتورسواری / ماشین‌سواری	llm
+word	myron	مایرون	llm
+name	Mariano	ماریانو	
+word	grrr	غرغر / خرخر	llm
+word	crossfire	آتش متقاطع	llm
+word	gravely	باجدیّت / سنگین	llm
+word	prefecture	استانداری / فرمانداری	llm
+word	noticeable	مشخص / تو چشم / قابل توجه	llm
+word	muir	خلنگزار	llm
+name	Claudette	کلودت	
+word	consignment	محموله / بار	llm
+word	alrighty	باشه / خیلی خب	llm
+word	tonsils	لوزه‌ها	llm
+word	wrongful	غیرقانونی / ناحق / ناعادلانه	llm
+word	knackered	پاره / له / خسته و کوفته	llm
+word	lacy	توری / گیپور	llm
+word	zeppelin	کشتی هوایی / زپِلین	llm
+word	smartass	پروفسور بازی درآر / عقل کل / مزه‌پران	llm
+word	bergen	کوله پشتی بزرگ	llm
+word	checkout	تسویه حساب / تحویل اتاق	llm
+word	jobless	بی‌کار	llm
+word	rhea	رئا / شترمرغ آمریکایی	llm
+word	dotted	نقطه‌چین / خال‌خالی	llm
+word	dangle	آویزان بودن / تاب خوردن	llm
+word	firecracker	ترقه	llm
+word	concessions	امتیازات / امتیاز دادن	llm
+word	aphrodisiac	شهوت‌زا / محرک جنسی	llm
+word	utensils	وسایل آشپزخانه / ظروف	llm
+name	Neelix	نیلیکس	
+word	destroyers	نابودکننده‌ها / ناوشکن‌ها	llm
+word	firecrackers	ترقه‌ها	llm
+word	conjecture	گمانه‌زنی / حدس و گمان	llm
+word	airways	مجاری تنفسی	llm
+word	saucy	پرجفنگ / پررو / سس‌دار	llm
+word	swindle	کلاهبرداری کردن / تیغ زدن	llm
+word	taffy	آبنبات قیچی / تافی	llm
+word	coerced	مجبور شده / به زور واداشته شده	llm
+word	pornographic	مستهجن / پورنو	llm
+word	imaginable	قابل تصور	llm
+name	Kraang	کرانگ	
+word	craze	مد روز / شیدایی / تب	llm
+word	critique	نقد / نقد و بررسی	llm
+word	veterinary	دامپزشکی	llm
+word	potts	کاغذ پات	llm
+word	presto	یواش / تند و سریع	llm
+word	depleted	ته کشیده / خالی شده / افتاده	llm
+word	har	ها	llm
+word	slump	تل تل افتادن / ولو شدن / افت ناگهانی	llm
+word	hooky	پیچوندن مدرسه / فرار از کار	llm
+name	Ruxin	روکسین	
+word	workings	طرز کار / سر و کار / مکانیسم	llm
+word	hellish	جهنمی / وحشتناک	llm
+word	trickster	مکار / حقه‌باز / شیاد	llm
+word	probie	تازه کار / سرباز صفر آزمایشی	llm
+word	decadent	فاسد / رو به زوال / منحط	llm
+word	lordy	خدای من / ای بابا	llm
+word	fiddling	ویولن زدن / دستکاری کردن	llm
+word	armani	آرمانی	llm
+word	devise	طرح ریزی کردن / نقشه کشیدن	llm
+word	triplets	سه قلوها	llm
+word	humbled	فروتن / افتاده	llm
+word	está	است	llm
+word	gout	نقرس	llm
+word	dubbed	دوبله شده / لقب گرفته	llm
+word	compensated	جبران شده	llm
+word	karel	کارل / کارلی	llm
+word	frightfully	به طرز وحشتناکی / به شدت	llm
+name	Piero	پیرو	
+word	licks	لیس زدن‌ها / ضربات سریع / لیس‌ها	llm
+word	overflow	سرریز	llm
+word	attributed	نسبت داده شده	llm
+word	orchestrated	ارکسترال / سازماندهی شده	llm
+word	slasher	قاتل زنجیره‌ای / تکه‌تکه‌کننده	llm
+word	uncharted	نامعلوم / کشف نشده / ناشناخته	llm
+word	quench	رفع کردن / فرو نشاندن	llm
+word	rendering	درآوردن / تبدیل کردن به / ترجمه کردن	llm
+word	giver	بخشنده / دهنده	llm
+word	sm	کوچک / اس‌ام	llm
+word	ulterior	پنهانی / غیرروشن / پس‌پرده	llm
+word	yelp	پارس کردن / جیغ کشیدن	llm
+word	deduct	کم کردن / کسر کردن	llm
+word	confer	اعطا کردن / بخشیدن	llm
+word	perpetrators	مرتکبان / مجرمان	llm
+word	impure	ناخالص / آلوده	llm
+word	oar	پارو	llm
+word	pertinent	مرتبط / مربوط	llm
+name	Domingo	دومینگو	
+word	standstill	توقف کامل / بن‌بست	llm
+word	groupie	طرفدار سه‌آتشه / هوادار سمج	llm
+word	interruptions	وقفه‌ها / مزاحمت‌ها	llm
+word	vroom	غرّش موتور	llm
+word	integral	واجب / ضروری / بخش جدایی‌ناپذیر	llm
+word	femme	زن / همجنس‌گرای زنانه	llm
+word	loins	کمر /اله	llm
+name	Dar	دار	
+word	untold	بی‌شمار / ناگفته	llm
+word	progression	پیشرفت / روند	llm
+name	Maja	مایا	
+word	undeniable	غیرقابل انکار / انکارناپذیر	llm
+word	inadvertently	سهوی / از روی حواس‌پرتی / ناخواسته	llm
+word	alaikum	علیکم	llm
+word	inexplicable	غیرقابل توجیه / غیرقابل توضیح	llm
+word	lingo	اصطلاحات / زبان عامیانه / لهجه	llm
+word	illogical	غیرمنطقی / بی‌منطق	llm
+name	Shindo	شیندو	
+word	exceedingly	به شدت / فوق‌العاده	llm
+word	herc	هرک	llm
+word	stint	دست کشیدن / متوقف کردن	llm
+word	flustered	گیج / هول‌کرده / سراسیمه	llm
+word	alto	آلتو	llm
+word	violinist	ویولنیست / ویولن‌زن	llm
+word	bonehead	کندذهن / احمق	llm
+word	playback	بازپخش	llm
+word	spinster	دختر ترشیده / زن مجرد مسن	llm
+word	vials	شیشه‌های کوچک / ویال	llm
+word	osman	عثمانی	llm
+word	refreshed	حال‌آمده / تازه شده / سرحال	llm
+word	stooges	عروسک خیمه‌شب‌بازی / ماشه / مهره‌ی سوخته	llm
+word	disfigured	ناشکل / ازشکل‌افتاده / مثله‌شده	llm
+word	conversing	دارن گپ می‌زنن / در حال گفتگو	llm
+word	takers	خریدار / داوطلب	llm
+word	ronin	رونین / سامورایی بی‌آقا	llm
+word	hippy	هیپی	llm
+word	xing	محل گذر عابران پیاده	llm
+word	dinnertime	وقت شام / موقع شام	llm
+word	chas	چاس	llm
+word	productivity	بهره‌وری / بازدهی	llm
+word	injecting	درحال تزریق / سوزن زدن	llm
+word	unresolved	حل‌نشده / بلاتکلیف	llm
+word	froggy	قورباغه‌ای / صدادار	llm
+word	messin	کثیف‌کاری / گند زدن	llm
+word	stub	ته سیگار / ته مانده / ساقه	llm
+word	wichita	ویچیتا	llm
+word	bonsoir	عصر بخیر	llm
+word	grievances	شکایت‌ها / گلایه‌ها	llm
+word	undetected	کشف‌نشده / مخفی / پنهان	llm
+word	subjective	ذهنی / سلیقه‌ای / شخصی	llm
+word	cicero	سیسرو	llm
+word	converting	درحال تبدیل / تغییر دادن	llm
+word	inventive	مخترع / خلاق	llm
+word	eloquent	فصیح / سخن‌ور / شیوا	llm
+word	succeeding	بعدی / متمادی / متعاقب	llm
+word	bitterly	به سختی / با دلخوری / تلخ	llm
+word	contraction	انقباض / قرارداد	llm
+word	longevity	طول عمر / ماندگاری	llm
+word	intergalactic	بین کهکشانی	llm
+word	lupus	لوپوس	llm
+word	extremists	افراطی‌ها / تندروها	llm
+word	remi	رِمی	llm
+word	dab	زدن / آهسته لمس کردن	llm
+word	tapestry	پرده‌ی نقش‌دار / گوبلن	llm
+word	sacrificial	قربانی	llm
+word	confetti	کاغذ رنگی / کاغذ پاره	llm
+word	typhoid	حصبه / تیفوئید	llm
+word	racers	مسابقه‌دهنده‌ها / ماشین‌های مسابقه	llm
+word	advert	تبلیغ	llm
+word	conditioned	شرطی‌شده / مشروط	llm
+name	Myka	میکا	
+word	inconceivable	غیرقابل‌باور / محال	llm
+word	murky	تار / کدر / گل‌آلود	llm
+word	divinity	الوهیت / خدایی	llm
+word	ceramic	سرامیکی / سفالی	llm
+word	chilean	شیلیایی	llm
+word	canton	کانتون / بخش	llm
+word	silencer	خفه کن / صداخفه‌کن	llm
+word	multitude	جمعیتی عظیم / انبوه	llm
+word	improbable	بعید / نامحتمل	llm
+word	hybrids	دورگه / هیبرید	llm
+word	scepter	عصای سلطنتی	llm
+word	jailer	زندانبان	llm
+name	Baldrick	بالدریک	
+word	concealing	پنهان کردن / قایم کردن	llm
+word	bureaucratic	دیوان‌سالارانه / بروکراسی	llm
+name	Zoya	زویا	
+word	pedigree	شجره‌نامه / اصالت	llm
+word	revolving	چرخان / در حال چرخش	llm
+word	trippin	توی خلسه / تو فضا / پاچه خرد	llm
+word	indirectly	به طور غیرمستقیم	llm
+word	contusions	کوفتگی‌ها / کبودی‌ها	llm
+word	holographic	هولوگرافیک	llm
+word	dao	تائو	llm
+word	blowout	پنچری شدید / ترکیدگی لاستیک	llm
+word	beaming	درخشان / تابان	llm
+word	dutchman	هلندی	llm
+word	stardust	گرد و غبار کیهانی	llm
+word	dismount	پیاده شدن / پایین آمدن	llm
+word	scenic	خوش‌منظره / دیدنی	llm
+word	lorelei	لورلای / فریبنده	llm
+word	carbs	کربوهیدرات‌ها	llm
+word	scarface	صورت‌زخمی	llm
+word	masseuse	ماساژور زن	llm
+word	def	عالی / خفن	llm
+word	amit	باختن	llm
+word	lengthy	طولانی / مفصل	llm
+word	fortified	تقویت‌شده / مستحکم‌شده	llm
+name	Thierry	تیری	
+word	dory	قایق ماهیگیری تخت	llm
+word	ça	س	llm
+word	geraldine	جرالدین	llm
+word	correspond	مطابقت داشتن / هم‌خوان بودن	llm
+word	graciously	با بزرگواری / مودبانه	llm
+word	bronco	اسب وحشی	llm
+word	mangy	کچل / مندرس / شپش‌زده	llm
+word	shipwreck	کشتی شکسته / لاشه‌ی کشتی	llm
+word	trustee	متولی / امین / عضو هیئت امنا	llm
+word	forte	نقطه قوت / تخصص	llm
+word	eros	اروس	llm
+word	dismal	تاریک و دلگیر / مصیبت‌بار	llm
+name	Arkady	آرکادی	
+word	discs	دیسک‌ها / صفحه‌ها	llm
+word	mor	پشته میان‌اقیانوسی	llm
+word	buyeo	بویئو	llm
+word	aerobics	ایروبیک	llm
+word	ut	نت دو	llm
+word	melrose	ملروز	llm
+name	Alexx	الکس	
+word	wren	پرنده‌ی چرخ ریسک / الیکایی	llm
+word	bogey	گاری دستی / چرخ باربر	llm
+word	forging	آهنگری / قطعه‌ی فورج‌شده	llm
+word	guesthouse	مهمان‌سرا / کلبه‌ی مهمان	llm
+name	Helmut	هلموت	
+word	regency	نایب‌السلطنه / دوران نایب‌السلطنگی	llm
+word	lebanese	لبنانی	llm
+word	bashful	خجالتی / سربه زیر	llm
+word	rommie	هم‌اتاقی	llm
+word	vietcong	ویت‌کنگ	llm
+word	shambles	بهم‌ریخته / تو در تو	llm
+word	yoghurt	ماست	llm
+name	Woodward	وودوارد	
+word	enron	رسوایی انرون	llm
+word	demi	نیم‌لیتری / سکه پنجاه پنی	llm
+word	striker	اعتصاب‌کننده	llm
+word	circumcised	خضتان‌شده / ختنه شده	llm
+word	deva	دیوا	llm
+word	inherent	ذاتی / تفکیک‌ناپذیر	llm
+word	maniacally	دیوانه‌وار / عصبی	llm
+name	Bourne	بورن	
+word	reluctantly	با بی‌رغبتی / از سر ناچاری	llm
+word	abstinence	پرهیز / خودداری	llm
+word	readiness	آمادگی	llm
+word	antidepressants	داروهای ضدافسردگی	llm
+word	vibrator	ویبراتور / لرزاننده	llm
+word	dumbo	خنگ / کودن	llm
+word	ghoul	غول / لولو	llm
+word	attribute	ویژگی / صفت	llm
+word	sparkly	برق‌برق‌زننده / اکلیلی	llm
+word	torah	تورات	llm
+name	Acp	ای‌سی‌پی	
+name	Latimer	لاتیمر	
+word	pampered	لول‌شده / لوس‌شده	llm
+word	noona	نونا	llm
+word	stinker	گندیده / آدم تهوع‌آور	llm
+word	mittens	دستکش پشمی	llm
+word	angelic	فرشته‌گونه / معصوم	llm
+word	snowflake	دانه برف	llm
+word	quartz	کوارتز	llm
+word	emt	تکاور اورژانس / امدادگر	llm
+word	humpty	تپل / خپله	llm
+word	wishful	آرزومندانه / خیالی	llm
+word	concur	توافق داشتن / هم‌نظر بودن	llm
+word	stupidly	احمقانه	llm
+word	enforced	تحمیل‌شده / اعمال‌شده	llm
+word	playwright	نمایش‌نامه‌نویس	llm
+word	striving	تلاش‌کننده / کوشا	llm
+word	grazed	خراشیده شده / ساییده شده	llm
+word	negligent	غافل / سهل‌انگار	llm
+word	iggy	پیله کردن / محل نگذاشتن	llm
+word	nukes	بمب‌های اتمی	llm
+word	geologists	زمین‌شناسان	llm
+name	Renoir	رنوار	
+name	Corabeth	کورابت	
+word	rem	توضیح / رِم	llm
+word	intermission	تراورتن / تنفس / میان‌پرده	llm
+word	grits	ریزه سنگ / شن‌ریز	llm
+word	redirect	هدایت مجدد / تغییر مسیر دادن	llm
+name	Gaulle	دوگل	
+word	disrupting	به‌هم‌زننده / مختل‌کننده	llm
+word	armoured	زره‌پوش	llm
+word	lackey	پادو / نوکر	llm
+word	erupt	فوران کردن	llm
+word	demoted	تنزل‌یافته	llm
+word	surfers	موج‌سواران	llm
+word	blackbird	توکای سیاه	llm
+word	adjourn	تعطیل کردن / تنفس دادن	llm
+word	sprain	پیچ خوردن / رگ‌به‌رگ شدن	llm
+word	commendable	تحسین‌برانگیز / ستودنی	llm
+word	upfront	صریح / بی‌پرده	llm
+word	prematurely	زودتر از موعد / نابهنگام	llm
+word	madras	مادراس / کاری تند	llm
+word	cleanliness	پاکیزگی / بهداشت	llm
+word	swayed	تاب‌خورده / نوسان‌کرده	llm
+word	skim	رد شدن / ورق زدن سریع	llm
+word	doofus	ابله / پخمه	llm
+word	pounded	پوند	llm
+word	oink	غرغر خوک / ووک	llm
+name	Zi	زی	
+word	foolishly	حماقت‌آمیز / احمقانه	llm
+word	momentous	سرنوشت‌ساز / بسیار مهم	llm
+word	disengage	خلاص کردن / کنار کشیدن	llm
+word	landfill	محل دفن زباله	llm
+word	disturbances	ناآرامی‌ها / اغتشاشات	llm
+word	kilometer	کیلومتر	llm
+name	Faulkner	فالکنر	
+word	inbound	ورودی / در حال ورود	llm
+word	stetson	کلاه استتسون / کلاه لبه‌دار	llm
+word	partake	شرکت کردن / سهیم شدن	llm
+word	paralysed	فلج‌شده	llm
+word	pinot	پینو	llm
+word	romulan	رومولان	llm
+word	shakin	لرزیدن	llm
+name	Emi	ای‌ام‌آی	
+word	commies	کمونیست‌ها / سرخ‌ها	llm
+word	indisposed	ناخوش / بی‌حال	llm
+word	fro	به‌این‌طرف و آن‌طرف	llm
+name	Pyo	پایو	
+word	beagle	سگ بیگل	llm
+word	momentary	لحظه‌ای / زودگذر	llm
+word	sanitary	بهداشتی	llm
+word	ria	خلیج کوچک	llm
+word	constitutes	تشکیل دادن / ساختن	llm
+word	installments	قسط‌ها	llm
+name	Lecter	لکتر	
+word	asphyxiation	خفگی / مرگ از کمبود اکسیژن	llm
+word	voter	رأی‌دهنده	llm
+word	lolita	لولیت	llm
+word	taker	خریدار / بردارنده	llm
+word	dowager	بیوه اشراف‌زاده	llm
+word	modelling	مدلینگ / مدل بودن	llm
+word	grr	غرغر / پخ	llm
+word	leaflets	برگچه‌ها	llm
+word	evilly	شیطنت‌آمیز / شرورانه	llm
+word	glimmer	سوسو / سو سو زدن	llm
+word	twerp	پخمه / آدم احمق	llm
+word	expire	منقضی شدن / فوت کردن	llm
+word	presenter	مجری	llm
+word	sas	تجاوز کردن	llm
+word	beryl	بریل	llm
+word	ticker	تیک‌زن	llm
+word	entrees	پیش‌غذاها	llm
+word	nr	شماره	llm
+word	lindy	لیندای	llm
+word	miao	میائو	llm
+word	signorina	سینیورا	llm
+word	bacterial	باکتریایی	llm
+word	groundbreaking	تحول‌آفرین / ساختارشکنی / نوین	llm
+word	locusts	ملخ‌ها	llm
+word	dozed	چرت‌زده / چرت زد	llm
+word	bitty	ریزه‌مریز / تکه‌تکه	llm
+word	frenchy	فرانسوی‌مآب	llm
+word	sunbae	سونه‌آ	llm
+word	milt	طحال	llm
+word	daktari	دکتری	llm
+word	unfriendly	نامهربان / دشمنانه / سرد	llm
+word	checklist	فهرست کارها / چک‌لیست	llm
+name	Niels	نیلس	
+word	imports	اجناس وارداتی / واردات	llm
+word	devilish	شیطانی / شرورانه	llm
+word	cappie	کپی	llm
+word	hospitable	مهمان‌نواز	llm
+word	staples	بازارها / بنادر تجاری	llm
+word	sociable	اجتماعی / خوش‌برخورد	llm
+name	Frederik	فردریک	
+word	bikinis	بیکینی	llm
+word	bazooka	بازوکا	llm
+word	weirdly	به شکل عجیبی / به‌طرزی عجیب	llm
+word	paintball	پینت‌بال	llm
+word	alcoholism	الکلیسم / اعتیاد به الکل	llm
+word	droppings	فضولات / سرگین	llm
+word	flexibility	انعطاف‌پذیری	llm
+word	minotaur	مینوتور	llm
+word	narcissistic	خودشیفته‌وار / خودشیفته	llm
+word	matinee	سانس روز / نمایش روزانه	llm
+word	absolution	آمرزش گناهان / بخشایش	llm
+name	Arman	آرمان	
+word	floral	گل‌دار / گیاهی	llm
+word	electoral	انتخاباتی	llm
+word	compliance	پیروی / تمکین / موافقت	llm
+word	pathway	مسیر / راهرو	llm
+word	unconditionally	بی‌قید و شرط	llm
+word	cuss	بد و بیراه گفتن / فحش دادن	llm
+word	persistence	پافشاری / پشتکار / استقامت	llm
+word	disobedience	سرپیچی / نافرمانی	llm
+word	interestingly	جالب‌توجه / به‌طرز جالبی	llm
+word	revolves	می‌چرخد / دور می‌زند	llm
+word	icebox	یخچال صندوقی / محفظه یخ	llm
+name	Birkoff	بیرکوف	
+word	mistrial	محاکمه باطل	llm
+word	disclosed	فاش‌کرده / برملاشده	llm
+word	dalai	دالایی	llm
+word	remand	بازداشت موقت / ارجاع به بازداشت	llm
+word	fruitful	پرثمر / بارور / پربرکت	llm
+word	ergo	بنابراین / در نتیجه	llm
+word	disarmed	خلع سلاح‌شده	llm
+word	adolescence	نوجوانی	llm
+word	rayburn	ری‌برن	llm
+word	converse	گفت‌وگو کردن / گپ زدن	llm
+word	graders	گریدرها / تسطیح‌کننده‌ها	llm
+word	trustees	امنا / معتمدان	llm
+name	Christophe	کریستوف	
+word	weatherman	کارشناس هواشناسی / هواشناس	llm
+word	ebola	ابولا	llm
+word	galilee	گالیله	llm
+word	queasy	دل‌به‌هم‌خور / تهوع‌آور / بی‌حال	llm
+word	installment	قسمت / قسط	llm
+word	leaky	چکه‌کننده / سوراخ / نشت‌دار	llm
+word	surpass	پیشی گرفتن / پشت سر گذاشتن	llm
+word	sophistication	پختگی / مبادی آداب بودن / تجدد	llm
+word	tada	بفرمایید / تادا	llm
+word	midterm	میان‌ترم / امتحان میان‌ترم	llm
+name	Viki	ویکی	
+word	famed	نام‌آور / مشهور	llm
+word	farrow	بچه‌خوک / زایمان خوک	llm
+word	slew	کشت / به قتل رساند	llm
+word	registrar	ثبت احوال / مسئول ثبت	llm
+word	helpers	دست‌یاران / کمک‌کارها	llm
+name	Tragg	تراگ	
+word	lawman	مامور قانون / قانون‌گذار	llm
+word	descends	پایین می‌آید / نزول می‌کند	llm
+word	happenin	چه خبر / جریان	llm
+word	birthright	حق مادری / حق تولد / میراث	llm
+name	Eiji	ایجی	
+word	yourjob	کار تو / وظیفه‌ات	llm
+word	kwai	کُوایی	llm
+word	fortitude	شجاعت / قوت قلب / استقامت	llm
+word	latrine	توالت صحرایی / مستراح	llm
+word	groping	دست‌مالی کردن / لمس کردن	llm
+word	busboy	پیش‌خدمت رستوران / پادویی	llm
+word	albatross	آلباتروس	llm
+word	frock	پیراهن زنانه / لباس	llm
+word	shyness	خجالتی بودن / کم‌رویی	llm
+word	trapeze	بندباز / تاب آکروبات‌بازی	llm
+word	rheumatism	روماتیسم	llm
+word	olden	قدیمی / کهن	llm
+word	croc	تمساح / کروکودیل	llm
+word	tosh	چرندیات / مزخرفات	llm
+word	dominating	مسلط‌شونده / حاکم	llm
+word	trickery	حقه بازی / کلک	llm
+word	ripples	موج‌موج / چین‌وچروک‌ها / موج‌ها	llm
+word	sharpened	تیز شده / تراشیده شده	llm
+word	microsoft	مایکروسافت	llm
+word	holdin	نگه‌دارنده / در حال نگه داشتن	llm
+word	trespasses	تجاوزها / ورود غیرقانونی	llm
+word	lev	لف	llm
+word	tier	گره‌زن	llm
+name	Zhi	ژی	
+word	elevate	بالا بردن / ارتقا دادن	llm
+word	scatting	آوازخوانی اسکات	llm
+word	godless	بی‌خدا / بی‌کیش	llm
+word	crackpot	دیوانه / آدم عجیب‌الغرائب	llm
+word	jeering	مسخره‌کننده / ریشخند	llm
+name	Rygel	رایگل	
+word	vc	صلیب ویکتوریا	llm
+word	itunes	آیتونز	llm
+word	playtime	وقت بازی / ساعت بازی	llm
+word	catacombs	گورستان زیرزمینی / کاتاکومب	llm
+word	bleachers	سفیدکننده‌ها	llm
+word	entrepreneurs	کارآفرین‌ها / کارآفرینان	llm
+word	autopilot	خلبان خودکار	llm
+word	gummy	بدون دندان / لثه‌ای	llm
+word	sacrilege	کفر / هتک حرمت مقدسات	llm
+word	millicent	میلی‌سنت	llm
+word	luminous	نورانی / درخشان	llm
+word	mums	مامان‌ها	llm
+name	Alvaro	آلوارو	
+word	vee	حرف وی	llm
+word	marlin	ماهی بادبانی / مارلین	llm
+word	admiralty	دادگاه دریایی / وزارت نیروی دریایی	llm
+word	specify	مشخص کردن / معین کردن	llm
+word	inflatable	بادی / قابل باد کردن	llm
+name	Janek	یانک	
+word	docket	پرونده / صورت‌جلسه دادگاه	llm
+word	capt	ناخدا / سرگرد	llm
+word	invisibility	نامرئی بودن	llm
+word	ep	قسمت / اپیزود	llm
+word	adverse	نامطلوب / زیان‌آور / معارض	llm
+word	eastwood	ایست‌وود	llm
+word	dirtbag	آدم کثیف / آدم آشغال	llm
+word	pinnacle	اوج / قله	llm
+word	gastric	مربوط به معده / گوارشی	llm
+word	uneducated	بی‌سواد	llm
+word	mhm	اوهم / اوه-هوم	llm
+word	trotter	تورتور / اسب یورتمه‌رو	llm
+word	zucchini	کدو سبز	llm
+word	vasectomy	وازکتومی / بستن لوله‌های مردانه	llm
+word	toolbox	جعبه ابزار	llm
+word	pained	دردناک / گرفته	llm
+word	proverbial	معروف / ضرب‌المثلی	llm
+word	melodrama	ملودرام	llm
+word	nola	زنگ کوچک کلیسا	llm
+word	dehydration	کم‌آبی بدن / دهیدراته شدن	llm
+word	cad	آدم پست / مردک	llm
+word	hematoma	خون‌مردگی / هماتوم	llm
+word	tuba	توبا	llm
+name	Prada	پرادا	
+word	organising	سازماندهی کردن	llm
+word	brainiac	نابغه / خوره	llm
+word	insufferable	غیرقابل تحمل / طاقت‌فرسا	llm
+word	munching	ملچ‌ملچ کردن / با صدا جویدن	llm
+name	Yeo	یئو	
+word	rudeness	بی‌ادبی / وقاحت	llm
+word	oye	وای / اوی	llm
+word	jugular	رگ گردن / وداج	llm
+word	chem	شیمی	llm
+word	tryouts	تست دادن / گزینش	llm
+word	usage	کاربرد / استفاده	llm
+word	chugging	خف‌خف کردن / تق‌تق کردن	llm
+word	surveyor	نقشه‌بردار / مساح	llm
+word	defuse	خنثی کردن	llm
+name	Leif	لیف	
+word	soundly	به طور کامل / اساسی / عمیق	llm
+word	droids	درویدها / ربات‌ها	llm
+word	longitude	طول جغرافیایی	llm
+word	transponder	فرستنده و گیرنده خودکار / ترانسپاندر	llm
+word	nappy	کهنه بچه / پوشک	llm
+word	bowers	اتاق خواب خصوصی / اقامتگاه	llm
+word	retrospect	نگاه به گذشته / بازنگری	llm
+word	kajal	سرمه / کحل	llm
+name	Talyn	تالین	
+word	parliamentary	پارلمانی	llm
+word	tablecloth	رومیزی	llm
+name	Didier	دیدیه	
+word	milestone	نقطه عطف / سنگ میل	llm
+word	meh	معمولی / تعریف‌نکرده / بدکی	llm
+word	comparable	قابل مقایسه	llm
+word	lmpossible	غیرممکن	llm
+word	looker	خوشگل / آدم جذاب / تماشاچی	llm
+word	fulfillment	تکامل / تحقق	llm
+word	diminish	کم کردن / کاهش دادن	llm
+word	enroll	ثبت‌نام کردن	llm
+word	expiration	انقضا / بازدم / سرآمدن	llm
+word	snoopy	فضول / کنجکاو	llm
+word	tempest	طوفان شدید	llm
+word	doesnt	نمی‌کند / نمی‌آورد	llm
+word	druid	درویید / کاهن سلتی	llm
+word	erected	برپا شده / راست‌قامت	llm
+word	comprehension	درک / فهم	llm
+word	fondness	علاقه / دلبستگی	llm
+word	iguana	ایگوانا	llm
+word	pogue	بوسه / ماچ	llm
+word	cavendish	موز کاوندیش	llm
+word	sisterhood	خواهرخواندگی / هم‌خواهری	llm
+word	mongol	مغول	llm
+word	kleenex	دستمال کاغذی / کلینکس	llm
+word	pores	منافذ پوست / روزنه‌ها	llm
+word	packer	بسته‌بندی‌کننده / کارگر بسته‌بندی	llm
+word	nos	نیتروژن اکسید / ان‌او‌اس	llm
+word	corkscrew	دربازکن بطری / پیچ‌پهن	llm
+word	respiration	تنفس	llm
+word	boing	بوئینگ / صدای فنر	llm
+word	backdoor	در پشتی / از راه پنهانی	llm
+word	wakefield	موج ویکفیلد	llm
+word	playbook	دفترچه بازی / کتاب نمایشنامه	llm
+word	versatile	همه‌فن‌حریف / چندکاره	llm
+word	aliases	اسامی مستعار / نام‌های مستعار	llm
+word	flatten	صاف کردن / پهن کردن	llm
+word	foghorn	بوق مه‌شکن	llm
+word	gusto	با اشتیاق / با شور و شوق	llm
+word	daren	آدم خودبزرگ‌بین / مرد سفیدپوست ازخودرضایت	llm
+name	Pappu	پپو	
+name	Dias	دیاس	
+word	libel	افترا / نشر اکاذیب	llm
+name	Galapagos	گالاپاگوس	
+word	scot	اسکاتلندی	llm
+word	mockingbird	مرغ مقلد	llm
+word	uhhh	اممم...	llm
+word	vitality	سرزندگی / توان حیات	llm
+word	vastly	به شدت / به میزان زیادی	llm
+word	chit	بچه کوچولو / جوجه	llm
+word	critter	موجود / زبون‌بسته / حیوان	llm
+word	rube	دهاتی / آدم ساده‌لوح	llm
+word	banshee	بانشی / روح زن نالان	llm
+word	mistreated	بدرفتاری شده / کتک‌خورده	llm
+word	referendum	همه‌پرسی / رفراندوم	llm
+word	sacrament	مقدسات / آیین مقدس	llm
+word	liftoff	پرتاب / بلند شدن موشک	llm
+word	spokesperson	سخنگو	llm
+word	lesions	زخم‌ها / ضایعات پوستی	llm
+word	statistical	آماری	llm
+word	indy	مستقل	llm
+word	warhol	وارهول	llm
+word	blanco	برق انداختن	llm
+word	complement	مکمل / تکمیل‌کننده	llm
+word	birdsong	آواز پرندگان	llm
+word	wiz	ویزویز کردن / سوت‌کشان گذشتن	llm
+name	Juarez	خوارز	
+name	Geetha	گیتا	
+word	tinny	قوطی‌مانند / حلبی / زهواردررفته	llm
+word	rapport	رابطه صمیمانه / تفاهم	llm
+word	cordial	صمیمی / گرم	llm
+word	homophobic	همجنس‌گراستیز	llm
+word	landline	تلفن ثابت	llm
+word	portray	به تصویر کشیدن / نقش‌آفرینی کردن	llm
+word	bawling	زاری کردن / با صدای بلند گریه کردن	llm
+word	scratchy	خش‌خش‌کننده / خراش‌دار	llm
+word	submissive	تسلیم / سرسپرده / مطیع	llm
+word	ouija	تخته احضار روح / اوئیجا	llm
+word	collaborator	همکار / هم‌دست	llm
+word	antlers	شاخ گوزن	llm
+word	prussian	پروسی	llm
+word	protectors	محافظان	llm
+word	brochures	بروشورها / کتابچه‌های تبلیغاتی	llm
+word	otherworldly	ماورایی / دنیای دیگر	llm
+word	checkpoints	ایست‌های بازرسی / پست‌های بازرسی	llm
+word	goldilocks	گلدیلکس / دختر موطلایی	llm
+word	critically	به طور بحرانی / منتقدانه	llm
+word	crete	کرتی	llm
+word	chummy	صمیمی / رفیق‌باز	llm
+word	bose	کوبیدن	llm
+word	blockbuster	بمب بزرگ ویرانگر / موفقیت عظیم	llm
+word	collided	تصادف کرد / برخورد کرد	llm
+word	invoices	فاکتورها / صورت‌حساب‌ها	llm
+word	mir	میر	llm
+name	Rogelio	روخلیو	
+word	forceful	قدرتمند / قاطع / زورآور	llm
+word	lieu	به جایِ / در عوضِ	llm
+word	hairline	خط رویش مو	llm
+word	theatres	تئاترها / سینماها	llm
+word	wreak	به بار آوردن / خالی کردن (خشم)	llm
+word	limelight	کانون توجه / صحنه نمایش	llm
+word	duffel	ساک ورزشی / پارچه ضخیم پشمی	llm
+word	gandalf	گندالف	llm
+word	mau	مائو (نژاد گربه)	llm
+name	Mj	ام‌جی	
+word	clout	نفوذ / پارتی / قدرت	llm
+word	adoptive	خوانده / فرزندخوانده	llm
+word	expires	منقضی می‌شود / باطل می‌شود / جان می‌دهد	llm
+name	Lakers	لیکرز	
+word	scruffy	ژنده‌پوش / شلخته / داغون	llm
+word	parmesan	پنیر پارمسان	llm
+word	flagship	ناو فرماندهی / پرچمدار / طرح اصلی	llm
+word	hasten	عجله کردن / شتاب کردن	llm
+word	stead	جا / مقام / جایگاه	llm
+word	backfired	معکوس عمل کرد / تیرش به سنگ خورد	llm
+word	deportation	تبعید / دیپورت / اخراج	llm
+word	oda	اتاق حرمسرا	llm
+word	coveted	طمع‌ورزیده شده / مورد تمنا	llm
+word	vive	زنده باد	llm
+word	conniving	دسیسه‌چین / توطئه‌گر	llm
+word	sicko	روانی / آدم‌مرض‌دار	llm
+word	astute	زیرک / هوشمندانه	llm
+word	priesthood	مقام کشیشی / کسوت روحانیت	llm
+word	tranquil	آرام / ساکت / باصفا	llm
+word	bonner	اهل بن	llm
+word	flunk	مردود شدن / افتادن در درس	llm
+word	assembling	مونتاژ کردن / گرد آوردن / سر هم کردن	llm
+word	hep	هپاتیت	llm
+word	imbalance	نامتعادلی / عدم تعادل	llm
+name	Gp	پزشک عمومی / جی‌پی	
+word	hormonal	هورمونی	llm
+word	catwoman	زن گربه‌ای	llm
+word	workmen	کارگران / عمله‌ها	llm
+word	safekeeping	جای امن / محافظت	llm
+word	imprison	زندانی کردن / حبس کردن	llm
+word	triage	تریاژ / اولویت‌بندی پزشکی	llm
+word	conjugal	زناشویی	llm
+word	yorkers	توپ یورکر (کریکت)	llm
+word	incognito	ناشناس / با هویت پنهان	llm
+word	blended	مخلوط‌شده / ترکیبی	llm
+word	sparkles	جرقه‌ها / برق زدن‌ها	llm
+name	Aurelie	اورلی	
+word	croaking	قورقور کردن / با صدای خش‌دار گفتن	llm
+word	allez	بریم / یالله	llm
+word	specified	مشخص‌شده / تعیین‌شده	llm
+word	crusty	برشته / پوسته‌دار / خشن	llm
+word	overlap	هم‌پوشانی داشتن / تداخل داشتن	llm
+word	luscious	خوشمزه / آبدار / وسوسه‌انگیز	llm
+word	gladstone	کالسکه گلادستون	llm
+word	hermione	هرمیون	llm
+word	roost	چوب‌نشین / لانه پرنده / استراحت‌گاه	llm
+word	greyhound	سگ تازی	llm
+name	Ecuador	اکوادور	
+word	particulars	جزئیات / مشخصات	llm
+word	unforeseen	پیش‌بینی‌نشده / ناخواسته	llm
+word	cleverly	به طرز ماهرانه‌ای / زیرکانه	llm
+word	unspoken	ناگفته / به زبان‌نیامده	llm
+word	coachman	کالسکه چی / راننده کالسکه	llm
+word	knave	پسر بچه / آدم فریبکار / نوکر	llm
+word	foyer	لابی / سرسرا	llm
+word	tiki	تیکی (مجسمه چوبی)	llm
+word	palette	پالت رنگ / تخته رنگ	llm
+word	embarked	سوار بر کشتی شدن / عازم سفر شدن	llm
+word	zion	صهیون / زیون	llm
+word	serenade	آواز عاشقانه زیر پنجره معشوق	llm
+word	inhabit	ساکن بودن در / مسکن گزیدن	llm
+word	inhibitions	مانع‌های ذهنی / بازدارنده‌ها	llm
+word	rant	داد و بیداد کردن / غر زدن با عصبانیت	llm
+word	dainty	ظریف / نازک‌نارنجی / ملوس	llm
+word	daley	دالی	llm
+name	Martín	مارتین	
+word	wiedersehen	به امید دیدار	llm
+name	Augusto	آگوستو	
+word	batty	دیوانه / خرفت / قاتی	llm
+word	participant	شرکت‌کننده	llm
+word	senpai	سیمپای / ارشد	llm
+word	nike	نایکی	llm
+word	sabre	شمشیر سابر / شمشیر باریک	llm
+word	deejay	دی‌جی / آهنگساز مهمانی	llm
+word	disobeying	سرپیچی کردن / نافرمانی کردن	llm
+word	downer	حالت خماری / داروی آرام‌بخش / اتفاق ناامیدکننده	llm
+name	Rizzoli	ریتزولی	
+word	spoiler	اسپویلر / لوث‌کننده داستان	llm
+word	foxtrot	فاکستروت	llm
+name	Renato	رناتو	
+word	sous	سو	llm
+word	superstitions	خرافات	llm
+word	dutchy	نامفهوم / نامشخص	llm
+word	inadmissible	غیرقابل قبول / غیرقابل پذیرش	llm
+word	radioactivity	رادیواکتیو	llm
+word	connoisseur	متخصص / خبره / کارشناس	llm
+word	craigslist	آگهی دادن در کریگ‌لیست	llm
+word	roddy	پر از ترکه / چوبی	llm
+word	degraded	تنزل‌یافته / خراب‌شده / فاسد	llm
+word	pathways	مسیرها / راه‌ها	llm
+word	birdy	پرندکوچولو / جوجه‌گنجشک	llm
+word	coincidentally	به طور اتفاقی / اتفاقاً	llm
+word	mamie	مامان / مادر	llm
+word	dazed	گیج / منگ	llm
+word	overwhelm	مغلوب کردن / از پا درآوردن / احاطه کردن	llm
+word	automobiles	ماشین‌ها / خودروها	llm
+word	breakers	شکننده‌ها / موج‌شکن‌ها	llm
+word	conform	همرنگ جماعت شدن / تبعیت کردن	llm
+word	comanche	کومنچی	llm
+word	miserably	به طرز فجیعی / با بدبختی	llm
+word	deactivated	غیرفعال‌شده / از کار افتاده	llm
+word	ingested	خورده شده / بلعیده شده	llm
+word	watchdog	سگ نگهبان / ناظر	llm
+word	addie	قرص ادری / آمفتامین	llm
+word	tot	کودک نوپا / بچه	llm
+word	kayo	ناک‌اوت / ضربه فنی	llm
+word	loosely	به طور آزادانه / گشاد / شل	llm
+word	constitute	تشکیل دادن / ساختن / بنا نهادن	llm
+word	displeased	ناراضی / دلخور	llm
+word	runny	آبکی / روان / آبریزش	llm
+word	blot	لک / جوهر / لکه	llm
+word	stumped	گیج‌شده / درمانده	llm
+word	dede	پدربزرگ / بابا بزرگ	llm
+word	canvassing	نظرسنجی کردن / تبلیغ کردن / بررسی کردن	llm
+word	exalted	متعالی / والا / تجلیل‌شده	llm
+word	gander	غاز نر	llm
+word	necktie	کراوات	llm
+word	conceivable	قابل تصور / قابل درک	llm
+word	entangled	گرفتار / درهم‌پیچیده / کلافه‌شده	llm
+word	misread	بد خواندن / سوءتعبیر کردن / اشتباه خواندن	llm
+word	conjunction	اتصال / پیوند / هم‌رویدادی	llm
+word	gash	شکاف عمیق / بریدگی عمیق	llm
+word	grubby	کثیف / چرک‌مُرده / خاکی	llm
+word	sao	سائو	llm
+word	shimmering	درخشان / سوسوزنان / برق‌زن	llm
+word	holders	نگهدارنده‌ها / پایه‌ها	llm
+word	nautical	دریایی / ناوبری	llm
+word	pushover	ساده‌لوح / آدم بله‌قربان‌گو / آدم ساده‌فریب	llm
+word	enlarge	بزرگ کردن / وسعت دادن / گشاد کردن	llm
+word	neurologist	متخصص مغز و اعصاب / نورولوژیست	llm
+word	mangled	مثله‌شده / تکه‌تکه‌شده / داغون‌شده	llm
+word	wag	تکان دادن / جنباندن	llm
+word	urinal	دستشویی مردانه / توالت سرپایی	llm
+word	malfunctioning	دچار نقص فنی / خراب	llm
+word	intolerant	متعصب / سخت‌گیر / تحمل‌ناپذیر	llm
+word	clerical	اداری / دفتری	llm
+word	reconciled	آشتی‌کرده / سازگارشده	llm
+word	pesticides	آفت‌کش‌ها / سموم دفع آفات	llm
+word	retake	دوباره گرفتن / سکانس مجدد	llm
+word	bluebird	مرغ آبی / پرنده آبی	llm
+word	temperance	میانه‌روی / خویشتن‌داری / پرهیزکاری	llm
+word	brotherly	برادرانه	llm
+word	shagged	کرکی / درهم‌برهم	llm
+word	bastille	باستیل	llm
+word	ignited	آتش‌گرفته / منجل / روشن‌شده	llm
+word	therein	در آنجا / در آن	llm
+word	camaro	کامارو	llm
+word	nationalist	ملی‌گرا	llm
+word	clingy	چسبنده / وابسته	llm
+word	insulation	عایق‌کاری / ایزولاسیون	llm
+word	outhouse	دستشویی بیرون ساختمان / مستراح بیرونی	llm
+word	scones	نان شیرینی اسکن	llm
+word	subscribe	اشتراک خریدن / امضا کردن / موافقت کردن	llm
+word	swirl	چرخش / گرداب / تاب دادن	llm
+word	tingle	گزگز کردن / مورمور شدن	llm
+name	Jordi	یوردی	
+word	gymnasium	سالن ورزشی / باشگاه ورزشی	llm
+word	frisk	بازیگوش / سرحال و پرانرژی	llm
+name	Eren	ارن	
+word	appliance	دستگاه / وسیله / لوازم خانگی	llm
+name	Yuu	یو	
+word	gopher	سنجاب زمینی / موش کور	llm
+word	marcella	پارچه مارکلا / پارچه راه راه	llm
+word	cruelly	به طرزی ظالمانه / با سنگدلی	llm
+word	draught	کوران هوا / جرعه / کشش	llm
+word	taint	لکه‌دار کردن / آلوده کردن / ننگ	llm
+word	bystander	تماشاچی / رهگذر	llm
+word	lp	صفحه گرامافون / ال‌پی	llm
+word	consummate	کامل / بی‌نقص / تمام‌عیار	llm
+word	vigilance	هوشیاری / بیداری / مراقبت	llm
+word	hing	آنغوزه / ادویه	llm
+word	raptor	پرنده شکاری	llm
+word	astro	استروز (تیم بیسبال)	llm
+word	countenance	چهره / قیافه / تعارف	llm
+word	choreographer	طراح رقص	llm
+word	obliterated	نابودشده / محوشده / با خاک یکسان‌شده	llm
+word	massively	به طور عظیمی / به شدت	llm
+word	befriend	دوست شدن با / یاری کردن	llm
+name	Tatsuya	تاتسویا	
+word	empowered	توانمندشده / دارای اختیار	llm
+word	outlive	بیشتر عمر کردن / زنده ماندن پس از	llm
+word	ph	پ‌هاش / اسیدیته	llm
+word	leary	مشکوک / بدبین / محتاط	llm
+word	interacting	در حال تعامل / متقابل	llm
+word	foretold	پیش‌گویی‌شده / پیش‌بینی‌شده	llm
+word	syracuse	سیراکوز	llm
+word	dimples	فرورفتگی‌های لپ / چال گونه	llm
+word	airship	کشتی هوایی / بالون هدایت‌پذیر	llm
+word	ake	تیر کشیدن / درد کردن	llm
+word	illuminate	روشن کردن / نورافشانی کردن	llm
+word	fife	فلوت کوچک	llm
+word	constituents	اجزا / تشکیل‌دهنده‌ها	llm
+word	renal	کلیوی	llm
+word	topside	روی عرشه / بالا	llm
+word	vane	بادنما	llm
+word	precarious	پرتگاه / پرمخاطره / ناپایدار	llm
+word	delicately	با ظرافت	llm
+name	Yul	یول	
+word	relentlessly	بی‌رحمانه / سرسختانه	llm
+word	rei	رئیس	llm
+word	flimsy	شل و ول / فرusوده / ضعیف	llm
+word	vocalist	خواننده	llm
+word	teeming	موج‌زن / مملو / سرشار	llm
+word	antiquities	عتیقه‌جات / آثار باستانی	llm
+word	burglaries	سرقت‌ها / دستبردها	llm
+word	jetson	بار دور ریخته‌شده	llm
+word	linc	سنت لینکلن	llm
+word	canisters	قوطی‌ها / مخازن استوانه‌ای	llm
+word	ejected	بیرون انداخته شده / خارج شده	llm
+word	desist	دست کشیدن / متوقف کردن	llm
+name	Ciro	چیرو	
+word	rune	خط رونی / نشان مرموز	llm
+word	alleyway	کوچه‌پس‌کوچه / راهرو باریک	llm
+word	sutra	سوترا	llm
+name	Jb	جی‌بی	
+word	physique	هیکل / اندام	llm
+word	showbiz	شومبین / دنیای نمایش	llm
+word	afoot	در راه / در جریان	llm
+word	stifling	خفه‌کننده / خفه	llm
+word	irreversible	برگشت‌ناپذیر / غیرقابل جبران	llm
+word	haters	متنفران / دشمنان	llm
+word	remarry	دوباره ازدواج کردن	llm
+name	Cassio	کاسیو	
+word	hobbit	هابیت	llm
+name	Manon	منون	
+word	reportedly	طبق گزارش‌ها / ظاهراً	llm
+word	chrysler	کرایسلر	llm
+word	laborers	کارگران / زحمت‌کشان	llm
+word	newsreel	فیلم خبری	llm
+word	peddling	دستفروشی / دوره گردی	llm
+word	sedatives	داروهای آرام‌بخش / مسکن‌ها	llm
+word	shoppers	خریداران	llm
+word	beverages	نوشیدنی‌ها	llm
+word	lill	لم دادن / استراحت کردن	llm
+word	chowder	سوپ غلیظ ماهی یا صدف	llm
+word	brokers	دلالان / کارگزاران	llm
+name	Delenn	دلن	
+word	gushing	فوران / فوران کردن	llm
+word	saheb	صاحب	llm
+word	neo	نئو	llm
+word	helplessness	درماندگی / بی‌دفاعی	llm
+word	ft	فوت / پا	llm
+word	satchel	کیف دوشی / کیف مدرسه	llm
+word	layman	فرد عادی / آدم غیرمتخصص	llm
+word	butthole	سوراخ کون / مقعد	llm
+word	cuddling	بغل کردن / در آغوش گرفتن	llm
+word	policewoman	مامور پلیس زن	llm
+word	ketamine	کتامین	llm
+word	hodge	روستایی / آدم ساده‌دل	llm
+word	knοw	دانستن	llm
+word	haywire	خراب / به هم ریخته / سیم خاردار	llm
+name	Lestrade	لسترود	
+word	gory	خونین / پر از خون و جنازه	llm
+word	kanye	کانیه	llm
+word	hypnotize	هیپنوتیزم کردن	llm
+word	peruvian	اهل پرو / پروئی	llm
+word	eyre	سفر قضایی	llm
+word	socialize	خلاط شدن با دیگران / معاشرت کردن	llm
+word	rouse	بیدار کردن / تهییج کردن / به حرکت درآوردن	llm
+word	attaché	وابسته نظامی یا سیاسی	llm
+word	citation	احضاریه / استناد	llm
+word	handsomely	به نحو احسن / سخاوتمندانه	llm
+word	faceless	بی‌چهره / ناشناس	llm
+word	grownup	بزرگسال	llm
+word	finely	به طور ریز / دقیق / ظریف	llm
+word	nitwit	احمق / پخمه	llm
+word	periscope	پری‌سکوپ	llm
+word	shimmy	رقص شیمّی / تکان دادن شانه	llm
+word	kaleido	کالیدوسکوپ	llm
+word	lovemaking	رابطه جنسی / همخوابی	llm
+word	sutures	بخیل‌ها / بخیه‌ها	llm
+word	hatter	کلاه‌دوز	llm
+word	grange	انبار غله / مزرعه	llm
+word	οn	روی	llm
+name	Andrés	آندرس	
+name	Minh	مین	
+word	laceration	پارگی / زخم عمیق	llm
+word	venison	گوشت آهو	llm
+name	Hoshi	هوشی	
+word	flak	آتش ضدهوایی	llm
+word	homeworld	سیاره مادری	llm
+word	toothpick	خلال دندان	llm
+word	taunt	دست انداختن / سر به سر گذاشتن / طعنه زدن	llm
+word	flirty	جلوه‌گرانه / عشوه گرانه	llm
+word	hoodlum	اوباش / گانگستر / چاقوکش	llm
+word	destitute	بیچاره / فقیر و فقر زده / محروم	llm
+word	inclination	تمایل / شیب	llm
+word	abrams	آبرامز	llm
+word	cited	نقل‌قول شده / احضار شده	llm
+word	arf	هاپ (صدای پارس سگ)	llm
+word	dispersed	پراکنده شده	llm
+word	deliverance	رهایی / نجات	llm
+word	intellectually	از نظر فکری / روشنفکرانه	llm
+word	noooo	نههههه	llm
+word	appétit	نوش جان	llm
+word	unwelcome	ناخواسته / ناخوشایند	llm
+word	piracy	دزدی دریایی	llm
+word	adapting	تطبیق دادن / خود را وفق دادن	llm
+word	pretense	وانمود / ظاهرسازی / تظاهر	llm
+word	nifty	باهوش / عالی / بدردبخور	llm
+word	amplified	تقویت شده / تشدید شده	llm
+word	ninny	احمق / آدم نادان	llm
+word	gramophone	گرامافون	llm
+word	expo	نمایشگاه	llm
+word	necessities	لوازم ضروری / نیازمندی‌ها	llm
+word	deux	دو	llm
+word	socialists	سوسیالیست‌ها	llm
+word	fairbanks	فربنکس	llm
+name	Katja	کاتیا	
+word	coincidental	تصادفی / همزمان	llm
+word	brant	برنت	llm
+word	sandhya	ساندیا	llm
+word	illustrate	توضیح دادن / روشن کردن	llm
+word	sorely	به شدت / به سختی	llm
+word	internationally	در سطح بین‌المللی / بین‌المللی	llm
+word	duce	دوه	llm
+word	podcast	پادکست	llm
+word	slaying	قتل / کشتار	llm
+word	puma	پوما	llm
+word	blimp	بالن	llm
+word	chillin	دارم استراحت می‌کنم / وقت گذروندن	llm
+word	prickly	تیغ‌تیغی / خاردار	llm
+word	anxiously	با نگرانی / با اضطراب	llm
+word	pestilence	طاعون / اپیدمی مرگبار	llm
+word	troublemakers	دردسردرست‌کن‌ها / اوباش	llm
+word	yagyuu	یاگیو	llm
+word	bebop	بی‌باپ	llm
+word	holodeck	هولوحرفه / اتاق هولودک	llm
+word	gnarly	عالی / باحال / پیچ‌درپیچ	llm
+word	skimming	رد شدن / ورق زدن / کش رفتن	llm
+word	stuntman	بدلکار	llm
+word	jurassic	ژوراسیک	llm
+word	mobster	گنگستر / عضو مافیا	llm
+word	craftsman	صنعتگر / استادکار	llm
+word	cissy	سوسول / آدم نازک‌نارنجی	llm
+word	lexus	لکسوس	llm
+word	longtime	قدیمی / دیرینه	llm
+word	sander	سنباده‌زن	llm
+word	requisition	درخواست رسمی / تقاضانامه	llm
+word	tenacious	سرزمین / لجوج / پایدار	llm
+word	unpacked	باز نشده / از بسته‌بندی درآمده	llm
+word	shorthand	تندنویسی / خلاصه	llm
+word	plait	چین / پلیسه / بافت	llm
+word	octave	اکتاو / پرده	llm
+word	bewildered	گیج‌ومنگ / سردرگم	llm
+word	koko	کوکو	llm
+word	entice	وسوسه کردن / اغوا کردن	llm
+word	chau	چائو	llm
+word	playmate	همبازی	llm
+word	nao	نائو	llm
+name	Sasuke	ساسکه	
+word	abolish	لغو کردن / منسوخ کردن	llm
+word	outreach	خدمات‌رسانی / ارتباط با مردم	llm
+word	eaters	خورنده‌ها / غذاخورها	llm
+word	fatalities	تلفات / مرگ‌ومیر	llm
+word	thickness	ضخامت / کلفت	llm
+word	censor	سانسورچی / ممیز	llm
+word	cabal	گروه توطئه‌گر / باند	llm
+word	nostradamus	نوستراداموس	llm
+word	crass	بی‌سلیقه / زمخت / گستاخ	llm
+name	Einar	اینار	
+word	glaring	خیره‌کننده / آزاردهنده	llm
+word	professionalism	حرفه‌ای‌گری	llm
+word	cale	کایل	llm
+word	mgm	مترو گلدوین مایر	llm
+word	gnomes	کوتوله باغی / جن	llm
+word	nicht	نیست	llm
+word	aquaman	آکوامن	llm
+word	collaborators	همکاران	llm
+word	sabbatical	مرخصی تحصیلی / روز استراحت	llm
+word	craftsmanship	مهارت دستی / صنعتگری	llm
+word	burlesque	نمایش مضحک / طنز مسخره	llm
+word	gaelic	گیلیک	llm
+word	maitre	مترودل	llm
+word	arcadia	آرکادیا / بهشت گم‌شده	llm
+word	sweeten	شیرین کردن	llm
+word	exclamation	فریاد / برون‌ریزی	llm
+word	calamari	کالاماری / ماهی مرکب	llm
+word	thomson	تامسون	llm
+word	golfer	گلف‌باز	llm
+word	manger	آخور	llm
+word	blackness	سیاهی / تاریکی مطلق	llm
+word	subterranean	زیرزمینی	llm
+word	fryer	سرخ‌کن	llm
+word	seniority	ارشدیت / سابقه	llm
+word	cheaters	تقلب‌کاران / کلاهبرداران	llm
+word	snotty	دماغو / آبریزش بینی / لوس	llm
+word	newfound	تازه پیدا شده / تازه به دست آمده	llm
+word	experimentation	آزمایش / تجربه‌گری	llm
+word	gilly	گیلی	llm
+word	unbalanced	نامتعادل / عصبی	llm
+word	rasputin	راسپوتین	llm
+word	nhs	سرویس سلامت همگانی	llm
+word	metaphorically	به طورسینماکار / استعاری	llm
+word	aaaaah	آآآه	llm
+word	decepticons	دیسپتیکان‌ها	llm
+word	sardine	ساردین	llm
+word	tarek	طارق	llm
+word	heartily	با تمام وجود / از ته دل	llm
+word	tweed	توئید	llm
+word	clogs	کفش چوبی / دمپایی	llm
+word	av	دارم / داری / داره	llm
+word	joxer	جاکسر	llm
+word	soph	ساف	llm
+word	freshwater	آب شیرین	llm
+word	quarantined	قرنطینه شده	llm
+word	itjust	همین الان / فقط	llm
+word	knucklehead	کله‌پوک / احمق	llm
+word	hanky	دستمال جیبی	llm
+word	gangway	راهرو / راه خروج	llm
+word	darken	تاریک کردن / تیره کردن	llm
+word	quiche	کیش	llm
+word	clairvoyant	روشن‌بین / غیبگو	llm
+word	pearly	مرواریدی / سفید براق	llm
+word	ballast	تعادل / وزنه تعادل	llm
+word	oversized	بزرگ‌تر از اندازه / گشاد	llm
+word	subpoenaed	احضار شده به دادگاه	llm
+word	trapper	تله‌گذار / پوستین‌دوز	llm
+word	vamp	روی کفش / پاشنه جوراب	llm
+name	Viggo	ویگو	
+word	idly	بی‌کار / بی‌هدف / تنبلانه	llm
+word	armistice	آتش‌بس / ترک مخاصمه	llm
+name	Shinichi	شینیچی	
+word	tightening	محکم‌تر کردن / تنگ‌تر کردن	llm
+word	singsong	آوازگونه / لحن آهنگین	llm
+word	advisory	مشاوره‌ای / رایزن	llm
+word	dyin	دارم می‌میرم / داره می‌میره	llm
+word	fundraising	گل‌ریزان / جذب کمک مالی	llm
+word	headstrong	لجباز / سرسخت / خودسر	llm
+word	prevailed	پیروز شد / غلبه کرد	llm
+word	hungover	خماری / حالِ خرابِ بعد از مستی	llm
+word	stagecoach	کالسکه بین‌شهری	llm
+word	simulated	شبیه‌سازی شده	llm
+word	peddler	دست‌فروش دوره‌گرد	llm
+word	ola	اولا	llm
+word	grievance	شکایت / دلخوری / نارضایتی	llm
+word	figment	توهم / ساخته‌ی ذهن	llm
+word	debriefing	توجیه پس از عملیات / بازخواست	llm
+word	minorities	اقلیت‌ها	llm
+word	daredevil	شجاعِ خطرکن / آدم بی‌باک	llm
+word	punctuality	وقت‌شناسی	llm
+word	kush	کاش (ماری‌جوانا)	llm
+word	burnin	دارم می‌سوزم / داره می‌سوزه	llm
+word	businesswoman	زنِ تاجر / بانوی بازرگان	llm
+word	organizer	برگزارکننده / سازمان‌دهنده	llm
+word	ringleader	سرکرده / سردسته	llm
+word	idealist	آرمان‌گرا / ایده‌آلیస్ట్	llm
+word	inkling	حدس و گمان / سرنخِ کوچک	llm
+word	chloride	کلرید	llm
+word	foresight	دوراندیشی / عاقبت‌اندیشی	llm
+word	pram	کالسکه بچه / کالسکه نوزاد	llm
+word	bungee	باند کشی / طناب بانجی	llm
+word	gunfight	درگیری مسلحانه / تیراندازی	llm
+word	celibacy	تجرد / پاک‌دامنی	llm
+word	anthropologist	انسان‌شناس	llm
+word	modification	تغییر / اصلاح	llm
+word	deviant	ناهنجار / منحرف	llm
+word	jib	بادبان جلو	llm
+word	aaa	مددِ فنی / آآآ	llm
+word	hummer	وزوزکننده / هامر	llm
+word	disagreeable	آزاردهنده / دلخورکننده	llm
+word	daunting	دلهره‌آور / سخت و دلسردکننده	llm
+word	consolidated	یکپارچه شده / ادغام‌شده	llm
+word	slipstream	جریان هوای پشت سر	llm
+word	tr	تی‌ار	llm
+word	moderation	اعتدال / میانه‌روی	llm
+word	blissful	غرق در شادی / سعادتمند	llm
+word	moly	مولی	llm
+word	innate	ذاتی / خدادادی	llm
+word	viii	هشتم / شماره ۸	llm
+name	Jerrod	جرود	
+word	comical	خنده‌دار / کمیک	llm
+word	physiological	فیزیولوژیک / فیزیولوژیکی	llm
+word	varies	متغیر است / فرق می‌کند	llm
+word	traffickers	قاچاقچیان	llm
+word	unveiling	پرده‌برداری / رونمایی	llm
+word	billiard	ضربه بیلیارد	llm
+word	klutz	دست‌وپاچلفتی / آدم بی‌عرضه	llm
+word	outlawed	غیرقانونی اعلام‌شده / مطرود	llm
+word	homestead	مزرعه و خانه روستایی / ملک شخصی	llm
+word	balboa	بالبوا (پول پاناما)	llm
+word	soju	سوجو (عرق کره‌ای)	llm
+word	watergate	واترگیت‌بازی کردن	llm
+word	adhere	چسبیدن / پایبند بودن	llm
+word	constipated	دچار یبوست / یبوست‌گرفته	llm
+word	fixation	تثبیت / وابستگی روانی	llm
+word	decently	به طور آبرومندانه / نسبتاً خوب	llm
+word	chrissake	به خاطر خدا / لعنت به...	llm
+word	epileptic	صوعی / مبتلا به صرع	llm
+word	meteors	شهاب‌سنگ‌ها	llm
+word	mowing	چمن‌زنی / درو کردن	llm
+word	ocd	وسواس فکری-عملی	llm
+name	Yuji	یوجی	
+word	aftershave	لوسیون بعد از اصلاح / ادکلن اصلاح	llm
+word	malta	مالتا (نوشیدنی مالت)	llm
+word	animosity	دشمنی / کینه‌توزی	llm
+word	whisk	حرکت سریع و جاروبی / زدن	llm
+name	Marika	ماریکا	
+word	lombard	لمبارد	llm
+word	comatose	در کما / بی‌هوش	llm
+word	sentries	نگهبانان / پاسداران	llm
+name	Grendizer	گرندایزر	
+word	dentures	دندان مصنوعی	llm
+word	swindled	تیغ‌زده شده / کلاهبرداری شده	llm
+word	tnt	تی‌ان‌تی (مواد منفجره)	llm
+name	Nobu	نوبو	
+name	Hadji	حاجی	
+word	fictitious	ساختگی / خیالی	llm
+word	slush	برف آبکی / گل‌ولای برفی	llm
+word	contention	مناقشه / کشمکش	llm
+word	navigational	ناوبری / مربوط به مسیریابی	llm
+word	emptying	خالی کردن / تخلیه کردن	llm
+name	Fdr	فرانکلین روزولت	
+word	atropine	آتروپین	llm
+word	compress	فشردن / متراکم کردن	llm
+word	wgbh	دابلیو‌جی‌بی‌اچ	llm
+word	chamomile	بابونه	llm
+word	spiteful	کینه‌توزانه / از روی بدجنس	llm
+word	brawn	قدرت بدنی / بازوهای ورزیده	llm
+word	spirituality	معنویت	llm
+word	valedictorian	رتبه اول فارغ‌التحصیلان	llm
+word	poacher	شکارچی غیرمجاز	llm
+word	embroidery	گلدوزی / سوزن‌دوزی	llm
+word	gratifying	لذت‌بخش / رضایت‌بخش	llm
+word	cps	کپی‌کننده فایل	llm
+word	westen	وِستِن	llm
+word	glaze	لعابی کردن / روکش براق زدن	llm
+word	sufferings	رنج‌ها / دردها	llm
+name	Yume	یومه	
+word	relocation	جابه‌جایی / تغییر مکان	llm
+word	harden	سخت شدن / سفت شدن	llm
+word	amour	رابطه عشقی / ماجرای عاطفی	llm
+word	helo	هلیکوپتر / بالگرد	llm
+word	jiggle	تکان خوردنِ ریز / لرزش خفیف	llm
+word	symbolizes	نمادِ... است / نشان می‌دهد	llm
+word	gui	رابط کاربری گرافیکی	llm
+word	wikipedia	ویکی‌پدیا	llm
+word	cervical	گردنی / مربوط به گردن یا دهانه رحم	llm
+word	hoon	اوباش / آدم بی‌سروپا	llm
+word	bajoran	بایورانی	llm
+word	usable	قابل استفاده / کاربردی	llm
