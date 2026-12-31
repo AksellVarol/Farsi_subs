@@ -256,7 +256,8 @@ ABSTAIN = ("If you are not confident about an item (you do not know the word, or
            "'?' for it. Never guess: '?' is better than a wrong Persian.")
 
 def strong(pm):
-    return (pm[0], "*") in STRONG or tuple(pm) in STRONG
+    """Gemini, or gemma-4-26b on any provider (Cloudflare, OpenRouter :free): same weights, same strength."""
+    return (pm[0], "*") in STRONG or tuple(pm) in STRONG or family(pm) == "gemma-4-26b-a4b-it"
 
 def family(pm):
     """Same weights served by two providers count as one model (Groq and Cloudflare qwen3.8-27b)."""
@@ -490,8 +491,8 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
                 fa = fa[5:].strip()
                 still.append((kind, k))       # the word itself stays in .skip (it is a name)
                 stats["names"] += 1
-                if ("name", k) in have_names:
-                    continue                  # a name row already has Persian: never overwrite it from here
+                if ("name", k) in have_names or len(k) <= SHORT or "/" in fa:
+                    continue    # never overwrite a name row; no name from a 2-3 letter form (man = من) or a non-single spelling
                 have_names.add(("name", k))
                 rows.append(("name", it["src"].capitalize() if lang != "tr" else it["src"][:1].replace("i", "İ").upper() + it["src"][1:], fa, ""))
                 log("  name " + json.dumps({"lang": lang, "src": it["src"], "fa": fa, "agree": who}, ensure_ascii=False))

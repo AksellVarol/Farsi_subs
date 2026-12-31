@@ -641,7 +641,19 @@ def load_glossary(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 # Super VL / Lightning / Solar Mini (wrong senses for bail/salty/ghosted, broken words). OVH keyless answers one request per
 # model per IP and then 429s with a ~12 h Retry-After, so none is listed (unusable for the fill whatever the quality).
 KILO_PASSED = {"prime-intellect/intellect-4:free": (2, ("lexicon", "film"))}
+# OpenRouter :free models added 2026-12-31 (Ali): extra capacity after the main chain, not primary (~50 free requests per
+# day per account, shared by every :free model). A model joins only after the hard-word gate (tools/provider_qa.py):
+# move it from OR_FREE_PENDING to OR_FREE_PASSED when its Persian is right; a model with wrong meanings is removed.
+OR_FREE_PENDING = ["z-ai/glm-5.3:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"]
+OR_FREE_PASSED = []
 OVH_PASSED = {}
+# LLM7 (api.llm7.io, OpenAI-compatible; keyless, or LLM7_KEY when set). Only its non-usage-based models may ever be used:
+# gemma4:31b, mistral-Nemo-Instruct-2407 (turbo tier; gpt-oss:20b stays off with all gpt-oss). minimax-m3 / kimi-k2.7-code
+# answer "pro_access_required" (funded account only) and everything else there is paid: never listed. The keyless free
+# allowance is a token budget per IP; when it is used up the answer is 429 quota_exceeded with retry_after (hours).
+# A model joins after the hard-word gate (tools/provider_qa.py): model -> (tier, purposes), like KILO_PASSED.
+LLM7_FREE = ("gemma4:31b", "mistral-Nemo-Instruct-2407")
+LLM7_PASSED = {}
 
 
 class Translator:
@@ -689,6 +701,8 @@ class Translator:
         self.KEYLESS = env("KEYLESS_AI") != "0"
         self.KILO_MODELS = dict(KILO_PASSED)
         self.OVH_MODELS = dict(OVH_PASSED)
+        self.LLM7_KEY = env("LLM7_KEY")
+        self.LLM7_MODELS = {m: v for m, v in LLM7_PASSED.items() if m in LLM7_FREE}   # never a paid model
         self.purpose = "film"           # tools/lexicon_fill.py sets 'lexicon'
         self.GONE, self.COOL = set(), set()          # GONE: dropped for the run (no credit / bad key / daily quota / 404)
         self.HITS, self.ERRS, self.COOLED = {}, {}, {}   # COOL: rate-limited, back only when every model is exhausted
@@ -784,7 +798,7 @@ class Translator:
             "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False))
 
     # -- providers
-    MIN_GAP = {"ovh": 31.0, "kilo": 18.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour
+    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
 
     @property
     def DEAD(self):               # old name, still read by tests/tools
@@ -794,7 +808,7 @@ class Translator:
         if not self.KEYLESS:
             return []
         out = []
-        for prov, table in (("ovh", self.OVH_MODELS), ("kilo", self.KILO_MODELS)):
+        for prov, table in (("ovh", self.OVH_MODELS), ("kilo", self.KILO_MODELS), ("llm7", self.LLM7_MODELS)):
             for m, (t, purposes) in table.items():
                 if t == tier and self.purpose in purposes:
                     out.append((prov, m))
@@ -818,6 +832,7 @@ class Translator:
         out += g("sambanova", self.SAMBANOVA_KEY, self.SAMBANOVA_MODELS)
         out += g("zai", self.ZAI_KEY, self.ZAI_MODELS)
         out += g("openrouter", self.OR_KEY, self.OR_MODELS[1:])
+        out += g("openrouter", self.OR_KEY, [m for m in OR_FREE_PASSED if m not in self.OR_MODELS])
         if self.GPT_OSS:
             out += g("groq", self.GROQ_KEY, self.GPT_OSS_MODELS["groq"][1:])
             out += g("cf", self.CF_KEY, self.GPT_OSS_MODELS["cf"][1:])
@@ -880,6 +895,8 @@ class Translator:
                                  {**J, "Authorization": "Bearer " + self.CF_KEY})
         if prov == "sambanova": return "https://api.sambanova.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.SAMBANOVA_KEY}
         if prov == "kilo": return "https://ai-gateway.kilo.ai/api/v1/chat/completions", {**J, "User-Agent": "farsi-subs/1.0"}
+        if prov == "llm7": return "https://api.llm7.io/v1/chat/completions", (
+            {**J, "Authorization": "Bearer " + self.LLM7_KEY} if self.LLM7_KEY else J)
         if prov == "ovh": return "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", {**J, "User-Agent": "farsi-subs/1.0"}
         return "https://freemodel.in/v1/chat/completions", {**J, "Authorization": "Bearer " + self.FREEMODEL_KEY, "User-Agent": "farsi-subs/1.0"}
 
@@ -938,6 +955,13 @@ class Translator:
         """Classify a failed call. Returns 'provider' (key/credit: drop the whole provider for the run), 'model'
         (drop this model for the run), 'rate' (rate limit: cool it down) or 'error' (anything else)."""
         b = (body or "").lower()
+        if prov == "llm7":           # its quota answers say insufficient_quota, which would drop the whole provider
+            if "pro_access_required" in b or code in (402, 403, 404):
+                return "model"
+            if code == 429 or "quota_exceeded" in b:
+                m = re.search(r'"retry_after"\s*:\s*(\d+)', b)
+                wait = max(retry_after or 0, float(m.group(1)) if m else 0)
+                return "provider" if wait > 3600 else "rate"   # the free allowance is per IP, shared by its models
         if code == 403 and ("not available on the" in b or "free plan" in b):
             return "model"           # Cloudflare: this model needs Workers Paid; the others still work
         if code in (401, 403):

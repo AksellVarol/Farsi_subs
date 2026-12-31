@@ -127,6 +127,18 @@ check("retry: a short form needs a strong model among the agreeing ones",
       F.decide([(QW, "را"), (KI, "را")], "word", "yı") is None and F.decide([(G, "را"), (KI, "را")], "word", "yı") is not None)
 check("retry: a short form is not filled by a strong model alone", F.decide([(G, "کی بود"), (KI, "?")], "word", "kim") is None)
 check("retry: a longer word may sound like its Persian (loanword)", F.decide([(G, "دوست"), (KI, "دوست")], "word", "dost") is not None)
+check("retry: gemma-4-26b on OpenRouter is as strong as on Cloudflare",
+      F.strong(("openrouter", "google/gemma-4-26b-a4b-it:free")) and F.family(("openrouter", "google/gemma-4-26b-a4b-it:free")) == F.family(GM))
+check("retry: OpenRouter gemma-4-26b and Cloudflare gemma-4-26b are one opinion",
+      F.decide([(GM, "باران"), (("openrouter", "google/gemma-4-26b-a4b-it:free"), "باران")]) is None)
+check("OpenRouter :free models only join the chain after the quality gate",
+      all(("openrouter", m) not in L.Translator("", "tr", lambda *a: None).candidates() for m in L.OR_FREE_PENDING if m not in L.OR_FREE_PASSED))
+_t = L.Translator("", "tr", lambda *a: None)
+check("LLM7: a short free-allowance wait is a rate limit, an hours-long one ends LLM7 for the run, pro-only = that model",
+      _t._failure("llm7", "gemma4:31b", 429, '{"error":{"code":"quota_exceeded","type":"insufficient_quota","retry_after":59}}', 59) == "rate"
+      and _t._failure("llm7", "gemma4:31b", 429, '{"error":{"code":"quota_exceeded","retry_after":41315}}', 41315) == "provider"
+      and _t._failure("llm7", "minimax-m3", 402, '{"error":{"type":"insufficient_quota","code":"pro_access_required"}}', 0) == "model")
+check("LLM7: only its free models can ever be listed", all(m in L.LLM7_FREE for m in _t.LLM7_MODELS))
 check("retry: latin answer is no answer", F.decide([(G, "rain"), (KI, "?")]) is None)
 _tsv = M.HEADER + "\nword\tyağmur\tباران\tllm\nidiom\tkolay gelsin\tخسته نباشی\tllm\n"
 _sk = "word\tyağmur\nword\tkar\nphrase\tkolay gelsin\nslang\tyağmur\n"
