@@ -226,6 +226,30 @@ for _k in ("DLNEW_KEY", "POLLINATIONS_KEY", "CF_AI_TOKEN", "CF_ACCOUNT_ID", "GEM
 check("dl.new DeepSeek 1214 = FreeModel DeepSeek 1017 = Vaaya DeepSeek (one opinion in the retry), not strong",
       F.family(("dlnew", "deepseek/deepseek-v4.1-flash-1214")) == F.family(("freemodel", "deepseek-v4.1-flash-1017"))
       == F.family(("vaaya", "deepseek/deepseek-v4.1-flash:free")) and not F.strong(("dlnew", "deepseek/deepseek-v4.1-flash-1214")))
+_t = L.Translator("", "tr", lambda *a: None)
+_E = ("edgeone", "@makers/deepseek-v4-pro")
+check("EdgeOne: only DeepSeek V4 Pro (reasoning low, ~14k max tokens); quota answers / 402 drop it, plain 429 cools",
+      list(L.EDGEONE_MODELS) == ["@makers/deepseek-v4-pro"] and L.EDGEONE_EFFORT[_E[1]] == "low"
+      and _t._failure(*_E, 402, "{}", 0) == "provider"
+      and _t._failure(*_E, 429, '{"error":{"message":"monthly token quota exceeded"}}', 0) == "provider"
+      and _t._failure(*_E, 400, '{"error":"insufficient balance"}', 0) == "provider"
+      and _t._failure(*_E, 429, '{"error":"slow down"}', 5) == "rate")
+os.environ.update({"EDGEONE_KEY": "x", "GEMINI_KEY": "x"})
+_t = L.Translator("", "tr", lambda *a: None)
+check("EdgeOne: never in films or the normal fill, only as a retry opinion (late, after the strong models)",
+      _E not in _t.candidates() and (_t.__setattr__("purpose", "lexicon") or _E not in _t.candidates())
+      and (_t.__setattr__("retry_opinions", True) or _E in _t.candidates())
+      and _t.candidates().index(_E) > _t.candidates().index(("gemini", _t.candidates()[0][1])))
+L.RUN_TOKENS["edgeone"] = L.EDGEONE_RUN_TOKENS
+check("EdgeOne: gone for the run once its run budget is used", _E not in _t.candidates())
+L.RUN_TOKENS.pop("edgeone", None)
+for _k in ("EDGEONE_KEY", "GEMINI_KEY"): os.environ.pop(_k, None)
+check("EdgeOne DeepSeek V4 Pro is its own family (not V4.1 Flash), an ordinary opinion (not strong)",
+      F.family(_E) not in (F.family(("dlnew", "deepseek/deepseek-v4.1-flash-1214")), F.family(("gemini", "gemini-3.5-flash")))
+      and not F.strong(_E))
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lexicon_fill.py"), encoding="utf-8").read()
+check("EdgeOne: retry batches larger than EDGEONE_MAX_ITEMS leave it out; the retry turns it on",
+      'len(items) > L.EDGEONE_MAX_ITEMS' in src and "tr.retry_opinions = a.retry_skips" in src and L.EDGEONE_MAX_ITEMS <= 15)
 check("merge: .retried is a union", M.merge_texts(["word\ta\n", "word\tb\nword\ta\n"], "x/tr.retried") == "word\ta\nword\tb\n")
 
 print("ALL PASSED" if not fails else f"FAILED {fails}")

@@ -98,6 +98,7 @@ jobs:
           BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
           VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
           DLNEW_KEY: ${{ secrets.DLNEW_KEY }}
+          EDGEONE_KEY: ${{ secrets.EDGEONE_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
           LEXICON_COMMIT: "1"
         run: |

@@ -700,6 +700,24 @@ DLNEW_EFFORT = {"deepseek/deepseek-v4.1-flash-1214": None}     # None = omit the
 # می‌ارزه, داداش / رفیق, گاییدن). With reasoning_effort "none" it failed like the other DeepSeek Flash builds (vale = قبض,
 # ghosted = کات کردن first), so the field is left out. Cost ~0.5-1k reasoning tokens per batch, well inside 10M/week.
 DLNEW_PASSED = ["deepseek/deepseek-v4.1-flash-1214"]
+# EdgeOne / Tencent Makers Models (ai-gateway.edgeone.link/v1, OpenAI-compatible; repo secret EDGEONE_KEY, missing = off).
+# Budget is tiny: 500,000 tokens/month for the account, rolling monthly. So it is ONLY an extra opinion in the lexicon
+# retry (--retry-skips, Translator.retry_opinions), never in the normal fill or a film, only for small batches
+# (EDGEONE_MAX_ITEMS: in practice the third-opinion sub-batches), at most EDGEONE_RUN_TOKENS per run, and any
+# 402 / quota answer drops it for the run. Only DeepSeek V4 Pro with reasoning_effort "low": without it the model
+# reasons past 6000 tokens and returns empty content. Its own family (V4 Pro is not V4.1 Flash); an ordinary opinion,
+# not strong. Ali's manual test 2026-12-31 (reasoning low): hamile حامله/باردار, infaz اعدام/اجرای حکم, sıkalım بچلانیم/
+# فشار بدیم, helal olsun ماشالا/آفرین/حلالت باشه, kusura bakma شرمنده/ببخشید, kardeşim داداش/برادرم, nün = ? (abstained),
+# bail جیم شدن/زدن به چاک, salty تلخ/شاکی, ghosted غیب شدن/بی‌خبر گذاشتن, tío داداش/رفیق, vale باشه/خب/قبول, coger
+# گرفتن/سکس کردن. minimax-m3 failed (hamile = باره) and hy4 is untested: both left out.
+# Gate (tools/provider_qa.py items, 2026-12-31, reasoning low, ~6.8k tokens for all 17): passed - حامله, اعدام, بچلونیم / بزنیم,
+# سوزوندن, داداشم, داداش / آقا, آهای / هوی, آفرین, ببخشید, زدن به چاک / جیم شدن, شاکی / دلخور, غیب شدن, باشه / کوپن / می‌ارزه,
+# داداش / رفیق, گاییدن. About 1-2k tokens per small batch.
+EDGEONE_MODELS = ("@makers/deepseek-v4-pro",)
+EDGEONE_EFFORT = {"@makers/deepseek-v4-pro": "low"}
+EDGEONE_MAX_ITEMS = 12          # larger retry batches never go to EdgeOne
+EDGEONE_RUN_TOKENS = 40000      # per run (all languages together); the month has 500k shared by everything on the key
+RUN_TOKENS = {}                 # provider -> tokens used by every Translator in this process (EdgeOne's run budget)
 
 
 class Translator:
@@ -755,6 +773,10 @@ class Translator:
         self.VAAYA_MODELS = {m: v for m, v in VAAYA_PASSED.items() if m in VAAYA_FREE}
         self.DLNEW_KEY = env("DLNEW_KEY")
         self.DLNEW_MODELS = [m for m in DLNEW_PASSED if m in DLNEW_FREE]
+        self.EDGEONE_KEY = env("EDGEONE_KEY")
+        self.EDGEONE_MODELS = list(EDGEONE_MODELS)
+        self.retry_opinions = False     # tools/lexicon_fill.py --retry-skips sets it: only then EdgeOne is a candidate
+        self.TOKENS = {}                # provider -> total tokens used by this Translator (from the answers' usage)
         self.POLL_KEY = env("POLLINATIONS_KEY")
         self.POLL_MODELS = [m for m in POLLINATIONS_PASSED if m in POLLINATIONS_EFFORT]
         self.purpose = "film"           # tools/lexicon_fill.py sets 'lexicon'
@@ -852,7 +874,7 @@ class Translator:
             "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False))
 
     # -- providers
-    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0, "bazaarlink": 7.0, "vaaya": 2.0, "dlnew": 1.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
+    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0, "bazaarlink": 7.0, "vaaya": 2.0, "dlnew": 1.0, "edgeone": 3.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
 
     @property
     def DEAD(self):               # old name, still read by tests/tools
@@ -898,6 +920,8 @@ class Translator:
             out += g("groq", self.GROQ_KEY, self.GPT_OSS_MODELS["groq"][1:])
             out += g("cf", self.CF_KEY, self.GPT_OSS_MODELS["cf"][1:])
             if self.KEYLESS: out += [("ovh", m) for m in self.GPT_OSS_MODELS["ovh"][1:]]
+        if self.retry_opinions and RUN_TOKENS.get("edgeone", 0) < EDGEONE_RUN_TOKENS:   # tiny monthly budget: an extra opinion in the lexicon retry only, late in the order
+            out += g("edgeone", self.EDGEONE_KEY, self.EDGEONE_MODELS)
         out += g("bazaarlink", self.BL_KEY, self.BL_MODELS)   # small free daily allowance: late, before the last resorts
         out += self._keyless(2)
         out += g("cohere", self.COHERE_KEY, self.COHERE_MODELS)
@@ -956,6 +980,7 @@ class Translator:
         if prov == "cf": return (f"https://api.cloudflare.com/client/v4/accounts/{self.CF_ACCOUNT}/ai/v1/chat/completions",
                                  {**J, "Authorization": "Bearer " + self.CF_KEY})
         if prov == "sambanova": return "https://api.sambanova.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.SAMBANOVA_KEY}
+        if prov == "edgeone": return "https://ai-gateway.edgeone.link/v1/chat/completions", {**J, "Authorization": "Bearer " + self.EDGEONE_KEY}
         if prov == "dlnew": return "https://api.dl.new/v1/chat/completions", {**J, "Authorization": "Bearer " + self.DLNEW_KEY}
         if prov == "vaaya": return "https://vaaya.ai/api/llm/v1/chat/completions", {**J, "Authorization": "Bearer " + self.VAAYA_KEY}
         if prov == "bazaarlink": return "https://api.bazaarlink.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.BL_KEY, "X-Free-Fallback": "false"}
@@ -1002,6 +1027,9 @@ class Translator:
                 body["max_tokens"] = 8192          # reasoning model: a small budget can end with empty content
                 eff = DLNEW_EFFORT.get(model)
                 if eff: body["reasoning_effort"] = eff
+            if provider == "edgeone":
+                body["max_tokens"] = 14000         # DeepSeek V4 Pro: reasoning "low" keeps the thinking short
+                body["reasoning_effort"] = EDGEONE_EFFORT.get(model, "low")
             if provider == "bazaarlink":
                 body["max_tokens"] = 8192          # reasoning models (Beam asks for >= 1024)
             if provider == "pollinations":
@@ -1012,8 +1040,19 @@ class Translator:
                 body["max_tokens"] = 1000          # Groq free tier: 1000 output tokens/min for Qwen (bigger asks are refused)
                 body["reasoning_effort"] = "none"  # its thinking would eat that budget
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=hdr)
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=240 if provider == "edgeone" else 120) as r:
             js = json.loads(r.read().decode())
+        try:
+            used = int((js.get("usage") or {}).get("total_tokens") or 0)
+        except Exception:
+            used = 0
+        if used:
+            with self.lock:
+                self.TOKENS[provider] = self.TOKENS.get(provider, 0) + used
+                RUN_TOKENS[provider] = RUN_TOKENS.get(provider, 0) + used
+        if provider == "edgeone" and RUN_TOKENS.get("edgeone", 0) >= EDGEONE_RUN_TOKENS:
+            with self.lock:       # this answer still counts; no further EdgeOne call in this run
+                self._drop("edgeone", model, "provider", f"run budget {EDGEONE_RUN_TOKENS} tokens used")
         if provider == "gemini":
             return js["candidates"][0]["content"]["parts"][0]["text"]
         if provider == "cohere":
@@ -1046,6 +1085,15 @@ class Translator:
             if code == 404 or (code == 400 and ("model_not_allowed" in b or ("model" in b and ("not found" in b or "invalid" in b)))):
                 return "model"
             if code == 429 and (any(w in b for w in self._QUOTA_WORDS + ("quota", "token", "week")) or (retry_after or 0) > 3600):
+                return "provider"
+        if prov == "edgeone":        # 500k tokens/month for the account: any quota answer ends it for the run
+            if code in (401, 402, 403):
+                return "provider"
+            if code == 404 or (code == 400 and "model" in b and ("not found" in b or "invalid" in b or "not support" in b)):
+                return "model"
+            if any(w in b for w in self._QUOTA_WORDS + self._KEY_WORDS + ("quota", "token", "month", "balance", "exceed")):
+                return "provider"
+            if code == 429 and (retry_after or 0) > 3600:
                 return "provider"
         if prov == "vaaya":          # 200k free tokens/day per account, shared by both models
             if code in (401, 402, 403):

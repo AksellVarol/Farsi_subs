@@ -475,6 +475,8 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
         return 3 if kind == "word" and lang in NEED3_LANGS and not lx.in_dictionary(it["src"]) else 2
 
     def ask_one(kind, items, exclude):
+        if len(items) > L.EDGEONE_MAX_ITEMS:     # EdgeOne (tiny monthly budget): small batches only
+            exclude = set(exclude) | {("edgeone", "*")}
         for attempt in range(6):
             if time.time() > deadline:
                 return None
@@ -608,6 +610,7 @@ if __name__ == "__main__":
         # Ali: every row is filled by the AI only (several meanings), never by Google Translate / Argos.
         # The fill only calls tr.ask (AI chain); these guards make sure no free fallback can slip in.
         tr.purpose = "lexicon"     # keyless models only where they passed the lexicon quality gate
+        tr.retry_opinions = a.retry_skips    # EdgeOne: an extra opinion in the retry only (tiny monthly budget)
         tr.use_google = False
         tr.google = tr.argos = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no Google/Argos in the lexicon fill"))
         if not tr.providers():
@@ -615,6 +618,9 @@ if __name__ == "__main__":
         log(f"{lang}: AI order: " + ", ".join(f"{p}:{m}" for p, m in tr.providers()))
         if a.retry_skips:
             summary[lang] = {"todo": counts, **run_retry(lang, T, tr, W, deadline, a.workers, samples)}
+            if tr.TOKENS.get("edgeone"):
+                summary[lang]["edgeone_tokens"] = tr.TOKENS["edgeone"]
+                log(f"{lang}: EdgeOne tokens used: {tr.TOKENS['edgeone']}")
         else:
             summary[lang] = {"todo": counts, **run(lang, T, tr, W, deadline, a.workers)}
     log("summary: " + json.dumps(summary))
