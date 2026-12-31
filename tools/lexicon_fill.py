@@ -159,7 +159,7 @@ def commit(msg):
         g("read-tree", "origin/main", env=env)
         remote = set(g("ls-tree", "--name-only", "origin/main", "lexicon/llm/").stdout.split())
         local = {f"lexicon/llm/{f}" for f in os.listdir(os.path.join(ROOT, "llm"))
-                 if f.endswith((".tsv", ".skip", ".retried"))}
+                 if f.endswith((".tsv", ".skip", ".retried", ".revoke", ".rechecked"))}
         changed = False
         filled = {}      # lang -> (cat, key) of the merged .tsv: a .skip line for a filled row is dropped (moved)
         for f in sorted(remote | local, key=lambda f: (not f.endswith(".tsv"), f)):   # .tsv first
@@ -262,6 +262,10 @@ def strong(pm):
 def family(pm):
     """Same weights served by two providers count as one model (Groq and Cloudflare qwen3.8-27b)."""
     m = pm[1].lower().split("/")[-1].replace(":free", "")
+    m = re.sub(r"-free$", "", m)                 # Orca/BazaarLink free tiers: ...-flash-free = the same weights
+    m = re.sub(r"-\d{4}$", "", m)                # dated snapshot: deepseek-v4.1-flash-1017 = deepseek-v4.1-flash
+    if m == "deepseek-flash":                    # BazaarLink deepseek-flash-free: served by v4(.1)-flash
+        m = "deepseek-v4.1-flash"
     return "gemini" if pm[0] == "gemini" else m
 
 def fa_norm(s):
@@ -300,14 +304,17 @@ def sounds_like(src, fa):
     b = "".join(_FA.get(ch, "") for ch in fa_norm(fa))
     return a == b
 
+NEED3_LANGS = ("tr", "es")   # Ali 2026-12-31: Turkish/Spanish forms their dictionary does not know need three models
 SHORT = 3        # word forms this short are mostly fragments/typos: stricter rule
 
-def decide(answers, kind="word", src=""):
+def decide(answers, kind="word", src="", need=2):
     """src: the source form (short word forms need a strong model among the agreeing ones; spellings are no answer).
     answers: [((provider, model), raw answer)] from different models, strongest first not required.
     Returns (Persian, [models that agree]) when confident, else None. Confident = two different models give overlapping
     alternatives (same NAME/word type), or exactly one model answered, it is strong (Gemini / Cloudflare gemma-4-26b),
-    and at least one other model looked at it and abstained (did not contradict). Any other answer = not confident."""
+    and at least one other model looked at it and abstained (did not contradict). Any other answer = not confident.
+    need=3 (a form the language's dictionary does not know, Ali 2026-12-31): only three different models with
+    overlapping alternatives count; a strong model alone never does."""
     short = kind == "word" and 0 < len(src) <= SHORT
     seen, got = set(), []
     for pm, raw in answers:
@@ -335,9 +342,11 @@ def decide(answers, kind="word", src=""):
             return None
         if short and not any(strong(x[0]) for x in agree):
             return None     # a short form needs a strong model among the ones that agree
+        if len(agree) < need:
+            return None     # not in the dictionary: three different models must give the same meaning
         top = sorted(agree, key=rank)[0]
         return _pick(top[1], best), [f"{x[0][0]}:{x[0][1]}" for x in agree]
-    if len(said) == 1 and strong(said[0][0]) and len(got) >= 2 and not short:
+    if len(said) == 1 and strong(said[0][0]) and len(got) >= 2 and not short and need <= 2:
         return said[0][1].strip(), [f"{said[0][0][0]}:{said[0][0][1]} (others abstained: "
                                     + ", ".join(f"{g[0][0]}:{g[0][1]}" for g in got if g[2] is None) + ")"]
     return None
@@ -368,11 +377,17 @@ def skip_targets(lang):
         for kind, src, fa, extra in X._read_tsv(path):
             filled.add((kind if kind in ("word", "name", "slang") else "phrase", X.key_of(src, lang)))
     done = retried_keys(lang)
+    rv = X.revoked(lang)
+    filled -= rv
+    rechecked = {(p[0], p[1]) for p in X._lines(os.path.join(ROOT, "llm", f"{lang}.rechecked")) if len(p) >= 2}
     want = {"word": set(), "phrase": set(), "slang": set(), "name": set()}
+    for cat, k in rv:              # taken back: ask again under the three-model rule (as the word it came from), once
+        if ("word", k) not in rechecked:
+            want["word"].add(k)
     try:
         for line in open(os.path.join(ROOT, "llm", f"{lang}.skip"), encoding="utf-8"):
             p = tuple(line.rstrip("\n").split("\t"))
-            if len(p) == 2 and p[0] in want and p not in filled and p not in done:
+            if len(p) == 2 and p[0] in want and p not in filled and p not in done and p not in rv:
                 want[p[0]].add(p[1])
     except FileNotFoundError:
         pass
@@ -406,6 +421,32 @@ def skip_targets(lang):
         T["name"] += [{"src": k.capitalize()} for k in sorted(want["name"] - got)]
     return T
 
+def auto_revoke(lang):
+    """Rows the two-model retry filled for a form the dictionary does not know (before the three-model rule) are taken
+    back once: llm rows (word / NAME) that only a retry can have made (lexicon/llm/<lang>.retry-origin: kind<TAB>key for each
+    .skip word when --retry-skips started, 2026-12-31, minus the rows that existed then) and that no three-model decision has settled (.rechecked). Returns how many were
+    added to <lang>.revoke (readers ignore them; this retry asks them again under the three-model rule)."""
+    if lang not in NEED3_LANGS:
+        return 0
+    try:
+        origin = {tuple(l.rstrip("\n").split("\t")[:2]) for l in open(os.path.join(ROOT, "llm", f"{lang}.retry-origin"), encoding="utf-8") if l.strip()}
+    except FileNotFoundError:
+        return 0
+    lx = X.Lexicon(lang)
+    have = {(p[0], p[1]) for p in X._lines(os.path.join(ROOT, "llm", f"{lang}.revoke")) if len(p) >= 2}
+    settled = {p[1] for p in X._lines(os.path.join(ROOT, "llm", f"{lang}.rechecked")) if len(p) >= 2}
+    new = []
+    for kind, src, fa, extra in X._read_tsv(os.path.join(ROOT, "llm", f"{lang}.tsv")):
+        k = X.key_of(src, lang)
+        if kind in ("word", "name") and (kind, k) in origin and k not in settled and (kind, k) not in have \
+                and not lx.in_dictionary(src):
+            new.append((kind, k)); have.add((kind, k))
+    if new:
+        with open(os.path.join(ROOT, "llm", f"{lang}.revoke"), "a", encoding="utf-8") as f:
+            for kind, k in new:
+                f.write(f"{kind}\t{k}\n")
+    return len(new)
+
 def remove_skips(lang, keys):
     """Take moved rows out of the local .skip (every other line kept as it is)."""
     path = os.path.join(ROOT, "llm", f"{lang}.skip")
@@ -421,10 +462,17 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
         jobs += [(kind, items[k:k + size[kind]]) for k in range(0, len(items), size[kind])]
     stats = {"filled": 0, "uncertain": 0, "names": 0, "asked": 0, "failed_batches": 0}
     have_names = set()
+    rv = X.revoked(lang)
     for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
         for kd, src, fa, extra in X._read_tsv(path):
-            if kd == "name":
+            if kd == "name" and not (path.endswith(f"llm/{lang}.tsv") and ("name", X.key_of(src, lang)) in rv):
                 have_names.add(("name", X.key_of(src, lang)))
+    lx = X.Lexicon(lang)
+    rv_words = {k for _, k in rv}
+    stats["need3"] = 0
+    def need(kind, it):
+        """Three agreeing models for a word form the language's dictionary does not know (Ali 2026-12-31)."""
+        return 3 if kind == "word" and lang in NEED3_LANGS and not lx.in_dictionary(it["src"]) else 2
 
     def ask_one(kind, items, exclude):
         for attempt in range(6):
@@ -469,8 +517,13 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
         # a third model for the rows two models could not settle (one weak answer, or two different answers)
         # (also for 'one strong model answered, the other abstained': a third model must not contradict it either)
         open_ = []
+        nd = [need(kind, it) for it in items]
         for i in range(len(items)):
             d = decide(answers[i], kind, X.key_of(items[i]["src"], lang))
+            if nd[i] >= 3:
+                if d and len(d[1]) >= 2:
+                    open_.append(i)      # two agree: the third must give the same meaning too
+                continue
             if (d is None and any(alts(a, kind) is not None for _, a in answers[i])) or (d and len(d[1]) == 1):
                 open_.append(i)
         third = {}
@@ -480,10 +533,14 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
             if r3 is not None:
                 for j, i in enumerate(open_):
                     answers[i].append((r3[1], r3[0].get(j, "")))
-        rows, moved, still = [], set(), []
+        rows, moved, still, recheck = [], set(), [], []
         for i, it in enumerate(items):
             k = X.key_of(it["src"], lang)
-            d = decide(answers[i], kind, k)
+            d = decide(answers[i], kind, k, need=nd[i])
+            if nd[i] >= 3:
+                stats["need3"] += 1
+            if kind == "word" and (k in rv_words or nd[i] >= 3):     # every three-model decision is recorded
+                recheck.append((k, "-" if d is None else "name" if d[0].startswith("NAME:") else "word"))
             if d is None:
                 still.append((kind, k)); continue
             fa, who = d
@@ -492,6 +549,7 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
                 still.append((kind, k))       # the word itself stays in .skip (it is a name)
                 stats["names"] += 1
                 if ("name", k) in have_names or len(k) <= SHORT or "/" in fa:
+                    recheck[:] = [(a, ("-" if a == k else b)) for a, b in recheck]
                     continue    # never overwrite a name row; no name from a 2-3 letter form (man = من) or a non-single spelling
                 have_names.add(("name", k))
                 rows.append(("name", it["src"].capitalize() if lang != "tr" else it["src"][:1].replace("i", "İ").upper() + it["src"][1:], fa, ""))
@@ -516,6 +574,10 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
             with open(os.path.join(ROOT, "llm", f"{lang}.retried"), "a", encoding="utf-8") as f:
                 for s in still:
                     f.write("\t".join(s) + "\n")
+            if recheck:
+                with open(os.path.join(ROOT, "llm", f"{lang}.rechecked"), "a", encoding="utf-8") as f:
+                    for k, res in recheck:
+                        f.write(f"word\t{k}\t{res}\n")
         W.add(lang, rows, [])
         stats["filled"] += len(moved); stats["uncertain"] += len(still); stats["asked"] += len(items)
         log(f"  {lang}:{kind} retry filled {len(moved)}/{len(items)} (total {stats['filled']}, uncertain {stats['uncertain']}, "
@@ -534,6 +596,9 @@ if __name__ == "__main__":
     deadline = time.time() + a.seconds
     W = Writer(); summary = {}; samples = []
     for lang in a.langs.split(","):
+        if a.retry_skips:
+            n = auto_revoke(lang)
+            if n: log(f"{lang}: {n} rows filled under the old two-model rule for non-dictionary forms taken back for a recheck")
         T = skip_targets(lang) if a.retry_skips else targets(lang, a.words)
         counts = {k: len(v) for k, v in T.items()}
         log(f"{lang}: to fill {json.dumps(counts)}")

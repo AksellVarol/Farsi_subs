@@ -654,6 +654,31 @@ OVH_PASSED = {}
 # A model joins after the hard-word gate (tools/provider_qa.py): model -> (tier, purposes), like KILO_PASSED.
 LLM7_FREE = ("gemma4:31b", "mistral-Nemo-Instruct-2407")
 LLM7_PASSED = {}
+# Pollinations (gen.pollinations.ai, OpenAI-compatible; repo secret POLLINATIONS_KEY, missing = off). Billed in "pollen"
+# from a free daily grant; an empty balance answers 402 (whole provider dropped for the run). Only non-paid_only models,
+# never gpt-oss, gpt-6.x, grok or community/*. Many are reasoning models: reasoning_effort per model (None = omit the
+# field; Mistral Large 4 rejects "none", GLM-5.3 still reasons on "none" but not on "low").
+# POLLINATIONS_PENDING = candidates for the hard-word gate (tools/provider_qa.py); POLLINATIONS_PASSED = enabled, in
+# order cheapest per token first (pollen per M tokens in/out), placed after Gemini / Cloudflare gemma-4-26b.
+POLLINATIONS_EFFORT = {"tencent/hy4.1-flash": "none", "z-ai/glm-5.3-flash": "low",
+                       "deepseek/deepseek-v4.1-flash-1017": "none", "minimax/minimax-m3": "none",
+                       "meta/llama-3.3-70b-instruct": None, "mistralai/mistral-large-4": "low",
+                       "moonshotai/kimi-k2.6": "none", "z-ai/glm-5.3": "low"}
+POLLINATIONS_PENDING = list(POLLINATIONS_EFFORT)     # cheapest first: 0.07/0.28, 0.11/0.38, 0.23/0.9, 0.3/1.2, 0.53/0.53, 0.53/1.58, 0.71/3, 1.05/3.3
+# Gate 2026-12-31 (17 hard items vs Gemini 3.5 Flash / CF gemma-4-26b, reasoning as in POLLINATIONS_EFFORT): passed GLM-5.3
+# (all senses right: باردار, اجرای حکم, شلیک کنیم / فشار بدیم, دمت گرم, شرمنده, زدم بیرون, گاییدن). Failed: Hy4.1 Flash (salty =
+# توخالی, vale = ارزونه), GLM-5.3 Flash (tío = آخونده), DeepSeek V4.1 Flash (vale = قبضه, ghosted = کات کرد / نامرئی شد),
+# MiniMax M3 (infaz = نفوذ, sıkalım = شل کنیم), Llama 3.3 70B (salty = خسته, vale = گواهینامه), Mistral Large 4 (empty
+# answers, ghosted = "ghost کرد"), Kimi K2.6 (salty = ترشیده, ghosted = بلوک کردن / رفت تو کما without reasoning; with reasoning
+# high tr/es right but salty = ترشیده again, ghosted = سایلنت کرد, and ~7k reasoning tokens per batch; "low" looped to 8192).
+POLLINATIONS_PASSED = ["z-ai/glm-5.3"]
+# BazaarLink (api.bazaarlink.ai, OpenAI-compatible; repo secret BAZAARLINK_KEY, missing = off). Free ":free" models only
+# (the same ids without ":free" are paid), header X-Free-Fallback: false so a request never falls back to a paid model.
+# Free limits are small (10 RPM, 2 concurrent, 60 weighted units/day shared by all free models): extra capacity and second
+# opinions late in the order. Nemotron 3.5 Lightning is not a candidate (failed the gate on Kilo, same weights).
+BAZAARLINK_PENDING = ["qwen/qwen3.7-flash:free", "deepseek/deepseek-flash-free:free", "reflection/beam-contributor:free",
+                      "stealth/glyph-cluster:free"]
+BAZAARLINK_PASSED = []
 
 
 class Translator:
@@ -703,6 +728,10 @@ class Translator:
         self.OVH_MODELS = dict(OVH_PASSED)
         self.LLM7_KEY = env("LLM7_KEY")
         self.LLM7_MODELS = {m: v for m, v in LLM7_PASSED.items() if m in LLM7_FREE}   # never a paid model
+        self.BL_KEY = env("BAZAARLINK_KEY")
+        self.BL_MODELS = [m for m in BAZAARLINK_PASSED if m.endswith(":free")]    # never a paid model
+        self.POLL_KEY = env("POLLINATIONS_KEY")
+        self.POLL_MODELS = [m for m in POLLINATIONS_PASSED if m in POLLINATIONS_EFFORT]
         self.purpose = "film"           # tools/lexicon_fill.py sets 'lexicon'
         self.GONE, self.COOL = set(), set()          # GONE: dropped for the run (no credit / bad key / daily quota / 404)
         self.HITS, self.ERRS, self.COOLED = {}, {}, {}   # COOL: rate-limited, back only when every model is exhausted
@@ -798,7 +827,7 @@ class Translator:
             "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False))
 
     # -- providers
-    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
+    MIN_GAP = {"ovh": 31.0, "kilo": 18.0, "llm7": 20.0, "bazaarlink": 7.0}   # OVH keyless: 2 req/min per model; Kilo keyless: 200 req/hour; LLM7: no published limit (3/min)
 
     @property
     def DEAD(self):               # old name, still read by tests/tools
@@ -825,7 +854,11 @@ class Translator:
             if self.KEYLESS: out += [("ovh", m) for m in self.GPT_OSS_MODELS["ovh"][:1]]
         out += g("freemodel", self.FREEMODEL_KEY, self.FREEMODEL_MODELS)
         out += g("orca", self.ORCA_KEY, self.ORCA_MODELS)
-        out += g("cf", self.CF_KEY, self.CF_MODELS)
+        cfm = self.CF_MODELS
+        k = next((i + 1 for i, m in enumerate(cfm) if "gemma-4-26b" in m), 0)
+        out += g("cf", self.CF_KEY, cfm[:k])                  # ... Cloudflare gemma-4-26b
+        out += g("pollinations", self.POLL_KEY, self.POLL_MODELS)   # then Pollinations (passed models, cheapest first)
+        out += g("cf", self.CF_KEY, cfm[k:])
         out += self._keyless(1)
         out += g("openrouter", self.OR_KEY, self.OR_MODELS[:1])
         out += g("groq", self.GROQ_KEY, self.GROQ_MODELS)
@@ -837,6 +870,7 @@ class Translator:
             out += g("groq", self.GROQ_KEY, self.GPT_OSS_MODELS["groq"][1:])
             out += g("cf", self.CF_KEY, self.GPT_OSS_MODELS["cf"][1:])
             if self.KEYLESS: out += [("ovh", m) for m in self.GPT_OSS_MODELS["ovh"][1:]]
+        out += g("bazaarlink", self.BL_KEY, self.BL_MODELS)   # small free daily allowance: late, before the last resorts
         out += self._keyless(2)
         out += g("cohere", self.COHERE_KEY, self.COHERE_MODELS)
         seen, uniq = set(), []
@@ -894,6 +928,8 @@ class Translator:
         if prov == "cf": return (f"https://api.cloudflare.com/client/v4/accounts/{self.CF_ACCOUNT}/ai/v1/chat/completions",
                                  {**J, "Authorization": "Bearer " + self.CF_KEY})
         if prov == "sambanova": return "https://api.sambanova.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.SAMBANOVA_KEY}
+        if prov == "bazaarlink": return "https://api.bazaarlink.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.BL_KEY, "X-Free-Fallback": "false"}
+        if prov == "pollinations": return "https://gen.pollinations.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.POLL_KEY}
         if prov == "kilo": return "https://ai-gateway.kilo.ai/api/v1/chat/completions", {**J, "User-Agent": "farsi-subs/1.0"}
         if prov == "llm7": return "https://api.llm7.io/v1/chat/completions", (
             {**J, "Authorization": "Bearer " + self.LLM7_KEY} if self.LLM7_KEY else J)
@@ -930,6 +966,12 @@ class Translator:
             if "gpt-oss" in model:
                 body["reasoning_effort"] = "low"   # otherwise its reasoning can use the whole answer budget (empty reply)
                 body["max_tokens"] = 8192
+            if provider == "bazaarlink":
+                body["max_tokens"] = 8192          # reasoning models (Beam asks for >= 1024)
+            if provider == "pollinations":
+                body["max_tokens"] = 8192          # reasoning models: a small budget can end with empty content
+                eff = POLLINATIONS_EFFORT.get(model, "none")
+                if eff: body["reasoning_effort"] = eff
             if provider == "groq" and model.startswith("qwen/"):
                 body["max_tokens"] = 1000          # Groq free tier: 1000 output tokens/min for Qwen (bigger asks are refused)
                 body["reasoning_effort"] = "none"  # its thinking would eat that budget
@@ -962,6 +1004,20 @@ class Translator:
                 m = re.search(r'"retry_after"\s*:\s*(\d+)', b)
                 wait = max(retry_after or 0, float(m.group(1)) if m else 0)
                 return "provider" if wait > 3600 else "rate"   # the free allowance is per IP, shared by its models
+        if prov == "bazaarlink":     # one free daily allowance for every free model; never pay
+            if code in (401, 402, 403):
+                return "provider"
+            if code == 404 or (code == 400 and "model" in b and ("not found" in b or "invalid" in b)):
+                return "model"
+            if code == 429 and any(w in b for w in self._QUOTA_WORDS + ("unit", "weighted")):
+                return "provider"
+        if prov == "pollinations":   # 402 = pollen (daily grant) or key budget spent: the whole account is done
+            if code == 400 and ("invalid model" in b or "not supported" in b):
+                return "model"
+            if code == 402 and ("paid balance" in b or "paid_only" in b or "paid-only" in b):
+                return "model"       # a paid-only model (never listed); the free ones still work
+            if code in (401, 402):
+                return "provider"
         if code == 403 and ("not available on the" in b or "free plan" in b):
             return "model"           # Cloudflare: this model needs Workers Paid; the others still work
         if code in (401, 403):

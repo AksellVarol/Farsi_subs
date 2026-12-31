@@ -144,6 +144,63 @@ _tsv = M.HEADER + "\nword\tyağmur\tباران\tllm\nidiom\tkolay gelsin\tخست
 _sk = "word\tyağmur\nword\tkar\nphrase\tkolay gelsin\nslang\tyağmur\n"
 check("merge: filled rows leave .skip, every other line stays",
       M.drop_filled(M.merge_texts([_sk], "x/tr.skip"), M.filled_cats(_tsv, "lexicon/llm/tr.tsv")) == "word\tkar\nslang\tyağmur\n")
+# three-model rule for forms the dictionary does not know (Ali 2026-12-31; nün = برهنه slipped through on two models)
+_lt = X.Lexicon("tr")
+check("dictionary: 'nün' and English 'street' are not Turkish dictionary words; hamile, sıkalım, evlerimizden are",
+      not _lt.in_dictionary("nün") and not _lt.in_dictionary("street") and all(_lt.in_dictionary(w) for w in ("hamile", "sıkalım", "evlerimizden")))
+check("dictionary: Spanish knows vale/coger, not 'street'", X.Lexicon("es").in_dictionary("vale") and X.Lexicon("es").in_dictionary("coger")
+      and not X.Lexicon("es").in_dictionary("street"))
+check("retry: nün = برهنه from two models (one strong) is not filled when three are needed",
+      F.decide([(G, "برهنه"), (KI, "برهنه")], "word", "nün", need=3) is None)
+check("retry: three different models giving the same meaning fill a non-dictionary form",
+      F.decide([(G, "برهنه"), (KI, "لخت / برهنه"), (QW, "برهنه")], "word", "nünler", need=3) is not None)
+check("retry: the same model on two providers is one opinion (2 opinions, not 3)",
+      F.decide([(QW, "خیابان"), (QC, "خیابان"), (KI, "خیابان")], "word", "street", need=3) is None)
+check("retry: a strong model alone never fills a non-dictionary form",
+      F.decide([(G, "خیابان"), (KI, "?"), (QW, "?")], "word", "street", need=3) is None)
+check("retry: family: Orca/BazaarLink free DeepSeek Flash = FreeModel deepseek-v4.1-flash-1017",
+      F.family(("orca", "deepseek/deepseek-v4.1-flash-free")) == F.family(("freemodel", "deepseek-v4.1-flash-1017"))
+      == F.family(("bazaarlink", "deepseek/deepseek-flash-free:free")) == F.family(("pollinations", "deepseek/deepseek-v4.1-flash-1017")))
+import tempfile, shutil
+_root = tempfile.mkdtemp(); os.makedirs(os.path.join(_root, "llm"))
+_old_root = X.ROOT; X.ROOT = _root
+open(os.path.join(_root, "llm", "tr.tsv"), "w").write(M.HEADER + "\nword\tnün\tبرهنه\tllm\nword\tyağmur\tباران\tllm\n")
+open(os.path.join(_root, "llm", "tr.revoke"), "w").write("word\tnün\n")
+check("revoke: a taken-back row is ignored by readers", X.revoked("tr") == {("word", "nün")})
+open(os.path.join(_root, "llm", "tr.rechecked"), "w").write("word\tnün\t-\n")
+check("revoke: a recheck that found no three-model answer keeps it taken back", X.revoked("tr") == {("word", "nün")})
+open(os.path.join(_root, "llm", "tr.rechecked"), "w").write("word\tnün\tword\n")
+check("revoke: a three-model refill brings the row back", X.revoked("tr") == set())
+X.ROOT = _old_root; shutil.rmtree(_root)
+check("merge: .revoke and .rechecked are unions", M.merge_texts(["word\ta\n", "word\tb\n"], "x/tr.revoke") == "word\ta\nword\tb\n"
+      and M.merge_texts(["word\ta\t-\n", "word\ta\t-\n"], "x/tr.rechecked") == "word\ta\t-\n")
+# Pollinations
+_t = L.Translator("", "tr", lambda *a: None)
+check("Pollinations: off without POLLINATIONS_KEY; only gate-passed models", not [x for x in _t.candidates() if x[0] == "pollinations"]
+      and all(m in L.POLLINATIONS_EFFORT for m in L.POLLINATIONS_PASSED))
+check("Pollinations: no gpt-oss / gpt-6 / grok / community models",
+      not [m for m in L.POLLINATIONS_EFFORT if any(b in m for b in ("gpt-oss", "gpt-6", "grok", "community/"))])
+check("Pollinations: 402 (pollen spent) drops the provider, invalid model drops the model, 429 cools",
+      _t._failure("pollinations", "z-ai/glm-5.3", 402, '{"error":{"message":"Insufficient pollen balance"}}', 0) == "provider"
+      and _t._failure("pollinations", "x/y", 400, '{"error":{"message":"Invalid model or alias"}}', 0) == "model"
+      and _t._failure("pollinations", "z-ai/glm-5.3", 403, '{}', 0) == "provider"
+      and _t._failure("pollinations", "z-ai/glm-5.3", 429, '{"error":"rate limited"}', 5) == "rate")
+os.environ.update({"POLLINATIONS_KEY": "x", "CF_AI_TOKEN": "x", "CF_ACCOUNT_ID": "x", "GEMINI_KEY": "x"})
+_t = L.Translator("", "tr", lambda *a: None); _t._models_cache["cf"] = None
+_c = _t.candidates()
+_pi = [i for i, x in enumerate(_c) if x[0] == "pollinations"]
+check("Pollinations: after Gemini and Cloudflare gemma-4-26b, before Cloudflare qwen",
+      not _pi or (_pi[0] > _c.index(("cf", "@cf/google/gemma-4-26b-a4b-it")) and _pi[-1] < _c.index(("cf", "@cf/qwen/qwen3.8-27b"))
+                  and _pi[0] > max(i for i, x in enumerate(_c) if x[0] == "gemini")))
+for _k in ("POLLINATIONS_KEY", "CF_AI_TOKEN", "CF_ACCOUNT_ID", "GEMINI_KEY"): os.environ.pop(_k, None)
+_t = L.Translator("", "tr", lambda *a: None)
+check("BazaarLink: off without BAZAARLINK_KEY; only :free models; never falls back to paid",
+      not [x for x in _t.candidates() if x[0] == "bazaarlink"] and all(m.endswith(":free") for m in L.BAZAARLINK_PENDING + L.BAZAARLINK_PASSED)
+      and _t._endpoint("bazaarlink")[1].get("X-Free-Fallback") == "false")
+check("BazaarLink: 402 / spent daily units drop it, plain 429 cools",
+      _t._failure("bazaarlink", "qwen/qwen3.7-flash:free", 402, "{}", 0) == "provider"
+      and _t._failure("bazaarlink", "qwen/qwen3.7-flash:free", 429, '{"error":"daily free units exhausted"}', 0) == "provider"
+      and _t._failure("bazaarlink", "qwen/qwen3.7-flash:free", 429, '{"error":"rate limit: 10 requests per minute"}', 6) == "rate")
 check("merge: .retried is a union", M.merge_texts(["word\ta\n", "word\tb\nword\ta\n"], "x/tr.retried") == "word\ta\nword\tb\n")
 
 print("ALL PASSED" if not fails else f"FAILED {fails}")

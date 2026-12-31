@@ -72,6 +72,22 @@ def _read_tsv(path):
         pass
     return rows
 
+def _lines(path):
+    try:
+        return [l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip()]
+    except FileNotFoundError:
+        return []
+
+def revoked(lang):
+    """(cat, key) of AI rows taken back (lexicon/llm/<lang>.revoke: 'cat<TAB>key') and not filled again since by the
+    three-model recheck (lexicon/llm/<lang>.rechecked: 'word<TAB>key<TAB>word|name|-'). Readers ignore these rows."""
+    rv = {(p[0], p[1]) for p in _lines(os.path.join(ROOT, "llm", f"{lang}.revoke")) if len(p) >= 2}
+    if rv:
+        for p in _lines(os.path.join(ROOT, "llm", f"{lang}.rechecked")):
+            if len(p) >= 3 and p[2] in ("word", "name"):
+                rv.discard((p[2], p[1]))
+    return rv
+
 class Lexicon:
     TRUSTED_NAME_SRC = ("curated", "llm", "wikt")
 
@@ -86,6 +102,7 @@ class Lexicon:
                       "words": 0}
         self.overlay = {"phrase": {}, "slang": {}, "name": {}, "word": {}}
         self.senses = []          # curated 'sense' rows: words whose meaning depends on the scene (sıkmak, yakmak)
+        rv = revoked(lang)
         for src_name, path in (("llm", os.path.join(ROOT, "llm", f"{lang}.tsv")),
                                ("curated", os.path.join(ROOT, "curated", f"{lang}.tsv"))):
             for kind, src, fa, extra in _read_tsv(path):
@@ -99,6 +116,8 @@ class Lexicon:
                 if cat not in self.overlay:
                     continue
                 k = key_of(src, lang)
+                if src_name == "llm" and (cat, k) in rv:
+                    continue      # taken back (filled under the old two-model rule), waiting for a three-model recheck
                 self.overlay[cat][k] = {"w": src, "fa": fa, "kind": kind, "extra": extra, "src": src_name}
 
     # ------------------------------------------------------------ storage
@@ -149,6 +168,24 @@ class Lexicon:
                 return st
         r = self.q1("SELECT 1 FROM stems WHERE stem=?", w)
         return w if r else None
+
+    def in_dictionary(self, word):
+        """True when the word form is in the language's spelling dictionary (Hunspell: forms.src bit 1, or for Turkish a
+        stem of 2+ letters plus a suffix its rule allows). Wiktionary-only or frequency-list-only forms (English words in
+        Turkish subtitles, fragments like 'nün') are not. Used by the lexicon retry (Ali 2026-12-31: three models must
+        agree on a form the dictionary does not know)."""
+        w = low(word.replace("’", "'"), self.lang).strip("'").split("'")[0]
+        if not w:
+            return False
+        for cand in dict.fromkeys([w, _plain(w)]):
+            r = self.q1("SELECT src FROM forms WHERE w=?", cand)
+            if r and (r[0] or 0) & 1:
+                return True
+            if self.lang == "tr":
+                st = self._tr_stem_split(cand)
+                if st and len(st) >= 2:
+                    return True
+        return False
 
     def _known_one(self, w):
         if self.form(w):

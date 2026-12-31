@@ -94,8 +94,10 @@ def cat_of(kind):
 progress = {}
 for lang in ("tr", "en", "es"):
     filled = dict.fromkeys(CATS, 0)
+    rv = X.revoked(lang)         # taken back for a three-model recheck: not counted as filled
     for kind, src, fa, extra in X._read_tsv(os.path.join(X.ROOT, "llm", f"{lang}.tsv")):
-        filled[cat_of(kind)] += 1
+        if (cat_of(kind), X.key_of(src, lang)) not in rv:
+            filled[cat_of(kind)] += 1
     skipped = dict.fromkeys(CATS, 0)
     try:
         for line in open(os.path.join(X.ROOT, "llm", f"{lang}.skip"), encoding="utf-8"):

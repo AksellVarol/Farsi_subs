@@ -17,7 +17,7 @@ def _lang(path):
 
 def merge_texts(texts, path):
     """texts: versions of one file, oldest first. Returns the union, rows in first-seen order."""
-    if path.endswith((".skip", ".retried")):
+    if path.endswith((".skip", ".retried", ".revoke", ".rechecked")):
         seen, out = set(), []
         for t in texts:
             for line in (t or "").splitlines():
@@ -64,7 +64,7 @@ def count(text, path):
     return sum(1 for l in (text or "").splitlines() if l.strip() and not l.startswith("#"))
 
 def keys(text, path):
-    if path.endswith((".skip", ".retried")):
+    if path.endswith((".skip", ".retried", ".revoke", ".rechecked")):
         return {l for l in (text or "").splitlines() if l.strip()}
     return {(l.split("\t")[0].strip(), X.key_of(l.split("\t")[1], _lang(path)))
             for l in (text or "").splitlines() if l.strip() and not l.startswith("#") and "\t" in l}

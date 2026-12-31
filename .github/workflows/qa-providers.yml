@@ -1,5 +1,5 @@
 name: Provider quality test (temporary)
-# Temporary (2026-12-31, again for LLM7 + OpenRouter :free): Persian quality gate (tools/provider_qa.py). Deleted after use.
+# Temporary (2026-12-31, again for LLM7 + OpenRouter :free, then Pollinations + BazaarLink): Persian quality gate (tools/provider_qa.py). Deleted after use.
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Secrets present (lengths only)
+        env:
+          POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
+          BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
+        run: |
+          echo "POLLINATIONS_KEY length: ${#POLLINATIONS_KEY}"; echo "BAZAARLINK_KEY length: ${#BAZAARLINK_KEY}"
+          echo "secrets: POLLINATIONS_KEY ${#POLLINATIONS_KEY} chars, BAZAARLINK_KEY ${#BAZAARLINK_KEY} chars" >> "$GITHUB_STEP_SUMMARY"
       - name: Quality test
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
@@ -24,6 +31,8 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || vars.CF_ACCOUNT_ID }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
           COHERE_KEY: ${{ secrets.COHERE_KEY }}
+          POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
+          BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
         run: |
           if [ -n "${{ inputs.models }}" ]; then python tools/provider_qa.py --models "${{ inputs.models }}" --out qa

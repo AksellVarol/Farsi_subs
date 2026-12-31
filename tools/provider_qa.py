@@ -43,8 +43,11 @@ def groups():
         g.setdefault((lang, kind), []).append(it)
     return g
 
+SEM = {"bazaarlink": threading.Semaphore(2)}     # BazaarLink free tier: 2 concurrent requests
+
 def run_model(tr, prov, model):
     res, errs = {}, []
+    sem = SEM.get(prov)
     for (lang, kind), items in groups().items():
         p = F.prompt(lang, kind, items)
         for attempt in range(10 if prov == "gemini" else 3):
@@ -55,7 +58,12 @@ def run_model(tr, prov, model):
                 tr.LAST_CALL[(prov, model)] = time.time()
             t0 = time.time()
             try:
-                ans = F.parse(tr._call(prov, model, p), len(items))
+                if sem: sem.acquire()
+                try:
+                    raw = tr._call(prov, model, p)
+                finally:
+                    if sem: sem.release()
+                ans = F.parse(raw, len(items))
                 for i, it in enumerate(items):
                     res[f"{lang}:{it['src']}"] = ans.get(i, "")
                 break
