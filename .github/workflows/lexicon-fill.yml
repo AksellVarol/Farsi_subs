@@ -25,7 +25,8 @@ permissions:
   contents: write
   actions: write
 
-# one fill at a time; a cron run that fires during a fill waits for it
+# one fill at a time; a cron/dispatched run that fires during a fill waits for it (only one can wait; extra ones are
+# dropped by GitHub). Commits are row-level merges onto the latest main (tools/lexicon_merge.py), never overwrites.
 concurrency:
   group: lexicon-fill
   cancel-in-progress: false
@@ -52,6 +53,8 @@ jobs:
             echo "waiting for $n other fill run(s)"; sleep 60
           done
       - uses: actions/checkout@v4
+        with:
+          ref: main       # the latest lexicon rows, not the (possibly hours old) commit the run was queued on
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -69,6 +72,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main       # the latest lexicon rows, not the (possibly hours old) commit the run was queued on
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -99,6 +104,15 @@ jobs:
           if [ "$left" != "0" ] && [ "$left" -ge "$before" ]; then
             echo "no progress in this run (only rows the AI keeps failing on are left): not re-dispatching; the 6-hourly cron retries"
           elif [ "$left" != "0" ]; then
+            others=0
+            for st in queued in_progress pending waiting requested; do
+              k=$(gh api "repos/${{ github.repository }}/actions/workflows/lexicon-fill.yml/runs?status=$st&per_page=20" \
+                   --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+              others=$((others + ${k:-0}))
+            done
+            if [ "$others" != "0" ]; then
+              echo "another fill run is already queued or running ($others): not starting a second one"; exit 0
+            fi
             gh workflow run lexicon-fill.yml --repo "${{ github.repository }}" --ref main \
               -f langs="$LANGS" -f words="$WORDS" -f seconds="${{ inputs.seconds || '20400' }}"
             echo "next run dispatched"

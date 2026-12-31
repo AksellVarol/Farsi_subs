@@ -141,13 +141,41 @@ class Writer:
                 commit(f"lexicon: AI-filled Persian (+{self.n} rows so far)"); self.last_commit = time.time()
 
 def commit(msg):
-    for cmd in (["git", "add", "lexicon/llm"], ["git", "commit", "-q", "-m", msg]):
-        subprocess.run(cmd, cwd=os.path.join(ROOT, ".."))
-    for attempt in range(4):
-        r = subprocess.run(["git", "push", "-q"], cwd=os.path.join(ROOT, ".."))
-        if r.returncode == 0:
-            log("pushed:", msg); return True
-        subprocess.run(["git", "pull", "-q", "--rebase", "-X", "theirs"], cwd=os.path.join(ROOT, ".."))
+    """Commit lexicon/llm on top of the latest origin/main as a row-level merge (tools/lexicon_merge.py): the remote
+    rows are unioned with ours, so a commit never has fewer rows than main and never overwrites another copy's rows.
+    Built with git plumbing on a private index, so the working tree keeps running; retried on non-fast-forward."""
+    import lexicon_merge as M
+    repo = os.path.join(ROOT, "..")
+    g = lambda *a, **k: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True, **k)
+    idx = os.path.join(repo, ".git", "lexicon-fill.index")
+    env = {**os.environ, "GIT_INDEX_FILE": idx}
+    for attempt in range(6):
+        if g("fetch", "-q", "origin", "main").returncode:
+            time.sleep(10 * (attempt + 1)); continue
+        g("read-tree", "origin/main", env=env)
+        remote = set(g("ls-tree", "--name-only", "origin/main", "lexicon/llm/").stdout.split())
+        local = {f"lexicon/llm/{f}" for f in os.listdir(os.path.join(ROOT, "llm"))
+                 if f.endswith((".tsv", ".skip"))}
+        changed = False
+        for f in sorted(remote | local):
+            r = g("show", f"origin/main:{f}").stdout if f in remote else ""
+            p = os.path.join(repo, f)
+            l = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+            m = M.merge_texts([r, l], f)
+            if not M.keys(r, f) <= M.keys(m, f):
+                log("merge would drop remote rows; not committing", f); return False
+            if m != l:
+                open(p, "w", encoding="utf-8").write(m)    # take the other copy's rows into ours too
+            if m != r:
+                sha = g("hash-object", "-w", f).stdout.strip()
+                g("update-index", "--add", "--cacheinfo", f"100644,{sha},{f}", env=env); changed = True
+        if not changed:
+            log("nothing new to commit"); return True
+        tree = g("write-tree", env=env).stdout.strip()
+        c = g("commit-tree", tree, "-p", "origin/main", "-m", msg).stdout.strip()
+        if c and g("push", "-q", "origin", f"{c}:refs/heads/main").returncode == 0:
+            log("pushed:", msg, c[:7]); return True
+        log(f"push rejected (main moved?), merging again ({attempt + 1})"); time.sleep(5 * (attempt + 1))
     log("push failed"); return False
 
 def run(lang, T, tr, W, deadline, workers):
@@ -219,6 +247,10 @@ if __name__ == "__main__":
         if a.dry:
             summary[lang] = counts; continue
         tr = L.Translator("", lang, log)
+        # Ali: every row is filled by the AI only (several meanings), never by Google Translate / Argos.
+        # The fill only calls tr.ask (AI chain); these guards make sure no free fallback can slip in.
+        tr.use_google = False
+        tr.google = tr.argos = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no Google/Argos in the lexicon fill"))
         if not tr.providers():
             log("no AI provider keys"); sys.exit(1)
         summary[lang] = {"todo": counts, **run(lang, T, tr, W, deadline, a.workers)}
