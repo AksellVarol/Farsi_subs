@@ -635,8 +635,14 @@ def load_glossary(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), 
         pass
     return g
 
+# Keyless models that passed the Persian quality gate (tools/provider_qa.py, 2026-12-31, against Gemini 3.5 Flash):
+# model -> (tier, purposes). tier 1 = right after the strong keyed models, 2 = near the end.
+KILO_PASSED = {}
+OVH_PASSED = {}
+
+
 class Translator:
-    """Gemini -> FreeModel -> OrcaRouter -> OpenRouter -> Z.ai, then Google free endpoint, then offline Argos.
+    """AI chain in quality order (see candidates()), then Google free endpoint, then offline Argos.
     Blocks of 20 lines with 4 lines of context before/after; story context in every prompt."""
     STEP = 20
 
@@ -652,7 +658,33 @@ class Translator:
         self.ZAI_KEY = env("ZAI_KEY"); self.ZAI_MODELS = ["glm-4.5-flash"]
         self.ORCA_KEY = env("ORCA_KEY"); self.ORCA_MODELS = ["deepseek/deepseek-v4.1-flash-free", "z-ai/glm-5.3-flash-free"]
         self.OR_KEY = env("OPENROUTER_KEY"); self.OR_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-lightning:free"]
-        self.DEAD, self.HITS = set(), {}
+        # free providers added 2026-12-31 (each on only when its secret exists; Kilo/OVH are keyless)
+        self.GROQ_KEY = env("GROQ_KEY")                                   # 100 req/day + 200k tok/day per model
+        self.CF_ACCOUNT = env("CF_ACCOUNT_ID")
+        self.CF_KEY = env("CF_AI_TOKEN") if self.CF_ACCOUNT else ""       # 10k neurons/day
+        self.SAMBANOVA_KEY = env("SAMBANOVA_KEY")                         # 20 req/day per model
+        self.COHERE_KEY = env("COHERE_KEY")                               # 1000 req/month: always last
+        self.GROQ_MODELS = ["qwen/qwen3.8-27b"]
+        # Cloudflare free plan: DeepSeek V4.1 Flash and GLM-5.3 need a paid plan, so not listed. Neuron cost per M
+        # output tokens: gemma-4-26b 27k, llama-3.3-70b 205k, qwen3.8-27b 291k (10k neurons/day for the account)
+        self.CF_MODELS = ["@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+        self.SAMBANOVA_MODELS = ["gemma-4-31B-it"]
+        self.COHERE_MODELS = ["command-a-translate-08-2025"]
+        # gpt-oss (Groq/Cloudflare/SambaNova/OVH): Ali has not approved them; off unless GPT_OSS=1 after the
+        # hard-word quality test (tools/provider_qa.py) shows clearly good Persian.
+        self.GPT_OSS = env("GPT_OSS") == "1"
+        self.GPT_OSS_MODELS = {"groq": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+                               "cf": ["@cf/openai/gpt-oss-120b", "@cf/openai/gpt-oss-20b"],
+                               "sambanova": ["gpt-oss-120b"], "ovh": ["gpt-oss-120b", "gpt-oss-20b"]}
+        # keyless providers: only models that passed the Persian quality gate (tools/provider_qa.py, Ali's rule),
+        # per purpose ('lexicon' = lexicon fill, 'film' = subtitles). KEYLESS_AI=0 turns them all off.
+        self.KEYLESS = env("KEYLESS_AI") != "0"
+        self.KILO_MODELS = dict(KILO_PASSED)
+        self.OVH_MODELS = dict(OVH_PASSED)
+        self.purpose = "film"           # tools/lexicon_fill.py sets 'lexicon'
+        self.GONE, self.COOL = set(), set()          # GONE: dropped for the run (no credit / bad key / daily quota / 404)
+        self.HITS, self.ERRS, self.COOLED = {}, {}, {}   # COOL: rate-limited, back only when every model is exhausted
+        self.LAST_CALL, self._models_cache = {}, {}
         self.glossary = context_glossary(self.context) + load_glossary()
         self.lex = None      # scripts/lexicon.py Lexicon for the source language (set by make_subs)
         self.use_google = os.environ.get("TRANSLATOR", "google") == "google"
@@ -744,16 +776,104 @@ class Translator:
             "\n\nLater lines (context only, do not translate):\n" + json.dumps(after, ensure_ascii=False))
 
     # -- providers
-    def providers(self):
+    MIN_GAP = {"ovh": 31.0}       # OVH keyless: 2 requests/min per model -> one call per model every 31 s
+
+    @property
+    def DEAD(self):               # old name, still read by tests/tools
+        return self.GONE | self.COOL
+
+    def _keyless(self, tier):
+        if not self.KEYLESS:
+            return []
         out = []
-        if self.GEMINI_KEY: out += [("gemini", m) for m in self.GEMINI_MODELS]
-        if self.FREEMODEL_KEY: out += [("freemodel", m) for m in self.FREEMODEL_MODELS]
-        if self.ORCA_KEY: out += [("orca", m) for m in self.ORCA_MODELS]
-        if self.OR_KEY: out += [("openrouter", m) for m in self.OR_MODELS]
-        if self.ZAI_KEY: out += [("zai", m) for m in self.ZAI_MODELS]
-        out = [x for x in out if x not in self.DEAD]
+        for prov, table in (("ovh", self.OVH_MODELS), ("kilo", self.KILO_MODELS)):
+            for m, (t, purposes) in table.items():
+                if t == tier and self.purpose in purposes:
+                    out.append((prov, m))
+        return out
+
+    def candidates(self):
+        """Every model in quality order: Gemini, then the strongest other models, then the rest, Cohere last."""
+        g = lambda prov, key, models: [(prov, m) for m in self._resolve(prov, models)] if key else []
+        out = g("gemini", self.GEMINI_KEY, self.GEMINI_MODELS)
+        if self.GPT_OSS:          # gpt-oss-120b class (only after Ali approves it from the quality test)
+            out += g("groq", self.GROQ_KEY, self.GPT_OSS_MODELS["groq"][:1])
+            out += g("cf", self.CF_KEY, self.GPT_OSS_MODELS["cf"][:1])
+            out += g("sambanova", self.SAMBANOVA_KEY, self.GPT_OSS_MODELS["sambanova"])
+            if self.KEYLESS: out += [("ovh", m) for m in self.GPT_OSS_MODELS["ovh"][:1]]
+        out += g("freemodel", self.FREEMODEL_KEY, self.FREEMODEL_MODELS)
+        out += g("orca", self.ORCA_KEY, self.ORCA_MODELS)
+        out += self._keyless(1)
+        out += g("openrouter", self.OR_KEY, self.OR_MODELS[:1])
+        out += g("groq", self.GROQ_KEY, self.GROQ_MODELS)
+        out += g("cf", self.CF_KEY, self.CF_MODELS)
+        out += g("sambanova", self.SAMBANOVA_KEY, self.SAMBANOVA_MODELS)
+        out += g("zai", self.ZAI_KEY, self.ZAI_MODELS)
+        out += g("openrouter", self.OR_KEY, self.OR_MODELS[1:])
+        if self.GPT_OSS:
+            out += g("groq", self.GROQ_KEY, self.GPT_OSS_MODELS["groq"][1:])
+            out += g("cf", self.CF_KEY, self.GPT_OSS_MODELS["cf"][1:])
+            if self.KEYLESS: out += [("ovh", m) for m in self.GPT_OSS_MODELS["ovh"][1:]]
+        out += self._keyless(2)
+        out += g("cohere", self.COHERE_KEY, self.COHERE_MODELS)
+        seen, uniq = set(), []
+        for x in out:
+            if x not in seen: seen.add(x); uniq.append(x)
+        return uniq
+
+    def providers(self):
+        out = [x for x in self.candidates() if x not in self.GONE and x not in self.COOL
+               and (x[0], "*") not in self.GONE]
         r = getattr(self, "ROT", 0) % len(out) if out else 0
         return out[r:] + out[:r]      # ROT > 0: a retry starts on another provider
+
+    def restore_cooled(self):
+        """Every usable model is rate-limited: bring the rate-limited ones back (never the dropped ones)."""
+        with self.lock:
+            self.COOL.clear(); self.HITS.clear(); self.ERRS.clear()
+
+    def all_gone(self):
+        """True when no model can ever answer again in this run (all dropped, none just rate-limited)."""
+        return not [x for x in self.candidates() if x not in self.GONE and (x[0], "*") not in self.GONE]
+
+    def _resolve(self, prov, models):
+        """Check model ids once per run against the provider's GET /models (Groq, Cloudflare, SambaNova); ids that
+        are not served are left out (logged). If the list cannot be read, the ids are kept (a 404 drops them)."""
+        if prov not in ("groq", "sambanova", "cf"):
+            return models
+        if prov not in self._models_cache:
+            have = None
+            try:
+                import urllib.request
+                base, hdr = self._endpoint(prov)
+                req = urllib.request.Request(base.rsplit("/chat/completions", 1)[0] + "/models",
+                                             headers={k: v for k, v in hdr.items() if k != "Content-Type"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    js = json.loads(r.read().decode())
+                data = js.get("data") or js.get("result") or []
+                have = {str(d.get("id") or d.get("name")) for d in data if isinstance(d, dict)} or None
+            except Exception as e:
+                self.log(f"   {prov}: model list not read ({str(e)[:80]}); using the configured ids")
+            self._models_cache[prov] = have
+            if have:
+                miss = [m for m in models if m not in have]
+                if miss: self.log(f"   {prov}: not served, left out: {miss}")
+        have = self._models_cache[prov]
+        return [m for m in models if not have or m in have]
+
+    def _endpoint(self, prov):
+        """(chat url, headers) of an OpenAI-compatible provider."""
+        J = {"Content-Type": "application/json", "User-Agent": "farsi-subs/1.0"}   # Groq (Cloudflare) blocks urllib's UA: 403/1010
+        if prov == "zai": return "https://api.z.ai/api/paas/v4/chat/completions", {**J, "Authorization": "Bearer " + self.ZAI_KEY}
+        if prov == "orca": return "https://api.orcarouter.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.ORCA_KEY}
+        if prov == "openrouter": return "https://openrouter.ai/api/v1/chat/completions", {**J, "Authorization": "Bearer " + self.OR_KEY, "X-Title": "farsi-subs"}
+        if prov == "groq": return "https://api.groq.com/openai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.GROQ_KEY}
+        if prov == "cf": return (f"https://api.cloudflare.com/client/v4/accounts/{self.CF_ACCOUNT}/ai/v1/chat/completions",
+                                 {**J, "Authorization": "Bearer " + self.CF_KEY})
+        if prov == "sambanova": return "https://api.sambanova.ai/v1/chat/completions", {**J, "Authorization": "Bearer " + self.SAMBANOVA_KEY}
+        if prov == "kilo": return "https://ai-gateway.kilo.ai/api/v1/chat/completions", {**J, "User-Agent": "farsi-subs/1.0"}
+        if prov == "ovh": return "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", {**J, "User-Agent": "farsi-subs/1.0"}
+        return "https://freemodel.in/v1/chat/completions", {**J, "Authorization": "Bearer " + self.FREEMODEL_KEY, "User-Agent": "farsi-subs/1.0"}
 
     @staticmethod
     def _parse(txt, n):
@@ -773,58 +893,129 @@ class Translator:
             body = {"contents": [{"parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}}
             hdr = {"Content-Type": "application/json", "x-goog-api-key": self.GEMINI_KEY}
-        elif provider == "zai":
-            url = "https://api.z.ai/api/paas/v4/chat/completions"
-            body = {"model": model, "temperature": 0.3, "thinking": {"type": "disabled"},
-                    "messages": [{"role": "user", "content": prompt}]}
-            hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + self.ZAI_KEY}
-        elif provider == "orca":
-            url = "https://api.orcarouter.ai/v1/chat/completions"
+        elif provider == "cohere":
+            url = "https://api.cohere.com/v2/chat"
             body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
-            hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + self.ORCA_KEY}
-        elif provider == "openrouter":
-            url = "https://openrouter.ai/api/v1/chat/completions"
-            body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
-            hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + self.OR_KEY, "X-Title": "farsi-subs"}
+            hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + self.COHERE_KEY, "User-Agent": "farsi-subs/1.0"}
         else:
-            url = "https://freemodel.in/v1/chat/completions"
+            url, hdr = self._endpoint(provider)
             body = {"model": model, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}
-            hdr = {"Content-Type": "application/json", "Authorization": "Bearer " + self.FREEMODEL_KEY, "User-Agent": "farsi-subs/1.0"}
+            if provider == "zai": body["thinking"] = {"type": "disabled"}
+            if provider == "cf": body["max_tokens"] = 8192       # Workers AI defaults to a short answer
+            if provider == "groq" and model.startswith("qwen/"):
+                body["max_tokens"] = 1000          # Groq free tier: 1000 output tokens/min for Qwen (bigger asks are refused)
+                body["reasoning_effort"] = "none"  # its thinking would eat that budget
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=hdr)
         with urllib.request.urlopen(req, timeout=120) as r:
             js = json.loads(r.read().decode())
         if provider == "gemini":
             return js["candidates"][0]["content"]["parts"][0]["text"]
+        if provider == "cohere":
+            return "".join(c.get("text", "") for c in js["message"]["content"] if isinstance(c, dict))
         return js["choices"][0]["message"]["content"]
+
+    # error answers that mean "this will not work again in this run"
+    _KEY_WORDS = ("insufficient_quota", "insufficient credit", "insufficient balance", "out of credit", "no credit",
+                  "not enough credit", "payment required", "invalid api key", "invalid_api_key",
+                  "api key not valid", "unauthorized", "account is suspended", "account has been suspended")
+    _QUOTA_WORDS = ("per day", "perday", "per_day", "daily", "requests per day", "(rpd)", "tokens per day", "(tpd)",
+                    "per month", "permonth", "monthly", "per year", "peryear", "limit: 0", "neurons",
+                    "quota exhausted", "quota has been exhausted")
+
+    def _failure(self, prov, model, code, body, retry_after):
+        """Classify a failed call. Returns 'provider' (key/credit: drop the whole provider for the run), 'model'
+        (drop this model for the run), 'rate' (rate limit: cool it down) or 'error' (anything else)."""
+        b = (body or "").lower()
+        if code in (401, 402, 403):
+            return "provider"
+        if "neuron" in b:            # Cloudflare's 10k free neurons/day are per account: every CF model is done
+            return "provider"
+        if "request too large" in b:  # Groq: the answer would pass the per-minute output cap; not a rate limit
+            return "error"
+        if code == 404:
+            return "model"
+        if any(w in b for w in self._KEY_WORDS) and code in (400, 429):
+            return "provider"
+        if code == 429 or any(w in b for w in self._QUOTA_WORDS):
+            if any(w in b for w in self._QUOTA_WORDS) or (retry_after or 0) > 3600:
+                return "model"
+            return "rate"
+        if code == 503:
+            return "rate"
+        return "error"
+
+    def _drop(self, prov, model, kind, why):
+        if kind == "provider":
+            self.GONE.add((prov, "*"))
+            self.log(f"   dropped provider {prov} for this run ({why})")
+        else:
+            self.GONE.add((prov, model))
+            self.log(f"   dropped {prov}:{model} for this run ({why})")
+
+    def _note(self, prov, model, kind, why):
+        """Book-keeping after a failure (under self.lock)."""
+        k = (prov, model)
+        if kind in ("provider", "model"):
+            self._drop(prov, model, kind, why); return
+        if kind == "rate":
+            self.HITS[k] = self.HITS.get(k, 0) + 1
+            if self.HITS[k] >= 3:
+                self.COOL.add(k); self.HITS[k] = 0
+                self.COOLED[k] = self.COOLED.get(k, 0) + 1
+                if self.COOLED[k] >= 3:       # rate-capped again and again with no success in between
+                    self.COOL.discard(k); self._drop(prov, model, "model", "rate cap hit repeatedly")
+        else:                                 # timeouts, 5xx, bad JSON from the server: 3 in a row -> cool down
+            self.ERRS[k] = self.ERRS.get(k, 0) + 1
+            if self.ERRS[k] >= 3:
+                self.COOL.add(k); self.ERRS[k] = 0
 
     def ask(self, prompt, parse, what="block"):
         """One prompt through the provider chain; parse(text) must return the result or raise ValueError.
-        Dead keys / missing models / repeated 429s are dropped for the rest of the run."""
+        No credit / bad key (401/402/403, quota-exhausted answers) drops the model or the whole provider for the
+        rest of the run; 404 drops the model; rate limits cool a model down (3 x 429 in a row), and a model that is
+        rate-capped three times without a success in between is dropped too."""
         import urllib.error
         last, count_err = "no model left", False
-        for prov, model in self.providers():
-            try:
-                out = parse(self._call(prov, model, prompt))
-                self.log(f"  {what} ok via {prov}:{model}")
-                return out
-            except urllib.error.HTTPError as e:
-                last = f"{model}: HTTP {e.code}"
-                with self.lock:
-                    if e.code in (401, 403):
-                        for x in self.providers():
-                            if x[0] == prov: self.DEAD.add(x)
-                    elif e.code == 404:
-                        self.DEAD.add((prov, model))
-                    elif e.code == 429:
-                        self.HITS[model] = self.HITS.get(model, 0) + 1
-                        if self.HITS[model] >= 3: self.DEAD.add((prov, model))
-                self.log(f"   {prov} {last}")
-            except ValueError as e:
-                last, count_err = f"{model}: {e}", True
-                self.log(f"   {prov} {last}")
-            except Exception as e:
-                last = f"{model}: {e}"
-                self.log(f"   {prov} {last}")
+        for rnd in range(2):
+            tried, wait_for = 0, None
+            for prov, model in self.providers():
+                if (prov, "*") in self.GONE or (prov, model) in self.GONE or (prov, model) in self.COOL:
+                    continue          # dropped by another failure in this same pass (e.g. 402 on a sibling model)
+                gap = self.MIN_GAP.get(prov)
+                if gap:
+                    with self.lock:
+                        since = time.time() - self.LAST_CALL.get((prov, model), 0)
+                        if since < gap:
+                            w = gap - since; wait_for = w if wait_for is None else min(wait_for, w); continue
+                        self.LAST_CALL[(prov, model)] = time.time()
+                tried += 1
+                try:
+                    out = parse(self._call(prov, model, prompt))
+                    with self.lock:
+                        for d in (self.HITS, self.ERRS, self.COOLED): d.pop((prov, model), None)
+                    self.log(f"  {what} ok via {prov}:{model}")
+                    return out
+                except urllib.error.HTTPError as e:
+                    try: body = e.read().decode("utf-8", "replace")[:600]
+                    except Exception: body = ""
+                    try: ra = float(e.headers.get("retry-after") or 0)
+                    except Exception: ra = 0
+                    last = f"{model}: HTTP {e.code}"
+                    kind = self._failure(prov, model, e.code, body, ra)
+                    with self.lock:
+                        self._note(prov, model, kind, f"HTTP {e.code} {' '.join(body.split())[:120]}")
+                    self.log(f"   {prov} {last} {' '.join(body.split())[:100]}")
+                except ValueError as e:
+                    last, count_err = f"{model}: {e}", True
+                    self.log(f"   {prov} {last}")
+                except Exception as e:
+                    last = f"{model}: {e}"
+                    with self.lock:
+                        self._note(prov, model, "error", str(e)[:80])
+                    self.log(f"   {prov} {last}")
+            if tried or wait_for is None or rnd:
+                break
+            time.sleep(min(wait_for, 35) + 0.5)   # only per-model-interval providers left: wait for the first one
         raise RuntimeError(("COUNT " if count_err else "") + last)
 
     def ai(self, batch, before, after):
@@ -932,26 +1123,29 @@ class Translator:
                   "Do not list common words that are capitalized.\n"
                   + ("User's own notes (they win over your guesses):\n" + self.context + "\n" if self.context else "")
                   + "\nTranscript:\n" + body)
-        for prov, model in self.providers():
-            try:
-                txt = self._call(prov, model, prompt).strip()
-                txt = txt[txt.find("{"):txt.rfind("}") + 1]
-                js = json.loads(txt)
-                summ = str(js.get("summary", "")).strip()[:600]
-                names = []
-                for n in js.get("names", [])[:40]:
-                    if isinstance(n, dict) and n.get("src") and n.get("fa"):
-                        fa_ = str(n["fa"]).strip()
-                        for v in [n["src"]] + [x for x in (n.get("variants") or []) if isinstance(x, str)][:5]:
-                            if str(v).strip() and all(str(v).strip().lower() != a.lower() for a, _ in names):
-                                names.append((str(v).strip(), fa_))
-                mine = {a.lower() for a, _ in context_glossary(self.context)}
-                names = [(a, b) for a, b in names if a.lower() not in mine and len(a) < 60 and len(b) < 60]
-                self.log(f"analysis via {prov}:{model}: {len(summ)} chars summary, {len(names)} names")
-                return summ, names
-            except Exception as e:
-                self.log(f"analysis failed on {prov}:{model}: {e}")
-        return "", []
+        def parse(txt):
+            txt = txt.strip()
+            js = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
+            if not isinstance(js, dict):
+                raise ValueError("not an object")
+            return js
+        try:
+            js = self.ask(prompt, parse, what="analysis")
+        except Exception as e:
+            self.log(f"analysis failed: {str(e)[:200]}")
+            return "", []
+        summ = str(js.get("summary", "")).strip()[:600]
+        names = []
+        for n in (js.get("names") or [])[:40]:
+            if isinstance(n, dict) and n.get("src") and n.get("fa"):
+                fa_ = str(n["fa"]).strip()
+                for v in [n["src"]] + [x for x in (n.get("variants") or []) if isinstance(x, str)][:5]:
+                    if str(v).strip() and all(str(v).strip().lower() != a.lower() for a, _ in names):
+                        names.append((str(v).strip(), fa_))
+        mine = {a.lower() for a, _ in context_glossary(self.context)}
+        names = [(a, b) for a, b in names if a.lower() not in mine and len(a) < 60 and len(b) < 60]
+        self.log(f"analysis: {len(summ)} chars summary, {len(names)} names")
+        return summ, names
 
     def add_analysis(self, summary, names):
         if summary:

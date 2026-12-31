@@ -193,11 +193,15 @@ def run(lang, T, tr, W, deadline, workers):
             if time.time() > deadline:
                 return
             with WAIT:
+                if tr.all_gone():
+                    # every model is out of credit / has a bad key / used up its daily quota: nothing to wait for
+                    log("  no AI model left for this run (all dropped)"); return
                 if not tr.providers():
-                    # every model answered 429/503 (free-tier rate limits): wait and bring them all back
+                    # every usable model is rate-limited (429/503): wait, then bring back the rate-limited ones only
+                    # (models dropped for no credit / bad key / daily quota stay dropped for the whole run)
                     log(f"  all providers rate-limited; waiting {60 * (attempt + 1)}s")
                     time.sleep(60 * (attempt + 1))
-                    tr.DEAD.clear(); tr.HITS.clear()
+                    tr.restore_cooled()
             try:
                 ans = tr.ask(prompt(lang, kind, items), lambda t: parse(t, len(items)), what=f"{lang}:{kind}")
                 break
@@ -249,10 +253,12 @@ if __name__ == "__main__":
         tr = L.Translator("", lang, log)
         # Ali: every row is filled by the AI only (several meanings), never by Google Translate / Argos.
         # The fill only calls tr.ask (AI chain); these guards make sure no free fallback can slip in.
+        tr.purpose = "lexicon"     # keyless models only where they passed the lexicon quality gate
         tr.use_google = False
         tr.google = tr.argos = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no Google/Argos in the lexicon fill"))
         if not tr.providers():
             log("no AI provider keys"); sys.exit(1)
+        log(f"{lang}: AI order: " + ", ".join(f"{p}:{m}" for p, m in tr.providers()))
         summary[lang] = {"todo": counts, **run(lang, T, tr, W, deadline, a.workers)}
     log("summary: " + json.dumps(summary))
     if os.environ.get("LEXICON_COMMIT") == "1" and not a.dry:

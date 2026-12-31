@@ -130,5 +130,49 @@ else:
     check(f"name fix: کامل -> کامیل {fixed[1]}", fixed[1] == "کامیل، بیا.")
     check("name fix: lower-case common word 'kamil' untouched", fixed[2] == "این کار باید کامل باشه.")
 
+# --- 7) provider failures (no network): no credit / bad key / daily quota are never retried in a run
+import urllib.error, io, email.message
+def _err(code, body, retry_after=None):
+    h = email.message.Message()
+    if retry_after: h["Retry-After"] = str(retry_after)
+    return urllib.error.HTTPError("http://x", code, "err", h, io.BytesIO(body.encode()))
+os.environ["KEYLESS_AI"] = "0"
+pt = L.Translator("", "tr", log=lambda *a: None)
+pt.GEMINI_KEY = "x"; pt.GEMINI_MODELS = ["g1", "g2"]; pt.FREEMODEL_KEY = "x"; pt.GROQ_KEY = "x"; pt._models_cache["groq"] = None
+calls = []
+def fake2(prov, model, prompt):
+    calls.append((prov, model))
+    if prov == "freemodel": raise _err(402, '{"error":"Insufficient credits"}')
+    if model == "g1": raise _err(429, '{"message":"You exceeded your current quota, please check your plan and billing details. quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"}')
+    if model == "g2": raise _err(429, '{"message":"You exceeded your current quota, please check your plan and billing details. quotaId: GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}')
+    if prov == "groq": raise _err(429, 'Rate limit reached for model qwen on tokens per minute (TPM). Need more tokens? Upgrade at https://console.groq.com/settings/billing')
+    return "[]"
+pt._call = fake2
+for _ in range(4):
+    try: pt.ask("p", lambda t: t)
+    except RuntimeError: pass
+fm = [c for c in calls if c[0] == "freemodel"]
+check(f"402: whole provider dropped after one call each model at most ({len(fm)} calls)", len(fm) == 1 and ("freemodel", "*") in pt.GONE)
+check("per-day quota 429: model dropped for the run", ("gemini", "g1") in pt.GONE and calls.count(("gemini", "g1")) == 1)
+check("per-minute 429 (with 'billing' text): only cooled, not dropped", ("gemini", "g2") in pt.COOL and ("gemini", "g2") not in pt.GONE)
+check("Groq TPM 429 mentioning billing: provider kept", ("groq", "*") not in pt.GONE and ("groq", "qwen/qwen3.8-27b") in pt.COOL)
+check("all exhausted -> providers() empty, but not all_gone", pt.providers() == [] and not pt.all_gone())
+pt.restore_cooled()
+check("restore brings back rate-limited models only", ("gemini", "g2") in pt.providers() and ("gemini", "g1") not in pt.providers()
+      and not any(p == "freemodel" for p, _ in pt.providers()))
+for _ in range(2):            # g2 rate-capped again twice more without a success -> dropped for the run
+    for _ in range(3):
+        try: pt.ask("p", lambda t: t)
+        except RuntimeError: pass
+    pt.restore_cooled()
+check("rate cap hit repeatedly (3 cool-downs, no success): dropped", ("gemini", "g2") in pt.GONE)
+check("everything dropped -> all_gone()", pt.all_gone())
+check("401 drops the provider", pt._failure("groq", "m", 401, "", 0) == "provider")
+check("OVH yearly 429 (retry-after 41593 s): model dropped", pt._failure("ovh", "m", 429, '{"message":"API rate limit exceeded"}', 41593) == "model")
+check("Cloudflare neurons used up: provider dropped", pt._failure("cf", "m", 429, "you have used up your daily free allocation of 10,000 neurons", 0) == "provider")
+check("Groq 'request too large' is not a rate limit", pt._failure("groq", "m", 429, "Request too large for model on output tokens per minute", 0) == "error")
+check("gpt-oss off by default", not any("gpt-oss" in m for _, m in pt.candidates()))
+check("Groq default = Qwen only", [m for p, m in L.Translator.candidates(pt) if p == "groq"] == ["qwen/qwen3.8-27b"])
+
 print("FAILED" if fails else "ALL OK", fails)
 sys.exit(1 if fails else 0)

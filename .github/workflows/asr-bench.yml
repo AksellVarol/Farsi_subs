@@ -57,6 +57,11 @@ jobs:
           ZAI_KEY: ${{ secrets.ZAI_KEY }}
           ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || vars.CF_ACCOUNT_ID }}
+          COHERE_KEY: ${{ secrets.COHERE_KEY }}
+          SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
           SUB_CONTEXT: "Pride and Prejudice audiobook; Mr. Bennet = آقای بنت، Mrs. Bennet = خانم بنت"
         run: |
           [ -f en.mp3 ] || curl -sL https://archive.org/download/pride_and_prejudice_librivox/prideandprejudice_01-03_austen_64kb.mp3 -o en.mp3
@@ -76,4 +81,9 @@ jobs:
           ZAI_KEY: ${{ secrets.ZAI_KEY }}
           ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || vars.CF_ACCOUNT_ID }}
+          COHERE_KEY: ${{ secrets.COHERE_KEY }}
+          SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
         run: python tools/ensemble_bench.py
