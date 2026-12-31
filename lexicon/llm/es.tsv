@@ -28610,18 +28610,18 @@ word	evasivas	امفرهیز / فراری	llm
 word	mr	آقا	llm
 word	it	اون / این	llm
 word	sir	آقا / قربان	llm
-word	of	از	llm
+word	of	از / ِ	llm
 word	nuestros	مالِ ما / مال‌مون	llm
 word	maría	زاغی	llm
-word	that	اون / که / از بس که	llm
-word	west	غرب / باختری	llm
+word	that	اون / که	llm
+word	west	غرب	llm
 word	times	بارها / دفعات / زمان‌ها	llm
-word	for	برای / مالِ	llm
+word	for	برای / به خاطرِ	llm
 word	your	تو / مالِ تو	llm
-word	love	عشق / دوست داشتن	llm
+word	love	عشق	llm
 word	what	چی / چه	llm
 word	grey	گله	llm
-word	buddy	رفیق / داداشی / رفیق جون	llm
+word	buddy	رفیق / داداشی	llm
 word	silver	نقره‌ای / نقره	llm
 word	vendo	وَند	llm
 word	soga	طناب	llm
@@ -28629,7 +28629,7 @@ word	lemon	لیمو	llm
 word	podrias	می‌تونستی	llm
 word	just	فقط	llm
 word	pearl	مروارید	llm
-word	post	پست	llm
+word	post	پست / تیرک	llm
 word	east	شرق	llm
 word	lucky	خوش‌شانس / شانس‌آور	llm
 name	Gavin	گاوین	
@@ -28641,10 +28641,10 @@ word	puñetazo	مشت	llm
 word	south	جنوب	llm
 name	Archie	آرچی	
 word	time	وقت / زمان / دفعه	llm
-word	know	می‌دونم / می‌شناسم / بلدم	llm
+word	know	می‌دونم / می‌دونی	llm
 word	dawn	سحر / طلوع / سپیده‌دم	llm
 word	valga	ضربدری / پای پرانتزی	llm
-word	road	جاده / خیابان / راه	llm
+word	road	جاده / خیابان	llm
 word	dedica	تقدیم می‌کنه / وقف می‌کنه	llm
 name	Hara	هارا	
 word	corazon	قلب	llm
@@ -28655,7 +28655,7 @@ word	bién	خوب	llm
 word	tatuajes	خالکوبی‌ها / تاتوها	llm
 word	girl	دختر	llm
 word	capitan	کاپیتان	llm
-word	price	قیمت	llm
+word	price	قیمت / بها	llm
 name	Estes	استس	
 word	valley	دره	llm
 word	old	پیر / قدیمی	llm
@@ -28664,8 +28664,8 @@ word	see	بشین	llm
 word	home	خونه	llm
 word	air	هوا	llm
 word	place	جا / مکان / خونه	llm
-word	point	نقطه / نکته / منظور	llm
-word	let	بذار / اجازه بده / ول کن	llm
+word	point	نقطه / نکته	llm
+word	let	بذار	llm
 word	who	کی	llm
 word	moon	ماه	llm
 word	life	زندگی	llm
@@ -28682,21 +28682,21 @@ word	diamond	الماس	llm
 word	series	سریال / مجموعه	llm
 word	knight	شوالیه	llm
 word	village	روستا / دهکده	llm
-word	power	قدرت / نیرو / انرژی	llm
-word	mountain	کوه / کوهستان	llm
-word	mercy	رحم / بخشش / امان	llm
-word	dot	نقطه / داد	llm
-word	last	آخرین / قبلی / ادامه دادن	llm
+word	power	قدرت / نیرو	llm
+word	mountain	کوه	llm
+word	mercy	رحم / بخشش	llm
+word	dot	نقطه	llm
+word	last	آخرین / پارسال	llm
 word	much	زیاد / خیلی	llm
 word	two	دو	llm
 name	Seras	سراس	
-word	seal	فک / مُهر / خوک دریایی	llm
+word	seal	مُهر / فک	llm
 word	tree	درخت	llm
 word	dragon	اژدها	llm
 word	anomalías	ناهنجاری‌ها / ناهنجاری	llm
-word	court	دادگاه / محوطه	llm
+word	court	دادگاه / زمین بازی	llm
 word	bambi	بامبی	llm
-word	wing	بال / جناح	llm
+word	wing	بال	llm
 word	dark	تاریک	llm
 word	speed	سرعت	llm
 word	ice	یخ	llm
@@ -28716,29 +28716,29 @@ word	pizzería	پیتزافروشی / پیتزایی	llm
 word	gossip	شایعه / خاله زنک بازی	llm
 word	spring	بهار / فنر / چشمه	llm
 word	singer	خواننده	llm
-word	sharp	تیز / زیرک	llm
+word	sharp	تیز / زیرک / تند	llm
 name	Navid	نوید	
 word	farmer	کشاورز / دهقان	llm
 word	pit	گودال / چاله	llm
-word	glass	شیشه / عینک	llm
+word	glass	لیوان / شیشه / عینک	llm
 name	Veer	ویر	
-word	must	باید / مجبور بودن	llm
+word	must	باید	llm
 word	than	از / نسبت به	llm
 word	dogs	سگ‌ها	llm
 word	rocket	راکت	llm
 word	cháchara	چرت و پرت / ور زدن / راجعی	llm
 word	channel	کانال / شبکه	llm
-word	gear	دنده / وسایل / تجهیزات	llm
+word	gear	دنده / وسایل	llm
 name	Gaga	گاگا	
 word	five	پنج	llm
-word	any	هر / هرچی / هرکدام	llm
+word	any	هر / هیچ	llm
 word	adrián	پینه	llm
 name	Bajor	باجور	
-word	bow	کمان / خم شدن / تعظیم کردن	llm
+word	bow	کمان / تعظیم کردن	llm
 name	Flack	فلک	
-word	upper	بالایی / بالاتر	llm
+word	upper	بالایی	llm
 name	Carr	کار	
-word	space	فضا / جا / فاصله	llm
-word	milk	شیر / شیرخشک	llm
-word	tank	تانک	llm
+word	space	فضا / جا	llm
+word	milk	شیر	llm
+word	tank	تانک / منبع	llm
 word	done	انجام شد / تموم	llm

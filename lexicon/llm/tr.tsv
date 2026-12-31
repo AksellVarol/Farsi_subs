@@ -19844,7 +19844,7 @@ name	Ed	اد
 word	kimdi	کی بود؟	llm
 word	city	شهر	llm
 name	Lu	لو	
-word	that	اون / همون	llm
+word	that	اون / آن	llm
 name	Ned	ند	
 name	Min	مین	
 word	esrar	راز / اسرار	llm
@@ -19860,17 +19860,17 @@ word	song	آهنگ / ترانه	llm
 word	guy	یارو / مرده / پسره	llm
 word	bishop	اسقف	llm
 word	street	خیابون	llm
-word	lance	نیزه	llm
+word	lance	نیزه / لنس	llm
 word	violet	بنفش / گل بنفشه	llm
 word	all	همه / تمام	llm
 word	brick	آجر	llm
-word	reed	نی	llm
-word	lemon	لیمو / لیموترش	llm
+word	reed	نی / رید	llm
+word	lemon	لیمو	llm
 word	fox	روباه	llm
 word	grey	خاکستری / طوسی	llm
 word	roll	غلتیدن / طومار / فهرست	llm
-word	fisher	ماهیگیر / صیاد	llm
-word	bush	بوش / بوته / بوته‌زار	llm
+word	fisher	ماهیگیر / صیدچی	llm
+word	bush	بوته / بوش	llm
 word	shepherd	چوپان / شبان	llm
 name	Shelby	شلبی	
 word	woody	وودی / چوبی	llm
@@ -19885,7 +19885,7 @@ word	this	این	llm
 name	Lilly	لیلی	
 word	life	زندگی	llm
 word	sabote	خرابکاری کردن / صدمه زدن	llm
-word	sunny	آفتابی / سانی	llm
+word	sunny	آفتابی	llm
 word	feet	پاها	llm
 word	east	شرق	llm
 word	springs	چشمه‌ها	llm
@@ -19900,25 +19900,25 @@ name	François	فرانسوا
 name	Nico	نیکو	
 name	Richards	ریچاردز	
 word	ödüm	زهر ترک / زهره ترک	llm
-word	from	از	llm
-word	back	برگشت / عقب / پشت	llm
+word	from	از / اهل	llm
+word	back	برگرد / پشت / عقب	llm
 word	marsh	باتلاق	llm
 word	want	می‌خوام / می‌خوای / می‌خواد	llm
 name	Beau	بو	
 word	fish	ماهی	llm
 word	american	آمریکایی	llm
-word	savage	وحشی / درنده‌خو	llm
+word	savage	وحشی / درنده	llm
 word	apple	سیب	llm
-word	high	بالا / زیاد	llm
+word	high	بالا / بلند	llm
 word	strange	عجیب / غریب	llm
-word	harbor	بندر / لنگرگاه	llm
+word	harbor	بندر	llm
 word	snow	برف	llm
-word	road	جاده / خیابان	llm
+word	road	جاده / راه	llm
 word	turtle	لاک‌پشت	llm
 name	Swat	سوات	
 word	hook	قلاب / چنگک	llm
 word	blood	خون	llm
-word	heart	قلب / دل	llm
+word	heart	قلب	llm
 word	keen	مشتاق / زیرک	llm
 word	daily	روزانه	llm
 word	bon	خوب	llm
@@ -19926,11 +19926,11 @@ word	tiger	ببر	llm
 word	cherry	گیلاس / آلبالو	llm
 name	Kono	کونو	
 word	dead	مرده / کشته	llm
-word	darling	عزیزم / گلم	llm
+word	darling	عزیزم	llm
 word	about	دربارهٔ / حدودِ	llm
 word	gonna	می‌خوام / قراره	llm
 name	Garrison	گریسون	
-word	national	ملی / کشوری	llm
+word	national	ملی	llm
 word	cage	قفس	llm
 word	hilton	هیلتون	llm
 word	hopper	هاپر	llm
@@ -19948,7 +19948,7 @@ word	tree	درخت	llm
 word	nicolas	نیکلاس	llm
 word	raphael	رافائل	llm
 word	kathryn	کاترین	llm
-word	home	خونه	llm
+word	home	خونه / منزل	llm
 word	ruben	روبن	llm
 word	him	او	llm
 word	cash	پول نقد / وجه نقد	llm
@@ -19958,16 +19958,16 @@ word	havva	حوا	llm
 word	rice	برنج	llm
 word	cotton	پنبه	llm
 word	brass	برنج / مس	llm
-word	real	واقعی / حقیقی	llm
-word	blade	تیغ	llm
-word	place	مکان / جا / جا گذاشتن	llm
+word	real	واقعی / راستکی	llm
+word	blade	تیغ / لبه	llm
+word	place	جا / مکان	llm
 name	Hyung	هیونگ	
 word	kemal	کمال	llm
 word	disneyland	دیزنی‌لند	llm
 word	people	مردم / آدم‌ها	llm
 word	two	دو	llm
 word	empire	امپراتوری	llm
-word	wars	جنگ‌ها / نامه‌ها	llm
+word	wars	جنگ‌ها	llm
 name	Hyuk	هیوک	
 name	Tong	تانگ	
 word	call	تماس / صدا کردن / زنگ زدن	llm
@@ -19981,22 +19981,22 @@ word	sicilya	سیسیل	llm
 word	iron	آهن	llm
 word	milk	شیر	llm
 word	storm	طوفان	llm
-word	magic	جادو / سحر	llm
+word	magic	جادو	llm
 word	girls	دخترها	llm
 name	Donner	دونر	
 word	soon	به زودی / زود	llm
 word	ring	حلقه / انگشتر / زنگ زدن	llm
 word	captain	کاپیتان / ناخدا	llm
-word	boys	پسرها / پسرا	llm
+word	boys	پسرا / پسرها	llm
 word	stars	ستاره‌ها	llm
 word	end	پایان	llm
 name	Moira	مویرا	
 name	Emme	امه	
 word	sap	تنها / بی‌عرضه	llm
-word	head	سر / رئیس	llm
+word	head	سر / رییس	llm
 name	Saki	ساکی	
 word	rama	راما	llm
-word	trek	ترک	llm
+word	trek	سفر	llm
 word	express	اکسپرس	llm
 name	Hwan	هوان	
 word	mossad	موساد	llm
@@ -20005,10 +20005,11 @@ name	Kelsey	کلسی
 word	vakum	جاروبرقی / وکیوم	llm
 word	think	فکر کردن	llm
 word	nbc	ان‌بی‌سی	llm
-word	united	یونایتد	llm
+word	united	متحد / یونایتد	llm
 word	ananas	آناناس	llm
-word	sweet	شیرین / عالی / عزیزم	llm
+word	sweet	شیرین / جیگر	llm
 word	dragon	اژدها	llm
-word	where	کجا / کجای	llm
-word	face	صورت / چهره / روبرو شدن	llm
+word	where	کجا	llm
+word	face	صورت / چهره	llm
 word	paradise	بهشت	llm
+word	will	اراده / خواستن	llm
