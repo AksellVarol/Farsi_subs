@@ -92,7 +92,7 @@ jobs:
       - name: Lexicon tests with the new rows
         run: python tools/test_lexicon.py
       - name: Start the next run when rows remain
-        if: always()
+        if: success() || failure()   # not after a manual cancel: cancelling must stop the chain
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
