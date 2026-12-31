@@ -121,6 +121,12 @@ check("retry: 2 agree against a strong model: not filled (needs 3)",
       F.decide([(GM, "برف"), (QW, "باران"), (KI, "باران")]) is None)
 check("retry: 3 agree against a strong model: filled",
       F.decide([(GM, "برف"), (QW, "باران"), (KI, "باران"), (G, "باران")]) is not None)
+check("retry: a short form written in Persian letters is no answer (te = تی, ın = این)",
+      F.decide([(G, "تی"), (QW, "تی")], "word", "te") is None and F.decide([(G, "این"), (KI, "این")], "word", "ın") is None)
+check("retry: a short form needs a strong model among the agreeing ones",
+      F.decide([(QW, "را"), (KI, "را")], "word", "yı") is None and F.decide([(G, "را"), (KI, "را")], "word", "yı") is not None)
+check("retry: a short form is not filled by a strong model alone", F.decide([(G, "کی بود"), (KI, "?")], "word", "kim") is None)
+check("retry: a longer word may sound like its Persian (loanword)", F.decide([(G, "دوست"), (KI, "دوست")], "word", "dost") is not None)
 check("retry: latin answer is no answer", F.decide([(G, "rain"), (KI, "?")]) is None)
 _tsv = M.HEADER + "\nword\tyağmur\tباران\tllm\nidiom\tkolay gelsin\tخسته نباشی\tllm\n"
 _sk = "word\tyağmur\nword\tkar\nphrase\tkolay gelsin\nslang\tyağmur\n"

@@ -250,6 +250,7 @@ def run(lang, T, tr, W, deadline, workers):
     return stats
 
 # ---------------------------------------------------------------- retry of the rows the AI gave up on (--retry-skips)
+import re
 STRONG = {("gemini", "*"), ("cf", "@cf/google/gemma-4-26b-a4b-it")}
 ABSTAIN = ("If you are not confident about an item (you do not know the word, or are unsure of its meaning), answer "
            "'?' for it. Never guess: '?' is better than a wrong Persian.")
@@ -283,17 +284,39 @@ def alts(ans, kind="word"):
     out = {fa_norm(x) for x in parts if fa_norm(x)}
     return (is_name, frozenset(out)) if out else None
 
-def decide(answers, kind="word"):
-    """answers: [((provider, model), raw answer)] from different models, strongest first not required.
+_LAT = [("sh", "S"), ("ch", "C"), ("kh", "x"), ("th", "t"), ("ph", "f"), ("ş", "S"), ("ç", "C"), ("ğ", ""), ("c", "j"),
+        ("q", "k"), ("x", "ks"), ("w", ""), ("v", ""), ("y", ""), ("j", "j")]
+_FA = {"ب": "b", "پ": "p", "ت": "t", "ط": "t", "ث": "s", "س": "s", "ص": "s", "ج": "j", "چ": "C", "ح": "h", "ه": "h",
+       "خ": "x", "د": "d", "ذ": "z", "ز": "z", "ض": "z", "ظ": "z", "ر": "r", "ژ": "Z", "ش": "S", "غ": "g", "ق": "k",
+       "ف": "f", "ک": "k", "گ": "g", "ل": "l", "م": "m", "ن": "n"}
+
+def sounds_like(src, fa):
+    """True when the Persian is just the source written in Persian letters (consonant skeletons match), e.g. te = تی."""
+    a = src.lower()
+    for x, y in _LAT:
+        a = a.replace(x, y)
+    a = "".join(ch for ch in a if ch in "bptsjChxdzrZSgkflmnkx")
+    b = "".join(_FA.get(ch, "") for ch in fa_norm(fa))
+    return a == b
+
+SHORT = 3        # word forms this short are mostly fragments/typos: stricter rule
+
+def decide(answers, kind="word", src=""):
+    """src: the source form (short word forms need a strong model among the agreeing ones; spellings are no answer).
+    answers: [((provider, model), raw answer)] from different models, strongest first not required.
     Returns (Persian, [models that agree]) when confident, else None. Confident = two different models give overlapping
     alternatives (same NAME/word type), or exactly one model answered, it is strong (Gemini / Cloudflare gemma-4-26b),
     and at least one other model looked at it and abstained (did not contradict). Any other answer = not confident."""
+    short = kind == "word" and 0 < len(src) <= SHORT
     seen, got = set(), []
     for pm, raw in answers:
         f = family(pm)
         if f in seen:
             continue
-        seen.add(f); got.append((pm, raw, alts(raw, kind)))
+        al = alts(raw, kind)
+        if al and short and not al[0] and any(sounds_like(src, x) for x in re.split(r"\s*[/|,،؛;]\s*", raw)):
+            al = None       # 'te' = 'تی', 'ın' = 'این': a spelling, not a meaning
+        seen.add(f); got.append((pm, raw, al))
     said = [g for g in got if g[2] is not None]
     rank = lambda g: (0 if strong(g[0]) else 1)
     best, agree = None, []
@@ -309,9 +332,11 @@ def decide(answers, kind="word"):
         others = [x for x in said if x not in agree]
         if any(strong(x[0]) for x in others) and len(agree) < 2 + len([x for x in others if strong(x[0])]):
             return None
+        if short and not any(strong(x[0]) for x in agree):
+            return None     # a short form needs a strong model among the ones that agree
         top = sorted(agree, key=rank)[0]
         return _pick(top[1], best), [f"{x[0][0]}:{x[0][1]}" for x in agree]
-    if len(said) == 1 and strong(said[0][0]) and len(got) >= 2:
+    if len(said) == 1 and strong(said[0][0]) and len(got) >= 2 and not short:
         return said[0][1].strip(), [f"{said[0][0][0]}:{said[0][0][1]} (others abstained: "
                                     + ", ".join(f"{g[0][0]}:{g[0][1]}" for g in got if g[2] is None) + ")"]
     return None
@@ -393,7 +418,12 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
     for kind in ("name", "phrase", "slang", "word"):
         items = T[kind]
         jobs += [(kind, items[k:k + size[kind]]) for k in range(0, len(items), size[kind])]
-    stats = {"filled": 0, "uncertain": 0, "asked": 0, "failed_batches": 0}
+    stats = {"filled": 0, "uncertain": 0, "names": 0, "asked": 0, "failed_batches": 0}
+    have_names = set()
+    for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
+        for kd, src, fa, extra in X._read_tsv(path):
+            if kd == "name":
+                have_names.add(("name", X.key_of(src, lang)))
 
     def ask_one(kind, items, exclude):
         for attempt in range(6):
@@ -439,7 +469,7 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
         # (also for 'one strong model answered, the other abstained': a third model must not contradict it either)
         open_ = []
         for i in range(len(items)):
-            d = decide(answers[i], kind)
+            d = decide(answers[i], kind, X.key_of(items[i]["src"], lang))
             if (d is None and any(alts(a, kind) is not None for _, a in answers[i])) or (d and len(d[1]) == 1):
                 open_.append(i)
         third = {}
@@ -452,14 +482,20 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
         rows, moved, still = [], set(), []
         for i, it in enumerate(items):
             k = X.key_of(it["src"], lang)
-            d = decide(answers[i], kind)
+            d = decide(answers[i], kind, k)
             if d is None:
                 still.append((kind, k)); continue
             fa, who = d
             if kind == "word" and fa.startswith("NAME:"):
                 fa = fa[5:].strip()
-                rows.append(("name", it["src"].capitalize() if lang != "tr" else it["src"][:1].replace("i", "İ").upper() + it["src"][1:], fa, ""))
                 still.append((kind, k))       # the word itself stays in .skip (it is a name)
+                stats["names"] += 1
+                if ("name", k) in have_names:
+                    continue                  # a name row already has Persian: never overwrite it from here
+                have_names.add(("name", k))
+                rows.append(("name", it["src"].capitalize() if lang != "tr" else it["src"][:1].replace("i", "İ").upper() + it["src"][1:], fa, ""))
+                log("  name " + json.dumps({"lang": lang, "src": it["src"], "fa": fa, "agree": who}, ensure_ascii=False))
+                continue
             elif kind == "word":
                 rows.append(("word", it["src"], fa, "llm")); moved.add((kind, k))
             elif kind == "phrase":
@@ -468,9 +504,11 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
                 rows.append(("slang", it["src"], fa, str(it["severity"]))); moved.add((kind, k))
             else:
                 rows.append(("name", it["src"], fa, it.get("gender") or "")); moved.add((kind, k))
+            x = {"lang": lang, "kind": kind, "src": it["src"], "fa": fa, "agree": who}
+            log("  filled " + json.dumps(x, ensure_ascii=False))
             with LOCK:
                 if len(samples) < 400:
-                    samples.append({"lang": lang, "kind": kind, "src": it["src"], "fa": fa, "agree": who})
+                    samples.append(x)
         with LOCK:
             if moved:
                 remove_skips(lang, moved)
@@ -479,7 +517,8 @@ def run_retry(lang, T, tr, W, deadline, workers, samples):
                     f.write("\t".join(s) + "\n")
         W.add(lang, rows, [])
         stats["filled"] += len(moved); stats["uncertain"] += len(still); stats["asked"] += len(items)
-        log(f"  {lang}:{kind} retry filled {len(moved)}/{len(items)} (total {stats['filled']}, uncertain {stats['uncertain']})")
+        log(f"  {lang}:{kind} retry filled {len(moved)}/{len(items)} (total {stats['filled']}, uncertain {stats['uncertain']}, "
+            f"of which only a name {stats['names']})")
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(one, jobs))
     return stats
