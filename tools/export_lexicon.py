@@ -8,7 +8,7 @@ from openpyxl.utils import get_column_letter
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "dist")
-WORDS = int(os.environ.get("LEXICON_WORDS", "40000"))   # same top-N as lexicon-fill.yml (lexicon_fill.WORDS)
+WORDS = int(os.environ.get("LEXICON_WORDS", "25000"))   # same top-N as lexicon-fill.yml
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import lexicon as X
@@ -43,13 +43,13 @@ for lang in ("tr", "en", "es"):
     lx = X.Lexicon(lang)
     ov = lx.overlay
     L = LN[lang]
-    # words: top WORDS (40k) forms with the Persian the pipeline would use
+    # words: top 25k forms with the Persian the pipeline would use
     rows = []
-    for w, rank, freq, lemma in lx.qa("SELECT w, rank, freq, lemma FROM forms WHERE rank IS NOT NULL AND rank <= ? ORDER BY rank", WORDS):
+    for w, rank, freq, lemma in lx.qa("SELECT w, rank, freq, lemma FROM forms WHERE rank IS NOT NULL AND rank <= 25000 ORDER BY rank"):
         p = lx.persian(w)
         g = lx.q1("SELECT gloss FROM fa WHERE w=?", lemma or w)
         rows.append((rank, w, freq, lemma or "", p[0] if p else "", p[1] if p else "", (g[0] if g else "")[:120]))
-    counts[f"{L} words"] = sheet(f"{L} words (top {WORDS // 1000}k)", ["rank", "word", "frequency", "lemma", "Persian", "source", "English gloss"],
+    counts[f"{L} words"] = sheet(f"{L} words (top 25k)", ["rank", "word", "frequency", "lemma", "Persian", "source", "English gloss"],
                                  rows, [4], [7, 18, 11, 16, 34, 10, 50])
     counts[f"{L} words with Persian"] = sum(1 for r in rows if r[4])
     # idioms / greetings / proverbs

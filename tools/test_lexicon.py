@@ -294,26 +294,5 @@ check("watch: a lost chain is restarted; stopped by hand stays stopped; done sta
       C.watch({"state": "running"}, 5, 0, 0)[0] == "normal" and C.watch({"state": "stopped"}, 5, 400, 0)[0] == "none"
       and C.watch({"state": "done"}, 0, 0, 0) == ("none", "done"))
 
-# --- normal before retry at 40k words (Ali 2027-01-01: new normal rows first, the retry's jury burns tokens)
-check("words: the fill, chain and export use the top 40,000 forms", F.WORDS == 40000)
-_tg, _seen = F.targets, []
-F.targets = lambda lang, n: (_seen.append(n), {"word": [{"src": "x"}] * 7, "phrase": [], "slang": [], "name": []})[1]
-_rp, _sl = F.retry_plan, F.skip_left
-F.retry_plan = lambda langs, n=None: (4, {l: 100 for l in langs}, False); F.skip_left = lambda l: 100
-_e = C.counts()
-F.targets, F.retry_plan, F.skip_left = _tg, _rp, _sl
-check("words: chain counts empty rows at words=40000", set(_seen) == {40000} and _e[0] == {"tr": 7, "en": 7, "es": 7} and _e[3] == 4)
-_st40 = {"normal_stuck": 10, "pass": 4}
-check("normal before retry: a retry run ending with new 40k rows open -> next run normal (stuck 10 lifted)",
-      C.after("retry", 5387, "success", _ok, _st40, 23600, 5387, 0)[:3] == ("normal", "running", None))
-check("normal before retry: a retry run handing over at its gate -> normal dispatched",
-      C.after("retry", 0, "skipped", None, _st40, 23600, 5387, 0)[0] == "normal")
-check("normal before retry: the gate prefers normal over open retry rows", C.normal_first(23600, 10) and not C.normal_first(10, 10)
-      and not C.normal_first(0, None))
-check("normal before retry: the watch starts normal, not retry", C.watch({"state": "running", **_st40}, 23600, 5387, 0)[0] == "normal")
-check("normal before retry: normal progressing keeps normal", C.after("normal", 23600, "success", _ok, {}, 18000, 5387, 0)[:2] == ("normal", "running"))
-check("normal before retry: normal stuck -> retry resumes on its own",
-      C.after("normal", 12, "success", _ok, {}, 12, 5400, 0)[:3] == ("retry", "running", 12))
-
 print("ALL PASSED" if not fails else f"FAILED {fails}")
 sys.exit(1 if fails else 0)

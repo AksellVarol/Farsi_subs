@@ -10,13 +10,11 @@ pass number) so the next chained run of the same pass does not ask again. Models
 Passes (lexicon/llm/retry-passes.retried, append-only, union-merged like every .retried): when every .skip row was asked in
 the current pass and that pass filled at least one row, the next --retry-skips run starts a new pass and asks them all again;
 a full pass with no new fill (or MAX_PASSES passes) means the uncertain rows are done (tools/lexicon_chain.py stops the chain).
-usage: lexicon_fill.py [--langs tr,en,es] [--words 40000] [--seconds 19000] [--workers 3] [--dry] [--retry-skips]"""
+usage: lexicon_fill.py [--langs tr,en,es] [--words 25000] [--seconds 19000] [--workers 3] [--dry] [--retry-skips]"""
 import argparse, json, os, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import lexicon as X, subs_lib as L
-
-WORDS = 40000     # top N word forms per language to give Persian (Ali 2027-01-01: 25k -> 40k; chain, workflow, export use it)
 
 LN = {"tr": "Turkish", "en": "English", "es": "Spanish"}
 ROOT = X.ROOT
@@ -647,7 +645,7 @@ def run_retry(lang, T, tr, W, deadline, workers, samples, pass_no=1):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--langs", default="tr,en,es"); ap.add_argument("--words", type=int, default=WORDS)
+    ap.add_argument("--langs", default="tr,en,es"); ap.add_argument("--words", type=int, default=25000)
     ap.add_argument("--seconds", type=float, default=19000); ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--retry-skips", action="store_true", help="ask again for the .skip rows; fill only confident answers")
