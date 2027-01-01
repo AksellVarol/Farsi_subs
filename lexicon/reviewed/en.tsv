@@ -1,0 +1,781 @@
+# Reviewed AI answers (source = reviewed): Muse's translations of rows the AI fill gave up on (lexicon/llm/<lang>.skip),
+# approved by Ali and checked row by row by the reviewer (2027-01-01). Beat llm, lose to curated. Edit freely.
+# kind<TAB>source<TAB>Persian<TAB>extra   (a name row also settles the skipped word form of the same spelling)
+name	sam	سم	m
+name	paul	پل	m
+name	mary	مری	f
+name	kim	کیم	m
+name	simon	سایمون	m
+name	tim	تیم	m
+name	rachel	ریچل	f
+name	vegas	وگاس	
+name	katie	کیتی	f
+name	roy	روی	m
+name	todd	تاد	m
+name	albert	آلبرت	m
+name	hong	هنگ	
+name	donna	دونا	f
+name	jordan	جردن	
+name	nathan	نیتن	m
+name	ross	راس	m
+name	tyler	تایلر	m
+name	rebecca	ربکا	f
+name	lucas	لوکاس	m
+name	hannah	هانا	f
+name	sophie	سوفی	f
+name	ken	کن	m
+name	martha	مارتا	f
+name	ann	آن	f
+name	gus	گاس	m
+name	nate	نیت	m
+name	sammy	سمی	m
+name	lois	لوئیس	f
+name	zoe	زوئی	f
+name	donald	دونالد	m
+name	noah	نوآ	f
+name	holmes	هولمز	m
+name	rosie	رزی	f
+name	connie	کانی	f
+name	sid	سید	m
+name	pam	پم	f
+name	ned	ند	m
+name	mick	میک	m
+name	miranda	میراندا	f
+name	stella	استلا	f
+name	brazil	برزیل	
+name	alison	آلیسون	m
+name	benjamin	بنجامین	m
+name	tae	ته	
+name	veronica	ورونیکا	f
+name	hans	هانس	m
+name	morris	موریس	m
+name	freddie	فردی	m
+name	sharon	شارون	m
+name	bernard	برنارد	m
+name	allen	آلن	m
+name	walt	والت	m
+name	peggy	پگی	f
+name	murphy	مورفی	m
+name	vanessa	ونسا	f
+name	melissa	ملیسا	f
+name	jon	جان	m
+name	jung	جونگ	
+name	hee	هی	
+name	jan	جن	m
+name	elaine	ایلین	f
+name	otto	اتو	m
+name	gil	گیل	m
+name	louie	لوئی	m
+name	valerie	والری	f
+name	nigel	نایجل	m
+name	theo	تئو	m
+name	wong	وونگ	
+name	marilyn	مرلین	f
+name	neal	نیل	m
+name	barnes	بارنز	
+name	edgar	ادگار	m
+name	sophia	سوفیا	f
+name	tanya	تانیا	f
+name	isabel	ایزابل	f
+name	michel	میشل	m
+name	jefferson	جفرسون	m
+name	lynn	لین	m
+name	devon	دوون	
+name	lionel	لاینل	m
+name	marcel	مارسل	m
+name	gilbert	گیلبرت	m
+name	apollo	آپولو	m
+name	abraham	آبراهام	m
+name	regina	رجینا	f
+name	lu	لو	f
+name	jang	جانگ	
+name	leonardo	لئوناردو	m
+name	tammy	تمی	f
+name	xiao	شیائو	
+name	stevens	استیونز	
+name	brady	بردی	m
+name	shelly	شلی	m
+name	franco	فرانکو	m
+name	darren	دارن	m
+name	ava	آوا	f
+name	gregory	گرگوری	m
+name	ike	آیک	m
+name	tate	تیت	m
+name	nasa	ناسا	
+name	toni	تونی	m
+name	cody	کودی	m
+name	jacques	ژاک	m
+name	serena	سرنا	f
+name	scotty	اسکاتی	m
+name	yoon	یون	
+name	joshua	جاشوا	m
+name	sofia	سوفیا	f
+name	baxter	باکستر	m
+name	fran	فران	m
+name	xena	زینا	f
+name	hammond	هاموند	m
+name	cory	کوری	m
+name	chester	چستر	
+name	brett	برت	m
+name	brody	برودی	m
+name	gemma	جما	f
+name	matty	متی	m
+name	jonah	جونا	m
+name	burton	برتون	m
+name	doris	دوریس	f
+name	roberto	روبرتو	
+name	hastings	هیستینگز	
+name	darrin	دارین	m
+name	percy	پرسی	m
+name	schmidt	اشمیت	
+name	lacey	لیسی	m
+name	saul	سائول	m
+name	donovan	داناوان	m
+name	hayes	هیز	m
+name	liv	لیو	f
+name	abe	ایب	m
+name	jax	جکس	m
+name	alf	آلف	m
+name	nash	نش	
+name	moe	مو	m
+name	igor	ایگور	m
+name	tessa	تسا	f
+name	stu	استو	m
+name	asher	اشر	m
+name	louvre	لوور	
+name	hiro	هیرو	
+name	bilko	بیلکو	
+name	meade	مید	m
+name	goro	گورو	
+name	cy	سای	m
+name	romero	رومرو	
+name	cisco	سیسکو	
+name	payne	پین	
+name	queenie	کوئینی	f
+name	masha	ماشا	f
+name	marcello	مارچلو	
+name	norfolk	نورفک	
+name	thorpe	تورپ	
+name	centauri	سنتوری	
+name	sims	سیمز	
+name	gustavo	گوستاوو	
+name	giulia	جولیا	
+name	bethlehem	بیت‌لحم	
+name	sean	شان	m
+name	blake	بلیک	m
+name	cal	کال	m
+name	thompson	تامپسون	
+name	shirley	شرلی	m
+name	chen	چن	
+name	meg	مگ	f
+name	campbell	کمبل	m
+name	yi	یی	
+name	lana	لانا	f
+name	mona	مونا	f
+name	simpson	سیمپسون	
+name	brooke	بروک	f
+name	stewart	استوارت	m
+name	giorgio	جورجو	
+name	yates	ییتس	
+name	lemonis	لمونیس	
+name	stig	استیگ	
+name	karin	کارین	f
+name	jing	جینگ	
+name	florrick	فلوریک	
+name	ctu	سی‌تی‌یو	
+name	columbia	کلمبیا	
+name	allan	آلن	m
+name	cora	کورا	f
+name	marissa	ماریسا	f
+name	christy	کریستی	m
+name	dex	دکس	
+name	nero	نرو	m
+name	clare	کلر	m
+name	dea	دی‌ای‌ای	
+name	klink	کلینک	
+name	aires	آیرس	
+name	kgb	کاگ‌ب	
+name	rodrigo	رودریگو	
+name	britney	بریتنی	f
+name	kyung	کیونگ	
+name	yong	یونگ	
+name	hilary	هیلاری	m
+name	desmond	دزموند	m
+name	hua	هوا	
+name	yuki	یوکی	m
+name	fleming	فلمینگ	m
+name	maine	مین	m
+name	barton	بارتون	
+name	amos	آموس	m
+name	katy	کیتی	f
+name	edo	ادو	
+name	benedict	بندیکت	m
+name	peters	پیترز	
+name	adele	ادل	f
+name	jody	جودی	m
+name	dakota	داکوتا	m
+name	talbot	تالبوت	m
+name	reno	رینو	
+name	illinois	ایلینوی	
+name	sergio	سرجیو	
+name	francesca	فرانچسکا	f
+name	oprah	اپرا	f
+name	sylvester	سیلوستر	m
+name	dinozzo	دینوزو	
+name	delia	دلیا	f
+name	rae	ری	f
+name	jamaica	جامائیکا	
+name	malibu	مالیبو	
+name	chapman	چپمن	
+name	melvin	ملوین	m
+name	liverpool	لیورپول	
+name	iceland	ایسلند	
+name	hanson	هانسون	
+name	toto	توتو	
+name	josephine	جوزفین	f
+name	slade	اسلید	
+name	langley	لنگلی	
+name	becker	بکر	m
+name	sloane	اسلون	m
+name	axel	اکسل	m
+name	thatcher	تاچر	
+name	cecil	سیسیل	m
+name	vin	وین	m
+name	minnie	مینی	f
+name	rand	رند	m
+name	luigi	لوئیجی	m
+name	panama	پاناما	
+name	rembrandt	رامبراند	
+name	lucien	لوسین	
+name	forrest	فارست	m
+name	bennet	بنت	m
+name	bess	بس	f
+name	hetty	هتی	f
+name	bai	بای	
+name	bundy	باندی	
+name	ames	ایمز	f
+name	tamara	تامارا	f
+name	kylie	کایلی	f
+name	hamburg	هامبورگ	
+name	davy	دیوی	m
+name	casper	کسپر	m
+name	luisa	لوئیزا	
+name	hawkeye	هاکای	
+name	robbins	رابینز	
+name	hwa	هوا	
+name	corinne	کورین	f
+name	bradford	بردفورد	
+name	nashville	نشویل	
+name	ahn	آن	
+name	kensi	کنزی	
+name	henrik	هنریک	
+name	olivier	اولیویه	m
+name	gunnar	گونار	
+name	sharpe	شارپ	
+name	hera	هرا	
+name	camelot	کملات	
+name	patti	پتی	f
+name	angelina	آنجلینا	f
+name	andi	اندی	
+name	dudley	دادلی	m
+name	abdul	عبدل	m
+name	columbo	کلمبو	
+name	magda	مگدا	
+name	vinny	وینی	m
+name	lau	لائو	
+name	johnnie	جانی	m
+name	wilma	ویلما	f
+name	riggs	ریگز	
+name	dimitri	دیمیتری	
+name	worf	ورف	
+name	locke	لاک	
+name	enrique	انریکه	
+name	baldwin	بالدوین	m
+name	vinci	وینچی	
+name	macy	میسی	f
+name	arturo	آرتورو	
+name	felicia	فلیسیا	f
+name	sabine	سابین	f
+name	nellie	نلی	m
+name	sybil	سیبل	f
+name	ziva	زیوا	
+name	pluto	پلوتو	
+name	ruben	روبن	m
+name	skye	اسکای	f
+name	reeves	ریوز	
+name	ambrose	امبروز	m
+name	sykes	سایکس	
+name	nelly	نلی	f
+name	kono	کونو	
+name	duffy	دافی	
+name	simms	سیمز	
+name	gillian	جیلیان	f
+name	mattie	متی	f
+name	chaplin	چاپلین	
+name	brutus	بروتوس	m
+name	dai	دای	m
+name	mckenzie	مکنزی	f
+name	gao	گائو	
+name	tam	تم	f
+name	kwan	کوان	
+name	xu	شو	
+name	cartman	کارتمن	
+name	houdini	هودینی	
+name	adi	آدی	m
+name	tor	تور	
+name	gaston	گاستون	m
+name	iolaus	یولائوس	
+name	zordon	زوردون	
+name	elisa	الیسا	f
+name	leeds	لیدز	
+name	shu	شو	
+name	jodie	جودی	f
+name	gianni	جانی	
+name	kato	کاتو	
+name	anu	آنو	f
+name	amir	امیر	m
+name	jia	جیا	
+name	siu	سیو	
+name	musashi	موساشی	
+name	hodges	هاجز	
+name	delilah	دلیله	f
+name	hampshire	همپشایر	
+name	garth	گارث	
+name	laurence	لارنس	m
+name	tex	تکس	
+name	ryu	ریو	
+name	oskar	اسکار	
+name	flo	فلو	f
+name	bristol	بریستول	
+name	rené	رنه	
+name	ragnar	راگنار	
+name	maría	ماریا	
+name	goku	گوکو	
+name	mann	مان	
+name	yao	یائو	
+name	hartley	هارتلی	
+name	bermuda	برمودا	
+name	gogh	گوگ	
+name	meera	میرا	
+name	poe	پو	
+name	rohan	روهان	m
+name	scoob	اسکوب	
+name	hyo	هیو	
+name	seok	سوک	
+name	madge	مج	f
+name	cunningham	کانینگهام	
+name	galactica	گلکتیکا	
+name	jericho	جریکو	m
+name	stefano	استفانو	
+name	johannes	یوهانس	m
+name	vu	وو	
+name	romano	رومانو	
+name	lima	لیما	
+name	auggie	آگی	
+name	yvette	ایوت	f
+name	lazarus	لازاروس	m
+name	dottie	داتی	f
+name	durant	دورانت	
+name	joanie	جونی	f
+name	taelons	تیلونز	
+name	robotnik	روباتنیک	
+name	lim	لیم	
+name	heller	هلر	
+name	micky	میکی	m
+name	manila	مانیل	
+name	hye	هیه	
+name	kaos	کائوس	
+name	raines	رینز	
+name	carmela	کارملا	
+name	aditya	آدیتیا	m
+name	yue	یوئه	
+name	gia	جیا	f
+name	kendra	کندرا	f
+name	gage	گیج	m
+name	wilde	وایلد	
+name	ridley	ریدلی	m
+name	shekhar	شکهار	
+name	bret	برت	m
+name	shepard	شپرد	
+name	milly	میلی	f
+name	manolo	مانولو	
+name	bobbie	بابی	m
+name	sandro	ساندرو	
+name	nia	نیا	f
+name	jens	ینس	
+name	gyu	گیو	
+name	pancho	پانچو	
+name	claudio	کلودیو	
+name	aki	آکی	
+name	annalise	آنالیز	f
+name	moretti	مورتی	
+name	munna	مونا	
+name	crabtree	کرب‌تری	
+name	makoto	ماکوتو	
+name	lavon	لاون	
+name	cher	شر	f
+name	hermann	هرمان	m
+name	shea	شی	m
+name	moya	مویا	
+name	pearce	پیرس	
+name	tania	تانیا	f
+name	venezuela	ونزوئلا	
+name	cnn	سی‌ان‌ان	
+name	berta	برتا	f
+name	hewes	هیوز	
+name	javi	خاوی	
+name	ephram	افرایم	
+name	perrine	پرین	
+name	karthik	کارتیک	
+name	vittorio	ویتوریو	
+name	starsky	استارسکی	
+name	lennie	لنی	
+name	tintin	تن‌تن	
+name	vader	ویدر	
+name	giulio	جولیو	
+name	jumong	جومونگ	
+name	mizuki	میزوکی	
+name	sachin	ساچین	
+name	mani	مانی	
+name	guillermo	گیرمو	
+name	meng	منگ	
+name	britta	بریتا	
+name	mathieu	ماتیو	
+name	shinji	شینجی	
+name	amaar	عمار	
+name	lisbeth	لیسبت	
+name	giacomo	جاکومو	
+name	bjorn	بیورن	
+name	cath	کث	f
+name	etienne	اتین	
+name	emilie	امیلی	
+name	valentin	والنتین	
+name	krusty	کراستی	
+name	neela	نیلا	
+name	cardassian	کارداسیان	
+name	lyons	لاینز	
+name	keung	کیونگ	
+name	mcduck	مک‌داک	
+name	trev	ترو	m
+name	pippi	پیپی	
+name	kalinda	کالیندا	
+name	harald	هارالد	
+name	egon	اگون	
+name	holling	هولینگ	
+name	kouji	کوجی	
+name	lexie	لکسی	f
+name	ramón	رامون	
+name	rhine	راین	
+name	lasse	لاسه	
+name	pai	پای	
+name	chakotay	چاکوتی	
+name	waldorf	والدورف	
+name	socrates	سقراط	m
+name	cao	کائو	
+name	karev	کارف	
+name	jeb	جب	m
+name	borden	بوردن	
+name	rashid	رشید	m
+name	ito	ایتو	
+name	lucrezia	لوکرتزیا	
+name	marisol	ماریسول	
+name	xev	زو	
+name	lon	لان	m
+name	portia	پورشیا	f
+name	elly	الی	
+name	faber	فابر	
+name	delinda	دلیندا	
+name	joão	ژوائو	
+name	provenza	پروونزا	
+name	rupaul	روپال	
+name	rosita	روسیتا	
+name	evey	ایوی	
+name	ahmet	احمد	
+name	kolchak	کولچاک	
+name	dethklok	دث‌کلاک	
+name	peppino	پپینو	
+name	bernardo	برناردو	
+name	giovanna	جووانا	
+name	mako	ماکو	
+name	foyle	فویل	
+name	bojack	بوجک	
+name	odo	اودو	m
+name	kingston	کینگستون	
+name	sy	سای	m
+name	hani	هانی	
+name	therese	ترز	
+name	meatwad	میت‌واد	
+name	mavis	میویس	f
+name	cyprus	قبرس	
+name	aristotle	ارسطو	
+name	suh	سو	
+name	carlin	کارلین	
+name	nona	نونا	
+name	mikael	میکائل	
+name	katarina	کاتارینا	
+name	garry	گری	m
+name	hélène	هلن	
+name	rahl	رال	
+name	ly	لی	
+name	susana	سوسانا	
+name	ganges	گنگ	
+name	pim	پیم	
+name	tino	تینو	
+name	camila	کامیلا	
+name	calleigh	کالی	
+name	ramiro	رامیرو	
+name	gérard	ژرار	
+name	aang	آنگ	
+name	siri	سیری	f
+name	mcgarrett	مک‌گارت	
+name	sofie	سوفی	
+name	takumi	تاکومی	
+name	touya	تویا	
+name	farnon	فارنون	
+name	massimo	ماسیمو	
+name	poldark	پولدارک	
+name	soto	سوتو	
+name	matteo	ماتئو	
+name	cosette	کوزت	
+name	françoise	فرانسواز	
+name	timo	تیمو	
+name	césar	سزار	
+name	yemen	یمن	
+name	smithers	اسمیترز	
+name	janeiro	ژانیرو	
+name	elka	الکا	
+name	frylock	فرایلاک	
+name	mariano	ماریانو	
+name	lupe	لوپه	m
+name	claudette	کلودت	
+name	lok	لاک	
+name	neelix	نیلیکس	
+name	kraang	کرنگ	
+name	ruxin	روکسین	
+name	rika	ریکا	f
+name	piero	پیرو	
+name	hayward	هیوارد	m
+name	maja	مایا	
+name	shindo	شیندو	
+name	myka	مایکا	
+name	baldrick	بالدریک	
+name	zoya	زویا	
+name	thierry	تیری	
+name	arkady	آرکادی	
+name	alexx	الکس	
+name	helmut	هلموت	
+name	gauri	گائوری	f
+name	geordie	جوردی	m
+name	woodward	وودوارد	
+name	bourne	بورن	
+name	latimer	لاتیمر	
+name	renoir	رنوار	
+name	corabeth	کورابت	
+name	costas	کوستاس	m
+name	zi	زی	
+name	faulkner	فاکنر	
+name	emi	امی	
+name	pyo	پیو	
+name	lecter	لکتر	
+name	niels	نیلس	
+name	frederik	فردریک	
+name	arman	آرمان	
+name	birkoff	بیرکوف	
+name	christophe	کریستوف	
+name	chuckie	چاکی	m
+name	viki	ویکی	
+name	tragg	ترگ	
+name	eiji	ایجی	
+name	zhi	ژی	
+name	rygel	رایگل	
+name	alvaro	آلوارو	
+name	janek	یانک	
+name	prada	پرادا	
+name	yeo	یو	
+name	leif	لیف	
+name	talyn	تالین	
+name	didier	دیدیه	
+name	suki	سوکی	f
+name	pappu	پاپو	
+name	dias	دیاس	
+name	galapagos	گالاپاگوس	
+name	juarez	خوارز	
+name	geetha	گیتا	
+name	rogelio	روخلیو	
+name	lakers	لیکرز	
+name	aurelie	اورلی	
+name	ecuador	اکوادور	
+name	martín	مارتین	
+name	augusto	آگوستو	
+name	rizzoli	ریزولی	
+name	renato	رناتو	
+name	heo	هو	
+name	jordi	جوردی	
+name	eren	ارن	
+name	yuu	یو	
+name	tatsuya	تاتسویا	
+name	yul	یول	
+name	vo	وو	
+name	ciro	چیرو	
+name	cassio	کاسیو	
+name	manon	مانون	
+name	delenn	دلن	
+name	yuka	یوکا	f
+name	lestrade	لستراد	
+name	andrés	آندرس	
+name	minh	مین	
+name	hoshi	هوشی	
+name	katja	کاتیا	
+name	sasuke	ساسوکه	
+name	einar	اینار	
+name	desiree	دزیره	f
+name	viggo	ویگو	
+name	shinichi	شینیچی	
+name	jerrod	جراد	
+name	yuji	یوجی	
+name	marika	ماریکا	
+name	grendizer	گرندایزر	
+name	nobu	نوبو	
+name	fdr	اف‌دی‌آر	
+name	yume	یومه	
+name	jarod	جراد	
+name	ada	آدا	f
+name	abi	ابی	f
+name	cheng	چنگ	
+name	mai	مای	f
+name	theodore	تئودور	m
+name	candis	کندیس	
+name	rumpole	رامپول	
+name	knox	ناکس	m
+name	wolfe	ولف	
+name	angus	انگس	m
+name	cary	کری	m
+name	tennessee	تنسی	m
+name	yeon	یون	
+name	sloan	اسلون	m
+name	deeks	دیکس	
+name	seung	سونگ	
+name	emilio	امیلیو	
+name	tomas	توماس	
+name	alabama	آلاباما	
+name	balu	بالو	
+name	rayyan	ریان	
+name	poppins	پاپینز	
+name	sae	سه	
+name	mahir	ماهیر	
+name	southfork	ساوت‌فورک	
+name	chibs	چیبز	
+name	carmel	کارمل	f
+name	malia	مالیا	f
+name	cosimo	کوزیمو	
+name	helsing	هلسینگ	
+name	caterina	کاترینا	
+name	feride	فریده	
+name	aoi	آئویی	f
+name	pelé	پله	
+name	corrigan	کوریگان	
+name	renfield	رنفیلد	
+name	rong	رونگ	
+name	irena	ایرنا	
+name	sumner	سامنر	
+name	lurcio	لورچیو	
+name	chiana	چیانا	
+name	merlyn	مرلین	
+name	sforza	اسفورتزا	
+name	whitechapel	وایت‌چپل	
+name	snotlout	اسنات‌لاوت	
+name	irv	ارو	m
+name	schanke	شانکه	
+name	giuliano	جولیانو	
+name	bajor	باجور	
+name	cai	کای	
+name	nuño	نونیو	
+name	lucio	لوسیو	
+name	baltar	بالتار	
+name	clément	کلمان	
+name	bartlet	بارتلت	
+name	krieger	کریگر	
+name	dori	دوری	
+name	cui	تسویی	
+name	yagyu	یاگیو	
+name	teyla	تیلا	
+name	juanito	خوانیتو	
+name	korsak	کورساک	
+name	anja	آنیا	
+name	simmons	سیمونز	
+name	lars	لارس	m
+name	edna	ادنا	f
+name	feng	فنگ	
+name	dre	دره	m
+name	matisse	ماتیس	
+name	matti	ماتی	
+name	adalind	آدالیند	
+name	shalini	شالینی	
+name	rena	رنا	
+name	dorrit	دوریت	
+name	clemenza	کلمنزا	
+name	kryten	کریتن	
+name	balki	بالکی	
+name	kasper	کاسپر	
+name	kaya	کایا	
+name	frisco	فریسکو	
+name	rasmus	راسموس	
+name	jeju	ججو	
+name	eugenia	یوجینیا	f
+name	midsomer	میدسامر	
+name	ranjit	رانجیت	
+name	remo	رمو	
+name	hürrem	خرم	
+name	uhtred	اوترد	
+name	ina	اینا	f
+name	aku	آکو	
+name	tetsu	تتسو	
+name	tupac	توپاک	
+name	fernand	فرنان	
+name	letty	لتی	f
+name	zhaan	ژان	
+name	patrik	پاتریک	
+name	solange	سولانژ	
+name	mariah	ماریا	f
+name	lia	لیا	
+name	toru	تورو	
+name	ove	اووه	
+name	francoise	فرانسواز	
+name	xiu	شیو	
+name	genji	گنجی	
+phrase	not to put too fine a word on it	رک و پوست‌کنده بگم	
+phrase	like real	واقعاً	
+phrase	please yourself	هر جور راحتی	
+name	rosa	رزا	f
+word	needn	لازم نیست	
+name	ira	ایرا	f
+word	iove	عشق	
+word	wah	وای	
+word	banquet	ضیافت	
+word	cinch	خیلی آسون / مثل آب خوردن	
+word	fyi	برای اطلاعت	
+name	pilar	پیلار	f
+word	unh	اوه	
+word	improvise	بداهه کار کردن	
+word	iife	زندگی	
+name	nino	نینو	
+name	blackie	بلکی	
+name	fleur	فلور	f
+name	tia	تیا	f
+name	rica	ریکا	
+name	sri	سری	
+word	sory	ببخشید	
+word	descending	داره پایین میاد / نزولی	
+name	são	سائو	
+word	dios	خدا	
+word	ieast	حداقل	
+word	iittle	کوچیک / یه کم	
+name	domingo	دومینگو	
+word	noone	هیچ‌کس	
+word	eveything	همه‌چی	
+name	wesen	وسن	
+word	iook	نگاه کن	
+word	hadji	حاجی	
+word	semper	همیشه	
+name	farkle	فارکل	
+word	dieu	خدا	

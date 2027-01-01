@@ -87,7 +87,7 @@ if __name__ == "__main__":
         moved = set()
         if f.endswith(".skip"):           # rows filled since (in the .tsv) are not put back into .skip
             t = os.path.join(root, f[:-5] + ".tsv")
-            moved = filled_cats(open(t, encoding="utf-8").read() if os.path.exists(t) else "", t)
+            moved = filled_cats(open(t, encoding="utf-8").read() if os.path.exists(t) else "", t) | X.reviewed_resolved(_lang(f))
             merged = drop_filled(merged, moved)
         cur = texts[-1] if texts else ""
         mk = keys(merged, f)

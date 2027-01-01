@@ -1,7 +1,8 @@
 """Turkish / English / Spanish -> Persian lexicon for the subtitle pipeline (data in lexicon/, see lexicon/README.md).
 
 Lexicon(lang) opens lexicon/<lang>.db.gz lazily (unpacked once into ~/.cache/farsi-subs-lexicon) and overlays
-lexicon/llm/<lang>.tsv (AI-filled Persian) and lexicon/curated/<lang>.tsv (hand-written, wins over everything).
+lexicon/llm/<lang>.tsv (AI-filled Persian), lexicon/reviewed/<lang>.tsv (reviewed AI answers, beat llm) and
+lexicon/curated/<lang>.tsv (hand-written, wins over everything).
 
   known(word)            the word is a valid form (Turkish: Hunspell stem + suffix rule, Wiktionary forms, frequency list)
   unknown_words(text)    tokens that are neither words nor names -> doubtful speech recognition
@@ -78,6 +79,26 @@ def _lines(path):
     except FileNotFoundError:
         return []
 
+def sources(lang):
+    """(source name, path) of the overlay files, later wins: llm (AI fill) < reviewed (other AI answers, e.g. Muse,
+    approved by Ali and checked row by row by the reviewer; lexicon/reviewed/<lang>.tsv) < curated (hand-written)."""
+    return [("llm", os.path.join(ROOT, "llm", f"{lang}.tsv")), ("reviewed", os.path.join(ROOT, "reviewed", f"{lang}.tsv")),
+            ("curated", os.path.join(ROOT, "curated", f"{lang}.tsv"))]
+
+def cat_of(kind):
+    return kind if kind in ("word", "name", "slang") else "phrase"
+
+def reviewed_resolved(lang):
+    """(cat, key) of the .skip rows settled by lexicon/reviewed/<lang>.tsv: every row's own (cat, key), and for a name
+    row also ('word', key): the skipped word form was judged to be that name. The fill never asks these again."""
+    out = set()
+    for kind, src, fa, extra in _read_tsv(os.path.join(ROOT, "reviewed", f"{lang}.tsv")):
+        k = key_of(src, lang)
+        out.add((cat_of(kind), k))
+        if kind == "name":
+            out.add(("word", k))
+    return out
+
 def revoked(lang):
     """(cat, key) of AI rows taken back (lexicon/llm/<lang>.revoke: 'cat<TAB>key') and not filled again since by the
     three-model recheck (lexicon/llm/<lang>.rechecked: 'word<TAB>key<TAB>word|name|-'). Readers ignore these rows."""
@@ -89,7 +110,7 @@ def revoked(lang):
     return rv
 
 class Lexicon:
-    TRUSTED_NAME_SRC = ("curated", "llm", "wikt")
+    TRUSTED_NAME_SRC = ("curated", "reviewed", "llm", "wikt")
 
     def __init__(self, lang):
         self.lang = lang
@@ -103,8 +124,7 @@ class Lexicon:
         self.overlay = {"phrase": {}, "slang": {}, "name": {}, "word": {}}
         self.senses = []          # curated 'sense' rows: words whose meaning depends on the scene (sıkmak, yakmak)
         rv = revoked(lang)
-        for src_name, path in (("llm", os.path.join(ROOT, "llm", f"{lang}.tsv")),
-                               ("curated", os.path.join(ROOT, "curated", f"{lang}.tsv"))):
+        for src_name, path in sources(lang):
             for kind, src, fa, extra in _read_tsv(path):
                 if kind == "sense":
                     forms = [key_of(f.strip(), lang).split() + (["*"] if f.strip().endswith("*") else [])

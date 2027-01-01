@@ -47,6 +47,9 @@ for lang in ("tr", "en", "es"):
     rows = []
     for w, rank, freq, lemma in lx.qa("SELECT w, rank, freq, lemma FROM forms WHERE rank IS NOT NULL AND rank <= 25000 ORDER BY rank"):
         p = lx.persian(w)
+        rn = ov["name"].get(X.key_of(w, lang))
+        if rn and rn["src"] == "reviewed" and w not in ov["word"] and (not p or p[1] != "curated"):
+            p = (rn["fa"], "reviewed (name)")   # a skipped word form the reviewer settled as this name
         g = lx.q1("SELECT gloss FROM fa WHERE w=?", lemma or w)
         rows.append((rank, w, freq, lemma or "", p[0] if p else "", p[1] if p else "", (g[0] if g else "")[:120]))
     counts[f"{L} words"] = sheet(f"{L} words (top 25k)", ["rank", "word", "frequency", "lemma", "Persian", "source", "English gloss"],
@@ -95,9 +98,13 @@ progress = {}
 for lang in ("tr", "en", "es"):
     filled = dict.fromkeys(CATS, 0)
     rv = X.revoked(lang)         # taken back for a three-model recheck: not counted as filled
+    seen = set()
     for kind, src, fa, extra in X._read_tsv(os.path.join(X.ROOT, "llm", f"{lang}.tsv")):
         if (cat_of(kind), X.key_of(src, lang)) not in rv:
-            filled[cat_of(kind)] += 1
+            filled[cat_of(kind)] += 1; seen.add((cat_of(kind), X.key_of(src, lang)))
+    for kind, src, fa, extra in X._read_tsv(os.path.join(X.ROOT, "reviewed", f"{lang}.tsv")):
+        if (cat_of(kind), X.key_of(src, lang)) not in seen:     # reviewed AI answers (Muse, approved by Ali and the reviewer)
+            filled[cat_of(kind)] += 1; seen.add((cat_of(kind), X.key_of(src, lang)))
     skipped = dict.fromkeys(CATS, 0)
     try:
         for line in open(os.path.join(X.ROOT, "llm", f"{lang}.skip"), encoding="utf-8"):
@@ -130,7 +137,7 @@ for lang, p in progress.items():
               sum(p["skipped"].values())])
 ws.append([])
 ws.append(["source: wikt = Wiktionary translation, wikt-rev = Persian Wiktionary entry, pivot-en = via English gloss (rough), "
-           "curated = hand-written, llm = AI chain"])
+           "curated = hand-written, llm = AI chain, reviewed = AI answers (Muse) approved by Ali and checked row by row"])
 ws.append(["slang severity: 1 casual slang, 2 rude / derogatory, 3 vulgar / slur"])
 ws.append(["licence: CC BY-SA 4.0 (Wiktionary, FrequencyWords), LDNOOBW CC BY 4.0, Hunspell licences; see lexicon/LICENSES.md"])
 ws.append([])

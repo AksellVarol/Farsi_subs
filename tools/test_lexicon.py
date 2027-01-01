@@ -294,5 +294,26 @@ check("watch: a lost chain is restarted; stopped by hand stays stopped; done sta
       C.watch({"state": "running"}, 5, 0, 0)[0] == "normal" and C.watch({"state": "stopped"}, 5, 400, 0)[0] == "none"
       and C.watch({"state": "done"}, 0, 0, 0) == ("none", "done"))
 
+# --- reviewed AI answers (lexicon/reviewed/<lang>.tsv, Muse rows approved by Ali and the reviewer, 2027-01-01)
+_root = tempfile.mkdtemp(); [os.makedirs(os.path.join(_root, d)) for d in ("llm", "reviewed", "curated")]
+os.symlink(os.path.join(X.ROOT, "tr.db.gz"), os.path.join(_root, "tr.db.gz"))
+_old_root, _old_froot = X.ROOT, F.ROOT; X.ROOT = F.ROOT = _root
+open(os.path.join(_root, "llm", "tr.tsv"), "w").write(M.HEADER + "\nname\tpeter\tپتر\tm\nname\tlan\tبابا\t\n")
+open(os.path.join(_root, "reviewed", "tr.tsv"), "w").write("# x\nname\tpeter\tپیتر\tm\nword\tada\tجزیره\t\nname\tlan\tلن\t\n")
+open(os.path.join(_root, "curated", "tr.tsv"), "w").write("name\tlan\tمرتیکه\t\n")
+open(os.path.join(_root, "llm", "tr.skip"), "w").write("word\tpeter\nword\tada\nword\tchffffff\n")
+_lx = X.Lexicon("tr")
+check("reviewed: beats llm (peter = پیتر), curated beats reviewed (lan = مرتیکه)",
+      _lx.name_fa("Peter") == "پیتر" and _lx.overlay["name"]["peter"]["src"] == "reviewed" and _lx.name_fa("lan") == "مرتیکه")
+check("reviewed: a word row is used for the word", _lx.persian("ada") == ("جزیره", "reviewed"))
+check("reviewed: a name row also settles the skipped word form", ("word", "peter") in X.reviewed_resolved("tr"))
+check("reviewed: settled .skip rows are never asked again (retry, normal fill, skip count)",
+      F.skip_left("tr") == 1 and [i["src"] for i in F.skip_targets("tr", 1)["word"]] == ["chffffff"]
+      and {("word", "peter"), ("word", "ada")} <= F.done_keys("tr"))
+X.ROOT, F.ROOT = _old_root, _old_froot; shutil.rmtree(_root)
+check("reviewed: the real files parse and every row has Persian",
+      all(len(X._read_tsv(p)) == sum(1 for l in open(p, encoding="utf-8") if l.strip() and not l.startswith("#"))
+          for p in (os.path.join(X.ROOT, "reviewed", f"{l}.tsv") for l in ("tr", "en", "es")) if os.path.exists(p)))
+
 print("ALL PASSED" if not fails else f"FAILED {fails}")
 sys.exit(1 if fails else 0)

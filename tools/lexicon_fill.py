@@ -24,10 +24,11 @@ log = lambda *a: print(*a, flush=True)
 
 def done_keys(lang):
     out = set()
-    for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
+    for path in [p for _, p in X.sources(lang)]:
         for kind, src, fa, extra in X._read_tsv(path):
             cat = "word" if kind == "word" else "name" if kind == "name" else "slang" if kind == "slang" else "phrase"
             out.add((cat, X.key_of(src, lang)))
+    out |= X.reviewed_resolved(lang)      # a reviewed name row also settles the word form it came from
     # rows the AI could not answer are kept as kind 'skip-<cat>' so a re-run does not ask again
     try:
         for line in open(os.path.join(ROOT, "llm", f"{lang}.skip"), encoding="utf-8"):
@@ -46,7 +47,7 @@ def targets(lang, n_words):
         if ("word", w) in done or len(w) < 2:
             continue
         p = lx.persian(w)
-        if p and p[1] in ("wikt", "curated", "llm"):
+        if p and p[1] in ("wikt", "curated", "reviewed", "llm"):
             continue
         if w in names and not (p or lemma):
             continue           # a name that is not also a word: handled as a name
@@ -171,7 +172,7 @@ def commit(msg):
             l = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
             m = M.merge_texts([r, l], f)
             if f.endswith(".tsv"):
-                filled[M._lang(f)] = M.filled_cats(m, f)
+                filled[M._lang(f)] = M.filled_cats(m, f) | X.reviewed_resolved(M._lang(f))
             elif f.endswith(".skip"):
                 m = M.drop_filled(m, filled.get(M._lang(f), set()))
             need = M.keys(r, f)
@@ -393,9 +394,10 @@ def start_pass(n):
 def skip_left(lang):
     """Every .skip row not filled since (the uncertain rows, whatever pass)."""
     filled = set()
-    for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
+    for path in [p for _, p in X.sources(lang)]:
         for kind, src, fa, extra in X._read_tsv(path):
             filled.add((kind if kind in ("word", "name", "slang") else "phrase", X.key_of(src, lang)))
+    filled |= X.reviewed_resolved(lang)
     return len({tuple(p) for p in X._lines(os.path.join(ROOT, "llm", f"{lang}.skip"))
                 if len(p) == 2 and p[0] in ("word", "phrase", "slang", "name") and tuple(p) not in filled})
 
@@ -425,16 +427,18 @@ def skip_targets(lang, pass_no=None):
     """The .skip rows not filled since and not retried yet in this pass, with the same item fields as targets()."""
     lx = X.Lexicon(lang)
     filled = set()
-    for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
+    for path in [p for _, p in X.sources(lang)]:
         for kind, src, fa, extra in X._read_tsv(path):
             filled.add((kind if kind in ("word", "name", "slang") else "phrase", X.key_of(src, lang)))
     done = retried_keys(lang, pass_no)
     rv = X.revoked(lang)
     filled -= rv
+    resolved = X.reviewed_resolved(lang)       # settled by a reviewed row: never asked again
+    filled |= resolved
     rechecked = {(p[0], p[1]) for p in X._lines(os.path.join(ROOT, "llm", f"{lang}.rechecked")) if len(p) >= 2}
     want = {"word": set(), "phrase": set(), "slang": set(), "name": set()}
     for cat, k in rv:              # taken back: ask again under the three-model rule (as the word it came from), once
-        if ("word", k) not in rechecked:
+        if ("word", k) not in rechecked and ("word", k) not in resolved:
             want["word"].add(k)
     try:
         for line in open(os.path.join(ROOT, "llm", f"{lang}.skip"), encoding="utf-8"):
@@ -515,7 +519,7 @@ def run_retry(lang, T, tr, W, deadline, workers, samples, pass_no=1):
     stats = {"filled": 0, "uncertain": 0, "names": 0, "asked": 0, "failed_batches": 0}
     have_names = set()
     rv = X.revoked(lang)
-    for path in (os.path.join(ROOT, "llm", f"{lang}.tsv"), os.path.join(ROOT, "curated", f"{lang}.tsv")):
+    for path in [p for _, p in X.sources(lang)]:
         for kd, src, fa, extra in X._read_tsv(path):
             if kd == "name" and not (path.endswith(f"llm/{lang}.tsv") and ("name", X.key_of(src, lang)) in rv):
                 have_names.add(("name", X.key_of(src, lang)))

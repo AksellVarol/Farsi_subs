@@ -1,8 +1,8 @@
 {
  "state": "stopped",
  "next": "none",
- "updated": "2027-01-01T15:37:48Z",
- "ts": 1798817868,
+ "updated": "2027-01-01T16:01:07Z",
+ "ts": 1798819267,
  "last_run": "53135016984",
  "last_mode": "normal",
  "exhausted": false,
@@ -12,14 +12,14 @@
   "es": 1
  },
  "skip": {
-  "tr": 1940,
-  "en": 915,
-  "es": 2500
+  "tr": 120,
+  "en": 137,
+  "es": 137
  },
  "retry_pending": {
   "tr": 0,
   "en": 0,
-  "es": 1381
+  "es": 91
  },
  "pass": 4,
  "pass_filled": 32,
