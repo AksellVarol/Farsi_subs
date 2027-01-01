@@ -370,7 +370,7 @@ jobs:
       - name: Back up the film audio + transcript (best-effort, after delivery; never sent to the user)
         if: "!cancelled() && steps.subs.outcome == 'success' && inputs.srt == '' && inputs.srt_only != '1'"
         continue-on-error: true
-        timeout-minutes: 22
+        timeout-minutes: 45
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -142,7 +142,7 @@ jobs:
       - name: Back up the audio + transcript, queue its words (best-effort, after delivery; never sent to the user)
         if: "!cancelled() && env.MODE == 'transcript' && steps.stt.outcome == 'success'"
         continue-on-error: true
-        timeout-minutes: 22
+        timeout-minutes: 45
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

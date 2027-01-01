@@ -3,6 +3,8 @@ name: Film vocabulary queue
 # lexicon does not have yet -> lexicon/film_queue/<lang>.tsv. Started by subtitle.yml after each backup, or by hand.
 # It never calls the AI itself; when the queue changed it starts film-fill.yml (AI meanings into a PENDING review
 # file, not the lexicon). The lexicon fill chain is not touched.
+# Before the queue: tools/film_gemini.py re-transcribes backed-up films (status ok) with Gemini from the saved audio and
+# replaces their counts (counts_source gemini); on any Gemini failure the job-transcript counts stay (Ali 2027-01-02).
 on:
   workflow_dispatch:
 permissions:
@@ -14,12 +16,20 @@ concurrency:
 jobs:
   queue:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Gemini transcript of the backed-up audio -> film word counts (best-effort)
+        continue-on-error: true
+        timeout-minutes: 120
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python tools/film_gemini.py --index .film-index || true
       - name: Build the queue
         run: |
           python scripts/film_backup.py open-index .film-index

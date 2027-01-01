@@ -1,7 +1,7 @@
 name: Film backup refresh
 # Picofile keeps anonymous files 30 days (its upload config: fileRetentionDays 30). Daily: every backup that is not
 # processed yet and was uploaded 20+ days ago is downloaded, checked (sha256) and uploaded again; a file that is gone
-# is marked status "gone" in the film-backups index. scripts/film_backup.py refresh.
+# is marked status "gone" in the film-backups index. scripts/film_backup.py refresh (Picofile one try, then Pixeldrain).
 on:
   schedule:
     - cron: "23 3 * * *"
@@ -21,3 +21,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/film_backup.py refresh
+        env:
+          PIXELDRAIN_KEY: ${{ secrets.SUB_PIXELDRAIN_KEY }}   # fallback host when Picofile fails
