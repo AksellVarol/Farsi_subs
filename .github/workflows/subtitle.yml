@@ -63,9 +63,14 @@ on:
         description: "audio = audio file (subtitles + text, no burning); vtt = WebVTT input"
         required: false
         default: ""
+      file_name:
+        description: "Original file name (set by the Bale bot; names the delivered files)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: write     # film-audio backup starts film-vocab.yml
 
 jobs:
   hardsub:
@@ -160,10 +165,21 @@ jobs:
             echo "downloaded with aria2c"
           else
             rm -f in/src*
-            yt-dlp -o "in/src.%(ext)s" "$URL"
+            yt-dlp --print-to-file "%(title)s" in_title.txt -o "in/src.%(ext)s" "$URL"
             mv in/src.* in/src
           fi
           ls -lh in
+
+      - name: Output file names (the original film name)
+        if: inputs.srt_only != '1'
+        continue-on-error: true
+        env:
+          URL: ${{ inputs.video_url }}
+          FILE_NAME: ${{ inputs.file_name }}
+        run: |
+          S=$(python scripts/out_name.py "$URL" 2>/dev/null | head -1 | tr -d '\r\n' || true)
+          echo "output name: ${S:-(none, default names)}"
+          if [ -n "$S" ]; then echo "OUT_STEM=$S" >> "$GITHUB_ENV"; fi
 
       - name: Get corrected SRT
         if: inputs.srt != ''
@@ -178,6 +194,7 @@ jobs:
           ls -l $OUT
 
       - name: Transcribe and translate
+        id: subs
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
@@ -204,6 +221,10 @@ jobs:
           fi
           cp out/subtitles.fa.srt subtitles.fa.srt
           cp out/subtitles.fa.txt subtitles.fa.txt
+          # delivered names: <original film name>.fa.srt / .fa.txt / .orig.txt (subtitles.* when no name is known)
+          mkdir -p dl; S="${OUT_STEM:-subtitles}"
+          cp out/subtitles.fa.srt "dl/$S.fa.srt"; cp out/subtitles.fa.txt "dl/$S.fa.txt"
+          [ -f out/subtitles.orig.txt ] && cp out/subtitles.orig.txt "dl/$S.orig.txt" || true
           cat out/asr.json 2>/dev/null || true
 
       - name: Save edit state (for the bot's edit commands)
@@ -236,9 +257,10 @@ jobs:
           if [ "$PLATFORM" = "bale" ]; then S=scripts/bale.py; A=upload_doc; else S=scripts/tg.py; A=upload; fi
           CAP=$(printf '✅ زیرنویس فارسی آماده‌ست.\n🎙 %s\n\n%s\n\npid:%s' "$ENG" "$HELP_CAP" "$PID")
           [ "$PLATFORM" = "bale" ] && CAP="✅ زیرنویس فارسی آماده‌ست."
-          python $S $A "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP"
-          python $S $A "$TG_CHAT" "$TG_MSG" subtitles.fa.txt "📄 متن خالص فارسی" || true
-          python $S $A "$TG_CHAT" "$TG_MSG" out/subtitles.orig.txt "📄 متن کامل گفتار (زبان اصلی)" || true
+          N="dl/${OUT_STEM:-subtitles}"
+          python $S $A "$TG_CHAT" "$TG_MSG" "$N.fa.srt" "$CAP"
+          python $S $A "$TG_CHAT" "$TG_MSG" "$N.fa.txt" "📄 متن خالص فارسی" || true
+          python $S $A "$TG_CHAT" "$TG_MSG" "$N.orig.txt" "📄 متن کامل گفتار (زبان اصلی)" || true
 
       - name: Burn subtitles
         if: inputs.srt_only != '1' && inputs.input_kind != 'audio'
@@ -251,16 +273,18 @@ jobs:
         run: |
           TAG="film-${{ github.run_number }}"
           cd out
+          V="${OUT_STEM:-film}-fa.mp4"      # <original film name>-fa.mp4
+          if [ "$V" != film-fa.mp4 ]; then mv film-fa.mp4 "$V" || V=film-fa.mp4; fi
           BIG=$(find . -name '*.mp4' -size +1990M | head -1)
           if [ "$PLATFORM" = "bale" ]; then S=../scripts/bale.py; else S=../scripts/tg.py; fi
           if [ -n "$TG_CHAT" ] && [ "${{ inputs.deliver }}" = "link" ] && [ -n "$PIXELDRAIN_KEY$YEAP_KEY$TIGRIS_KEY" ]; then
-            SZ=$(du -m film-fa.mp4 | cut -f1)
+            SZ=$(du -m "$V" | cut -f1)
             for srv in pd 6 5; do
               if [ $srv = pd ] && [ -z "$PIXELDRAIN_KEY" ]; then continue; fi
               if [ $srv = 6 ] && [ -z "$YEAP_KEY" ]; then continue; fi
               if [ $srv = 5 ] && [ -z "$TIGRIS_KEY" ]; then continue; fi
               rm -f play.txt
-              if [ $srv = pd ]; then L=$(python ../scripts/pixeldrain_upload.py film-fa.mp4 | tail -1); else L=$(bash ../scripts/s3_upload.sh $srv film-fa.mp4 | tail -1); fi
+              if [ $srv = pd ]; then L=$(python ../scripts/pixeldrain_upload.py "$V" | tail -1); else L=$(bash ../scripts/s3_upload.sh $srv "$V" | tail -1); fi
               if [ -n "$L" ]; then
                 PLAY=""; [ -s play.txt ] && PLAY=$(printf '\n\n▶️ پخش آنلاین:\n%s' "$(head -1 play.txt)")
                 MSG=$(printf '✅ تموم شد. فیلم با زیرنویس فارسی (%s مگ).\n\n⬇️ لینک دانلود مستقیم:\n%s%s\n\n⏳ اعتبار لینک: ۱۲ ساعت' "$SZ" "$L" "$PLAY")
@@ -271,7 +295,7 @@ jobs:
             done
           fi
           if [ "$PLATFORM" = "bale" ]; then
-            if python ../scripts/bale.py upload "$TG_CHAT" "$TG_MSG" film-fa.mp4 "✅ تموم شد. فیلم با زیرنویس فارسی."; then exit 0; fi
+            if python ../scripts/bale.py upload "$TG_CHAT" "$TG_MSG" "$V" "✅ تموم شد. فیلم با زیرنویس فارسی."; then exit 0; fi
             for f in *.mp4; do
               if [ "$(stat -c %s "$f")" -gt 2000000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
             done
@@ -280,7 +304,7 @@ jobs:
             exit 0
           fi
           if [ -n "$TG_CHAT" ] && [ -z "$BIG" ]; then
-            python ../scripts/tg.py upload "$TG_CHAT" "$TG_MSG" film-fa.mp4 "✅ تموم شد. فیلم با زیرنویس فارسی."
+            python ../scripts/tg.py upload "$TG_CHAT" "$TG_MSG" "$V" "✅ تموم شد. فیلم با زیرنویس فارسی."
             exit 0
           fi
           for f in *.mp4; do
@@ -299,17 +323,28 @@ jobs:
           if [ -n "$URL" ]; then REF="u$URL"
           elif [ "$PLATFORM" = "bale" ]; then REF="f${{ inputs.file_id }}"
           else REF="m$TG_MSG"; fi
+          N="dl/${OUT_STEM:-subtitles}"
           if [ "$PLATFORM" = "bale" ]; then
             CAP=$(printf '📝 زیرنویس فارسی همین فیلم.\nاگه جایی‌ش رو خواستی درست کنی: فایل رو ویرایش کن (پسوند .srt بمونه) و در جواب همین پیام بفرست تا دوباره روی فیلم بسوزونم.\n\nref:%s' "$REF")
-            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP" || echo "srt send failed"
-            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" subtitles.fa.txt "📄 متن خالص فارسی" || true
+            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" "$N.fa.srt" "$CAP" || echo "srt send failed"
+            python scripts/bale.py upload_doc "$TG_CHAT" "$TG_MSG" "$N.fa.txt" "📄 متن خالص فارسی" || true
           else
             ENG=$(python -c "import json;d=json.load(open('out/asr.json'));print(d['engine'].split(':')[0], d['lang'])" 2>/dev/null || echo "")
             [ -n "$ENG" ] && ENG="🎙 $ENG"$'\n'
             CAP=$(printf '📝 زیرنویس فارسی همین فیلم.\n%s\n%s\n\nref:%s pid:%s' "$ENG" "$HELP_CAP" "$REF" "$PID")
-            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" subtitles.fa.srt "$CAP" || echo "srt send failed"
-            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" subtitles.fa.txt "📄 متن خالص فارسی" || true
+            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" "$N.fa.srt" "$CAP" || echo "srt send failed"
+            python scripts/tg.py upload "$TG_CHAT" "$TG_MSG" "$N.fa.txt" "📄 متن خالص فارسی" || true
           fi
+
+      - name: Back up the film audio + transcript (best-effort, after delivery; never sent to the user)
+        if: "!cancelled() && steps.subs.outcome == 'success' && inputs.srt == '' && inputs.srt_only != '1'"
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/film_backup.py backup in/src || true
+          gh workflow run film-vocab.yml --ref main >/dev/null 2>&1 || echo "film-vocab not started"
 
       - name: Report failure
         if: failure() && inputs.tg_chat != '' && hashFiles('reported_failure') == ''

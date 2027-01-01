@@ -56,7 +56,7 @@ elif cmd == "send":
 elif cmd == "upload_doc":
     chat, reply, f, cap = sys.argv[2:6]
     args = ["curl", "-sS", "-m", "600", "-X", "POST", f"{API}/sendDocument",
-            "-F", f"chat_id={chat}", "-F", f"caption={cap}", "-F", f"document=@{f}"]
+            "-F", f"chat_id={chat}", "-F", f"caption={cap}", "-F", f'document=@"{f}"']
     if reply not in ("", "0"): args += ["-F", f"reply_to_message_id={reply}"]
     out = subprocess.run(args, capture_output=True, text=True).stdout
     print("document", out[:300], flush=True)
@@ -68,7 +68,7 @@ elif cmd == "upload":
     chat, reply, f, cap = sys.argv[2:6]
     for kind in ("video", "document"):
         args = ["curl", "-sS", "-m", "3600", "-X", "POST", f"{API}/send{kind.capitalize()}",
-                "-F", f"chat_id={chat}", "-F", f"caption={cap}", "-F", f"{kind}=@{f}"]
+                "-F", f"chat_id={chat}", "-F", f"caption={cap}", "-F", f'{kind}=@"{f}"']
         if reply not in ("", "0"): args += ["-F", f"reply_to_message_id={reply}"]
         out = subprocess.run(args, capture_output=True, text=True).stdout
         print(kind, out[:300], flush=True)

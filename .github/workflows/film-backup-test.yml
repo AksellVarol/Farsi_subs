@@ -1,0 +1,40 @@
+name: film-backup-test
+# End-to-end check of scripts/film_backup.py on a 30 s synthetic clip, on its own index branch (film-backups-test,
+# deleted at the end). Nothing is sent to Telegram/Bale.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FILM_INDEX_BRANCH: film-backups-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1 || true
+          ffmpeg -version | head -1
+          mkdir -p in out
+          # 30 s test film: speech-band noise + tone (synthetic, no copyright), 1 fps video
+          ffmpeg -nostdin -v error -f lavfi -i "color=c=black:s=320x240:r=1" \
+            -f lavfi -i "anoisesrc=d=30:c=pink:a=0.2,highpass=f=200,lowpass=f=3500" -f lavfi -i "sine=f=220:d=30" \
+            -filter_complex "[1][2]amix=inputs=2[a]" -map 0:v -map "[a]" -t 30 -c:v libx264 -c:a aac -b:a 128k in/src
+          ls -l in/src
+          echo '{"lang": "tr", "engine": "test"}' > out/orig.json
+          printf '1\n00:00:01,000 --> 00:00:03,000\nBilmiyorum Mehmet, gel buraya.\n\n2\n00:00:04,000 --> 00:00:06,000\nTamam, geliyorum. Bilmiyorum!\n' > out/subtitles.orig.srt
+          python tools/test_film.py
+          start=$(date +%s); python scripts/film_backup.py backup in/src; echo "backup $(( $(date +%s)-start ))s"
+          python scripts/film_backup.py open-index .film-index >/dev/null
+          cat .film-index/index.jsonl; ls -R .film-index/counts
+          ID=$(python -c "import json;print(json.loads(open('.film-index/index.jsonl').readline())['id'])")
+          python scripts/film_backup.py verify "$ID"
+          REFRESH_DAYS=0 python scripts/film_backup.py refresh
+          python scripts/film_backup.py open-index .film-index >/dev/null; cat .film-index/index.jsonl
+          python scripts/film_backup.py verify "$ID" && echo E2E_OK
+          python tools/film_vocab.py --index .film-index --out /tmp/fq --langs tr && cat /tmp/fq/tr.tsv
+      - if: always()
+        run: git push -q origin --delete film-backups-test || true

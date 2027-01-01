@@ -66,7 +66,7 @@ def handle(m):
     url = re.search(r"https?://\S+", text)
     base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": str(mid)}
     if media:
-        job = {**base, "video_url": "", "file_id": media["file_id"]}
+        job = {**base, "video_url": "", "file_id": media["file_id"], "file_name": media.get("file_name") or ""}
     elif url:
         job = {**base, "video_url": url.group(0), "tg_is_link": "1"}
     else:
@@ -91,7 +91,8 @@ def reburn(m, chat, mid, doc):
         if v[0] == "f": job = {**base, "video_url": "", "file_id": v[1:]}
         else: job = {**base, "video_url": v[1:], "tg_is_link": "1"}
     elif (o.get("video") or o.get("document")) and not is_srt(o):
-        job = {**base, "video_url": "", "file_id": (o.get("video") or o.get("document"))["file_id"]}
+        med = o.get("video") or o.get("document")
+        job = {**base, "video_url": "", "file_id": med["file_id"], "file_name": med.get("file_name") or ""}
     else:
         u = re.search(r"https?://\S+", cap)
         if u: job = {**base, "video_url": u.group(0), "tg_is_link": "1"}
@@ -119,7 +120,7 @@ def handle_cb(q):
         u = re.search(r"https?://\S+", o.get("text", "") or o.get("caption", "") or "")
         base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": src}
         if is_srt(o): job = None
-        elif med: job = {**base, "video_url": "", "file_id": med["file_id"]}
+        elif med: job = {**base, "video_url": "", "file_id": med["file_id"], "file_name": med.get("file_name") or ""}
         elif u: job = {**base, "video_url": u.group(0), "tg_is_link": "1"}
     if not job:
         try: bale("answerCallbackQuery", callback_query_id=q["id"], text="این پیام قدیمی شده، فیلم رو دوباره بفرست.")

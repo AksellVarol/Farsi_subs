@@ -27,6 +27,12 @@ async def main():
             msg = await app.get_messages(chat, int(sys.argv[3]))
             path = await app.download_media(msg, file_name=os.path.abspath(sys.argv[4]) + ("/" if sys.argv[4].endswith("/") else ""), progress=progress)
             print("saved", path)
+            try:   # the original file name, for the delivered files' names (scripts/out_name.py)
+                m = msg.document or msg.video or msg.audio or msg.animation
+                if m and getattr(m, "file_name", None) and not sys.argv[4].endswith("/"):
+                    open(os.path.abspath(sys.argv[4]) + ".name", "w", encoding="utf-8").write(m.file_name)
+            except Exception as e:
+                print("no file name:", e)
         elif cmd == "upload":
             await app.send_document(chat, sys.argv[4], caption=sys.argv[5],
                                     reply_to_message_id=int(sys.argv[3]) or None, progress=progress)

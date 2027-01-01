@@ -7,6 +7,9 @@ URL=$1; OUT=$2; mkdir -p "$(dirname "$OUT")"; rm -f "$OUT.why"
 DIR=$(cd "$(dirname "$0")" && pwd)
 P=$(python3 "$DIR/url_check.py" "$URL"); rc=$?
 echo "probe: $P"
+# the file's own name (Content-Disposition or URL, only with a media extension) names the delivered files
+echo "$P" | python3 -c "import sys,json,os;sys.path.insert(0,'$DIR');import out_name as O;n=json.load(sys.stdin).get('name') or '';print(n if os.path.splitext(n)[1].lower() in O.MEDIA_EXT else '')" > "$OUT.name" 2>/dev/null || true
+[ -s "$OUT.name" ] || rm -f "$OUT.name"
 KIND=$(echo "$P" | python3 -c "import sys,json;print(json.load(sys.stdin).get('kind',''))" 2>/dev/null || echo error)
 case "$KIND" in
   expired|notfound|denied|toobig)

@@ -1,0 +1,33 @@
+name: Film vocabulary queue
+# tools/film_vocab.py: word forms from the backed-up film transcripts (film-backups branch, counts only) that the
+# lexicon does not have yet -> lexicon/film_queue/<lang>.tsv. Started by subtitle.yml after each backup, or by hand.
+# It never calls the AI: the lexicon fill chain is not touched.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: film-vocab
+  cancel-in-progress: false
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the queue
+        run: |
+          python scripts/film_backup.py open-index .film-index
+          python tools/film_vocab.py --index .film-index
+      - name: Commit
+        run: |
+          git config user.name film-vocab; git config user.email film-vocab@users.noreply.github.com
+          [ -d lexicon/film_queue ] || exit 0
+          git add lexicon/film_queue
+          git diff --cached --quiet && { echo "queue unchanged"; exit 0; }
+          git commit -qm "film vocabulary queue"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          exit 1
