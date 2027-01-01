@@ -145,6 +145,7 @@ jobs:
         uses: ./.github/actions/asr-setup
         with:
           model: ${{ inputs.model }}
+          bitig: ${{ inputs.lang == 'tr' && '1' || '0' }}
 
       - name: Download video
         if: inputs.srt_only != '1'

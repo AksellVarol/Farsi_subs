@@ -1,5 +1,6 @@
 """Speech to text for the bots: TinyASR (Telegram, GPL-3.0, https://github.com/dkaraush/tinyasr) or faster-whisper,
 picked per language from the FLEURS benchmark (subs_lib.TINY_BETTER), with automatic fallback to whisper.
+Turkish whisper = Bitig Large 1.0 (turkish-sa-asr, Apache-2.0; see bitig_transcribe), falling back to turbo.
 Language: forced by the user, else detected once on the first speech (tinylid, else whisper)."""
 import gzip, json, os, re, shutil, subprocess, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -196,7 +197,7 @@ def whisper_transcribe(wav, lang, model, beam, workers):
 # cross-attention word alignment (alignment_heads are in the model's config). words_to_cues then cuts ~6 s lines.
 BITIG = "turkish-sa-asr/bitig-large-v1.0-ct2"
 BITIG_REV = "dd4fc0082c84bbab00ce81f294944801956ca2ff"
-TR_ASR_DEFAULT = "turbo"    # TR_ASR=bitig|turbo overrides
+TR_ASR_DEFAULT = "bitig"    # TR_ASR=turbo puts Turkish back on whisper turbo (CI bench 2027-01-01: WER 0.117 vs 0.181)
 # phrases a fine-tuned whisper writes over music/silence (credits, outros): such a chunk is marked low confidence,
 # so the ensemble's AI judge sees it as doubtful (and removes it when the other engine heard nothing real there)
 STOCK_TR = re.compile(r"^\W*(altyaz\w*\b.*|izledi\w* i\w*in te\w*ekk\w*r\w*.*|abone ol\w*.*|"
