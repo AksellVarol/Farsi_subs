@@ -1,8 +1,20 @@
 {
- "tr": {
-  "exported": "2027-01-01T19:37:06Z",
+ "en": {
+  "exported": "2027-01-01T22:48:10Z",
   "pending": 0,
   "rows": 0,
   "until": ""
+ },
+ "es": {
+  "exported": "2027-01-01T22:48:10Z",
+  "pending": 0,
+  "rows": 0,
+  "until": ""
+ },
+ "tr": {
+  "exported": "2027-01-01T22:48:10Z",
+  "pending": 74,
+  "rows": 282,
+  "until": "2027-01-01T22:48:09Z"
  }
 }

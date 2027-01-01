@@ -1,0 +1,283 @@
+kind	word	persian	count	films	agreed	note	status	added
+name	aa		2	1		not confident	uncertain	2027-01-01T22:44:31Z
+word	aga	آقا / داداش	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	attığınızda		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	bağlayacaksın	می‌بندی / وصل می‌کنی	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	büyümüştü	بزرگ شده بود	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	cihanla	با جهان / با دنیا	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	dermanım		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	donmada		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	durmazsan		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	fırfırı		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	getirmeyecektin	قرار نبود بیاری / نباید می‌آوردی	2	1	gemini:gemini-3.8-flash, cohere:command-a-translate-08-2025		pending	2027-01-01T22:44:55Z
+word	hoppa		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	iştahım		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	kabusu	کابوسش	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	korana		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	korkmamıştım	نترسیده بودم	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	kudur		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	min		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	muzaffer	مظفر / پیروز	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	mübarektir	مبارکه / پربرکته	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	oyuncaklarınla		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	peşlerindeyiz		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	takt		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	tartına		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	toparlanın		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	toplan	جمع شو	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	yakılmaz		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	yaptırıyorum		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	yavaşlamak	کند شدن / سرعت کم کردن	2	1	gemini:gemini-3.8-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:44:55Z
+word	yavaşlamayın		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	yetmiyormuş		2	1		not confident	uncertain	2027-01-01T22:44:55Z
+word	yollay		2	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	yorulmadım	خسته نشدم	2	1	gemini:gemini-flash-latest, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:04Z
+word	zannediyorsunuz		2	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	zerrin		2	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	zıplamalı		2	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	çaktırmadan		2	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	üşüyorsan		2	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	akıtmayım	نریزم / هدر ندم	1	1	gemini:gemini-flash-latest, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:04Z
+word	anlaşacaksın		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	anonsunu		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	babaanne	مادربزرگ / مامان‌بزرگ	1	1	gemini:gemini-flash-latest, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:04Z
+word	babaannem	مادربزرگم / مامان‌بزرگم	1	1	gemini:gemini-flash-latest, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:04Z
+word	bacım	خواهرم / آبجی / همشیره	1	1	gemini:gemini-flash-latest, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:04Z
+word	bakılmadık		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	bakılmamış	دیده نشده / نگاه‌نشده / بررسی‌نشده	1	1	gemini:gemini-flash-latest, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:04Z
+word	banan		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	borak		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	bulaşıyor		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	bulgular	یافته‌ها / شواهد	1	1	gemini:gemini-flash-latest, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:04Z
+word	cihangir		1	1		models say it is a name; no spelling taken (name row exists, short form or several spellings)	uncertain	2027-01-01T22:46:04Z
+word	delirtim		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	değmeyeceğim	دست نمی‌زنم / بهش نمی‌خورم	1	1	gemini:gemini-flash-latest, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:04Z
+word	değsin		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	diretmişim		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	duysa	اگه بشنوه	1	1	gemini:gemini-flash-latest, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:04Z
+word	düşmedin	نیفتادی	1	1	gemini:gemini-flash-latest, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:04Z
+word	düşünmüşüm	فکر کرده بودم	1	1	gemini:gemini-flash-latest, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:04Z
+word	ecenin		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	edemezsen		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	evlattır		1	1		not confident	uncertain	2027-01-01T22:46:04Z
+word	fidan		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	fitilini		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	fırfırdan		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	gelememiş		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	görüntülü	تصویری	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:13Z
+word	görürdük	می‌دیدیم	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:13Z
+word	gözlüyor		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	gülüyordu		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	hastahaneye		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	hattındalar		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	hoparlörü		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	hüseyin		1	1		models say it is a name; no spelling taken (name row exists, short form or several spellings)	uncertain	2027-01-01T22:46:13Z
+word	inatlara		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	itirazını		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	ittiğinde		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	iyileştireceğim		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	jandarma		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	jandarmaya	به ژاندارم	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:13Z
+word	jandarmayı		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	kavrulduğum		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	kavuşacak		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	kavuşacaksın		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	kavuşturulsun		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	kaybetmemek		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	kilitlemek	قفل کردن	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:13Z
+word	komşuluk	همسایگی	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:13Z
+word	konuşacaksak		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	konuşturacak		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	konuşturdun		1	1		not confident	uncertain	2027-01-01T22:46:13Z
+word	kork	بترس	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:13Z
+word	korkutacağım	می‌ترسونمش / می‌ترسونم	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:21Z
+word	korkutmadan		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	kormuş		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	koruyamam	نمی‌تونم محافظت کنم / نمی‌تونم نجات بدم	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:21Z
+word	koynumdaydın		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	kudursunlar		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	kulu		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	kusacak		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	kın		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	kıvrandığım		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	madi		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	mandayı		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	meryem		1	1		models say it is a name; no spelling taken (name row exists, short form or several spellings)	uncertain	2027-01-01T22:46:21Z
+word	naf		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	nasiplen	بهره ببر / نصیب ببر	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:21Z
+word	onarıldıktan		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	orhan		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	ortalıklarda	دور و بر / تو دید عموم	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:21Z
+word	oturulan	جایی که نشسته‌اند / محل سکونت	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025		pending	2027-01-01T22:46:21Z
+word	pak		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	pamuşum		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	pero		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	rü		1	1		2 models: not Turkish	uncertain	2027-01-01T22:46:21Z
+word	saklayacaksın		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	sikiş	سکس / رابطه جنسی	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:21Z
+word	sindir	هضم کن	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:21Z
+word	sinirleniyorsun		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	sormanda		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	söyleyeceksen	اگه می‌خوای بگی	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:21Z
+word	tabletimi		1	1		not confident	uncertain	2027-01-01T22:46:21Z
+word	beşiği	گهواره‌ش / گهواره رو	309	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	bakıyormuş		154	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	rast	تصادفی / راست / شانسی	154	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	cihan	جهان / دنیا	32	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	ağlatman		25	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	eyletme		25	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	söyletme		25	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	boran	بوران / طوفان	20	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	allah	خدا	13	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	unutulmayacak	فراموش نمیشه / از یاد نمیره	11	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	ölünür	آدم می‌میره / میشه مرد	10	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+name	Cizre	جیزره	5	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b	answered as a name	pending	2027-01-01T22:46:34Z
+word	mantı	مانتی	5	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	sönmedi	خاموش نشد	5	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	cayır		4	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	cihanın	جهانِ / دنیای	4	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	fermanım	فرمانم / دستورم	4	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	harman	خرمن / خمار	4	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	harmanım	خرمنم / خمارم	4	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	satırlık		4	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	savur	پخش کن / پرت کن / باد بده	4	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	bakılacak	مراقبت میشه / بهش رسیدگی میشه	3	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	deliriyorum	دارم دیوونه میشم	3	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+word	ja		3	1		2 models: not Turkish	uncertain	2027-01-01T22:46:34Z
+word	nadim	نادم / پشیمون	3	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	peşimizdeler		3	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	yargılayabilirim	می‌تونم قضاوت کنم	3	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	yiyeyim	بخورم	3	1	gemini:gemini-3.5-flash, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:46:34Z
+word	şam		3	1		not confident	uncertain	2027-01-01T22:46:34Z
+word	ablanla	با آبجیت / با خواهرت	2	1	gemini:gemini-3.5-flash, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:46:34Z
+form	ecmel		15	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	dermarım		8	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	nolur		6	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	huzurstaydı		4	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+name	Nadin	نادین	4	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b, edgeone:@makers/deepseek-v4-pro	answered as a name	pending	2027-01-01T22:47:07Z
+form	nolursunuz	خواهش می‌کنم / تو رو خدا	4	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b, edgeone:@makers/deepseek-v4-pro	not in the dictionary: 3 models agree	pending	2027-01-01T22:47:07Z
+form	salzun		4	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	ecme		3	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+name	Torunoğlu	تورون‌اوغلو	3	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b, edgeone:@makers/deepseek-v4-pro	answered as a name	pending	2027-01-01T22:47:07Z
+name	Valia	والیا	3	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b, edgeone:@makers/deepseek-v4-pro	answered as a name	pending	2027-01-01T22:47:07Z
+form	ıyi		3	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	abinle		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	aliya		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	beçleri		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	buluşcaktık		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	ciyara		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	elmel		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	gestir		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	gitcekler		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	hapne		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	nare		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	oturabi		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	parkusa		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	soğukğunu		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	süvist		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	türkçeşeceksin		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	yeğiz		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	ömürçün		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	şunlasın		2	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	adır		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:07Z
+form	aktıyorsun		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	alburaya		1	1		2 models: not Turkish	uncertain	2027-01-01T22:47:10Z
+form	anadılı		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	anara		1	1		2 models: not Turkish	uncertain	2027-01-01T22:47:10Z
+form	anneyənin		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	argalıyordum		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	ayıkılsın		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	ağzıyorum		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	bahartırma		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	baybars		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	benikana		1	1		2 models: not Turkish	uncertain	2027-01-01T22:47:10Z
+form	bizik		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	cıyan		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	durursunlar		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	duyduun		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	ecmal		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	edaman		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	eşkiya		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	eşkıysi		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	gelçür		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	gürci		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	heyəle		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	hürsül		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	içek		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	kaptiyer		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	kargılın		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	karışmamamalarımıza		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	kolak		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	kulup		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	köresekten		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:10Z
+form	kötüleşmeyesin		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	kıcık		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	leyip		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	mahsülü		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	marledim		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	medik		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	mezradayız		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	müjdeceğim		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	nadimse		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	nali		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	nari		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+name	Neymar	نیمار	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025, groq:qwen/qwen3.8-27b	answered as a name	pending	2027-01-01T22:47:18Z
+form	oylumsu		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	paltozusum		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	paçtosun		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	rabbin		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	rüyar		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	saldun		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	samar		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	saçnaşma		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	sertdir	سخته / سفته	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025, groq:qwen/qwen3.8-27b	not in the dictionary: 3 models agree	pending	2027-01-01T22:47:18Z
+form	sevgikalarını		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	sst		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	tanecem		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	vallah		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	vermüştüm		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	yanimda	کنارم / پیشم / همراهم	1	1	gemini:gemini-3.5-flash-lite, cohere:command-a-translate-08-2025, groq:qwen/qwen3.8-27b	not in the dictionary: 3 models agree	pending	2027-01-01T22:47:18Z
+form	yanıda		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	yapmaalı		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	yağiyim		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:18Z
+form	yepyen		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	yoxsa		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	zamansına		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	zorluştun		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	çallıklara		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	çemberdim		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	çerimsizler		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	öndende		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	önne		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	üstütsün		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	şizora		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+form	şş		1	1		not confident (needs 3 agreeing models: not in the dictionary)	uncertain	2027-01-01T22:47:20Z
+word	tadilat	بازسازی / تعمیر	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
+word	verilene		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yaklaşamayacağım		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yaklaştırmaz		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yakılır		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yandık		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yandığım		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yarda		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yaşamayacaksın		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yaşatacağım		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yaşatmaya	برای زنده نگه داشتن / برای زندگی بخشیدن	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:48:09Z
+word	yaşatmaz		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	yollayayım	بفرستم	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
+word	yorulmuştum	خسته شده بودم	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
+word	yumuşamıştır		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	zannederim	گمان می‌کنم / فکر می‌کنم	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
+word	çalışmadın	کار نکردی / تلاش نکردی	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
+word	çarpsın		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	çatının	سقف	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
+word	ödetecek		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	öldürteceksin		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	öldürünce		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	öter		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	özlemiş		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	özlemiştir		1	1		not confident	uncertain	2027-01-01T22:48:09Z
+word	üzme	ناراحت نکن / غصه نخور	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
+word	üzüyorsan	اگر ناراحت می‌کنی	1	1	gemini:gemini-3.5-flash-lite, groq:qwen/qwen3.8-27b		pending	2027-01-01T22:48:09Z
+word	şe		1	1		2 models: not Turkish	uncertain	2027-01-01T22:48:09Z
+word	şeri	شرعی	1	1	gemini:gemini-3.5-flash-lite, kilo:prime-intellect/intellect-4:free		pending	2027-01-01T22:48:09Z
