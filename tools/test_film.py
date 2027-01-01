@@ -77,7 +77,7 @@ if have_ff:
     B.BUDGET = 2
     t0 = time.time(); r = B.backup(wav, out, upload=slow, index=False)
     check("backup: hard time cap stops a hanging upload", r is None and time.time() - t0 < 10)
-    B.BUDGET = 600
+    B.BUDGET = 1200
     got = []
     def fake(p): got.append((os.path.basename(p), os.path.getsize(p))); return "slug%d" % len(got)
     r = B.backup(wav, out, upload=fake, index=False)

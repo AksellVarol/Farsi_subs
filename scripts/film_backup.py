@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://www.picofile.com"
 BRANCH = os.environ.get("FILM_INDEX_BRANCH", "film-backups")
 IDX = ".film-index"
-BUDGET = int(os.environ.get("FILM_BACKUP_SECONDS", "600"))       # whole backup, hard cap
+BUDGET = int(os.environ.get("FILM_BACKUP_SECONDS", "1200"))       # whole backup, hard cap
 REFRESH_DAYS = float(os.environ.get("REFRESH_DAYS", "20"))
 TEXT_FILES = ("subtitles.orig.srt", "ensemble.json", "asr.json", "analysis.json", "orig.json")
 log = lambda *a: print("film-backup:", *a, flush=True)
@@ -52,7 +52,7 @@ def duration(path):
     except Exception:
         return None
 
-def encode_opus(src, dst, timeout=420):
+def encode_opus(src, dst, timeout=900):
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", src, "-map", "0:a:0", "-vn", "-ac", "1",
                     "-c:a", "libopus", "-b:a", "24k", "-application", "voip", dst],
                    check=True, timeout=timeout, capture_output=True)
