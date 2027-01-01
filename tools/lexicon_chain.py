@@ -12,6 +12,8 @@ usage:
   lexicon_chain.py watch
   lexicon_chain.py stopped   (a run was cancelled by hand: state stopped, the watch starts nothing until a manual dispatch)
   both write chain_status.json (cwd) and print next=normal|retry|none and publish=1|0 for $GITHUB_OUTPUT;
+  lexicon_chain.py prefer    (gate of a retry run: prints run=normal when rows with no Persian are still open, so the
+                              retry run skips its fill and its next job starts the normal run; else run=retry)
   lexicon_chain.py publish   (puts chain_status.json on main as lexicon/chain_status.json via gh api, retried)"""
 import argparse, base64, json, os, subprocess, sys, time
 
@@ -29,6 +31,12 @@ def decide(normal_left, normal_stuck, retry_pending, exhausted):
     if retry_pending > 0:
         return "retry", "running"
     return "none", "done"
+
+
+def normal_first(normal_left, prev_stuck):
+    """Ali 2027-01-01: new normal rows (e.g. the 25k -> 40k raise) are filled before any retry: the retry burns tokens on a
+    three-model jury. Normal wins whenever it has rows above the stuck count (new rows always lift it above)."""
+    return decide(normal_left, prev_stuck, 1, False)[0] == "normal"
 
 
 def run_exhausted(result):
@@ -69,8 +77,9 @@ def watch(prev, normal_left, retry_pending, now):
     return decide(normal_left, prev.get("normal_stuck"), retry_pending, False)
 
 
-def counts(words=25000):
+def counts(words=None):
     import lexicon_fill as F
+    words = words or F.WORDS
     empty = {l: sum(len(v) for v in F.targets(l, words).values()) for l in LANGS}
     P, pending, roll = F.retry_plan(list(LANGS))
     skip = {l: F.skip_left(l) for l in LANGS}
@@ -108,7 +117,7 @@ def publish(path="chain_status.json", repo=None):
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["after", "watch", "stopped", "publish"])
+    ap.add_argument("cmd", choices=["after", "watch", "stopped", "publish", "prefer"])
     ap.add_argument("--mode", default="normal"); ap.add_argument("--before", type=int, default=0)
     ap.add_argument("--fill", default="success"); ap.add_argument("--result", default="")
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", "local"))
@@ -116,6 +125,14 @@ if __name__ == "__main__":
     if a.cmd == "publish":
         sys.exit(0 if publish() else 1)
     now = time.time(); prev = load_prev()
+    if a.cmd == "prefer":
+        import lexicon_fill as F
+        left = sum(sum(len(v) for v in F.targets(l, F.WORDS).values()) for l in LANGS)
+        run = "normal" if normal_first(left, prev.get("normal_stuck")) else "retry"
+        print(f"normal rows left: {left}, normal_stuck: {prev.get('normal_stuck')}\nrun={run}")
+        if os.environ.get("GITHUB_OUTPUT"):
+            open(os.environ["GITHUB_OUTPUT"], "a").write(f"run={run}\n")
+        sys.exit(0)
     empty, skip, pending, P, pfilled, maxp = counts()
     normal_left, retry_pending = sum(empty.values()), sum(pending.values())
     if a.cmd == "after":

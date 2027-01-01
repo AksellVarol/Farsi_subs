@@ -26,7 +26,7 @@ extra = severity for slang, m/f/u for names).
 
 Persian sources inside the databases: `wikt` (direct Persian translation in English Wiktionary), `wikt-rev` (a Persian
 Wiktionary entry glossed with the English word), `pivot-en` (Turkish/Spanish gloss → English → Persian; rough, the AI
-fill redoes these for the top 25,000 forms).
+fill redoes these for the top 40,000 forms).
 
 ## Rebuild
 

@@ -15,7 +15,7 @@ on:
       words:
         description: "Top N word forms per language to give Persian"
         required: false
-        default: "25000"
+        default: "40000"
       seconds:
         description: "Time budget in seconds (the next run continues)"
         required: false
@@ -38,7 +38,8 @@ concurrency:
 
 env:
   LANGS: ${{ inputs.langs || 'tr,en,es' }}
-  WORDS: ${{ inputs.words || '25000' }}
+  # Ali 2027-01-01: top 40k (was 25k). Runs chained by older code pass words=25000: that maps to 40000 too.
+  WORDS: ${{ (inputs.words && inputs.words != '25000') && inputs.words || '40000' }}
   RETRY: ${{ inputs.retry_skips && '--retry-skips' || '' }}       # Ali 2026-12-31: confident answers only, else stays in .skip
 
 jobs:
@@ -67,6 +68,14 @@ jobs:
       - name: Rows left
         id: left
         run: |
+          if [ -n "$RETRY" ]; then
+            # Ali 2027-01-01: normal rows first (the retry's three-model jury burns tokens). A retry run that starts while
+            # rows with no Persian are open fills nothing; its `next` job then dispatches the normal run.
+            python tools/lexicon_chain.py prefer | tee prefer.txt
+            if grep -q '^run=normal' prefer.txt; then
+              echo "left=0" >> "$GITHUB_OUTPUT"; echo "normal rows open: this retry run hands over to a normal run"; exit 0
+            fi
+          fi
           python tools/lexicon_fill.py --langs "$LANGS" --words "$WORDS" $RETRY --dry | tee dry.txt
           left=$(python -c "import json,re;s=open('dry.txt').read().split('summary: ')[-1];print(sum(sum(v.values()) for v in json.loads(s).values()))")
           echo "left=$left" >> "$GITHUB_OUTPUT"; echo "rows left: $left"
