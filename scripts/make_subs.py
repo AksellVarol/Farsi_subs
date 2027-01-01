@@ -144,7 +144,11 @@ else:
     else:
         import asr
         dual = os.environ.get("ASR_ENSEMBLE", "1") == "1" and flag != "--transcribe-only"
-        segs, lang, engine, conf = asr.transcribe(src, FORCED, model, CONTEXT, dual=dual)
+        # «متن اصلی» (transcribe-only): Turkish = TinyASR alone (FLEURS tr WER 0.084, ~0.02x realtime), no Bitig,
+        # no ensemble (Ali 2027-01-01 23:39); Bitig only when TinyASR fails. TRANSCRIBE_TINY_LANGS overrides ("" = off)
+        tiny_first = set(os.environ.get("TRANSCRIBE_TINY_LANGS", "tr").replace(",", " ").split()) \
+            if flag == "--transcribe-only" else set()
+        segs, lang, engine, conf = asr.transcribe(src, FORCED, model, CONTEXT, dual=dual, tiny_first=tiny_first)
         if not segs:
             sys.exit("no speech found")
         if asr.LAST.get("secondary"):

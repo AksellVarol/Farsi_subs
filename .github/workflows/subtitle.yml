@@ -149,7 +149,9 @@ jobs:
         uses: ./.github/actions/asr-setup
         with:
           model: ${{ inputs.model }}
-          bitig: ${{ inputs.lang == 'tr' && '1' || '0' }}
+          # Bitig cache for Turkish, except «متن اصلی» (transcript, no translation): TinyASR only there,
+          # Bitig is downloaded only if TinyASR fails
+          bitig: ${{ inputs.lang == 'tr' && (inputs.deliver != 'transcript' || inputs.translate == '1') && '1' || '0' }}
 
       - name: Download video
         if: inputs.srt_only != '1'
@@ -218,7 +220,7 @@ jobs:
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
         run: |
           if [ "${{ inputs.deliver }}" = "transcript" ]; then
-            # speech-to-text button: original text only = one engine, no translation; Persian = the usual pipeline
+            # speech-to-text button: original text only = one engine (tr: TinyASR, Bitig if it fails), no translation; Persian = the usual pipeline (Bitig + TinyASR for tr)
             mkdir -p dl; S="${OUT_STEM:-subtitles}"
             if [ "${{ inputs.translate }}" = "1" ]; then
               python scripts/make_subs.py in/src "${{ inputs.model }}"

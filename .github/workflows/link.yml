@@ -105,7 +105,7 @@ jobs:
         if: env.MODE == 'transcript'
         uses: ./.github/actions/asr-setup
         with:
-          bitig: ${{ inputs.lang == 'tr' && '1' || '0' }}
+          bitig: ${{ inputs.lang == 'tr' && inputs.translate == '1' && '1' || '0' }}   # «متن اصلی» tr = TinyASR only
       - name: Transcript (and Persian translation)
         id: stt
         if: env.MODE == 'transcript'

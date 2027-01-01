@@ -293,8 +293,10 @@ def set_hotwords(lang, context):
 # ---------------------------------------------------------------- entry
 LAST = {}   # after transcribe(dual=True): primary/secondary pieces and engines, for scripts/ensemble.py
 
-def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False):
+def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False, tiny_first=()):
     """Returns (cues, lang, engine, conf). cues have the raw word-based timing (cleanup is done by the caller).
+    tiny_first: languages where TinyASR runs first even when whisper/Bitig is the usual primary (the «متن اصلی»
+    transcribe-only mode for tr, Ali 2027-01-01); a TinyASR failure falls back to the usual engine (Bitig for tr).
     dual: also run the other engine (TinyASR when whisper was primary and TinyASR has a pack for the language, or
     whisper when TinyASR was primary) and keep both word streams in LAST. A failing second pass is ignored."""
     os.makedirs(workdir, exist_ok=True)
@@ -320,12 +322,13 @@ def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False
     set_hotwords(lang, context)
     engine = "whisper"
     pieces = None
-    if f32 and lang and (force == "tinyasr" or L.pick_engine(lang) == "tinyasr"):
+    if f32 and lang and (force == "tinyasr" or L.pick_engine(lang) == "tinyasr"
+                         or (force == "auto" and lang in tiny_first and lang in L.TINY_PACK)):
         pieces = tiny_transcribe(f32, lang, context)
         if pieces:
             engine = "tinyasr"
         else:
-            log("TinyASR did not produce text; falling back to whisper")
+            log("TinyASR did not produce text; falling back to", "Bitig" if asr_engine(lang) == "bitig" else "whisper")
     whisper_ok = lambda lg: not lg or lg not in ("ku", "or", "ky")     # languages whisper does not know
     if not pieces and asr_engine(lang) == "bitig":
         try:

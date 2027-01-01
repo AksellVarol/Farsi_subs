@@ -68,5 +68,34 @@ ok = asr.bitig_pieces(seg(96.0, 98.0, "Altı kişi geldi.", [W(96.1, 96.5, " Alt
                                                           W(97.1, 97.5, " geldi.")]))
 check("ordinary line not marked", all(w[3] == 0.9 for w in ok[0]))
 
+# --- «متن اصلی» (transcribe-only): tr = TinyASR only (no Bitig, no second engine); Bitig when TinyASR fails
+os.environ["TR_ASR"] = "bitig"; os.environ["ASR_ENGINE"] = "auto"
+asr.bitig_transcribe = lambda wav, beam: calls.append(("bitig", beam)) or [[(0.5, 0.9, " merhaba", 0.9)]]
+asr.tiny_bin = lambda: "/bin/true"
+asr.wav_to_f32 = lambda wav, f32: open(f32, "wb").write(b"\0" * 8)
+tiny_out = {"v": [[(0.5, 0.9, " merhaba")]]}
+asr.tiny_transcribe = lambda f32, lang, ctx="": calls.append(("tiny", lang)) or tiny_out["v"]
+asr.tiny_lid = lambda f32: "tr"
+calls.clear()
+_, lg, engine, _ = asr.transcribe("x", "tr", model="large-v3-turbo", workdir="/tmp/asr_route_test", tiny_first={"tr"})
+check("transcribe-only tr: TinyASR alone", [c[0] for c in calls] == ["tiny"] and engine == "tinyasr" and not asr.LAST.get("secondary"))
+calls.clear()
+_, lg, engine, _ = asr.transcribe("x", None, model="large-v3-turbo", workdir="/tmp/asr_route_test", tiny_first={"tr"})
+check("transcribe-only, language detected as tr: TinyASR alone", [c[0] for c in calls] == ["tiny"] and lg == "tr")
+tiny_out["v"] = None; calls.clear()
+_, lg, engine, _ = asr.transcribe("x", "tr", model="large-v3-turbo", workdir="/tmp/asr_route_test", tiny_first={"tr"})
+check("transcribe-only tr: TinyASR fails -> Bitig delivers", [c[0] for c in calls] == ["tiny", "bitig"] and engine == "whisper:bitig-large-v1.0")
+tiny_out["v"] = [[(0.5, 0.9, " merhaba")]]; calls.clear()
+_, lg, engine, _ = asr.transcribe("x", "tr", model="large-v3-turbo", workdir="/tmp/asr_route_test", dual=True)
+check("normal / Persian-translation path tr: Bitig primary + TinyASR second", [c[0] for c in calls] == ["bitig", "tiny"]
+      and asr.LAST.get("secondary_engine") == "tinyasr")
+calls.clear()
+_, lg, engine, _ = asr.transcribe("x", "en", model="large-v3-turbo", workdir="/tmp/asr_route_test", tiny_first={"tr"})
+check("transcribe-only en: unchanged (whisper turbo, one engine)", [c[0] for c in calls] == ["turbo"])
+import subprocess
+ms = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts", "make_subs.py")).read()
+check("make_subs passes tiny_first=tr only for --transcribe-only", 'TRANSCRIBE_TINY_LANGS", "tr"' in ms
+      and 'if flag == "--transcribe-only" else set()' in ms and "tiny_first=tiny_first" in ms)
+
 print("all ok" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

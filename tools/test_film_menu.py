@@ -47,7 +47,11 @@ bk = [s for n, s in steps.items() if n.startswith("Back up the film audio")][0]
 check("backup + film-vocab still run for transcripts", "transcript" not in bk["if"] and "film_backup.py backup" in bk["run"]
       and "film-vocab.yml" in bk["run"])
 asr = [s for s in wf["jobs"]["hardsub"]["steps"] if s.get("uses") == "./.github/actions/asr-setup"][0]
-check("Bitig cache restored for lang=tr", "inputs.lang == 'tr'" in asr["with"]["bitig"])
+check("Bitig cache restored for lang=tr, skipped for «متن اصلی» (TinyASR only)", "inputs.lang == 'tr'" in asr["with"]["bitig"]
+      and "inputs.deliver != 'transcript' || inputs.translate == '1'" in asr["with"]["bitig"])
+lk = yaml.safe_load(open(os.path.join(ROOT, ".github/workflows/link.yml")))
+lka = [s for j in lk["jobs"].values() for s in j["steps"] if s.get("uses") == "./.github/actions/asr-setup"][0]
+check("link bot: Bitig cache only for the Persian-translation transcript", "inputs.translate == '1'" in lka["with"]["bitig"])
 run = steps["Transcribe and translate"]["run"]
 check("original text = --transcribe-only (no translation)", re.search(r'translate \}\}" = "1".*?else\s+python scripts/make_subs.py in/src "\$\{\{ inputs.model \}\}" --transcribe-only', run, re.S))
 check("names follow out_name.py (<name>.orig.txt / .fa.txt)", 'dl/$S.orig.txt' in run and 'dl/$S.fa.txt' in run)
