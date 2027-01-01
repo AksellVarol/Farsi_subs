@@ -188,6 +188,79 @@ def whisper_transcribe(wav, lang, model, beam, workers):
     pieces = [p for r, _ in res for p in r]
     return pieces, lang
 
+# ---------------------------------------------------------------- Bitig (Turkish)
+# Bitig Large 1.0 (turkish-sa-asr, Apache-2.0): whisper-large-v3 fine-tuned for Turkish, CTranslate2 build.
+# Trained WITHOUT timestamp tokens, so it never decodes long audio by itself: faster-whisper's
+# BatchedInferencePipeline cuts the audio with Silero VAD into speech chunks of at most 30 s (the authors' --long
+# mode), decodes each chunk with without_timestamps=True, and the timing comes from the VAD chunk borders plus the
+# cross-attention word alignment (alignment_heads are in the model's config). words_to_cues then cuts ~6 s lines.
+BITIG = "turkish-sa-asr/bitig-large-v1.0-ct2"
+BITIG_REV = "dd4fc0082c84bbab00ce81f294944801956ca2ff"
+TR_ASR_DEFAULT = "turbo"    # TR_ASR=bitig|turbo overrides
+# phrases a fine-tuned whisper writes over music/silence (credits, outros): such a chunk is marked low confidence,
+# so the ensemble's AI judge sees it as doubtful (and removes it when the other engine heard nothing real there)
+STOCK_TR = re.compile(r"^\W*(altyaz\w*\b.*|izledi\w* i\w*in te\w*ekk\w*r\w*.*|abone ol\w*.*|"
+                      r"bir sonraki (videoda|b\w*l\w*mde) g\w*r\w*\w*.*|m\.?\s?k\.?)\W*$", re.I)
+
+def asr_engine(lang):
+    """Which whisper build runs for a language: 'bitig' for Turkish (unless TR_ASR=turbo), else 'turbo' (the
+    model given by WHISPER_MODEL / the workflow input)."""
+    if lang != "tr":
+        return "turbo"
+    return "bitig" if (os.environ.get("TR_ASR") or TR_ASR_DEFAULT).strip().lower() == "bitig" else "turbo"
+
+def bitig_dir():
+    d = os.environ.get("BITIG_DIR") or os.path.expanduser(f"~/.cache/bitig/{BITIG_REV[:12]}")
+    if not os.path.isfile(os.path.join(d, "model.bin")):
+        from faster_whisper import download_model
+        t = time.time(); log("downloading", BITIG, BITIG_REV[:7])
+        download_model(BITIG, output_dir=d, revision=BITIG_REV)
+        log(f"Bitig downloaded in {time.time() - t:.0f}s")
+    return d
+
+def split_piece(s, e, text, p, max_len=7.0):
+    """A chunk without word timings: cut into <= max_len s pieces at word borders, time by characters."""
+    ws = text.split()
+    if e - s <= max_len or len(ws) < 2:
+        return [(s, e, text, p)]
+    n = int((e - s) // max_len) + 1; per = max(1, round(len(ws) / n)); out = []
+    tot = sum(len(w) + 1 for w in ws); pos = 0
+    for k in range(0, len(ws), per):
+        part = ws[k:k + per]; ln = sum(len(w) + 1 for w in part)
+        out.append((s + (e - s) * pos / tot, s + (e - s) * (pos + ln) / tot, " ".join(part), p)); pos += ln
+    return out
+
+def bitig_pieces(s):
+    txt = (s.text or "").strip()
+    piece = seg_piece(s)
+    if txt and STOCK_TR.match(txt):
+        log("  bitig stock phrase marked doubtful:", txt[:80])
+        piece = [(w[0], w[1], w[2], 0.3) for w in piece] if isinstance(piece, list) else (*piece[:3], 0.3)
+    if isinstance(piece, tuple):
+        return [p for p in split_piece(*piece)]
+    return [piece]
+
+def bitig_transcribe(wav, beam):
+    from faster_whisper import WhisperModel, BatchedInferencePipeline
+    audio = load_wav(wav)
+    t = time.time(); d = bitig_dir()
+    m = WhisperModel(d, device="cpu", compute_type=os.environ.get("BITIG_COMPUTE", "int8"),
+                     cpu_threads=os.cpu_count() or 4)
+    log(f"Bitig loaded in {time.time() - t:.0f}s")
+    kw = dict(language="tr", beam_size=beam, without_timestamps=True, word_timestamps=True,
+              condition_on_previous_text=False, vad_filter=True, batch_size=int(os.environ.get("BITIG_BATCH", "8")))
+    if os.environ.get("BITIG_HOTWORDS") == "1":     # the model was not trained with prompts: off unless asked
+        it, info = _transcribe(BatchedInferencePipeline(m), audio, **kw)
+    else:
+        it, info = BatchedInferencePipeline(m).transcribe(audio, **kw)
+    pieces = []
+    for s in it:
+        pieces += bitig_pieces(s)
+        if len(pieces) % 100 == 0:
+            log(f"  bitig {s.end:.0f}s / {info.duration:.0f}s")
+    log(f"bitig: {len(pieces)} chunks in {time.time() - t:.0f}s (beam {beam})")
+    return pieces
+
 def whisper_detect(m, audio):
     try:
         lang, p, _ = m.detect_language(audio, vad_filter=True, language_detection_segments=2)
@@ -238,6 +311,11 @@ def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False
             lang = tiny_lid(f32)
     elif force != "whisper":
         log("TinyASR binary not available; using whisper")
+    if not lang and force != "tinyasr" and asr_engine("tr") == "bitig":
+        # no TinyASR language ID: detect first, so Turkish is routed to Bitig
+        from faster_whisper import WhisperModel
+        lang = whisper_detect(WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4),
+                              load_wav(wav))
     set_hotwords(lang, context)
     engine = "whisper"
     pieces = None
@@ -248,6 +326,12 @@ def transcribe(src, lang=None, model=None, context="", workdir="out", dual=False
         else:
             log("TinyASR did not produce text; falling back to whisper")
     whisper_ok = lambda lg: not lg or lg not in ("ku", "or", "ky")     # languages whisper does not know
+    if not pieces and asr_engine(lang) == "bitig":
+        try:
+            pieces = bitig_transcribe(wav, int(os.environ.get("BITIG_BEAM") or beam))
+            engine = "whisper:bitig-large-v1.0"
+        except Exception as e:
+            log("Bitig failed; using whisper", model, repr(e)[:300]); pieces = None
     if not pieces:
         pieces, det = whisper_transcribe(wav, lang if whisper_ok(lang) else None, model, beam, workers)
         lang = lang or det

@@ -1,6 +1,7 @@
 """CI benchmark for the speech-to-text setup (run by asr-bench.yml, no Telegram).
 1) English 20 min: TinyASR vs whisper large-v3-turbo (beam 5) sequential vs parallel chunks (timing, boundary check)
 2) Persian FLEURS dev utterances: WER of TinyASR vs whisper turbo
+3) BENCH_TR=1: Turkish FLEURS dev utterances: WER and speed of Bitig Large 1.0 vs whisper turbo vs TinyASR
 Writes a markdown summary to $GITHUB_STEP_SUMMARY."""
 import csv, io, json, os, re, subprocess, sys, tarfile, time, urllib.request
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -76,6 +77,47 @@ if os.environ.get("BENCH_FA", "1") == "1":
             md(f"- FA FLEURS dev ({len(got)} clips, {dur / 60:.1f} min) {name}: WER {wer(ref, ' '.join(c[2] for c in cues)):.3f}, {dt:.0f}s, engine {e}")
         except Exception as ex:
             md(f"- FA {name}: FAILED {ex!r}")
+
+if os.environ.get("BENCH_TR", "0") == "1":
+    # Turkish FLEURS dev (CC-BY 4.0): WER and speed of Bitig Large 1.0 vs whisper large-v3-turbo vs TinyASR
+    n = int(os.environ.get("BENCH_TR_N", "60"))
+    base = "https://huggingface.co/datasets/google/fleurs/resolve/main/data/tr_tr/"
+    refs = {}
+    for row in csv.reader(io.TextIOWrapper(urllib.request.urlopen(base + "dev.tsv"), "utf-8"), delimiter="\t"):
+        refs[row[1]] = row[2]
+    got = []
+    with urllib.request.urlopen(base + "audio/dev.tar.gz") as r, tarfile.open(fileobj=r, mode="r|gz") as tf:
+        for m in tf:
+            name = os.path.basename(m.name)
+            if m.isfile() and name in refs and name not in got:
+                open(name, "wb").write(tf.extractfile(m).read()); got.append(name)
+                if len(got) >= n: break
+    open("tr_list.txt", "w").write("".join(f"file '{g}'\nfile 'sil.wav'\n" for g in got))
+    subprocess.run("ffmpeg -v error -y -f lavfi -i anullsrc=r=16000:cl=mono -t 1.5 sil.wav && "
+                   "ffmpeg -v error -y -f concat -safe 0 -i tr_list.txt -ac 1 -ar 16000 tr.wav", shell=True, check=True)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "tr.wav"],
+                               capture_output=True, text=True).stdout)
+    trl = lambda t: t.replace("İ", "i").replace("I", "ı").lower()     # Turkish casing before the common normalizer
+    ref = trl(" ".join(refs[g] for g in got))
+    md(f"### Turkish FLEURS dev: {len(got)} clips, {dur / 60:.1f} min")
+    t0 = time.time(); asr.bitig_dir(); md(f"- Bitig model ready in {time.time() - t0:.0f}s (download or cache)")
+    variants = [("tinyasr", "tinyasr", {}), ("whisper turbo beam 5", "whisper", {"TR_ASR": "turbo"}),
+                ("bitig beam 5 (batched VAD chunks)", "whisper", {"TR_ASR": "bitig", "BITIG_BEAM": "5"})]
+    for b in [x for x in os.environ.get("BENCH_TR_EXTRA_BEAMS", "1").split(",") if x.strip()]:
+        variants.append((f"bitig beam {b}", "whisper", {"TR_ASR": "bitig", "BITIG_BEAM": b}))
+    for name, eng, env in variants:
+        old = {k: os.environ.get(k) for k in env}; os.environ.update(env)
+        try:
+            cues, e, dt, conf = run("tr.wav", "tr", eng)
+            hyp = trl(" ".join(c[2] for c in cues))
+            md(f"- TR {name}: WER {wer(ref, hyp):.3f}, {dt:.0f}s ({dt / dur:.3f}x realtime), engine {e}, {len(cues)} cues, "
+               f"longest cue {max((c[1] - c[0] for c in cues), default=0):.1f}s")
+        except Exception as ex:
+            md(f"- TR {name}: FAILED {ex!r}")
+        finally:
+            for k, v in old.items():
+                if v is None: os.environ.pop(k, None)
+                else: os.environ[k] = v
 
 s = os.environ.get("GITHUB_STEP_SUMMARY")
 if s: open(s, "a").write("\n".join(out) + "\n")

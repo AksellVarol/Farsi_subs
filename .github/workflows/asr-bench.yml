@@ -23,6 +23,14 @@ on:
         description: "1 = two-engine ensemble test on Turkish FLEURS speech (+ make_subs end to end)"
         required: false
         default: "0"
+      turkish_asr:
+        description: "1 = Turkish FLEURS WER/speed: Bitig Large 1.0 vs whisper turbo vs TinyASR"
+        required: false
+        default: "0"
+      turkish_clips:
+        description: "number of Turkish FLEURS clips for turkish_asr"
+        required: false
+        default: "60"
 
 permissions:
   contents: read
@@ -37,17 +45,22 @@ jobs:
         with:
           python-version: "3.12"
       - uses: ./.github/actions/asr-setup
+        with:
+          bitig: ${{ inputs.turkish_asr }}
       - name: Ensemble and lexicon unit tests
         run: |
           python tools/test_ensemble.py
           python tools/test_lexicon.py
           python tools/test_fit.py
+          python tools/test_asr_route.py
       - name: Speech-to-text benchmark
-        if: inputs.english == '1' || inputs.persian == '1'
+        if: inputs.english == '1' || inputs.persian == '1' || inputs.turkish_asr == '1'
         env:
           BENCH_SECONDS: ${{ inputs.seconds }}
           BENCH_EN: ${{ inputs.english }}
           BENCH_FA: ${{ inputs.persian }}
+          BENCH_TR: ${{ inputs.turkish_asr }}
+          BENCH_TR_N: ${{ inputs.turkish_clips }}
         run: python tools/asr_bench.py
       - name: make_subs end to end (no Telegram)
         if: inputs.subs == '1'

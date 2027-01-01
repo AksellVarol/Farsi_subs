@@ -5,6 +5,10 @@ inputs:
     description: whisper model kept in the cache
     required: false
     default: large-v3-turbo
+  bitig:
+    description: "1 = also restore/keep Bitig Large 1.0 (Turkish, ~3 GB) in the cache"
+    required: false
+    default: "0"
 runs:
   using: composite
   steps:
@@ -54,3 +58,9 @@ runs:
       with:
         path: ~/.cache/huggingface
         key: whisper-${{ inputs.model }}-v1
+    - name: Cache Bitig model (Turkish)
+      if: inputs.bitig == '1'
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/bitig
+        key: bitig-large-v1.0-ct2-dd4fc0082c84
