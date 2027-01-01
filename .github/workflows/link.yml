@@ -25,11 +25,12 @@ on:
 
 permissions:
   contents: write
+  actions: write     # transcript mode: film-audio backup starts film-vocab.yml
 
 jobs:
   link:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     env:
       TG_BOT_TOKEN: ${{ secrets.LINK_BOT_TOKEN }}
       TG_API_ID: ${{ secrets.TG_API_ID }}
@@ -103,7 +104,10 @@ jobs:
       - name: Speech-to-text engines (TinyASR + whisper, cached)
         if: env.MODE == 'transcript'
         uses: ./.github/actions/asr-setup
+        with:
+          bitig: ${{ inputs.lang == 'tr' && '1' || '0' }}
       - name: Transcript (and Persian translation)
+        id: stt
         if: env.MODE == 'transcript'
         env:
           SUB_LANG: ${{ inputs.lang }}
@@ -135,6 +139,16 @@ jobs:
             python scripts/tg.py upload "$CHAT" "$MSG" "$b.fa.txt" "🌐 ترجمه فارسی (متن)"
             python scripts/tg.py upload "$CHAT" "$MSG" "$b.fa.srt" "🌐 ترجمه فارسی (زیرنویس)"
           fi
+      - name: Back up the audio + transcript, queue its words (best-effort, after delivery; never sent to the user)
+        if: "!cancelled() && env.MODE == 'transcript' && steps.stt.outcome == 'success'"
+        continue-on-error: true
+        timeout-minutes: 22
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls in/* | head -1)
+          python scripts/film_backup.py backup "$f" || true
+          gh workflow run film-vocab.yml --ref main >/dev/null 2>&1 || echo "film-vocab not started"
       - name: Record for 12h cleanup
         if: env.MODE == 'download' && (inputs.server == '3' || inputs.server == '')
         run: |

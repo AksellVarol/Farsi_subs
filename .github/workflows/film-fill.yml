@@ -1,0 +1,75 @@
+name: Film words fill (AI, pending review)
+# tools/film_fill.py fill: the film words in lexicon/film_queue/<lang>.tsv the lexicon lacks -> AI meanings (no Google /
+# Argos; 2 models for dictionary words, 3 for forms the dictionary does not know; confident only) -> PENDING file
+# lexicon/film_pending/<lang>.tsv. Nothing is added to the lexicon here: Ali reviews the xlsx (release asset
+# film-pending/film-pending.xlsx) and the manual film-import.yml adds the approved rows. Started by film-vocab.yml after
+# each film's queue update, or by hand. Separate from the (paused) lexicon fill chain; capped per run.
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages (tr,en,es)"
+        required: false
+        default: "tr,en,es"
+      max_items:
+        description: "At most this many words per language per run (tokens cap)"
+        required: false
+        default: "300"
+permissions:
+  contents: write
+concurrency:
+  group: film-fill
+  cancel-in-progress: false
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl
+      - name: Ask the AI for the film words (pending file only)
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          FREEMODEL_KEY: ${{ secrets.FREEMODEL_KEY }}
+          ZAI_KEY: ${{ secrets.ZAI_KEY }}
+          ORCA_KEY: ${{ secrets.ORCA_KEY2 || secrets.ORCA_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || vars.CF_ACCOUNT_ID || 'b0b862115b4ccb6a81d572bddf41e9f9' }}
+          COHERE_KEY: ${{ secrets.COHERE_KEY }}
+          POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
+          BAZAARLINK_KEY: ${{ secrets.BAZAARLINK_KEY }}
+          VAAYA_KEY: ${{ secrets.VAAYA_KEY }}
+          DLNEW_KEY: ${{ secrets.DLNEW_KEY }}
+          EDGEONE_KEY: ${{ secrets.EDGEONE_KEY }}
+          SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
+        run: python tools/film_fill.py fill --langs "${{ inputs.langs || 'tr,en,es' }}" --max-items "${{ inputs.max_items || '300' }}" --seconds 2700
+      - name: Export the review file (xlsx)
+        if: ${{ !cancelled() }}
+        run: python tools/film_fill.py export --langs "${{ inputs.langs || 'tr,en,es' }}" --out film-pending.xlsx
+      - name: Commit the pending file
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name film-fill; git config user.email film-fill@users.noreply.github.com
+          [ -d lexicon/film_pending ] || exit 0
+          git add lexicon/film_pending
+          git diff --cached --quiet && { echo "pending unchanged"; exit 0; }
+          git commit -qm "film words: AI meanings pending Ali's review (not in the lexicon yet)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          exit 1
+      - name: Publish the xlsx (release film-pending)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s film-pending.xlsx ] || exit 0
+          gh release view film-pending >/dev/null 2>&1 || gh release create film-pending --prerelease --title "Film words pending review" \
+            --notes "AI meanings of film words, NOT in the lexicon until Ali approves (film-import.yml)."
+          gh release upload film-pending film-pending.xlsx --clobber
+          echo "https://github.com/${{ github.repository }}/releases/download/film-pending/film-pending.xlsx" >> "$GITHUB_STEP_SUMMARY"

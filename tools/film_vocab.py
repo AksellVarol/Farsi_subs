@@ -1,10 +1,13 @@
 """Film vocabulary queue: the word forms spoken in Ali's films, ranked, for the next lexicon AI fill (film words first).
 Reads the per-film word counts on the film-backups index branch (counts/<lang>/<film id>.tsv, written by
 scripts/film_backup.py from the source-language transcript), adds them up per language and keeps a form only when
-  - the language's spelling dictionary knows it (Lexicon.in_dictionary) -> kind word, or it is a known name -> kind name
-    (everything else is mostly speech-recognition noise),
-  - the lexicon does not have it yet (tools/lexicon_fill.done_keys, or a direct Wiktionary/curated/reviewed/AI Persian).
-Ranked by the number of films it occurs in, then by total count (words used in every film first).
+  - kind word: the language's spelling dictionary knows it (Lexicon.in_dictionary); kind name: a known name;
+    kind form: anything else (English/Spanish words inside the film, slang, speech-recognition noise). Ali 2027-01-01:
+    every film word is asked; tools/film_fill.py fills a form only when three different models agree it is a word of
+    the language and on its meaning, so noise and foreign words stay out,
+  - the lexicon does not have it yet (a row in llm/reviewed/curated, or a direct Wiktionary/curated/reviewed/AI Persian).
+    Rows the AI gave up on (.skip) ARE queued: the film fill asks them again, into a pending file Ali reviews.
+Ranked: words and names before forms, then by the number of films it occurs in, then by total count.
 Writes lexicon/film_queue/<lang>.tsv: word<TAB>count<TAB>films<TAB>kind (word counts only, no sentences).
 Nothing is sent to the AI here: the lexicon fill chain stays as it is (paused).
 usage: film_vocab.py [--index .film-index] [--out lexicon/film_queue] [--langs tr,en,es] [--min-count 1]"""
@@ -54,10 +57,25 @@ def queue(films, lx, done, min_count=1):
             if ("name", k) in done or lx.name_fa(k):
                 continue
         else:
-            continue
+            kind = "form"
+            if ("word", k) in done:
+                continue
         out.append((k, n, nf[k], kind))
-    out.sort(key=lambda x: (-x[2], -x[1], x[0]))
+    out.sort(key=lambda x: (x[3] == "form", -x[2], -x[1], x[0]))
     return out
+
+def lexicon_done(lang):
+    """(cat, key) that have a row in the lexicon (llm minus revoked, reviewed, curated); unlike lexicon_fill.done_keys
+    the .skip rows (the AI gave up on them) are not counted as done."""
+    out = set()
+    rv = X.revoked(lang)
+    for name, path in X.sources(lang):
+        for kind, src, fa, extra in X._read_tsv(path):
+            ck = (X.cat_of(kind), X.key_of(src, lang))
+            if name == "llm" and ck in rv:
+                continue
+            out.add(ck)
+    return out | X.reviewed_resolved(lang)
 
 def write_queue(rows, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -73,15 +91,14 @@ def main():
     ap.add_argument("--langs", default=",".join(X.LANGS))
     ap.add_argument("--min-count", type=int, default=1)
     a = ap.parse_args()
-    import lexicon_fill as F
     for lang in a.langs.split(","):
         films = read_counts(a.index, lang)
         if not films or not X.available(lang):
             print(f"{lang}: no films"); continue
-        rows = queue(films, X.Lexicon(lang), F.done_keys(lang), a.min_count)
+        rows = queue(films, X.Lexicon(lang), lexicon_done(lang), a.min_count)
         write_queue(rows, os.path.join(a.out, f"{lang}.tsv"))
         print(f"{lang}: {len(films)} films, {sum(len(c) for c in films.values())} forms -> {len(rows)} queued "
-              f"({sum(1 for r in rows if r[3] == 'name')} names); top: {[r[0] for r in rows[:15]]}", flush=True)
+              f"({sum(1 for r in rows if r[3] == 'name')} names, {sum(1 for r in rows if r[3] == 'form')} non-dictionary forms); top: {[r[0] for r in rows[:15]]}", flush=True)
 
 if __name__ == "__main__":
     main()

@@ -28,7 +28,8 @@ films = {"f1": {"geliyorum": 5, "bilmiyorum": 2, "ev": 9, "evde": 1, "mehmet": 3
 done = {("word", "gel"), ("name", "ayşe")}
 q = V.queue(films, FakeLx(), done)
 words = [r[0] for r in q]
-check("queue: noise (not in dictionary, not a name) dropped", "xqzt" not in words)
+check("queue: a form the dictionary does not know is queued last as kind form (three-model rule in the fill)",
+      q[-1] == ("xqzt", 7, 1, "form"))
 check("queue: one-letter and digit tokens dropped", "a" not in words and "2023" not in words)
 check("queue: forms already in the lexicon (done_keys) dropped", "gel" not in words and "ayşe" not in words)
 check("queue: forms with a direct Wiktionary/curated Persian dropped", "ev" not in words and "tamam" not in words)

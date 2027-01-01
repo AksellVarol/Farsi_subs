@@ -1,0 +1,53 @@
+name: Film words import (after Ali's approval)
+# Manual only. Adds the approved film words (lexicon/film_pending/<lang>.tsv, rows added up to the last export) to
+# lexicon/reviewed/<lang>.tsv (source reviewed: beats llm, loses to curated; never overwrites curated/reviewed rows).
+# With xlsx_url (Ali's approved/edited xlsx): only rows in it, its Persian column wins, blank = not imported.
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages to import (e.g. tr)"
+        required: true
+        default: "tr"
+      approved:
+        description: "Type yes: Ali approved the whole file"
+        required: true
+        default: ""
+      xlsx_url:
+        description: "Optional: URL of Ali's approved xlsx (his edits win)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: film-fill
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Approval
+        run: '[ "${{ inputs.approved }}" = "yes" ] || { echo "not approved"; exit 1; }'
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl
+      - name: Import
+        env:
+          XURL: ${{ inputs.xlsx_url }}
+        run: |
+          X=""; if [ -n "$XURL" ]; then curl -fsSL "$XURL" -o approved.xlsx; X="--xlsx approved.xlsx"; fi
+          python tools/film_fill.py import --langs "${{ inputs.langs }}" $X | tee -a "$GITHUB_STEP_SUMMARY"
+          python tools/test_lexicon.py
+      - name: Commit
+        run: |
+          git config user.name film-import; git config user.email film-import@users.noreply.github.com
+          git add lexicon/reviewed lexicon/film_pending
+          git diff --cached --quiet && { echo "nothing imported"; exit 0; }
+          git commit -qm "film words: Ali-approved meanings imported into lexicon/reviewed (${{ inputs.langs }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          exit 1
