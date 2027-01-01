@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import subs_lib as L
 import botapi
 import url_check
+import film_menu as FM
 
 TOKEN = os.environ["TG_BOT_TOKEN"]
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -80,9 +81,7 @@ def job_from(o, chat):
     return None
 
 def deliver_kb(mid, lang):
-    lg = lang or "auto"
-    return json.dumps({"inline_keyboard": [[{"text": "🎞 فیلم با زیرنویس چسبیده", "callback_data": f"D:file:{mid}:{lg}"}],
-                                           [{"text": "⬇️ لینک دانلود مستقیم", "callback_data": f"D:link:{mid}:{lg}"}]]})
+    return FM.deliver_kb(mid, lang or "auto")   # 🎞 film / ⬇️ link / 📝 speech-to-text
 
 def lang_kb(mid):
     rows, row = [], []
@@ -285,6 +284,9 @@ def handle_cb(q):
             return
         start_job(chat, job, code, edit_msg=msg["message_id"])
         return
+    r = FM.parse(data)
+    if r["kind"] in ("tx_menu", "back", "tx_start"):
+        tx_cb(q, r, msg, chat, o); return
     if not data.startswith("D:"):
         tg("answerCallbackQuery", callback_query_id=q["id"]); return
     parts = data.split(":")
@@ -307,6 +309,28 @@ def handle_cb(q):
     what = "لینک دانلود مستقیم" if mode == "link" else "فیلم با زیرنویس فارسی"
     tg("editMessageText", chat_id=chat, message_id=msg["message_id"],
        text="🎬 کار شروع شد؛ وقتی تموم شد {} همین‌جا میاد.".format(what), reply_markup=json.dumps({"inline_keyboard": []}))
+
+def tx_cb(q, r, msg, chat, o):
+    """📝 متن گفتار: speech-to-text only (subtitle.yml deliver=transcript: no burn, no video upload)."""
+    lang = r["lang"] or "auto"
+    head = f"🎙 زبان: {lang_label(lang)}\n"
+    if r["kind"] == "tx_menu":
+        tg("answerCallbackQuery", callback_query_id=q["id"])
+        tg("editMessageText", chat_id=chat, message_id=msg["message_id"], text=head + "👇 کدوم رو می‌خوای؟",
+           reply_markup=FM.tr_kb(r["mid"], lang, back_lang=lang)); return
+    if r["kind"] == "back":
+        tg("answerCallbackQuery", callback_query_id=q["id"])
+        tg("editMessageText", chat_id=chat, message_id=msg["message_id"], text=head + "🎬 آخر کار چی برات بفرستم؟",
+           reply_markup=deliver_kb(r["mid"], lang)); return
+    job = job_from(o, chat) if o and not is_sub(o) else None
+    if not job:
+        tg("answerCallbackQuery", callback_query_id=q["id"], show_alert="true", text="این پیام قدیمی شده، فیلم رو دوباره بفرست.")
+        tg("editMessageReplyMarkup", chat_id=chat, message_id=msg["message_id"], reply_markup=json.dumps({"inline_keyboard": []}))
+        return
+    dispatch({**job, **FM.tx_inputs(lang, r["translate"])})
+    tg("answerCallbackQuery", callback_query_id=q["id"], text="شروع شد ⏳")
+    tg("editMessageText", chat_id=chat, message_id=msg["message_id"], text=head + FM.tx_started_text(r["translate"]),
+       reply_markup=json.dumps({"inline_keyboard": []}))
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None

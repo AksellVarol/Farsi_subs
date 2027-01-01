@@ -1,5 +1,7 @@
 """Always-on listener for the Bale bot: starts a hardsub run for each film sent to it."""
 import json, os, re, sys, time, urllib.request, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import film_menu as FM
 
 TOKEN = os.environ["BALE_BOT_TOKEN"]
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -72,7 +74,7 @@ def handle(m):
     else:
         bale("sendMessage", chat_id=chat, reply_to_message_id=mid, text="فیلم رو بفرست یا لینک مستقیمش رو."); return
     PENDING[str(mid)] = job
-    bale("sendMessage", chat_id=chat, reply_to_message_id=mid, text="🎬 دریافت شد. آخر کار چی برات بفرستم؟", reply_markup=json.dumps({"inline_keyboard": [[{"text": "🎞 فیلم با زیرنویس چسبیده", "callback_data": f"D:file:{mid}"}], [{"text": "⬇️ لینک دانلود مستقیم", "callback_data": f"D:link:{mid}"}]]}))
+    bale("sendMessage", chat_id=chat, reply_to_message_id=mid, text="🎬 دریافت شد. آخر کار چی برات بفرستم؟", reply_markup=FM.deliver_kb(mid))
 
 PENDING = {}
 
@@ -110,18 +112,13 @@ def handle_cb(q):
     data, uid = q.get("data", ""), str(q["from"]["id"])
     if uid != OWNER:
         bale("answerCallbackQuery", callback_query_id=q["id"], text="⛔️ این ربات خصوصیه."); return
+    r = FM.parse(data)
+    msg = q["message"]; chat = msg["chat"]["id"]
+    if r["kind"] in ("tx_menu", "tx_lang", "back", "tx_start"):
+        tx_cb(q, r, msg, chat); return
     if not data.startswith("D:"): return
     _, mode, src = data.split(":", 2)
-    msg = q["message"]; chat = msg["chat"]["id"]
-    job = PENDING.pop(src, None)
-    if not job:
-        o = msg.get("reply_to_message") or {}
-        med = o.get("video") or o.get("document")
-        u = re.search(r"https?://\S+", o.get("text", "") or o.get("caption", "") or "")
-        base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": src}
-        if is_srt(o): job = None
-        elif med: job = {**base, "video_url": "", "file_id": med["file_id"], "file_name": med.get("file_name") or ""}
-        elif u: job = {**base, "video_url": u.group(0), "tg_is_link": "1"}
+    job = PENDING.pop(src, None) or job_from_reply(msg, chat, src)
     if not job:
         try: bale("answerCallbackQuery", callback_query_id=q["id"], text="این پیام قدیمی شده، فیلم رو دوباره بفرست.")
         except Exception: pass
@@ -136,6 +133,45 @@ def handle_cb(q):
     except Exception:
         bale("sendMessage", chat_id=chat, reply_to_message_id=int(src), text="🎬 کار شروع شد؛ وقتی تموم شد {} همین‌جا میاد.".format(what))
     tg_mirror("🎬 یه فایل از بله رسید و کار شروع شد؛ نتیجه اینجا هم میاد.")
+
+def job_from_reply(msg, chat, src):
+    """Rebuild a job from the film message the bot's menu replies to (works after a poller restart)."""
+    o = msg.get("reply_to_message") or {}
+    med = o.get("video") or o.get("document")
+    u = re.search(r"https?://\S+", o.get("text", "") or o.get("caption", "") or "")
+    base = {"platform": "bale", "tg_chat": str(chat), "tg_msg": src}
+    if is_srt(o): return None
+    if med: return {**base, "video_url": "", "file_id": med["file_id"], "file_name": med.get("file_name") or ""}
+    if u: return {**base, "video_url": u.group(0), "tg_is_link": "1"}
+    return None
+
+def tx_cb(q, r, msg, chat):
+    """📝 متن گفتار: language -> original text / Persian translation -> subtitle.yml deliver=transcript."""
+    def edit(text, kb):
+        try: bale("editMessageText", chat_id=chat, message_id=msg["message_id"], text=text, reply_markup=kb)
+        except Exception: bale("sendMessage", chat_id=chat, reply_to_message_id=int(r["mid"]), text=text, reply_markup=kb)
+    def ack(text=""):
+        try: bale("answerCallbackQuery", callback_query_id=q["id"], **({"text": text} if text else {}))
+        except Exception: pass
+    src = r["mid"]
+    if r["kind"] == "back":
+        ack(); edit("🎬 دریافت شد. آخر کار چی برات بفرستم؟", FM.deliver_kb(src)); return
+    if r["kind"] == "tx_menu":
+        ack(); edit("🎙 زبان گفتارش چیه؟", FM.lang_kb(src)); return
+    head = f"🎙 زبان: {lang_label(r['lang'])}\n"
+    if r["kind"] == "tx_lang":
+        ack(); edit(head + "👇 کدوم رو می‌خوای؟", FM.tr_kb(src, r["lang"])); return
+    job = PENDING.pop(src, None) or job_from_reply(msg, chat, src)
+    if not job:
+        ack("این پیام قدیمی شده، فیلم رو دوباره بفرست."); return
+    dispatch({**job, **FM.tx_inputs(r["lang"], r["translate"])})
+    ack("شروع شد ⏳")
+    edit(head + FM.tx_started_text(r["translate"]), json.dumps({"inline_keyboard": []}))
+    tg_mirror("🎬 یه فایل از بله رسید و کار شروع شد؛ نتیجه اینجا هم میاد.")
+
+def lang_label(code):
+    names = {c: t.split(" ", 1)[1] for t, c in FM.LANG_BTNS}
+    return "تشخیص خودکار" if code in ("", "auto", None) else f"{names.get(code, code)} ({code})"
 
 deadline = time.time() + int(os.environ.get("POLL_SECONDS", "3000"))
 offset = None

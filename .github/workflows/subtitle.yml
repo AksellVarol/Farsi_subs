@@ -28,7 +28,7 @@ on:
         required: false
         default: ""
       deliver:
-        description: "file or link (set by the bot)"
+        description: "file, link, or transcript (speech-to-text only: no burn, no video upload; set by the bot)"
         required: false
         default: "file"
       platform:
@@ -65,6 +65,10 @@ on:
         default: ""
       file_name:
         description: "Original file name (set by the Bale bot; names the delivered files)"
+        required: false
+        default: ""
+      translate:
+        description: "transcript mode: 1 = also translate the text to Persian"
         required: false
         default: ""
 
@@ -213,6 +217,19 @@ jobs:
           EDGEONE_KEY: ${{ secrets.EDGEONE_KEY }}
           SAMBANOVA_KEY: ${{ secrets.SAMBANOVA_KEY }}
         run: |
+          if [ "${{ inputs.deliver }}" = "transcript" ]; then
+            # speech-to-text button: original text only = one engine, no translation; Persian = the usual pipeline
+            mkdir -p dl; S="${OUT_STEM:-subtitles}"
+            if [ "${{ inputs.translate }}" = "1" ]; then
+              python scripts/make_subs.py in/src "${{ inputs.model }}"
+              cp out/subtitles.fa.txt "dl/$S.fa.txt"
+            else
+              python scripts/make_subs.py in/src "${{ inputs.model }}" --transcribe-only
+            fi
+            cp out/subtitles.orig.txt "dl/$S.orig.txt"
+            cat out/asr.json 2>/dev/null || true
+            exit 0
+          fi
           if [ "${{ inputs.srt_only }}" = "1" ]; then
             python scripts/make_subs.py none none --translate in/en.srt
           elif [ -s in/fa.srt ]; then
@@ -229,7 +246,7 @@ jobs:
           cat out/asr.json 2>/dev/null || true
 
       - name: Save edit state (for the bot's edit commands)
-        if: inputs.platform != 'bale'
+        if: inputs.platform != 'bale' && inputs.deliver != 'transcript'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -263,12 +280,23 @@ jobs:
           python $S $A "$TG_CHAT" "$TG_MSG" "$N.fa.txt" "📄 متن خالص فارسی" || true
           python $S $A "$TG_CHAT" "$TG_MSG" "$N.orig.txt" "📄 متن کامل گفتار (زبان اصلی)" || true
 
+      - name: Send transcript (speech-to-text button)
+        if: inputs.deliver == 'transcript' && inputs.srt_only != '1'
+        run: |
+          ENG=$(python -c "import json;d=json.load(open('out/orig.json'));print(d['engine'].split(':')[0], d['lang'])" 2>/dev/null || echo "")
+          if [ "$PLATFORM" = "bale" ]; then S=scripts/bale.py; A=upload_doc; else S=scripts/tg.py; A=upload; fi
+          N="dl/${OUT_STEM:-subtitles}"
+          python $S $A "$TG_CHAT" "$TG_MSG" "$N.orig.txt" "📝 متن گفتار (زبان اصلی) · 🎙 $ENG"
+          if [ "${{ inputs.translate }}" = "1" ]; then
+            python $S $A "$TG_CHAT" "$TG_MSG" "$N.fa.txt" "🌐 ترجمه فارسی (متن)"
+          fi
+
       - name: Burn subtitles
-        if: inputs.srt_only != '1' && inputs.input_kind != 'audio'
+        if: inputs.srt_only != '1' && inputs.input_kind != 'audio' && inputs.deliver != 'transcript'
         run: bash scripts/burn.sh in/src "${{ inputs.crf }}"
 
       - name: Publish
-        if: inputs.srt_only != '1' && inputs.input_kind != 'audio'
+        if: inputs.srt_only != '1' && inputs.input_kind != 'audio' && inputs.deliver != 'transcript'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -317,7 +345,7 @@ jobs:
           fi
 
       - name: Send SRT for fixing
-        if: success() && inputs.tg_chat != '' && inputs.srt == '' && inputs.srt_only != '1' && inputs.input_kind != 'audio'
+        if: success() && inputs.tg_chat != '' && inputs.srt == '' && inputs.srt_only != '1' && inputs.input_kind != 'audio' && inputs.deliver != 'transcript'
         env:
           URL: ${{ inputs.video_url }}
         run: |
