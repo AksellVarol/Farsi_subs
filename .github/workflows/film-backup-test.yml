@@ -22,7 +22,7 @@ jobs:
           # 30 s test film: speech-band noise + tone (synthetic, no copyright), 1 fps video
           ffmpeg -nostdin -v error -f lavfi -i "color=c=black:s=320x240:r=1" \
             -f lavfi -i "anoisesrc=d=30:c=pink:a=0.2,highpass=f=200,lowpass=f=3500" -f lavfi -i "sine=f=220:d=30" \
-            -filter_complex "[1][2]amix=inputs=2[a]" -map 0:v -map "[a]" -t 30 -c:v libx264 -c:a aac -b:a 128k in/src
+            -filter_complex "[1][2]amix=inputs=2[a]" -map 0:v -map "[a]" -t 30 -c:v libx264 -c:a aac -b:a 128k -f matroska in/src
           ls -l in/src
           echo '{"lang": "tr", "engine": "test"}' > out/orig.json
           printf '1\n00:00:01,000 --> 00:00:03,000\nBilmiyorum Mehmet, gel buraya.\n\n2\n00:00:04,000 --> 00:00:06,000\nTamam, geliyorum. Bilmiyorum!\n' > out/subtitles.orig.srt
