@@ -1,9 +1,9 @@
 {
  "state": "running",
  "next": "retry",
- "updated": "2027-01-01T11:18:42Z",
- "ts": 1798802322,
- "last_run": "53108429571",
+ "updated": "2027-01-01T11:56:24Z",
+ "ts": 1798804584,
+ "last_run": "53131013090",
  "last_mode": "retry",
  "exhausted": false,
  "empty": {
@@ -12,17 +12,17 @@
   "es": 1
  },
  "skip": {
-  "tr": 1950,
+  "tr": 1946,
   "en": 938,
   "es": 2503
  },
  "retry_pending": {
-  "tr": 833,
-  "en": 0,
-  "es": 0
+  "tr": 1946,
+  "en": 938,
+  "es": 2503
  },
- "pass": 3,
- "pass_filled": 68,
+ "pass": 4,
+ "pass_filled": 0,
  "max_passes": 6,
  "normal_stuck": 10
 }
